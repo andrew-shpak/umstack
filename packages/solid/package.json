@@ -1,0 +1,49 @@
+{
+  "name": "@umstack/solid",
+  "version": "0.1.0",
+  "description": "SolidJS adapter for @umstack/core web components",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./button": {
+      "import": "./dist/button.js",
+      "types": "./dist/button.d.ts"
+    },
+    "./input": {
+      "import": "./dist/input.js",
+      "types": "./dist/input.d.ts"
+    },
+    "./modal": {
+      "import": "./dist/modal.js",
+      "types": "./dist/modal.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsgo --noEmit && vite build",
+    "typecheck": "tsgo --noEmit"
+  },
+  "dependencies": {
+    "@umstack/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "solid-js": ">=1.9"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "7.0.0-dev.20260413.1",
+    "solid-js": "^1.9.0",
+    "vite": "^8.0.8",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-solid": "^2.11.0",
+    "vitest": "^4.1.4"
+  }
+}

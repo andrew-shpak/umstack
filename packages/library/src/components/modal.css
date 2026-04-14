@@ -1,0 +1,274 @@
+@layer components {
+  .modal {
+    /* ── Surface ─────────────────────────────── */
+
+    background-color: var(--um-content1);
+    color: var(--um-content1-foreground);
+    width: 100%;
+    max-width: 28rem;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in oklch, var(--um-foreground) 8%, transparent);
+    border-radius: var(--um-radius-large);
+    box-shadow: var(--um-shadow-large);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    /* ── Entry / exit animation ──────────────── */
+
+    opacity: 0;
+    scale: 1.03;
+    transition:
+      opacity 300ms ease,
+      scale 300ms ease,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+
+    &[open] {
+      opacity: 1;
+      scale: 1;
+
+      @starting-style {
+        opacity: 0;
+        scale: 1.03;
+      }
+    }
+
+    /* ── Size ────────────────────────────────── */
+
+    &[data-size="xs"] { max-width: 20rem; }
+    &[data-size="sm"] { max-width: 24rem; }
+    &[data-size="md"] { max-width: 28rem; }
+    &[data-size="lg"] { max-width: 32rem; }
+    &[data-size="xl"] { max-width: 36rem; }
+    &[data-size="2xl"] { max-width: 42rem; }
+    &[data-size="3xl"] { max-width: 48rem; }
+    &[data-size="4xl"] { max-width: 56rem; }
+    &[data-size="5xl"] { max-width: 64rem; }
+
+    &[data-size="full"] {
+      width: 100dvw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    /* ── Radius ──────────────────────────────── */
+
+    &[data-radius="none"] { border-radius: 0; }
+    &[data-radius="sm"] { border-radius: var(--um-radius-small); }
+    &[data-radius="md"] { border-radius: var(--um-radius-medium); }
+    &[data-radius="lg"] { border-radius: var(--um-radius-large); }
+
+    /* ── Shadow ──────────────────────────────── */
+
+    &[data-shadow="none"] { box-shadow: none; }
+    &[data-shadow="sm"] { box-shadow: var(--um-shadow-small); }
+    &[data-shadow="md"] { box-shadow: var(--um-shadow-medium); }
+    &[data-shadow="lg"] { box-shadow: var(--um-shadow-large); }
+
+    /* ── Placement ───────────────────────────── */
+
+    &[data-placement="center"],
+    &[data-placement="auto"] {
+      margin: auto;
+    }
+
+    &[data-placement="top"],
+    &[data-placement="top-center"] {
+      margin-block: 1rem auto;
+    }
+
+    &[data-placement="bottom"],
+    &[data-placement="bottom-center"] {
+      margin-block: auto 1rem;
+    }
+
+    /* ── Scroll behavior ─────────────────────── */
+
+    &[data-scroll-behavior="normal"] {
+      overflow: hidden;
+    }
+
+    &[data-scroll-behavior="inside"] {
+      max-height: calc(100dvh - 8rem);
+      overflow: hidden;
+
+      & .modal-body {
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
+      }
+    }
+
+    &[data-scroll-behavior="outside"] {
+      overflow: visible;
+      max-height: none;
+    }
+
+    /* ── Animation opt-out ───────────────────── */
+
+    &[data-disable-animation] {
+      transition: none;
+      &::backdrop { transition: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      &::backdrop { transition: none; }
+    }
+  }
+
+  /* ── Backdrop ────────────────────────────────── */
+
+  .modal::backdrop {
+    opacity: 0;
+    transition:
+      opacity 300ms ease,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  .modal[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .modal[data-backdrop="opaque"]::backdrop {
+    background: color-mix(in oklch, var(--um-overlay) 50%, transparent);
+  }
+
+  .modal[data-backdrop="blur"]::backdrop {
+    background: color-mix(in oklch, var(--um-overlay) 30%, transparent);
+    backdrop-filter: blur(12px) saturate(1.5);
+    transition:
+      opacity 300ms ease,
+      backdrop-filter 300ms ease,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  .modal[data-backdrop="transparent"]::backdrop {
+    background: transparent;
+  }
+
+  /* ── Close button ────────────────────────────── */
+
+  .modal-close-btn {
+    position: absolute;
+    top: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 9999px;
+    border: none;
+    background: transparent;
+    color: var(--um-default-500);
+    appearance: none;
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--um-transition-duration);
+    transition-timing-function: var(--um-transition-easing);
+
+    &:hover {
+      background-color: color-mix(in oklch, var(--um-default) 20%, transparent);
+    }
+
+    &:active {
+      background-color: color-mix(in oklch, var(--um-default) 40%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--um-focus);
+      outline-offset: 2px;
+    }
+
+    & > svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  /* ── Sub-component slots ─────────────────────── */
+
+  .modal-header {
+    display: flex;
+    flex: initial;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    font-size: var(--um-font-size-large);
+    font-weight: 600;
+
+    .modal[data-has-close-button="true"] & {
+      padding-inline-end: 4rem;
+    }
+
+    & :where(h1, h2, h3, h4, h5, h6, p) {
+      margin: 0;
+    }
+  }
+
+  .modal-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.25rem 1.5rem 1.5rem;
+    min-height: 0;
+
+    & :where(h1, h2, h3, h4, h5, h6, p) {
+      margin-block: 0;
+    }
+  }
+
+  .modal-footer {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    justify-content: flex-end;
+    border-top: 1px solid color-mix(in oklch, var(--um-foreground) 8%, transparent);
+  }
+
+  /* ── Scroll lock ─────────────────────────────── */
+
+  body:has(dialog[open].modal) {
+    overflow: hidden;
+  }
+
+  /* ── Mobile ──────────────────────────────────── */
+
+  @media (max-width: 639px) {
+    .modal[data-placement="auto"] {
+      margin-block: auto 0;
+      margin-inline: 0;
+      width: 100%;
+      max-width: 100%;
+      border-end-end-radius: 0;
+      border-end-start-radius: 0;
+      translate: 0 0;
+
+      &[open] {
+        @starting-style {
+          translate: 0 100%;
+        }
+      }
+    }
+
+    .modal:not([open])[data-placement="auto"] {
+      translate: 0 100%;
+      scale: 1;
+    }
+  }
+}

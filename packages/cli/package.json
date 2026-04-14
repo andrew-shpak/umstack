@@ -1,0 +1,22 @@
+{
+  "name": "library-cli",
+  "version": "0.1.0",
+  "description": "CLI to add library components into your Remix 3 app",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "library": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsgo --emitDeclarationOnly && vite build",
+    "typecheck": "tsgo --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@typescript/native-preview": "*",
+    "vite": "^8.0.0"
+  }
+}

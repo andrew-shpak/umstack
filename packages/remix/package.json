@@ -1,0 +1,49 @@
+{
+  "name": "@umstack/remix",
+  "version": "0.1.0",
+  "description": "Remix 3 adapter for @umstack/core web components",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./button": {
+      "import": "./dist/button.js",
+      "types": "./dist/button.d.ts"
+    },
+    "./input": {
+      "import": "./dist/input.js",
+      "types": "./dist/input.d.ts"
+    },
+    "./modal": {
+      "import": "./dist/modal.js",
+      "types": "./dist/modal.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsgo --emitDeclarationOnly && vite build",
+    "typecheck": "tsgo --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@umstack/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@remix-run/component": "^0.6.0"
+  },
+  "devDependencies": {
+    "@remix-run/component": "^0.6.0",
+    "@typescript/native-preview": "7.0.0-dev.20260413.1",
+    "vite": "^8.0.8",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^4.1.4"
+  }
+}
