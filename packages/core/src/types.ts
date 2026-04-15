@@ -11,3 +11,10 @@ export type ModalRadius = 'none' | 'sm' | 'md' | 'lg'
 export type ModalPlacement = 'auto' | 'center' | 'top' | 'top-center' | 'bottom' | 'bottom-center'
 export type ModalBackdrop = 'transparent' | 'opaque' | 'blur'
 export type ModalScrollBehavior = 'normal' | 'inside' | 'outside'
+
+// Phase 1 types
+export type Orientation = 'horizontal' | 'vertical'
+export type SpinnerVariant = 'default' | 'gradient' | 'spinner' | 'simple' | 'wave' | 'dots'
+export type LinkColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'foreground'
+export type LinkUnderline = 'none' | 'always' | 'hover' | 'active' | 'focus'
+export type ToggleVariant = 'default' | 'ghost'
