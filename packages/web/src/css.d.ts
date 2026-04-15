@@ -3,5 +3,17 @@ declare module '@umstack/core/css' {}
 declare module '@umstack/core/css/button' {}
 declare module '@umstack/core/css/input' {}
 declare module '@umstack/core/css/modal' {}
+declare module '@umstack/core/css/divider' {}
+declare module '@umstack/core/css/spacer' {}
+declare module '@umstack/core/css/skeleton' {}
+declare module '@umstack/core/css/code' {}
+declare module '@umstack/core/css/kbd' {}
+declare module '@umstack/core/css/spinner' {}
+declare module '@umstack/core/css/progress' {}
+declare module '@umstack/core/css/progress-circle' {}
+declare module '@umstack/core/css/link' {}
+declare module '@umstack/core/css/checkbox' {}
+declare module '@umstack/core/css/radio' {}
+declare module '@umstack/core/css/switch' {}
 declare module '@umstack/core/css/slider' {}
 declare module '@umstack/core/css/toggle-button' {}

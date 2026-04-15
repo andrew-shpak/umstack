@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import '@umstack/core/css/slider'
+import { computed } from 'vue'
 import type { SemanticColor, Size } from '@umstack/core/types'
 
 const model = defineModel<number>()

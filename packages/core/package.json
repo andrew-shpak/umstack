@@ -41,7 +41,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsgo --emitDeclarationOnly && vite build",
+    "build": "tsgo --emitDeclarationOnly && vite build && cp src/css/*.css dist/",
     "typecheck": "tsgo --noEmit"
   },
   "devDependencies": {

@@ -60,8 +60,8 @@ export function ProgressCircle(props: ProgressCircleProps) {
           cy="18"
           r={RADIUS}
           stroke-width={sw()}
-          stroke-dasharray={CIRCUMFERENCE}
-          stroke-dashoffset={offset()}
+          stroke-dasharray={String(CIRCUMFERENCE)}
+          stroke-dashoffset={String(offset())}
           stroke-linecap="round"
           transform="rotate(-90 18 18)"
         />
