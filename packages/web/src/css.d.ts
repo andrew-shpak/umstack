@@ -26,3 +26,6 @@ declare module '@umstack/core/css/chip' {}
 declare module '@umstack/core/css/image' {}
 declare module '@umstack/core/css/scroll-shadow' {}
 declare module '@umstack/core/css/snippet' {}
+declare module '@umstack/core/css/user' {}
+declare module '@umstack/core/css/breadcrumbs' {}
+declare module '@umstack/core/css/number-input' {}

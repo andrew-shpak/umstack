@@ -1,0 +1,30 @@
+@layer components {
+	.user {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		border-radius: var(--um-radius-small);
+		outline: 2px solid transparent;
+
+		&:focus-visible {
+			outline: 2px solid var(--um-focus);
+			outline-offset: 2px;
+		}
+	}
+
+	.user-body {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.user-name {
+		font-size: var(--um-font-size-small);
+		color: inherit;
+	}
+	.user-description {
+		font-size: var(--um-font-size-tiny);
+		color: var(--um-default-400);
+	}
+}

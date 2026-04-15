@@ -115,6 +115,18 @@
     "./snippet": {
       "import": "./dist/snippet.js",
       "types": "./dist/snippet.d.ts"
+    },
+    "./user": {
+      "import": "./dist/user.js",
+      "types": "./dist/user.d.ts"
+    },
+    "./breadcrumbs": {
+      "import": "./dist/breadcrumbs.js",
+      "types": "./dist/breadcrumbs.d.ts"
+    },
+    "./number-input": {
+      "import": "./dist/number-input.js",
+      "types": "./dist/number-input.d.ts"
     }
   },
   "files": [

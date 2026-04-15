@@ -79,6 +79,15 @@ export type { ScrollShadowSetup, ScrollShadowProps } from './scroll-shadow'
 export { Snippet } from './snippet'
 export type { SnippetSetup, SnippetProps } from './snippet'
 
+export { User } from './user'
+export type { UserSetup, UserProps } from './user'
+
+export { Breadcrumbs, BreadcrumbItem } from './breadcrumbs'
+export type { BreadcrumbsSetup, BreadcrumbsProps, BreadcrumbItemSetup, BreadcrumbItemProps } from './breadcrumbs'
+
+export { NumberInput } from './number-input'
+export type { NumberInputSetup, NumberInputProps } from './number-input'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -105,4 +114,5 @@ export type {
   BadgePlacement,
   BadgeShape,
   SnippetVariant,
+  BreadcrumbUnderline,
 } from '@umstack/core'

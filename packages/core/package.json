@@ -41,7 +41,10 @@
     "./css/chip": "./dist/chip.css",
     "./css/image": "./dist/image.css",
     "./css/scroll-shadow": "./dist/scroll-shadow.css",
-    "./css/snippet": "./dist/snippet.css"
+    "./css/snippet": "./dist/snippet.css",
+    "./css/user": "./dist/user.css",
+    "./css/breadcrumbs": "./dist/breadcrumbs.css",
+    "./css/number-input": "./dist/number-input.css"
   },
   "sideEffects": [
     "*.css"

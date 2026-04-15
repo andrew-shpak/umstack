@@ -25,6 +25,9 @@ import './css/chip.css'
 import './css/image.css'
 import './css/scroll-shadow.css'
 import './css/snippet.css'
+import './css/user.css'
+import './css/breadcrumbs.css'
+import './css/number-input.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')

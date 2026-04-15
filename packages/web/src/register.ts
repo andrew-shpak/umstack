@@ -30,6 +30,9 @@ import { UmChip } from './elements/um-chip.js'
 import { UmImage } from './elements/um-image.js'
 import { UmScrollShadow } from './elements/um-scroll-shadow.js'
 import { UmSnippet } from './elements/um-snippet.js'
+import { UmUser } from './elements/um-user.js'
+import { UmBreadcrumbs, UmBreadcrumbItem } from './elements/um-breadcrumbs.js'
+import { UmNumberInput } from './elements/um-number-input.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -67,3 +70,7 @@ customElements.define('um-chip', UmChip)
 customElements.define('um-image', UmImage)
 customElements.define('um-scroll-shadow', UmScrollShadow)
 customElements.define('um-snippet', UmSnippet)
+customElements.define('um-user', UmUser)
+customElements.define('um-breadcrumbs', UmBreadcrumbs)
+customElements.define('um-breadcrumb-item', UmBreadcrumbItem)
+customElements.define('um-number-input', UmNumberInput)

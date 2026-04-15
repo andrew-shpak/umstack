@@ -33,6 +33,9 @@ export { UmChip } from './elements/um-chip.js'
 export { UmImage } from './elements/um-image.js'
 export { UmScrollShadow } from './elements/um-scroll-shadow.js'
 export { UmSnippet } from './elements/um-snippet.js'
+export { UmUser } from './elements/um-user.js'
+export { UmBreadcrumbs, UmBreadcrumbItem } from './elements/um-breadcrumbs.js'
+export { UmNumberInput } from './elements/um-number-input.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -42,4 +45,5 @@ export type {
   CardRadius, AlertVariant, ChipVariant,
   BadgeVariant, BadgePlacement, BadgeShape,
   SnippetVariant,
+  BreadcrumbUnderline,
 } from '@umstack/core'

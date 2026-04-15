@@ -76,6 +76,15 @@ export type { ScrollShadowProps } from './scroll-shadow.js'
 export { Snippet } from './snippet.js'
 export type { SnippetProps } from './snippet.js'
 
+export { User } from './user.js'
+export type { UserProps } from './user.js'
+
+export { Breadcrumbs, BreadcrumbItem } from './breadcrumbs.js'
+export type { BreadcrumbsProps, BreadcrumbItemProps } from './breadcrumbs.js'
+
+export { NumberInput } from './number-input.js'
+export type { NumberInputProps } from './number-input.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -103,4 +112,5 @@ export type {
   BadgePlacement,
   BadgeShape,
   SnippetVariant,
+  BreadcrumbUnderline,
 } from '@umstack/core'

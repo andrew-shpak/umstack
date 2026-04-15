@@ -24,6 +24,9 @@ export { Chip } from './chip'
 export { Image } from './image'
 export { ScrollShadow } from './scroll-shadow'
 export { Snippet } from './snippet'
+export { User } from './user'
+export { Breadcrumbs, BreadcrumbItem } from './breadcrumbs'
+export { NumberInput } from './number-input'
 
 export type {
   ButtonVariant,
@@ -51,4 +54,5 @@ export type {
   BadgePlacement,
   BadgeShape,
   SnippetVariant,
+  BreadcrumbUnderline,
 } from '@umstack/core/types'
