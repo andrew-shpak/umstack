@@ -1,2 +1,2 @@
-export { default as Button } from './components/Button.vue'
-export { default as ButtonGroup } from './components/ButtonGroup.vue'
+export { default as Button } from './Button.vue'
+export { default as ButtonGroup } from './ButtonGroup.vue'

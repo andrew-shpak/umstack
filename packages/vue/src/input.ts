@@ -1,1 +1,1 @@
-export { default as Input } from './components/Input.vue'
+export { default as Input } from './Input.vue'
