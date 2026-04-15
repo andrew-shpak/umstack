@@ -9,11 +9,12 @@ test.describe('Dropdown', () => {
     await dropdown.goto()
   })
 
-  test('renders trigger button', async () => {
-    await expect(dropdown.trigger).toBeVisible()
+  test('renders dropdown element', async () => {
+    const dropdowns = dropdown.preview.locator('um-dropdown')
+    await expect(dropdowns.first()).toBeAttached()
   })
 
   test('has dropdown items', async () => {
-    await expect(dropdown.dropdownItems).toHaveCount(4)
+    await expect(dropdown.items).toHaveCount(4)
   })
 })

@@ -9,7 +9,12 @@ test.describe('Tooltip', () => {
     await tooltip.goto()
   })
 
-  test('renders trigger elements', async () => {
-    await expect(tooltip.trigger).toBeVisible()
+  test('renders tooltip elements', async () => {
+    await expect(tooltip.triggers).toHaveCount(5)
+  })
+
+  test('tooltips have content attribute', async () => {
+    const first = tooltip.preview.locator('um-tooltip').first()
+    await expect(first).toHaveAttribute('content', /tooltip/i)
   })
 })

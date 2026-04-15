@@ -9,11 +9,13 @@ test.describe('Popover', () => {
     await popover.goto()
   })
 
-  test('renders trigger button', async () => {
-    await expect(popover.trigger).toBeVisible()
+  test('renders popover elements', async () => {
+    const popovers = popover.preview.locator('um-popover')
+    await expect(popovers).toHaveCount(2)
   })
 
-  test('popover content exists', async () => {
-    await expect(popover.popover).toBeAttached()
+  test('popover has placement attribute', async () => {
+    const first = popover.preview.locator('um-popover').first()
+    await expect(first).toHaveAttribute('placement', 'bottom')
   })
 })
