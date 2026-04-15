@@ -57,7 +57,7 @@ function handleToggle(e: Event) {
     class="popover-trigger"
     :popovertarget="!controlled ? resolvedId : undefined"
     :aria-controls="resolvedId"
-    :aria-haspopup="role"
+    :aria-haspopup="(role as any)"
     :aria-expanded="controlled ? Boolean(open) : undefined"
     @click="handleTriggerClick"
   >

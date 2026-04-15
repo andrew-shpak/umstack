@@ -43,3 +43,6 @@ declare module '@umstack/core/css/autocomplete' {}
 declare module '@umstack/core/css/date-picker' {}
 declare module '@umstack/core/css/drawer' {}
 declare module '@umstack/core/css/alert-dialog' {}
+declare module '@umstack/core/css/listbox' {}
+declare module '@umstack/core/css/menu' {}
+declare module '@umstack/core/css/toast' {}
