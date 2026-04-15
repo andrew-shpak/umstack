@@ -48,7 +48,8 @@
     "./css/accordion": "./dist/accordion.css",
     "./css/tabs": "./dist/tabs.css",
     "./css/upload": "./dist/upload.css",
-    "./css/input-otp": "./dist/input-otp.css"
+    "./css/input-otp": "./dist/input-otp.css",
+    "./css/table": "./dist/table.css"
   },
   "sideEffects": [
     "*.css"

@@ -41,6 +41,7 @@ export default defineConfig({
         tabs: resolve(import.meta.dirname, 'src/tabs.ts'),
         upload: resolve(import.meta.dirname, 'src/upload.ts'),
         'input-otp': resolve(import.meta.dirname, 'src/input-otp.ts'),
+        table: resolve(import.meta.dirname, 'src/table.ts'),
       },
       formats: ['es'],
     },

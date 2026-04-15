@@ -40,6 +40,7 @@ export { UmAccordion, UmAccordionItem } from './elements/um-accordion.js'
 export { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
 export { UmUpload } from './elements/um-upload.js'
 export { UmInputOtp } from './elements/um-input-otp.js'
+export { UmTable, UmTableHeader, UmTableColumn, UmTableBody, UmTableRow, UmTableCell, UmTableFooter } from './elements/um-table.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -53,4 +54,5 @@ export type {
   TabsVariant,
   AccordionVariant,
   SelectionMode,
+  TableLayout,
 } from '@umstack/core'

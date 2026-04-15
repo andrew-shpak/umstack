@@ -37,6 +37,7 @@ import { UmAccordion, UmAccordionItem } from './elements/um-accordion.js'
 import { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
 import { UmUpload } from './elements/um-upload.js'
 import { UmInputOtp } from './elements/um-input-otp.js'
+import { UmTable, UmTableHeader, UmTableColumn, UmTableBody, UmTableRow, UmTableCell, UmTableFooter } from './elements/um-table.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -86,3 +87,10 @@ customElements.define('um-tab', UmTab)
 customElements.define('um-tab-panel', UmTabPanel)
 customElements.define('um-upload', UmUpload)
 customElements.define('um-input-otp', UmInputOtp)
+customElements.define('um-table', UmTable)
+customElements.define('um-table-header', UmTableHeader)
+customElements.define('um-table-column', UmTableColumn)
+customElements.define('um-table-body', UmTableBody)
+customElements.define('um-table-row', UmTableRow)
+customElements.define('um-table-cell', UmTableCell)
+customElements.define('um-table-footer', UmTableFooter)

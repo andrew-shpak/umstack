@@ -37,6 +37,7 @@ export default defineConfig({
       '@umstack/core/css/tabs': resolve(import.meta.dirname, '../core/src/css/tabs.css'),
       '@umstack/core/css/upload': resolve(import.meta.dirname, '../core/src/css/upload.css'),
       '@umstack/core/css/input-otp': resolve(import.meta.dirname, '../core/src/css/input-otp.css'),
+      '@umstack/core/css/table': resolve(import.meta.dirname, '../core/src/css/table.css'),
       '@umstack/core/css': resolve(import.meta.dirname, '../core/src/css'),
     },
   },

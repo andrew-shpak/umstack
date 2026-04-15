@@ -143,6 +143,10 @@
     "./input-otp": {
       "import": "./dist/input-otp.js",
       "types": "./dist/input-otp.d.ts"
+    },
+    "./table": {
+      "import": "./dist/table.js",
+      "types": "./dist/table.d.ts"
     }
   },
   "files": [

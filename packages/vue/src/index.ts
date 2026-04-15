@@ -31,6 +31,7 @@ export { Accordion, AccordionItem } from './accordion'
 export { Tabs, TabList, Tab, TabPanel } from './tabs'
 export { Upload } from './upload'
 export { InputOTP } from './input-otp'
+export { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, TableFooter } from './table'
 
 export type {
   ButtonVariant,
@@ -62,4 +63,5 @@ export type {
   TabsVariant,
   AccordionVariant,
   SelectionMode,
+  TableLayout,
 } from '@umstack/core/types'

@@ -150,6 +150,10 @@
     "./input-otp": {
       "import": "./dist/elements/um-input-otp.js",
       "types": "./dist/elements/um-input-otp.d.ts"
+    },
+    "./table": {
+      "import": "./dist/elements/um-table.js",
+      "types": "./dist/elements/um-table.d.ts"
     }
   },
   "sideEffects": [

@@ -100,6 +100,19 @@ export type { UploadSetup, UploadProps } from './upload'
 export { InputOTP } from './input-otp'
 export type { InputOTPSetup, InputOTPProps } from './input-otp'
 
+export { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, TableFooter } from './table'
+export type {
+  TableSetup,
+  TableProps,
+  TableSlotProps,
+  TableColumnSetup,
+  TableColumnProps,
+  TableBodyProps,
+  TableRowProps,
+  TableCellProps,
+  TableFooterProps,
+} from './table'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -130,4 +143,5 @@ export type {
   TabsVariant,
   AccordionVariant,
   SelectionMode,
+  TableLayout,
 } from '@umstack/core'

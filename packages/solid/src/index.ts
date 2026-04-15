@@ -97,6 +97,17 @@ export type { UploadProps } from './upload.js'
 export { InputOTP } from './input-otp.js'
 export type { InputOTPProps } from './input-otp.js'
 
+export { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, TableFooter } from './table.js'
+export type {
+  TableProps,
+  TableHeaderProps,
+  TableColumnProps,
+  TableBodyProps,
+  TableRowProps,
+  TableCellProps,
+  TableFooterProps,
+} from './table.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -128,4 +139,5 @@ export type {
   TabsVariant,
   AccordionVariant,
   SelectionMode,
+  TableLayout,
 } from '@umstack/core'
