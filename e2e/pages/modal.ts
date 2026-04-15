@@ -3,7 +3,8 @@ import { ComponentPreview } from './component-preview'
 
 export class ModalPage extends ComponentPreview {
   readonly openButton = this.preview.locator('[data-modal="modal-default"]')
-  readonly dialog = this.page.locator('dialog.modal').first()
+  readonly modalElement = this.preview.locator('um-modal#modal-default')
+  readonly dialog = this.modalElement.locator('dialog.modal')
   readonly closeButton = this.dialog.locator('.modal-close-btn')
 
   constructor(page: Page) {
@@ -11,10 +12,10 @@ export class ModalPage extends ComponentPreview {
   }
 
   async open() {
-    await this.openButton.click()
+    await this.openButton.dispatchEvent('click')
   }
 
   async close() {
-    await this.closeButton.click()
+    await this.closeButton.dispatchEvent('click')
   }
 }

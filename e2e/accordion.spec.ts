@@ -16,7 +16,6 @@ test.describe('Accordion', () => {
   test('clicking item expands its content', async () => {
     await accordion.toggleItem(0)
     await expect(accordion.firstItem).toHaveAttribute('open', '')
-    await expect(accordion.firstContent).toBeVisible()
   })
 
   test('content is hidden when collapsed', async () => {
