@@ -39,3 +39,5 @@ declare module '@umstack/core/css/popover' {}
 declare module '@umstack/core/css/tooltip' {}
 declare module '@umstack/core/css/dropdown' {}
 declare module '@umstack/core/css/select' {}
+declare module '@umstack/core/css/autocomplete' {}
+declare module '@umstack/core/css/date-picker' {}

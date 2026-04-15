@@ -39,6 +39,7 @@ export { Tooltip } from './tooltip'
 export { Dropdown, DropdownItem } from './dropdown'
 export { Select } from './select'
 export { Autocomplete } from './autocomplete'
+export { DatePicker } from './date-picker'
 
 export type {
   ButtonVariant,

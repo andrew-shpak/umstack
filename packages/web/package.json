@@ -174,6 +174,14 @@
     "./select": {
       "import": "./dist/elements/um-select.js",
       "types": "./dist/elements/um-select.d.ts"
+    },
+    "./autocomplete": {
+      "import": "./dist/elements/um-autocomplete.js",
+      "types": "./dist/elements/um-autocomplete.d.ts"
+    },
+    "./date-picker": {
+      "import": "./dist/elements/um-date-picker.js",
+      "types": "./dist/elements/um-date-picker.d.ts"
     }
   },
   "sideEffects": [

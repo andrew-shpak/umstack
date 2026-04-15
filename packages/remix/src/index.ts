@@ -144,6 +144,9 @@ export type { SelectSetup, SelectProps } from './select'
 export { Autocomplete } from './autocomplete'
 export type { AutocompleteSetup, AutocompleteProps } from './autocomplete'
 
+export { DatePicker } from './date-picker'
+export type { DatePickerSetup, DatePickerProps } from './date-picker'
+
 export type {
   ButtonVariant,
   InputVariant,

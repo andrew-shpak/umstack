@@ -50,6 +50,8 @@ export default defineConfig({
         tooltip: resolve(import.meta.dirname, 'src/tooltip.component.ts'),
         dropdown: resolve(import.meta.dirname, 'src/dropdown.component.ts'),
         select: resolve(import.meta.dirname, 'src/select.component.ts'),
+        autocomplete: resolve(import.meta.dirname, 'src/autocomplete.component.ts'),
+        'date-picker': resolve(import.meta.dirname, 'src/date-picker.component.ts'),
       },
       formats: ['es'],
     },

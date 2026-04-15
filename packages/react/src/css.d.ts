@@ -33,3 +33,9 @@ declare module '@umstack/core/css/upload' {}
 declare module '@umstack/core/css/input-otp' {}
 declare module '@umstack/core/css/table' {}
 declare module '@umstack/core/css/navbar' {}
+declare module '@umstack/core/css/popover' {}
+declare module '@umstack/core/css/tooltip' {}
+declare module '@umstack/core/css/dropdown' {}
+declare module '@umstack/core/css/select' {}
+declare module '@umstack/core/css/autocomplete' {}
+declare module '@umstack/core/css/date-picker' {}

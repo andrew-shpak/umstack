@@ -138,6 +138,9 @@ export type { SelectProps } from './select.js'
 export { Autocomplete } from './autocomplete.js'
 export type { AutocompleteProps } from './autocomplete.js'
 
+export { DatePicker } from './date-picker.js'
+export type { DatePickerProps } from './date-picker.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,

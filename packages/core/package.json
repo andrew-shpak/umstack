@@ -55,7 +55,8 @@
     "./css/tooltip": "./dist/tooltip.css",
     "./css/dropdown": "./dist/dropdown.css",
     "./css/select": "./dist/select.css",
-    "./css/autocomplete": "./dist/autocomplete.css"
+    "./css/autocomplete": "./dist/autocomplete.css",
+    "./css/date-picker": "./dist/date-picker.css"
   },
   "sideEffects": [
     "*.css"

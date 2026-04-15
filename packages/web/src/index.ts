@@ -47,6 +47,7 @@ export { UmTooltip } from './elements/um-tooltip.js'
 export { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 export { UmSelect } from './elements/um-select.js'
 export { UmAutocomplete } from './elements/um-autocomplete.js'
+export { UmDatePicker } from './elements/um-date-picker.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
