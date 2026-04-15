@@ -42,6 +42,9 @@ export { UmUpload } from './elements/um-upload.js'
 export { UmInputOtp } from './elements/um-input-otp.js'
 export { UmTable, UmTableHeader, UmTableColumn, UmTableBody, UmTableRow, UmTableCell, UmTableFooter } from './elements/um-table.js'
 export { UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuToggle, UmNavbarMenu } from './elements/um-navbar.js'
+export { UmPopover } from './elements/um-popover.js'
+export { UmTooltip } from './elements/um-tooltip.js'
+export { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -57,4 +60,7 @@ export type {
   SelectionMode,
   TableLayout,
   NavbarMaxWidth,
+  TooltipPlacement,
+  TooltipColor,
+  PopoverPlacement,
 } from '@umstack/core'

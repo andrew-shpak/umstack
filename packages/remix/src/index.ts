@@ -129,6 +129,15 @@ export type {
   NavbarMenuProps,
 } from './navbar'
 
+export { Popover } from './popover'
+export type { PopoverSetup, PopoverProps } from './popover'
+
+export { Tooltip } from './tooltip'
+export type { TooltipSetup, TooltipProps } from './tooltip'
+
+export { Dropdown, DropdownItem } from './dropdown'
+export type { DropdownSetup, DropdownProps, DropdownItemProps } from './dropdown'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -161,4 +170,7 @@ export type {
   SelectionMode,
   TableLayout,
   NavbarMaxWidth,
+  TooltipPlacement,
+  TooltipColor,
+  PopoverPlacement,
 } from '@umstack/core'

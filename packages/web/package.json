@@ -158,6 +158,18 @@
     "./navbar": {
       "import": "./dist/elements/um-navbar.js",
       "types": "./dist/elements/um-navbar.d.ts"
+    },
+    "./popover": {
+      "import": "./dist/elements/um-popover.js",
+      "types": "./dist/elements/um-popover.d.ts"
+    },
+    "./tooltip": {
+      "import": "./dist/elements/um-tooltip.js",
+      "types": "./dist/elements/um-tooltip.d.ts"
+    },
+    "./dropdown": {
+      "import": "./dist/elements/um-dropdown.js",
+      "types": "./dist/elements/um-dropdown.d.ts"
     }
   },
   "sideEffects": [

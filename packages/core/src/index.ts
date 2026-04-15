@@ -34,6 +34,9 @@ import './css/upload.css'
 import './css/input-otp.css'
 import './css/table.css'
 import './css/navbar.css'
+import './css/popover.css'
+import './css/tooltip.css'
+import './css/dropdown.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -76,4 +79,6 @@ export type {
   DrawerSize,
   DrawerPlacement,
   TooltipPlacement,
+  TooltipColor,
+  PopoverPlacement,
 } from './types.js'

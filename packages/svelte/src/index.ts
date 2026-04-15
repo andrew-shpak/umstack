@@ -34,6 +34,10 @@ export { InputOTP } from './input-otp'
 export { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, TableFooter } from './table'
 export { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenuToggle, NavbarMenu } from './navbar'
 
+export { Popover } from './popover'
+export { Tooltip } from './tooltip'
+export { Dropdown, DropdownItem } from './dropdown'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -66,4 +70,7 @@ export type {
   SelectionMode,
   TableLayout,
   NavbarMaxWidth,
+  TooltipPlacement,
+  TooltipColor,
+  PopoverPlacement,
 } from '@umstack/core/types'

@@ -1,0 +1,32 @@
+<script lang="ts">
+  import '@umstack/core/css/dropdown'
+  import type { Snippet } from 'svelte'
+
+  interface Props {
+    active?: boolean
+    disabled?: boolean
+    danger?: boolean
+    children?: Snippet
+    onclick?: (e: MouseEvent) => void
+  }
+
+  let {
+    active = false,
+    disabled = false,
+    danger = false,
+    children,
+    onclick,
+  }: Props = $props()
+</script>
+
+<div
+  class="dropdown-item"
+  role="menuitem"
+  tabindex={disabled ? -1 : 0}
+  data-active={active ? 'true' : undefined}
+  data-disabled={disabled ? 'true' : undefined}
+  data-danger={danger ? 'true' : undefined}
+  {onclick}
+>
+  {#if children}{@render children()}{/if}
+</div>

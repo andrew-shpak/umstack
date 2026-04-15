@@ -50,7 +50,10 @@
     "./css/upload": "./dist/upload.css",
     "./css/input-otp": "./dist/input-otp.css",
     "./css/table": "./dist/table.css",
-    "./css/navbar": "./dist/navbar.css"
+    "./css/navbar": "./dist/navbar.css",
+    "./css/popover": "./dist/popover.css",
+    "./css/tooltip": "./dist/tooltip.css",
+    "./css/dropdown": "./dist/dropdown.css"
   },
   "sideEffects": [
     "*.css"

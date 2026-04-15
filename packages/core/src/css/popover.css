@@ -1,0 +1,53 @@
+@layer components {
+	.popover-trigger {
+		display: contents;
+	}
+
+	.popover {
+		border: none;
+		padding: 0.75rem;
+		background-color: var(--um-content1);
+		color: var(--um-foreground);
+		border-radius: var(--um-radius-large);
+		box-shadow: var(--um-shadow-medium);
+		inset: unset;
+		margin: 0;
+		margin-block-start: 0.25rem;
+		overflow: visible;
+		position-area: block-end center;
+
+		&[data-placement="top"] {
+			position-area: block-start center;
+		}
+		&[data-placement="bottom"] {
+			position-area: block-end center;
+		}
+		&[data-placement="left"] {
+			position-area: inline-start center;
+		}
+		&[data-placement="right"] {
+			position-area: inline-end center;
+		}
+
+		&:popover-open {
+			animation: var(--um-animation-appearance-in);
+		}
+
+		&[data-disable-animation] {
+			animation: none;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
+	}
+
+	.popover-arrow {
+		position: absolute;
+		width: 0.75rem;
+		height: 0.75rem;
+		background-color: var(--um-content1);
+		rotate: 45deg;
+		box-shadow: var(--um-shadow-small);
+		z-index: -1;
+	}
+}

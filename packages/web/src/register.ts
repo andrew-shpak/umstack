@@ -39,6 +39,9 @@ import { UmUpload } from './elements/um-upload.js'
 import { UmInputOtp } from './elements/um-input-otp.js'
 import { UmTable, UmTableHeader, UmTableColumn, UmTableBody, UmTableRow, UmTableCell, UmTableFooter } from './elements/um-table.js'
 import { UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuToggle, UmNavbarMenu } from './elements/um-navbar.js'
+import { UmPopover } from './elements/um-popover.js'
+import { UmTooltip } from './elements/um-tooltip.js'
+import { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -101,3 +104,7 @@ customElements.define('um-navbar-content', UmNavbarContent)
 customElements.define('um-navbar-item', UmNavbarItem)
 customElements.define('um-navbar-menu-toggle', UmNavbarMenuToggle)
 customElements.define('um-navbar-menu', UmNavbarMenu)
+customElements.define('um-popover', UmPopover)
+customElements.define('um-tooltip', UmTooltip)
+customElements.define('um-dropdown', UmDropdown)
+customElements.define('um-dropdown-item', UmDropdownItem)

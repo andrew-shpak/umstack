@@ -118,6 +118,15 @@ export type {
   NavbarMenuProps,
 } from './navbar.js'
 
+export { Popover } from './popover.js'
+export type { PopoverProps } from './popover.js'
+
+export { Tooltip } from './tooltip.js'
+export type { TooltipProps } from './tooltip.js'
+
+export { Dropdown, DropdownItem } from './dropdown.js'
+export type { DropdownProps, DropdownItemProps } from './dropdown.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -151,4 +160,7 @@ export type {
   SelectionMode,
   TableLayout,
   NavbarMaxWidth,
+  TooltipPlacement,
+  TooltipColor,
+  PopoverPlacement,
 } from '@umstack/core'
