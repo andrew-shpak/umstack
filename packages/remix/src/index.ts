@@ -113,6 +113,22 @@ export type {
   TableFooterProps,
 } from './table'
 
+export { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenuToggle, NavbarMenu } from './navbar'
+export type {
+  NavbarSetup,
+  NavbarProps,
+  NavbarBrandSetup,
+  NavbarBrandProps,
+  NavbarContentSetup,
+  NavbarContentProps,
+  NavbarItemSetup,
+  NavbarItemProps,
+  NavbarMenuToggleSetup,
+  NavbarMenuToggleProps,
+  NavbarMenuSetup,
+  NavbarMenuProps,
+} from './navbar'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -144,4 +160,5 @@ export type {
   AccordionVariant,
   SelectionMode,
   TableLayout,
+  NavbarMaxWidth,
 } from '@umstack/core'

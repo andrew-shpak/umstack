@@ -50,6 +50,7 @@ export default defineConfig({
         'elements/um-upload': resolve(import.meta.dirname, 'src/elements/um-upload.ts'),
         'elements/um-input-otp': resolve(import.meta.dirname, 'src/elements/um-input-otp.ts'),
         'elements/um-table': resolve(import.meta.dirname, 'src/elements/um-table.ts'),
+        'elements/um-navbar': resolve(import.meta.dirname, 'src/elements/um-navbar.ts'),
         register: resolve(import.meta.dirname, 'src/register.ts'),
       },
       formats: ['es'],

@@ -147,6 +147,10 @@
     "./table": {
       "import": "./dist/table.js",
       "types": "./dist/table.d.ts"
+    },
+    "./navbar": {
+      "import": "./dist/navbar.js",
+      "types": "./dist/navbar.d.ts"
     }
   },
   "files": [

@@ -38,6 +38,7 @@ import { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
 import { UmUpload } from './elements/um-upload.js'
 import { UmInputOtp } from './elements/um-input-otp.js'
 import { UmTable, UmTableHeader, UmTableColumn, UmTableBody, UmTableRow, UmTableCell, UmTableFooter } from './elements/um-table.js'
+import { UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuToggle, UmNavbarMenu } from './elements/um-navbar.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -94,3 +95,9 @@ customElements.define('um-table-body', UmTableBody)
 customElements.define('um-table-row', UmTableRow)
 customElements.define('um-table-cell', UmTableCell)
 customElements.define('um-table-footer', UmTableFooter)
+customElements.define('um-navbar', UmNavbar)
+customElements.define('um-navbar-brand', UmNavbarBrand)
+customElements.define('um-navbar-content', UmNavbarContent)
+customElements.define('um-navbar-item', UmNavbarItem)
+customElements.define('um-navbar-menu-toggle', UmNavbarMenuToggle)
+customElements.define('um-navbar-menu', UmNavbarMenu)

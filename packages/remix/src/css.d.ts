@@ -33,3 +33,4 @@ declare module '@umstack/core/css/tabs' {}
 declare module '@umstack/core/css/upload' {}
 declare module '@umstack/core/css/input-otp' {}
 declare module '@umstack/core/css/table' {}
+declare module '@umstack/core/css/navbar' {}

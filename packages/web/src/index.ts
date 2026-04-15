@@ -41,6 +41,7 @@ export { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
 export { UmUpload } from './elements/um-upload.js'
 export { UmInputOtp } from './elements/um-input-otp.js'
 export { UmTable, UmTableHeader, UmTableColumn, UmTableBody, UmTableRow, UmTableCell, UmTableFooter } from './elements/um-table.js'
+export { UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuToggle, UmNavbarMenu } from './elements/um-navbar.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -55,4 +56,5 @@ export type {
   AccordionVariant,
   SelectionMode,
   TableLayout,
+  NavbarMaxWidth,
 } from '@umstack/core'

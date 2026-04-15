@@ -46,6 +46,7 @@ export default defineConfig({
         upload: resolve(import.meta.dirname, 'src/upload.tsx'),
         'input-otp': resolve(import.meta.dirname, 'src/input-otp.tsx'),
         table: resolve(import.meta.dirname, 'src/table.tsx'),
+        navbar: resolve(import.meta.dirname, 'src/navbar.tsx'),
       },
       formats: ['es'],
     },

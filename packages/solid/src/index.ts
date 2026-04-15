@@ -108,6 +108,16 @@ export type {
   TableFooterProps,
 } from './table.js'
 
+export { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenuToggle, NavbarMenu } from './navbar.js'
+export type {
+  NavbarProps,
+  NavbarBrandProps,
+  NavbarContentProps,
+  NavbarItemProps,
+  NavbarMenuToggleProps,
+  NavbarMenuProps,
+} from './navbar.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -140,4 +150,5 @@ export type {
   AccordionVariant,
   SelectionMode,
   TableLayout,
+  NavbarMaxWidth,
 } from '@umstack/core'

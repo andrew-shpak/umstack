@@ -154,6 +154,10 @@
     "./table": {
       "import": "./dist/elements/um-table.js",
       "types": "./dist/elements/um-table.d.ts"
+    },
+    "./navbar": {
+      "import": "./dist/elements/um-navbar.js",
+      "types": "./dist/elements/um-navbar.d.ts"
     }
   },
   "sideEffects": [

@@ -33,6 +33,7 @@ import './css/tabs.css'
 import './css/upload.css'
 import './css/input-otp.css'
 import './css/table.css'
+import './css/navbar.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')

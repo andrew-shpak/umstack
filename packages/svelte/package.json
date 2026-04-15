@@ -42,7 +42,8 @@
     "./tabs": { "svelte": "./dist/tabs.js", "import": "./dist/tabs.js" },
     "./upload": { "svelte": "./dist/upload.js", "import": "./dist/upload.js" },
     "./input-otp": { "svelte": "./dist/input-otp.js", "import": "./dist/input-otp.js" },
-    "./table": { "svelte": "./dist/table.js", "import": "./dist/table.js" }
+    "./table": { "svelte": "./dist/table.js", "import": "./dist/table.js" },
+    "./navbar": { "svelte": "./dist/navbar.js", "import": "./dist/navbar.js" }
   },
   "files": ["dist"],
   "scripts": {

@@ -1,0 +1,125 @@
+@layer components {
+	.navbar {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 4rem;
+		padding-inline: 1rem;
+		background-color: var(--um-background);
+		z-index: 40;
+
+		&[data-position="sticky"] {
+			position: sticky;
+			top: 0;
+		}
+
+		&[data-bordered] {
+			border-bottom: var(--um-border-width-small) solid var(--um-divider);
+		}
+
+		&[data-blurred] {
+			background-color: color-mix(in oklch, var(--um-background) 80%, transparent);
+			backdrop-filter: blur(12px) saturate(1.8);
+		}
+	}
+
+	.navbar-container {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		gap: 1rem;
+
+		.navbar[data-max-width="sm"] & {
+			max-width: 640px;
+		}
+		.navbar[data-max-width="md"] & {
+			max-width: 768px;
+		}
+		.navbar:not([data-max-width]) &,
+		.navbar[data-max-width="lg"] & {
+			max-width: 1024px;
+		}
+		.navbar[data-max-width="xl"] & {
+			max-width: 1280px;
+		}
+		.navbar[data-max-width="2xl"] & {
+			max-width: 1536px;
+		}
+		.navbar[data-max-width="full"] & {
+			max-width: 100%;
+		}
+	}
+
+	.navbar-brand {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex-shrink: 0;
+		font-weight: 700;
+		font-size: var(--um-font-size-large);
+		color: var(--um-foreground);
+	}
+
+	.navbar-content {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		flex: 1;
+
+		&[data-justify="start"] {
+			justify-content: flex-start;
+		}
+		&[data-justify="center"] {
+			justify-content: center;
+		}
+		&[data-justify="end"] {
+			justify-content: flex-end;
+		}
+	}
+
+	.navbar-item {
+		display: inline-flex;
+		align-items: center;
+		font-size: var(--um-font-size-medium);
+		color: var(--um-foreground);
+
+		&[data-active="true"] {
+			color: var(--um-primary);
+			font-weight: 500;
+		}
+	}
+
+	.navbar-toggle {
+		display: none;
+		appearance: none;
+		border: none;
+		background: transparent;
+		cursor: pointer;
+		padding: 0.5rem;
+		color: var(--um-foreground);
+
+		@media (max-width: 768px) {
+			display: flex;
+			align-items: center;
+		}
+	}
+
+	.navbar-menu {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background-color: var(--um-background);
+		border-bottom: var(--um-border-width-small) solid var(--um-divider);
+		flex-direction: column;
+		padding: 1rem;
+		gap: 0.5rem;
+		z-index: 39;
+
+		&[data-open="true"] {
+			display: flex;
+		}
+	}
+}

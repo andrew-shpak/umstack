@@ -32,6 +32,7 @@ export { Tabs, TabList, Tab, TabPanel } from './tabs'
 export { Upload } from './upload'
 export { InputOTP } from './input-otp'
 export { Table, TableHeader, TableColumn, TableBody, TableRow, TableCell, TableFooter } from './table'
+export { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenuToggle, NavbarMenu } from './navbar'
 
 export type {
   ButtonVariant,
@@ -64,4 +65,5 @@ export type {
   AccordionVariant,
   SelectionMode,
   TableLayout,
+  NavbarMaxWidth,
 } from '@umstack/core/types'

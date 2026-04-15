@@ -1,0 +1,130 @@
+import type { Handle, RemixNode } from '@remix-run/component'
+import { cls } from '@umstack/core'
+import type { NavbarMaxWidth } from '@umstack/core'
+import '@umstack/core/css/navbar'
+
+export interface NavbarSetup {
+  maxWidth?: NavbarMaxWidth
+  bordered?: boolean
+  blurred?: boolean
+  position?: 'static' | 'sticky'
+}
+
+export interface NavbarProps {
+  class?: string
+  children?: RemixNode
+}
+
+export function Navbar(handle: Handle, setup: NavbarSetup = {}) {
+  const { maxWidth, bordered, blurred, position } = setup
+
+  return ({ class: className, children }: NavbarProps) => (
+    <header
+      class={cls('navbar', className)}
+      data-position={position}
+      data-max-width={maxWidth}
+      {...(bordered ? { 'data-bordered': '' } : {})}
+      {...(blurred ? { 'data-blurred': '' } : {})}
+    >
+      <div class="navbar-container">
+        {children}
+      </div>
+    </header>
+  )
+}
+
+export interface NavbarBrandSetup {}
+
+export interface NavbarBrandProps {
+  class?: string
+  children?: RemixNode
+}
+
+export function NavbarBrand(handle: Handle, _setup: NavbarBrandSetup = {}) {
+  return ({ class: className, children }: NavbarBrandProps) => (
+    <div class={cls('navbar-brand', className)}>
+      {children}
+    </div>
+  )
+}
+
+export interface NavbarContentSetup {
+  justify?: 'start' | 'center' | 'end'
+}
+
+export interface NavbarContentProps {
+  class?: string
+  children?: RemixNode
+}
+
+export function NavbarContent(handle: Handle, setup: NavbarContentSetup = {}) {
+  const { justify } = setup
+
+  return ({ class: className, children }: NavbarContentProps) => (
+    <div class={cls('navbar-content', className)} data-justify={justify}>
+      {children}
+    </div>
+  )
+}
+
+export interface NavbarItemSetup {}
+
+export interface NavbarItemProps {
+  active?: boolean
+  class?: string
+  children?: RemixNode
+}
+
+export function NavbarItem(handle: Handle, _setup: NavbarItemSetup = {}) {
+  return ({ active, class: className, children }: NavbarItemProps) => (
+    <div
+      class={cls('navbar-item', className)}
+      data-active={active ? 'true' : undefined}
+    >
+      {children}
+    </div>
+  )
+}
+
+export interface NavbarMenuToggleSetup {}
+
+export interface NavbarMenuToggleProps {
+  isOpen?: boolean
+  onChange?: (isOpen: boolean) => void
+  class?: string
+  children?: RemixNode
+}
+
+export function NavbarMenuToggle(handle: Handle, _setup: NavbarMenuToggleSetup = {}) {
+  return ({ isOpen, onChange, class: className, children }: NavbarMenuToggleProps) => (
+    <button
+      type="button"
+      class={cls('navbar-toggle', className)}
+      aria-label="Toggle navigation"
+      aria-expanded={isOpen || undefined}
+      onClick={() => onChange?.(!isOpen)}
+    >
+      {children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
+    </button>
+  )
+}
+
+export interface NavbarMenuSetup {}
+
+export interface NavbarMenuProps {
+  isOpen?: boolean
+  class?: string
+  children?: RemixNode
+}
+
+export function NavbarMenu(handle: Handle, _setup: NavbarMenuSetup = {}) {
+  return ({ isOpen, class: className, children }: NavbarMenuProps) => (
+    <div
+      class={cls('navbar-menu', className)}
+      role="menu"
+      data-open={isOpen ? 'true' : undefined}
+    >
+      {children}
+    </div>
+  )
+}
