@@ -31,7 +31,10 @@
     "./alert": { "svelte": "./dist/alert.js", "import": "./dist/alert.js" },
     "./avatar": { "svelte": "./dist/avatar.js", "import": "./dist/avatar.js" },
     "./badge": { "svelte": "./dist/badge.js", "import": "./dist/badge.js" },
-    "./chip": { "svelte": "./dist/chip.js", "import": "./dist/chip.js" }
+    "./chip": { "svelte": "./dist/chip.js", "import": "./dist/chip.js" },
+    "./image": { "svelte": "./dist/image.js", "import": "./dist/image.js" },
+    "./scroll-shadow": { "svelte": "./dist/scroll-shadow.js", "import": "./dist/scroll-shadow.js" },
+    "./snippet": { "svelte": "./dist/snippet.js", "import": "./dist/snippet.js" }
   },
   "files": ["dist"],
   "scripts": {

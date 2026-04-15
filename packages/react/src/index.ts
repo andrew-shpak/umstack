@@ -72,6 +72,15 @@ export type { BadgeProps } from './badge.js'
 export { Chip } from './chip.js'
 export type { ChipProps } from './chip.js'
 
+export { Image } from './image.js'
+export type { ImageProps } from './image.js'
+
+export { ScrollShadow } from './scroll-shadow.js'
+export type { ScrollShadowProps } from './scroll-shadow.js'
+
+export { Snippet } from './snippet.js'
+export type { SnippetProps } from './snippet.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -98,4 +107,5 @@ export type {
   BadgeVariant,
   BadgePlacement,
   BadgeShape,
+  SnippetVariant,
 } from '@umstack/core'

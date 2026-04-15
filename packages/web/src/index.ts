@@ -30,6 +30,9 @@ export { UmAlert } from './elements/um-alert.js'
 export { UmAvatar, UmAvatarGroup } from './elements/um-avatar.js'
 export { UmBadge } from './elements/um-badge.js'
 export { UmChip } from './elements/um-chip.js'
+export { UmImage } from './elements/um-image.js'
+export { UmScrollShadow } from './elements/um-scroll-shadow.js'
+export { UmSnippet } from './elements/um-snippet.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -38,4 +41,5 @@ export type {
   SpinnerVariant, LinkColor, LinkUnderline, ToggleVariant,
   CardRadius, AlertVariant, ChipVariant,
   BadgeVariant, BadgePlacement, BadgeShape,
+  SnippetVariant,
 } from '@umstack/core'

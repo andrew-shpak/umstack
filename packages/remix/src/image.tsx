@@ -1,0 +1,59 @@
+import { ref } from '@remix-run/component'
+import type { Handle, MixValue } from '@remix-run/component'
+import { cls } from '@umstack/core'
+import type { Shadow, Radius } from '@umstack/core'
+import '@umstack/core/css/image'
+
+export interface ImageSetup {
+  shadow?: Shadow
+  radius?: Radius
+}
+
+export interface ImageProps {
+  src: string
+  alt?: string
+  fallback?: string
+  width?: number | string
+  height?: number | string
+  loading?: 'eager' | 'lazy'
+  class?: string
+  mix?: MixValue<HTMLDivElement>
+}
+
+export function Image(handle: Handle, setup: ImageSetup = {}) {
+  const { shadow, radius } = setup
+
+  return ({ src, alt = '', fallback, width, height, loading, class: className, mix }: ImageProps) => (
+    <div
+      class={cls('img-frame', className)}
+      data-shadow={shadow}
+      data-radius={radius}
+      data-loading="true"
+      mix={mix}
+    >
+      <img
+        class="img"
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        data-radius={radius}
+        mix={[
+          ref((node: HTMLImageElement, signal: AbortSignal) => {
+            node.addEventListener('load', () => {
+              node.dataset.loaded = 'true'
+              const frame = node.closest('.img-frame') as HTMLElement | null
+              if (frame) frame.dataset.loading = 'false'
+            }, { signal })
+            node.addEventListener('error', () => {
+              node.style.display = 'none'
+              const frame = node.closest('.img-frame') as HTMLElement | null
+              if (frame) frame.dataset.loading = 'false'
+            }, { signal })
+          }),
+        ]}
+      />
+    </div>
+  )
+}

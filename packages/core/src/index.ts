@@ -22,6 +22,9 @@ import './css/alert.css'
 import './css/avatar.css'
 import './css/badge.css'
 import './css/chip.css'
+import './css/image.css'
+import './css/scroll-shadow.css'
+import './css/snippet.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')

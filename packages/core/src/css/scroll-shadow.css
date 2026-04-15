@@ -1,0 +1,62 @@
+@layer components {
+	.scroll-shadow {
+		--scroll-shadow-size: 2.5rem;
+		position: relative;
+		overflow: auto;
+
+		&[data-size="sm"] {
+			--scroll-shadow-size: 1.25rem;
+		}
+		&:not([data-size]),
+		&[data-size="md"] {
+			--scroll-shadow-size: 2.5rem;
+		}
+		&[data-size="lg"] {
+			--scroll-shadow-size: 5rem;
+		}
+
+		&[data-orientation="horizontal"],
+		&:not([data-orientation]) {
+			&[data-scroll="start"] {
+				mask-image: linear-gradient(to right, transparent, black var(--scroll-shadow-size));
+			}
+			&[data-scroll="end"] {
+				mask-image: linear-gradient(to left, transparent, black var(--scroll-shadow-size));
+			}
+			&[data-scroll="both"] {
+				mask-image: linear-gradient(
+					to right,
+					transparent,
+					black var(--scroll-shadow-size),
+					black calc(100% - var(--scroll-shadow-size)),
+					transparent
+				);
+			}
+		}
+
+		&[data-orientation="vertical"] {
+			&[data-scroll="start"] {
+				mask-image: linear-gradient(to bottom, transparent, black var(--scroll-shadow-size));
+			}
+			&[data-scroll="end"] {
+				mask-image: linear-gradient(to top, transparent, black var(--scroll-shadow-size));
+			}
+			&[data-scroll="both"] {
+				mask-image: linear-gradient(
+					to bottom,
+					transparent,
+					black var(--scroll-shadow-size),
+					black calc(100% - var(--scroll-shadow-size)),
+					transparent
+				);
+			}
+		}
+
+		&[data-hide-scrollbar] {
+			scrollbar-width: none;
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+	}
+}

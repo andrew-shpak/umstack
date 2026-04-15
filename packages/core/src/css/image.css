@@ -1,0 +1,105 @@
+@layer components {
+	.img-frame {
+		position: relative;
+		&[data-shadow="sm"] {
+			box-shadow: var(--um-shadow-small);
+		}
+		&[data-shadow="md"] {
+			box-shadow: var(--um-shadow-medium);
+		}
+		&[data-shadow="lg"] {
+			box-shadow: var(--um-shadow-large);
+		}
+
+		&[data-loading="true"] {
+			overflow: hidden;
+			background-color: var(--um-content3);
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				translate: -100% 0;
+				border-top: 1px solid color-mix(in oklch, var(--um-content4) 30%, transparent);
+				background: linear-gradient(to right, transparent, var(--um-content4), transparent);
+				animation: var(--um-animation-shimmer);
+			}
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				background-color: var(--um-content3);
+			}
+		}
+	}
+
+	.img {
+		position: relative;
+		z-index: 1;
+		opacity: 0;
+		transition:
+			transform 300ms,
+			opacity 300ms;
+		&[data-loaded="true"] {
+			opacity: 1;
+		}
+		&[data-disable-animation] {
+			transition: none;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	.img-zoomed-wrapper {
+		position: relative;
+		overflow: hidden;
+		border-radius: inherit;
+		& > .img {
+			object-fit: cover;
+			transition: transform 300ms;
+			&:hover {
+				scale: 1.25;
+			}
+		}
+	}
+
+	.img-blurred {
+		position: absolute;
+		z-index: 0;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: blur(16px);
+		scale: 1.05;
+		saturate: 1.5;
+		opacity: 0.3;
+		translate: 0 0.25rem;
+	}
+
+	:is(.img-frame, .img, .img-blurred, .img-zoomed-wrapper) {
+		&[data-radius="none"],
+		.img-frame[data-radius="none"] & {
+			border-radius: 0;
+		}
+		&[data-radius="sm"],
+		.img-frame[data-radius="sm"] & {
+			border-radius: var(--um-radius-small);
+		}
+		&[data-radius="md"],
+		.img-frame[data-radius="md"] & {
+			border-radius: var(--um-radius-medium);
+		}
+		&:not([data-radius]),
+		&[data-radius="lg"],
+		.img-frame[data-radius="lg"] &,
+		.img-frame:not([data-radius]) & {
+			border-radius: var(--um-radius-large);
+		}
+		&[data-radius="full"],
+		.img-frame[data-radius="full"] & {
+			border-radius: 9999px;
+		}
+	}
+}

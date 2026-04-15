@@ -27,6 +27,9 @@ import { UmAlert } from './elements/um-alert.js'
 import { UmAvatar, UmAvatarGroup } from './elements/um-avatar.js'
 import { UmBadge } from './elements/um-badge.js'
 import { UmChip } from './elements/um-chip.js'
+import { UmImage } from './elements/um-image.js'
+import { UmScrollShadow } from './elements/um-scroll-shadow.js'
+import { UmSnippet } from './elements/um-snippet.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -61,3 +64,6 @@ customElements.define('um-avatar', UmAvatar)
 customElements.define('um-avatar-group', UmAvatarGroup)
 customElements.define('um-badge', UmBadge)
 customElements.define('um-chip', UmChip)
+customElements.define('um-image', UmImage)
+customElements.define('um-scroll-shadow', UmScrollShadow)
+customElements.define('um-snippet', UmSnippet)

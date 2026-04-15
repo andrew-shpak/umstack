@@ -103,6 +103,18 @@
     "./chip": {
       "import": "./dist/chip.js",
       "types": "./dist/chip.d.ts"
+    },
+    "./image": {
+      "import": "./dist/image.js",
+      "types": "./dist/image.d.ts"
+    },
+    "./scroll-shadow": {
+      "import": "./dist/scroll-shadow.js",
+      "types": "./dist/scroll-shadow.d.ts"
+    },
+    "./snippet": {
+      "import": "./dist/snippet.js",
+      "types": "./dist/snippet.d.ts"
     }
   },
   "files": [

@@ -70,6 +70,15 @@ export type { BadgeSetup, BadgeProps } from './badge'
 export { Chip } from './chip'
 export type { ChipSetup, ChipProps } from './chip'
 
+export { Image } from './image'
+export type { ImageSetup, ImageProps } from './image'
+
+export { ScrollShadow } from './scroll-shadow'
+export type { ScrollShadowSetup, ScrollShadowProps } from './scroll-shadow'
+
+export { Snippet } from './snippet'
+export type { SnippetSetup, SnippetProps } from './snippet'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -95,4 +104,5 @@ export type {
   BadgeVariant,
   BadgePlacement,
   BadgeShape,
+  SnippetVariant,
 } from '@umstack/core'

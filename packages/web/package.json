@@ -110,6 +110,18 @@
     "./chip": {
       "import": "./dist/elements/um-chip.js",
       "types": "./dist/elements/um-chip.d.ts"
+    },
+    "./image": {
+      "import": "./dist/elements/um-image.js",
+      "types": "./dist/elements/um-image.d.ts"
+    },
+    "./scroll-shadow": {
+      "import": "./dist/elements/um-scroll-shadow.js",
+      "types": "./dist/elements/um-scroll-shadow.d.ts"
+    },
+    "./snippet": {
+      "import": "./dist/elements/um-snippet.js",
+      "types": "./dist/elements/um-snippet.d.ts"
     }
   },
   "sideEffects": [

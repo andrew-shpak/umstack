@@ -38,7 +38,10 @@
     "./css/alert": "./dist/alert.css",
     "./css/avatar": "./dist/avatar.css",
     "./css/badge": "./dist/badge.css",
-    "./css/chip": "./dist/chip.css"
+    "./css/chip": "./dist/chip.css",
+    "./css/image": "./dist/image.css",
+    "./css/scroll-shadow": "./dist/scroll-shadow.css",
+    "./css/snippet": "./dist/snippet.css"
   },
   "sideEffects": [
     "*.css"

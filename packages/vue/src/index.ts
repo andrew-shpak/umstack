@@ -21,6 +21,9 @@ export { Alert } from './alert'
 export { Avatar, AvatarGroup } from './avatar'
 export { Badge } from './badge'
 export { Chip } from './chip'
+export { Image } from './image'
+export { ScrollShadow } from './scroll-shadow'
+export { Snippet } from './snippet'
 
 export type {
   ButtonVariant,
@@ -47,4 +50,5 @@ export type {
   BadgeVariant,
   BadgePlacement,
   BadgeShape,
+  SnippetVariant,
 } from '@umstack/core/types'
