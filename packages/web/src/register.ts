@@ -36,6 +36,7 @@ import { UmNumberInput } from './elements/um-number-input.js'
 import { UmAccordion, UmAccordionItem } from './elements/um-accordion.js'
 import { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
 import { UmUpload } from './elements/um-upload.js'
+import { UmInputOtp } from './elements/um-input-otp.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -84,3 +85,4 @@ customElements.define('um-tab-list', UmTabList)
 customElements.define('um-tab', UmTab)
 customElements.define('um-tab-panel', UmTabPanel)
 customElements.define('um-upload', UmUpload)
+customElements.define('um-input-otp', UmInputOtp)

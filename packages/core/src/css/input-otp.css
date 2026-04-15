@@ -1,0 +1,81 @@
+@layer components {
+	.input-otp {
+		--input-otp-color: var(--um-primary);
+		--input-otp-cell-size: 2.5rem;
+		--input-otp-gap: 0.5rem;
+		--input-otp-font-size: var(--um-font-size-medium);
+
+		display: inline-flex;
+		align-items: center;
+		gap: var(--input-otp-gap);
+
+		&[data-color="default"] { --input-otp-color: var(--um-default); }
+		&[data-color="primary"] { --input-otp-color: var(--um-primary); }
+		&[data-color="secondary"] { --input-otp-color: var(--um-secondary); }
+		&[data-color="success"] { --input-otp-color: var(--um-success); }
+		&[data-color="warning"] { --input-otp-color: var(--um-warning); }
+		&[data-color="danger"] { --input-otp-color: var(--um-danger); }
+
+		&[data-size="sm"] {
+			--input-otp-cell-size: 2rem;
+			--input-otp-gap: 0.375rem;
+			--input-otp-font-size: var(--um-font-size-small);
+		}
+		&:not([data-size]),
+		&[data-size="md"] {
+			--input-otp-cell-size: 2.5rem;
+			--input-otp-gap: 0.5rem;
+			--input-otp-font-size: var(--um-font-size-medium);
+		}
+		&[data-size="lg"] {
+			--input-otp-cell-size: 3rem;
+			--input-otp-gap: 0.625rem;
+			--input-otp-font-size: var(--um-font-size-large);
+		}
+
+		&[data-disabled="true"] {
+			opacity: var(--um-opacity-disabled);
+			pointer-events: none;
+		}
+	}
+
+	.input-otp-cell {
+		width: var(--input-otp-cell-size);
+		height: var(--input-otp-cell-size);
+		text-align: center;
+		font-size: var(--input-otp-font-size);
+		font-weight: 500;
+		color: var(--um-foreground);
+		background-color: var(--um-default-100);
+		border: var(--um-border-width-medium) solid var(--um-default-200);
+		border-radius: var(--um-radius-medium);
+		outline: none;
+		transition:
+			border-color 200ms,
+			box-shadow 200ms;
+		caret-color: transparent;
+
+		&:focus {
+			border-color: var(--input-otp-color);
+			box-shadow: 0 0 0 1px var(--input-otp-color);
+		}
+
+		&:read-only {
+			cursor: default;
+		}
+
+		&::placeholder {
+			color: var(--um-default-300);
+		}
+
+		&::selection {
+			background: transparent;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.input-otp-cell {
+			transition: none;
+		}
+	}
+}

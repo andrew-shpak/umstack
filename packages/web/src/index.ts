@@ -39,6 +39,7 @@ export { UmNumberInput } from './elements/um-number-input.js'
 export { UmAccordion, UmAccordionItem } from './elements/um-accordion.js'
 export { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
 export { UmUpload } from './elements/um-upload.js'
+export { UmInputOtp } from './elements/um-input-otp.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,

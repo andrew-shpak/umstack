@@ -31,3 +31,4 @@ declare module '@umstack/core/css/number-input' {}
 declare module '@umstack/core/css/accordion' {}
 declare module '@umstack/core/css/tabs' {}
 declare module '@umstack/core/css/upload' {}
+declare module '@umstack/core/css/input-otp' {}

@@ -43,6 +43,7 @@ export default defineConfig({
         accordion: resolve(import.meta.dirname, 'src/accordion.component.ts'),
         tabs: resolve(import.meta.dirname, 'src/tabs.component.ts'),
         upload: resolve(import.meta.dirname, 'src/upload.component.ts'),
+        'input-otp': resolve(import.meta.dirname, 'src/input-otp.component.ts'),
       },
       formats: ['es'],
     },

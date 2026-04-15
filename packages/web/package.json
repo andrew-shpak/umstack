@@ -146,6 +146,10 @@
     "./upload": {
       "import": "./dist/elements/um-upload.js",
       "types": "./dist/elements/um-upload.d.ts"
+    },
+    "./input-otp": {
+      "import": "./dist/elements/um-input-otp.js",
+      "types": "./dist/elements/um-input-otp.d.ts"
     }
   },
   "sideEffects": [

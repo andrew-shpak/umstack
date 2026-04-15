@@ -47,7 +47,8 @@
     "./css/number-input": "./dist/number-input.css",
     "./css/accordion": "./dist/accordion.css",
     "./css/tabs": "./dist/tabs.css",
-    "./css/upload": "./dist/upload.css"
+    "./css/upload": "./dist/upload.css",
+    "./css/input-otp": "./dist/input-otp.css"
   },
   "sideEffects": [
     "*.css"

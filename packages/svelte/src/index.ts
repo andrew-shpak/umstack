@@ -30,6 +30,7 @@ export { NumberInput } from './number-input'
 export { Accordion, AccordionItem } from './accordion'
 export { Tabs, TabList, Tab, TabPanel } from './tabs'
 export { Upload } from './upload'
+export { InputOTP } from './input-otp'
 
 export type {
   ButtonVariant,

@@ -94,6 +94,9 @@ export type { TabsProps, TabListProps, TabProps, TabPanelProps } from './tabs.js
 export { Upload } from './upload.js'
 export type { UploadProps } from './upload.js'
 
+export { InputOTP } from './input-otp.js'
+export type { InputOTPProps } from './input-otp.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,

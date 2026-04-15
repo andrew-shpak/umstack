@@ -48,6 +48,7 @@ export default defineConfig({
         'elements/um-accordion': resolve(import.meta.dirname, 'src/elements/um-accordion.ts'),
         'elements/um-tabs': resolve(import.meta.dirname, 'src/elements/um-tabs.ts'),
         'elements/um-upload': resolve(import.meta.dirname, 'src/elements/um-upload.ts'),
+        'elements/um-input-otp': resolve(import.meta.dirname, 'src/elements/um-input-otp.ts'),
         register: resolve(import.meta.dirname, 'src/register.ts'),
       },
       formats: ['es'],

@@ -139,6 +139,10 @@
     "./upload": {
       "import": "./dist/upload.js",
       "types": "./dist/upload.d.ts"
+    },
+    "./input-otp": {
+      "import": "./dist/input-otp.js",
+      "types": "./dist/input-otp.d.ts"
     }
   },
   "files": [

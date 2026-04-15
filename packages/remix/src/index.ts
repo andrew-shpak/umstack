@@ -97,6 +97,9 @@ export type { TabsSetup, TabsProps, TabListSetup, TabListProps, TabSetup, TabPro
 export { Upload } from './upload'
 export type { UploadSetup, UploadProps } from './upload'
 
+export { InputOTP } from './input-otp'
+export type { InputOTPSetup, InputOTPProps } from './input-otp'
+
 export type {
   ButtonVariant,
   InputVariant,

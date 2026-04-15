@@ -31,6 +31,7 @@ import './css/number-input.css'
 import './css/accordion.css'
 import './css/tabs.css'
 import './css/upload.css'
+import './css/input-otp.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
