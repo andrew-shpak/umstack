@@ -39,3 +39,23 @@ export type KbdKey =
   | 'end'
   | 'help'
   | 'space'
+
+// Phase 2 types
+export type CardRadius = 'none' | 'sm' | 'md' | 'lg'
+export type AlertVariant = 'solid' | 'bordered' | 'flat' | 'faded'
+export type ChipVariant = 'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'dot'
+export type BadgeVariant = 'solid' | 'flat' | 'faded' | 'shadow'
+export type BadgePlacement = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'
+export type BadgeShape = 'circle' | 'rectangle'
+export type SnippetVariant = 'flat' | 'solid' | 'bordered' | 'shadow'
+export type TabsVariant = 'solid' | 'bordered' | 'light' | 'underlined'
+export type AccordionVariant = 'light' | 'bordered' | 'shadow' | 'splitted'
+export type SelectionMode = 'single' | 'multiple'
+export type TableLayout = 'auto' | 'fixed'
+export type NavbarMaxWidth = 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'
+export type BreadcrumbUnderline = 'always' | 'hover' | 'active' | 'focus'
+
+// Phase 3-4 types
+export type DrawerSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
+export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom'
+export type TooltipPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'
