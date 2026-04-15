@@ -41,12 +41,10 @@ export const registry: ComponentEntry[] = [
       { name: 'loading', type: 'boolean', default: 'false', description: 'Shows spinner and disables interaction.' },
       { name: 'href', type: 'string', description: 'Renders as anchor element when provided.' },
     ],
-    example: `import { createRoot } from '@remix-run/component'
-import { Button } from 'library'
+    example: `import '@umstack/web'
 
-let root = createRoot(document.getElementById('app')!)
-let Btn = Button as any
-root.render(<Btn>Click me</Btn>)`,
+// Web components auto-register when @umstack/web is imported
+// <um-button variant="solid" color="primary">Click me</um-button>`,
   },
   {
     name: 'IconButton',
@@ -70,11 +68,9 @@ root.render(<Btn>Click me</Btn>)`,
       { name: 'defaultActive', type: 'boolean', default: 'false', description: 'Initial active state.' },
       { name: 'onToggle', type: '(active: boolean) => void', description: 'Callback fired when the toggle state changes.' },
     ],
-    example: `import { createRoot } from '@remix-run/component'
-import { Toggle } from 'library'
+    example: `import '@umstack/web'
 
-let root = createRoot(document.getElementById('app')!)
-root.render(<Toggle onToggle={(v) => console.log(v)} />)`,
+// <um-toggle-button>Toggle me</um-toggle-button>`,
   },
   {
     name: 'ButtonGroup',
@@ -113,12 +109,9 @@ root.render(<Toggle onToggle={(v) => console.log(v)} />)`,
       { name: 'clearable', type: 'boolean', default: 'true', description: 'Shows clear button when input has value.' },
       { name: 'onValueChange', type: '(value: string) => void', description: 'Input change handler.' },
     ],
-    example: `import { createRoot } from '@remix-run/component'
-import { Input } from 'library'
+    example: `import '@umstack/web'
 
-let root = createRoot(document.getElementById('app')!)
-let Field = Input as any
-root.render(<Field label="Email" placeholder="you@example.com" />)`,
+// <um-input variant="bordered" label="Email" placeholder="you@example.com"></um-input>`,
   },
   {
     name: 'TextArea',
@@ -160,6 +153,27 @@ root.render(<Field label="Email" placeholder="you@example.com" />)`,
     slug: 'slider',
     category: 'Forms',
     description: 'Range input with customizable track and thumb.',
+    status: 'stable',
+  },
+  {
+    name: 'NumberInput',
+    slug: 'number-input',
+    category: 'Forms',
+    description: 'Numeric input with stepper buttons, min/max, and step control.',
+    status: 'stable',
+  },
+  {
+    name: 'ToggleButton',
+    slug: 'toggle-button',
+    category: 'Forms',
+    description: 'Toggle button with selected/unselected state and group support.',
+    status: 'stable',
+  },
+  {
+    name: 'InputOTP',
+    slug: 'input-otp',
+    category: 'Forms',
+    description: 'One-time password input with individual digit cells.',
     status: 'stable',
   },
   {
@@ -267,6 +281,41 @@ root.render(<Field label="Email" placeholder="you@example.com" />)`,
     status: 'stable',
   },
   {
+    name: 'Chip',
+    slug: 'chip',
+    category: 'Data Display',
+    description: 'Compact element for tags, labels, and status indicators.',
+    status: 'stable',
+  },
+  {
+    name: 'Code',
+    slug: 'code',
+    category: 'Data Display',
+    description: 'Inline code display with semantic color coding.',
+    status: 'stable',
+  },
+  {
+    name: 'Kbd',
+    slug: 'kbd',
+    category: 'Data Display',
+    description: 'Keyboard key display for shortcuts and key combinations.',
+    status: 'stable',
+  },
+  {
+    name: 'Snippet',
+    slug: 'snippet',
+    category: 'Data Display',
+    description: 'Code snippet with copy-to-clipboard functionality.',
+    status: 'stable',
+  },
+  {
+    name: 'Image',
+    slug: 'image',
+    category: 'Data Display',
+    description: 'Image display with loading states and fallback support.',
+    status: 'stable',
+  },
+  {
     name: 'Tag',
     slug: 'tag',
     category: 'Data Display',
@@ -283,11 +332,10 @@ root.render(<Field label="Email" placeholder="you@example.com" />)`,
       { name: 'initial', type: 'number', default: '0', description: 'Starting count value.' },
       { name: 'step', type: 'number', default: '1', description: 'Amount to increment or decrement by.' },
     ],
-    example: `import { createRoot } from '@remix-run/component'
-import { Counter } from 'library'
+    example: `import '@umstack/web'
 
-let root = createRoot(document.getElementById('app')!)
-root.render(<Counter initial={0} step={1} />)`,
+// Counter is available as <um-number-input> web component
+// <um-number-input variant="bordered" min="0" step="1" value="0"></um-number-input>`,
   },
   {
     name: 'List',
@@ -360,6 +408,13 @@ root.render(<Counter initial={0} step={1} />)`,
     status: 'stable',
   },
   {
+    name: 'ProgressCircle',
+    slug: 'progress-circle',
+    category: 'Feedback',
+    description: 'Circular progress indicator with customizable value and color.',
+    status: 'stable',
+  },
+  {
     name: 'Skeleton',
     slug: 'skeleton',
     category: 'Feedback',
@@ -394,10 +449,31 @@ root.render(<Counter initial={0} step={1} />)`,
     ],
   },
   {
+    name: 'Accordion',
+    slug: 'accordion',
+    category: 'Navigation',
+    description: 'Expandable/collapsible content sections.',
+    status: 'stable',
+  },
+  {
     name: 'Breadcrumb',
     slug: 'breadcrumb',
     category: 'Navigation',
     description: 'Hierarchical navigation path indicator.',
+    status: 'stable',
+  },
+  {
+    name: 'Navbar',
+    slug: 'navbar',
+    category: 'Navigation',
+    description: 'Top navigation bar with brand, content, and responsive menu.',
+    status: 'stable',
+  },
+  {
+    name: 'Link',
+    slug: 'link',
+    category: 'Navigation',
+    description: 'Styled anchor link with color, underline, and external support.',
     status: 'stable',
   },
   {
@@ -443,11 +519,13 @@ root.render(<Counter initial={0} step={1} />)`,
       { name: 'backdrop', type: "'transparent' | 'opaque' | 'blur'", default: "'opaque'", description: 'Backdrop style.' },
       { name: 'dismissable', type: 'boolean', default: 'true', description: 'Allow closing by clicking backdrop.' },
     ],
-    example: `import { createRoot } from '@remix-run/component'
-import { Modal, ModalHeader, ModalBody, ModalFooter } from 'library'
+    example: `import '@umstack/web'
 
-// Modal uses native <dialog> with showModal/close
-// Compose with ModalHeader, ModalBody, ModalFooter slots`,
+// <um-modal size="md" backdrop="opaque">
+//   <um-modal-header>Title</um-modal-header>
+//   <um-modal-body>Content</um-modal-body>
+//   <um-modal-footer>Actions</um-modal-footer>
+// </um-modal>`,
   },
   {
     name: 'Drawer',
@@ -468,6 +546,13 @@ import { Modal, ModalHeader, ModalBody, ModalFooter } from 'library'
     slug: 'tooltip',
     category: 'Overlay',
     description: 'Contextual text popup on hover or focus.',
+    status: 'stable',
+  },
+  {
+    name: 'Dropdown',
+    slug: 'dropdown',
+    category: 'Overlay',
+    description: 'Dropdown menu triggered by a button click.',
     status: 'stable',
   },
 ]

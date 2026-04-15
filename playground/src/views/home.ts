@@ -15,11 +15,11 @@ export function renderHome(
   let hero = el(
     'div',
     { className: 'home__hero' },
-    el('h1', { className: 'home__title' }, 'library'),
+    el('h1', { className: 'home__title' }, 'umstack'),
     el(
       'p',
       { className: 'home__subtitle' },
-      `${registry.length} components for Remix 3`,
+      `${registry.length} components`,
     ),
   )
 

@@ -8,8 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@remix-run/component": "^0.6.0",
-    "library": "workspace:*"
+    "@umstack/web": "workspace:*"
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260413.1",
