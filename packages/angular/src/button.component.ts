@@ -30,7 +30,7 @@ import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
     </um-button>
   `,
 })
-export class UmButtonComponent {
+export class UmButton {
   variant = input<ButtonVariant>()
   color = input<SemanticColor>()
   size = input<Size>()
@@ -64,7 +64,7 @@ export class UmButtonComponent {
     </um-button-group>
   `,
 })
-export class UmButtonGroupComponent {
+export class UmButtonGroup {
   variant = input<ButtonVariant>()
   color = input<SemanticColor>()
   size = input<Size>()

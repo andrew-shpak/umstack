@@ -10,4 +10,4 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
     </um-modal-footer>
   `,
 })
-export class UmModalFooterComponent {}
+export class UmModalFooter {}

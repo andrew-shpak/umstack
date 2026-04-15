@@ -1,3 +1,4 @@
+import { on } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { NavbarMaxWidth } from '@umstack/core'
@@ -102,7 +103,7 @@ export function NavbarMenuToggle(handle: Handle, _setup: NavbarMenuToggleSetup =
       class={cls('navbar-toggle', className)}
       aria-label="Toggle navigation"
       aria-expanded={isOpen || undefined}
-      onClick={() => onChange?.(!isOpen)}
+      mix={on('click', () => onChange?.(!isOpen))}
     >
       {children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
     </button>

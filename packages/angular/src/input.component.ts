@@ -47,7 +47,7 @@ import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '
     </um-input>
   `,
 })
-export class UmInputComponent {
+export class UmInput {
   variant = input<InputVariant>()
   color = input<SemanticColor>()
   size = input<Size>()

@@ -25,9 +25,7 @@ export function ScrollShadow(handle: Handle, setup: ScrollShadowSetup = {}) {
       data-size={size}
       data-orientation={orientation}
       {...(hideScrollBar ? { 'data-hide-scrollbar': '' } : {})}
-      mix={[
-        mix,
-        ref((node: HTMLDivElement, signal: AbortSignal) => {
+      mix={ref((node: HTMLDivElement, signal: AbortSignal) => {
           function updateScroll() {
             const isVertical = orientation === 'vertical'
             let atStart: boolean
@@ -54,8 +52,7 @@ export function ScrollShadow(handle: Handle, setup: ScrollShadowSetup = {}) {
 
           updateScroll()
           node.addEventListener('scroll', updateScroll, { signal })
-        }),
-      ]}
+        })}
     >
       {children}
     </div>

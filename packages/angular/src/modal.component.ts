@@ -42,7 +42,7 @@ import type {
     </um-modal>
   `,
 })
-export class UmModalComponent {
+export class UmModal {
   open = model(false)
   size = input<ModalSize>()
   radius = input<ModalRadius>()
