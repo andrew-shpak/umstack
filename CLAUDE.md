@@ -1,65 +1,88 @@
-# library
+# umstack
 
-A component library for Remix 3, built with Vite+ and tsgo.
+A multi-framework component library with a shared CSS core.
 
 ## Project Structure
 
-This is a pnpm workspace monorepo:
+pnpm workspace monorepo:
 
-- `packages/library/` — the publishable npm package
-- `playground/` — dev site with component examples and API docs
+- `packages/core/` — `@umstack/core`: shared types, `cls()` utility, CSS. Zero framework deps.
+- `packages/web/` — `@umstack/web`: Web Components (Custom Elements, light DOM). Depends on core.
+- `packages/react/` — `@umstack/react`: React 19 adapter (native HTML, ref as prop)
+- `packages/vue/` — `@umstack/vue`: Vue 3.5+ adapter (SFCs, defineModel, script setup)
+- `packages/angular/` — `@umstack/angular`: Angular 19 adapter (standalone, signal inputs)
+- `packages/solid/` — `@umstack/solid`: SolidJS 1.9+ adapter (splitProps, no destructuring)
+- `packages/remix/` — `@umstack/remix`: Remix 3 adapter (two-tier handle pattern)
+- `packages/svelte/` — `@umstack/svelte`: Svelte 5 adapter (runes, $bindable, $effect)
+- `packages/cli/` — CLI tool for adding components
+- `playground/` — docs site using `@umstack/web` with framework code selector
 
-## Tech Stack
+## Architecture
 
-- **Remix 3** (alpha) — Preact-fork based framework, NOT React
-- **Vite 8** — build tooling in library mode (uses Rolldown, not Rollup)
-- **tsgo** (`@typescript/native-preview`) — Go-native TypeScript compiler, replaces `tsc`
-- **pnpm** — package manager with workspace support
+- **Core** = types + CSS only (+ `cls()` utility). All CSS uses `@layer components` with `data-*` attribute selectors.
+- **Adapters render native HTML** (`<button class="btn" data-variant="solid">`) — NOT web components.
+- **Web package** is separate — Custom Elements for vanilla HTML/JS usage.
+- Adapters import `@umstack/core/css/button` etc. for CSS side-effects and types from `@umstack/core`.
 
-## Remix 3 Component Pattern
+## CSS Pattern
 
-Components use the imperative Remix 3 model, NOT React hooks:
-
-```tsx
-import { on } from '@remix-run/component'
-import type { Handle } from '@remix-run/component'
-
-function MyComponent(handle: Handle, props: MyProps) {
-  let state = props.initial ?? 0
-  return () => (
-    <button mix={[on('click', () => { state++; handle.update() })]}>
-      {state}
-    </button>
-  )
-}
+Components styled via CSS classes + data-attributes:
+```css
+.btn[data-variant="solid"][data-color="primary"] { ... }
 ```
 
-Key differences from React:
-- `handle.update()` instead of `useState` setter
-- `mix={[on('event', handler)]}` instead of `onClick={handler}`
-- Components return a render function (closure), not JSX directly
-- Import from `@remix-run/component`, not `react`
+Theme via `--um-*` custom properties. Uses modern CSS: `@layer`, `color-mix()`, `@starting-style`, nesting, `:has()`.
 
 ## Commands
 
 ```bash
-pnpm build        # Build all packages
-pnpm dev          # Start playground dev server
-pnpm typecheck    # Type-check all packages
-pnpm test         # Run unit tests (Vitest)
-pnpm test:e2e     # Run E2E tests (Playwright)
+pnpm build                    # Build core first, then all packages
+pnpm dev                      # Start playground dev server
+pnpm typecheck                # Type-check all packages
+pnpm test                     # Run unit tests (Vitest)
+pnpm test:e2e                 # Run E2E tests (Playwright)
 ```
+
+## Build Order
+
+Core must build before adapters: `pnpm --filter @umstack/core build && pnpm -r ...`
+
+Core build copies individual CSS files to dist: `tsgo --emitDeclarationOnly && vite build && cp src/css/*.css dist/`
+
+## Key Gotchas
+
+- `tsconfig.base.json` has `jsxImportSource: @remix-run/component` — non-Remix packages must use their own tsconfig or override jsx settings
+- CSS is in `@layer components` which has LOWER cascade priority than unlayered styles — consuming apps must scope their button/input styles to avoid overriding library CSS
+- Web component tests need resolve aliases in vitest.config for `@umstack/core/css/*` paths
+- Remix 3's `on()` has limited `ElementEventMap` — events like click, input, keydown need `addEventListener` via `ref()` instead
+- Boolean HTML attributes: pass `value || undefined` in JSX to avoid rendering `="false"`
+- Angular 19 uses `@if`/`@for` control flow, NOT `*ngIf`/`*ngFor` (no `@angular/common` needed)
+- Vue SFCs must explicitly import `computed`, `ref`, `watch` from 'vue' in `<script setup>`
+
+## Components (46 components + sub-components)
+
+### Form Controls
+Button, ButtonGroup, Input, Textarea, Select, Checkbox, RadioGroup+Radio, Switch, NumberInput, DatePicker, Upload, Autocomplete, InputOTP, Slider, ToggleButton+ToggleButtonGroup
+
+### Layout & Data Display
+Card+CardHeader/CardBody/CardFooter, Avatar+AvatarGroup, Badge, Chip, Table (7 sub-components), Divider, Spacer, Skeleton, Image, User, Code, Snippet, Kbd, ScrollShadow
+
+### Overlays & Navigation
+Modal+ModalHeader/ModalBody/ModalFooter, Drawer+DrawerHeader/DrawerBody/DrawerFooter, AlertDialog (6 sub-components), Popover, Tooltip, Dropdown+DropdownItem, Tabs+TabList/Tab/TabPanel, Accordion+AccordionItem, Breadcrumbs+BreadcrumbItem, Navbar (6 sub-components), Link
+
+### Feedback
+Alert, Spinner, Progress, ProgressCircle, Listbox+ListboxItem/ListboxSection, Menu+MenuItem/MenuSection/MenuDivider, Toast+ToastRegion
 
 ## CI/CD
 
-- **CI** (`.github/workflows/ci.yml`): Runs on push to main and all PRs — typecheck + build + test + e2e
-- **CD** (`.github/workflows/publish.yml`): Publishes to npm on `v*` tags. Requires `NPM_TOKEN` secret.
+- **CI** (`.github/workflows/ci.yml`): typecheck + build + test + e2e on push/PR
+- **CD** (`.github/workflows/publish.yml`): publishes all `@umstack/*` packages on `v*` tags
 
 ## Dependencies
 
-- Use individual `@remix-run/*` packages as peer deps, not the `remix` meta-package
-- Currently the library depends on `@remix-run/component` only
-- `jsxImportSource` is set to `@remix-run/component` in tsconfig
+- Core: zero deps
+- Adapters: `@umstack/core` as dep, framework as peer dep
+- Web: `@umstack/core` as dep
 
 ## Publishing
 
@@ -68,11 +91,8 @@ git tag v0.1.0
 git push --tags
 ```
 
-This triggers the CD workflow which publishes `library` to npm.
-
 ## Testing
 
-- **Unit tests** (Vitest): `packages/library/src/components/__tests__/` — test component logic via mock `Handle`, no DOM
-- **E2E tests** (Playwright): `e2e/` at repo root — test against playground dev server
-- Playground uses hash routing (`#counter`, `#toggle`) and renders previews into `.preview__mount`
-- Unit test components by calling the function with a mock handle and asserting on state/callbacks
+- **Web component tests** (Vitest + jsdom): `packages/web/src/__tests__/` — 416 tests across 43 files
+- **Playground** (Playwright): `e2e/` at repo root
+- Adapters: typecheck + build verification (framework-specific test utils can be added)
