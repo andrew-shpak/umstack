@@ -1,4 +1,4 @@
-import '@umstack/core/modal'
+import '@umstack/core/css/modal'
 import '@umstack/core/css/modal'
 import {
   Component,

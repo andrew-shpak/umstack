@@ -1,4 +1,4 @@
-import '@umstack/core/input'
+import '@umstack/core/css/input'
 import '@umstack/core/css/input'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'

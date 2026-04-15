@@ -1,4 +1,4 @@
-import '@umstack/core/button'
+import '@umstack/core/css/button'
 import '@umstack/core/css/button'
 import { Component, CUSTOM_ELEMENTS_SCHEMA, input } from '@angular/core'
 import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'

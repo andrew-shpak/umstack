@@ -1,4 +1,4 @@
-import '@umstack/core/input'
+import '@umstack/core/css/input'
 import '@umstack/core/css/input'
 import {
   Component,

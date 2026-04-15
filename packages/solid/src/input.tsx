@@ -1,4 +1,4 @@
-import '@umstack/core/input'
+import '@umstack/core/css/input'
 import { splitProps, onMount, onCleanup } from 'solid-js'
 import type { JSX, ParentProps } from 'solid-js'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'

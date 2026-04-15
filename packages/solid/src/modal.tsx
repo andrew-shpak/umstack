@@ -1,4 +1,4 @@
-import '@umstack/core/modal'
+import '@umstack/core/css/modal'
 import { splitProps, onMount, onCleanup } from 'solid-js'
 import type { JSX, ParentProps } from 'solid-js'
 import type {

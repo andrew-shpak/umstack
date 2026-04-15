@@ -1,4 +1,4 @@
-import '@umstack/core/button'
+import '@umstack/core/css/button'
 import { splitProps } from 'solid-js'
 import type { JSX, ParentProps } from 'solid-js'
 import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
