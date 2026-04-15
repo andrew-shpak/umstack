@@ -1,0 +1,134 @@
+@layer components {
+	.progress {
+		--progress-color: var(--um-primary);
+
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		width: 100%;
+
+		&[data-color="default"] {
+			--progress-color: var(--um-default-400);
+		}
+		&[data-color="primary"] {
+			--progress-color: var(--um-primary);
+		}
+		&[data-color="secondary"] {
+			--progress-color: var(--um-secondary);
+		}
+		&[data-color="success"] {
+			--progress-color: var(--um-success);
+		}
+		&[data-color="warning"] {
+			--progress-color: var(--um-warning);
+		}
+		&[data-color="danger"] {
+			--progress-color: var(--um-danger);
+		}
+	}
+
+	.progress-label-wrapper {
+		display: flex;
+		justify-content: space-between;
+	}
+
+	.progress-label,
+	.progress-value {
+		.progress[data-size="sm"] & {
+			font-size: var(--um-font-size-small);
+		}
+		.progress:not([data-size]) &,
+		.progress[data-size="md"] & {
+			font-size: var(--um-font-size-medium);
+		}
+		.progress[data-size="lg"] & {
+			font-size: var(--um-font-size-large);
+		}
+	}
+
+	.progress-track {
+		position: relative;
+		z-index: 0;
+		overflow: hidden;
+		background-color: color-mix(in oklch, var(--um-default-300) 50%, transparent);
+
+		.progress[data-size="sm"] & {
+			height: 0.25rem;
+		}
+		.progress:not([data-size]) &,
+		.progress[data-size="md"] & {
+			height: 0.75rem;
+		}
+		.progress[data-size="lg"] & {
+			height: 1.25rem;
+		}
+
+		.progress:not([data-radius]) &,
+		.progress[data-radius="full"] & {
+			border-radius: 9999px;
+		}
+		.progress[data-radius="none"] & {
+			border-radius: 0;
+		}
+		.progress[data-radius="sm"] & {
+			border-radius: var(--um-radius-small);
+		}
+		.progress[data-radius="md"] & {
+			border-radius: var(--um-radius-medium);
+		}
+		.progress[data-radius="lg"] & {
+			border-radius: var(--um-radius-large);
+		}
+	}
+
+	.progress-indicator {
+		width: var(--progress-value, 0%);
+		height: 100%;
+		background-color: var(--progress-color);
+		transition: width 500ms;
+
+		.progress:not([data-radius]) &,
+		.progress[data-radius="full"] & {
+			border-radius: 9999px;
+		}
+		.progress[data-radius="none"] & {
+			border-radius: 0;
+		}
+		.progress[data-radius="sm"] & {
+			border-radius: var(--um-radius-small);
+		}
+		.progress[data-radius="md"] & {
+			border-radius: var(--um-radius-medium);
+		}
+		.progress[data-radius="lg"] & {
+			border-radius: var(--um-radius-large);
+		}
+
+		.progress[data-striped] & {
+			background-size: 1.25rem 1.25rem;
+			background-image: linear-gradient(
+				45deg,
+				color-mix(in oklch, var(--progress-color) 60%, transparent) 25%,
+				var(--progress-color) 25%,
+				var(--progress-color) 50%,
+				color-mix(in oklch, var(--progress-color) 60%, transparent) 50%,
+				color-mix(in oklch, var(--progress-color) 60%, transparent) 75%,
+				var(--progress-color) 75%
+			);
+		}
+
+		.progress[data-indeterminate] & {
+			position: absolute;
+			width: 100%;
+			transform-origin: left;
+			animation: var(--um-animation-indeterminate-bar);
+		}
+
+		.progress[data-disable-animation] & {
+			transition: none;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+}

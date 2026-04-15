@@ -23,7 +23,10 @@
     "./css/spacer": "./dist/spacer.css",
     "./css/skeleton": "./dist/skeleton.css",
     "./css/code": "./dist/code.css",
-    "./css/kbd": "./dist/kbd.css"
+    "./css/kbd": "./dist/kbd.css",
+    "./css/spinner": "./dist/spinner.css",
+    "./css/progress": "./dist/progress.css",
+    "./css/progress-circle": "./dist/progress-circle.css"
   },
   "sideEffects": [
     "*.css"

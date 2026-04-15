@@ -22,6 +22,15 @@ export type { CodeSetup, CodeProps } from './code'
 export { Kbd } from './kbd'
 export type { KbdSetup, KbdProps } from './kbd'
 
+export { Spinner } from './spinner'
+export type { SpinnerSetup, SpinnerProps } from './spinner'
+
+export { Progress } from './progress'
+export type { ProgressSetup, ProgressProps } from './progress'
+
+export { ProgressCircle } from './progress-circle'
+export type { ProgressCircleSetup, ProgressCircleProps } from './progress-circle'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -37,4 +46,5 @@ export type {
   ModalScrollBehavior,
   Orientation,
   KbdKey,
+  SpinnerVariant,
 } from '@umstack/core'

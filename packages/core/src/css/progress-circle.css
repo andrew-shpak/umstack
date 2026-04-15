@@ -1,0 +1,105 @@
+@layer components {
+	.progress-circle {
+		--progress-circle-color: var(--um-primary);
+
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+
+		&[data-color="default"] {
+			--progress-circle-color: var(--um-default-400);
+		}
+		&[data-color="primary"] {
+			--progress-circle-color: var(--um-primary);
+		}
+		&[data-color="secondary"] {
+			--progress-circle-color: var(--um-secondary);
+		}
+		&[data-color="success"] {
+			--progress-circle-color: var(--um-success);
+		}
+		&[data-color="warning"] {
+			--progress-circle-color: var(--um-warning);
+		}
+		&[data-color="danger"] {
+			--progress-circle-color: var(--um-danger);
+		}
+
+		/* ── Size ──────────────────────────────── */
+
+		&[data-size="sm"] {
+			width: 2rem;
+			height: 2rem;
+		}
+
+		&:not([data-size]),
+		&[data-size="md"] {
+			width: 3rem;
+			height: 3rem;
+		}
+
+		&[data-size="lg"] {
+			width: 4rem;
+			height: 4rem;
+		}
+	}
+
+	.progress-circle-track {
+		width: 100%;
+		height: 100%;
+	}
+
+	.progress-circle-bg {
+		stroke: color-mix(in oklch, var(--um-default-300) 50%, transparent);
+	}
+
+	.progress-circle-fill {
+		stroke: var(--progress-circle-color);
+		transition: stroke-dashoffset var(--um-transition-duration);
+
+		.progress-circle[data-indeterminate] & {
+			stroke-dasharray: 50.265 50.265;
+			stroke-dashoffset: 25;
+			animation: progress-circle-spin 1.4s linear infinite;
+		}
+
+		.progress-circle[data-disable-animation] & {
+			transition: none;
+			animation: none;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+			animation: none;
+		}
+	}
+
+	.progress-circle-content {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-variant-numeric: tabular-nums;
+
+		.progress-circle[data-size="sm"] & {
+			font-size: var(--um-font-size-tiny);
+		}
+
+		.progress-circle:not([data-size]) &,
+		.progress-circle[data-size="md"] & {
+			font-size: var(--um-font-size-small);
+		}
+
+		.progress-circle[data-size="lg"] & {
+			font-size: var(--um-font-size-medium);
+		}
+	}
+}
+
+@keyframes progress-circle-spin {
+	to {
+		rotate: 360deg;
+	}
+}

@@ -10,6 +10,9 @@ import { UmSpacer } from './elements/um-spacer.js'
 import { UmSkeleton } from './elements/um-skeleton.js'
 import { UmCode } from './elements/um-code.js'
 import { UmKbd } from './elements/um-kbd.js'
+import { UmSpinner } from './elements/um-spinner.js'
+import { UmProgress } from './elements/um-progress.js'
+import { UmProgressCircle } from './elements/um-progress-circle.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -23,3 +26,6 @@ customElements.define('um-spacer', UmSpacer)
 customElements.define('um-skeleton', UmSkeleton)
 customElements.define('um-code', UmCode)
 customElements.define('um-kbd', UmKbd)
+customElements.define('um-spinner', UmSpinner)
+customElements.define('um-progress', UmProgress)
+customElements.define('um-progress-circle', UmProgressCircle)

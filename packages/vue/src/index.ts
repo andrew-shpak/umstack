@@ -6,6 +6,9 @@ export { Spacer } from './spacer'
 export { Skeleton } from './skeleton'
 export { Code } from './code'
 export { Kbd } from './kbd'
+export { Spinner } from './spinner'
+export { Progress } from './progress'
+export { ProgressCircle } from './progress-circle'
 
 export type {
   ButtonVariant,
@@ -22,4 +25,5 @@ export type {
   ModalScrollBehavior,
   Orientation,
   KbdKey,
+  SpinnerVariant,
 } from '@umstack/core/types'

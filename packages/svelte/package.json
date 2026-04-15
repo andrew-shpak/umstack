@@ -16,7 +16,10 @@
     "./spacer": { "svelte": "./dist/spacer.js", "import": "./dist/spacer.js" },
     "./skeleton": { "svelte": "./dist/skeleton.js", "import": "./dist/skeleton.js" },
     "./code": { "svelte": "./dist/code.js", "import": "./dist/code.js" },
-    "./kbd": { "svelte": "./dist/kbd.js", "import": "./dist/kbd.js" }
+    "./kbd": { "svelte": "./dist/kbd.js", "import": "./dist/kbd.js" },
+    "./spinner": { "svelte": "./dist/spinner.js", "import": "./dist/spinner.js" },
+    "./progress": { "svelte": "./dist/progress.js", "import": "./dist/progress.js" },
+    "./progress-circle": { "svelte": "./dist/progress-circle.js", "import": "./dist/progress-circle.js" }
   },
   "files": ["dist"],
   "scripts": {

@@ -13,9 +13,13 @@ export { UmSpacer } from './elements/um-spacer.js'
 export { UmSkeleton } from './elements/um-skeleton.js'
 export { UmCode } from './elements/um-code.js'
 export { UmKbd } from './elements/um-kbd.js'
+export { UmSpinner } from './elements/um-spinner.js'
+export { UmProgress } from './elements/um-progress.js'
+export { UmProgressCircle } from './elements/um-progress-circle.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
   LabelPlacement, ModalSize, ModalRadius, ModalPlacement,
   ModalBackdrop, ModalScrollBehavior, Orientation, KbdKey,
+  SpinnerVariant,
 } from '@umstack/core'

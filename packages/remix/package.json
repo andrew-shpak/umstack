@@ -43,6 +43,18 @@
     "./kbd": {
       "import": "./dist/kbd.js",
       "types": "./dist/kbd.d.ts"
+    },
+    "./spinner": {
+      "import": "./dist/spinner.js",
+      "types": "./dist/spinner.d.ts"
+    },
+    "./progress": {
+      "import": "./dist/progress.js",
+      "types": "./dist/progress.d.ts"
+    },
+    "./progress-circle": {
+      "import": "./dist/progress-circle.js",
+      "types": "./dist/progress-circle.d.ts"
     }
   },
   "files": [

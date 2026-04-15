@@ -7,6 +7,9 @@ import './css/spacer.css'
 import './css/skeleton.css'
 import './css/code.css'
 import './css/kbd.css'
+import './css/spinner.css'
+import './css/progress.css'
+import './css/progress-circle.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')

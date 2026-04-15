@@ -42,6 +42,18 @@
     "./kbd": {
       "import": "./dist/elements/um-kbd.js",
       "types": "./dist/elements/um-kbd.d.ts"
+    },
+    "./spinner": {
+      "import": "./dist/elements/um-spinner.js",
+      "types": "./dist/elements/um-spinner.d.ts"
+    },
+    "./progress": {
+      "import": "./dist/elements/um-progress.js",
+      "types": "./dist/elements/um-progress.d.ts"
+    },
+    "./progress-circle": {
+      "import": "./dist/elements/um-progress-circle.js",
+      "types": "./dist/elements/um-progress-circle.d.ts"
     }
   },
   "sideEffects": [

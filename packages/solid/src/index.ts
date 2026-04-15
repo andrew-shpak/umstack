@@ -22,6 +22,15 @@ export type { CodeProps } from './code.js'
 export { Kbd } from './kbd.js'
 export type { KbdProps } from './kbd.js'
 
+export { Spinner } from './spinner.js'
+export type { SpinnerProps } from './spinner.js'
+
+export { Progress } from './progress.js'
+export type { ProgressProps } from './progress.js'
+
+export { ProgressCircle } from './progress-circle.js'
+export type { ProgressCircleProps } from './progress-circle.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -38,4 +47,5 @@ export type {
   ModalScrollBehavior,
   Orientation,
   KbdKey,
+  SpinnerVariant,
 } from '@umstack/core'

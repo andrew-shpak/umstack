@@ -1,0 +1,162 @@
+@layer components {
+	.spinner {
+		--spinner-color: var(--um-default-700);
+		--spinner-size: 2rem;
+		--spinner-weight: 3px;
+
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		inline-size: var(--spinner-size);
+		block-size: var(--spinner-size);
+		color: var(--spinner-color);
+	}
+
+	.spinner:not([data-size]),
+	.spinner[data-size="md"] {
+		--spinner-size: 2rem;
+		--spinner-weight: 3px;
+	}
+
+	.spinner[data-size="sm"] {
+		--spinner-size: 1.25rem;
+		--spinner-weight: 2px;
+	}
+
+	.spinner[data-size="lg"] {
+		--spinner-size: 2.75rem;
+		--spinner-weight: 4px;
+	}
+
+	.spinner[data-color="default"] {
+		--spinner-color: var(--um-default-700);
+	}
+	.spinner[data-color="primary"] {
+		--spinner-color: var(--um-primary);
+	}
+	.spinner[data-color="secondary"] {
+		--spinner-color: var(--um-secondary);
+	}
+	.spinner[data-color="success"] {
+		--spinner-color: var(--um-success);
+	}
+	.spinner[data-color="warning"] {
+		--spinner-color: var(--um-warning);
+	}
+	.spinner[data-color="danger"] {
+		--spinner-color: var(--um-danger);
+	}
+
+	.spinner::before,
+	.spinner::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 999px;
+	}
+
+	.spinner:not([data-variant]),
+	.spinner[data-variant="default"] {
+		&::before {
+			border: var(--spinner-weight) solid color-mix(in oklch, currentColor 18%, transparent);
+			border-top-color: currentColor;
+			animation: var(--um-animation-spinner-linear);
+		}
+	}
+
+	.spinner[data-variant="gradient"]::before {
+		background: conic-gradient(
+			from 0deg,
+			color-mix(in oklch, currentColor 0%, transparent),
+			color-mix(in oklch, currentColor 22%, transparent),
+			currentColor,
+			color-mix(in oklch, currentColor 32%, transparent)
+		);
+		-webkit-mask: radial-gradient(
+			farthest-side,
+			transparent calc(100% - var(--spinner-weight)),
+			#000 0
+		);
+		mask: radial-gradient(farthest-side, transparent calc(100% - var(--spinner-weight)), #000 0);
+		animation: var(--um-animation-spinner-linear);
+	}
+
+	.spinner[data-variant="spinner"]::before {
+		border: var(--spinner-weight) solid color-mix(in oklch, currentColor 18%, transparent);
+		border-inline-end-color: currentColor;
+		animation: var(--um-animation-spinner-ease);
+	}
+
+	.spinner[data-variant="simple"]::before {
+		inset: 25%;
+		background: currentColor;
+		opacity: 0.8;
+		animation: pulse 900ms ease-in-out infinite alternate;
+	}
+
+	.spinner[data-variant="wave"],
+	.spinner[data-variant="dots"] {
+		grid-auto-flow: column;
+		gap: calc(var(--spinner-size) * 0.12);
+
+		&::before,
+		&::after {
+			display: none;
+		}
+	}
+
+	.spinner-wave-bar,
+	.spinner-dot {
+		display: block;
+		inline-size: calc(var(--spinner-size) * 0.18);
+		background: currentColor;
+		border-radius: 999px;
+	}
+
+	.spinner-wave-bar {
+		block-size: calc(var(--spinner-size) * 0.7);
+		animation: var(--um-animation-sway);
+	}
+
+	.spinner-dot {
+		block-size: calc(var(--spinner-size) * 0.18);
+		animation: var(--um-animation-blink);
+	}
+
+	.spinner-wave-bar:nth-child(2),
+	.spinner-dot:nth-child(2) {
+		animation-delay: 120ms;
+	}
+
+	.spinner-wave-bar:nth-child(3),
+	.spinner-dot:nth-child(3) {
+		animation-delay: 240ms;
+	}
+
+	.spinner[data-disable-animation]::before,
+	.spinner[data-disable-animation]::after,
+	.spinner[data-disable-animation] .spinner-wave-bar,
+	.spinner[data-disable-animation] .spinner-dot {
+		animation: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.spinner::before,
+		.spinner::after,
+		.spinner-wave-bar,
+		.spinner-dot {
+			animation: none;
+		}
+	}
+}
+
+@keyframes pulse {
+	from {
+		transform: scale(0.72);
+		opacity: 0.5;
+	}
+	to {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
