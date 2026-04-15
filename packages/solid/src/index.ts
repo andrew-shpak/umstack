@@ -43,6 +43,12 @@ export type { RadioGroupProps, RadioProps } from './radio.js'
 export { Switch } from './switch.js'
 export type { SwitchProps } from './switch.js'
 
+export { Slider } from './slider.js'
+export type { SliderProps } from './slider.js'
+
+export { ToggleButton, ToggleButtonGroup } from './toggle-button.js'
+export type { ToggleButtonProps, ToggleButtonGroupProps } from './toggle-button.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -62,4 +68,5 @@ export type {
   SpinnerVariant,
   LinkColor,
   LinkUnderline,
+  ToggleVariant,
 } from '@umstack/core'

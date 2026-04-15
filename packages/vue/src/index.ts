@@ -13,6 +13,8 @@ export { Link } from './link'
 export { Checkbox } from './checkbox'
 export { RadioGroup, Radio } from './radio'
 export { Switch } from './switch'
+export { Slider } from './slider'
+export { ToggleButton, ToggleButtonGroup } from './toggle-button'
 
 export type {
   ButtonVariant,
@@ -32,4 +34,5 @@ export type {
   SpinnerVariant,
   LinkColor,
   LinkUnderline,
+  ToggleVariant,
 } from '@umstack/core/types'

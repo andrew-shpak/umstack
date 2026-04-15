@@ -21,10 +21,13 @@ export { UmCheckbox } from './elements/um-checkbox.js'
 export { UmRadioGroup } from './elements/um-radio-group.js'
 export { UmRadio } from './elements/um-radio.js'
 export { UmSwitch } from './elements/um-switch.js'
+export { UmSlider } from './elements/um-slider.js'
+export { UmToggleButton } from './elements/um-toggle-button.js'
+export { UmToggleButtonGroup } from './elements/um-toggle-button-group.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
   LabelPlacement, ModalSize, ModalRadius, ModalPlacement,
   ModalBackdrop, ModalScrollBehavior, Orientation, KbdKey,
-  SpinnerVariant, LinkColor, LinkUnderline,
+  SpinnerVariant, LinkColor, LinkUnderline, ToggleVariant,
 } from '@umstack/core'

@@ -23,7 +23,9 @@
     "./link": { "svelte": "./dist/link.js", "import": "./dist/link.js" },
     "./checkbox": { "svelte": "./dist/checkbox.js", "import": "./dist/checkbox.js" },
     "./radio": { "svelte": "./dist/radio.js", "import": "./dist/radio.js" },
-    "./switch": { "svelte": "./dist/switch.js", "import": "./dist/switch.js" }
+    "./switch": { "svelte": "./dist/switch.js", "import": "./dist/switch.js" },
+    "./slider": { "svelte": "./dist/slider.js", "import": "./dist/slider.js" },
+    "./toggle-button": { "svelte": "./dist/toggle-button.js", "import": "./dist/toggle-button.js" }
   },
   "files": ["dist"],
   "scripts": {

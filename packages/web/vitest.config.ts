@@ -19,6 +19,8 @@ export default defineConfig({
       '@umstack/core/css/checkbox': resolve(import.meta.dirname, '../core/src/css/checkbox.css'),
       '@umstack/core/css/radio': resolve(import.meta.dirname, '../core/src/css/radio.css'),
       '@umstack/core/css/switch': resolve(import.meta.dirname, '../core/src/css/switch.css'),
+      '@umstack/core/css/slider': resolve(import.meta.dirname, '../core/src/css/slider.css'),
+      '@umstack/core/css/toggle-button': resolve(import.meta.dirname, '../core/src/css/toggle-button.css'),
       '@umstack/core/css': resolve(import.meta.dirname, '../core/src/css'),
     },
   },

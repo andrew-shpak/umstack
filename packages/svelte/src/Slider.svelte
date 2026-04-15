@@ -1,0 +1,67 @@
+<script lang="ts">
+  import '@umstack/core/css/slider'
+  import type { SemanticColor, Size } from '@umstack/core/types'
+
+  interface Props {
+    color?: SemanticColor
+    size?: Size
+    min?: number
+    max?: number
+    step?: number
+    value?: number
+    label?: string
+    showValue?: boolean
+    disabled?: boolean
+    name?: string
+  }
+
+  let {
+    color = 'default',
+    size = 'md',
+    min = 0,
+    max = 100,
+    step = 1,
+    value = $bindable(0),
+    label,
+    showValue = false,
+    disabled = false,
+    name,
+  }: Props = $props()
+
+  let resolvedValue = $derived(Math.min(max, Math.max(min, value)))
+  let pct = $derived(((resolvedValue - min) / Math.max(max - min, 1)) * 100)
+
+  function onInput(event: Event) {
+    value = Number((event.target as HTMLInputElement).value)
+  }
+</script>
+
+<div
+  class="slider"
+  data-color={color}
+  data-size={size}
+  data-disabled={disabled ? 'true' : undefined}
+>
+  {#if label || showValue}
+    <div class="slider-label-wrapper">
+      {#if label}
+        <label class="slider-label">{label}</label>
+      {/if}
+      {#if showValue}
+        <span class="slider-value">{resolvedValue}</span>
+      {/if}
+    </div>
+  {/if}
+  <input
+    class="slider-input"
+    type="range"
+    {name}
+    value={resolvedValue}
+    {min}
+    {max}
+    {step}
+    {disabled}
+    style:--slider-percent="{pct}%"
+    oninput={onInput}
+  />
+</div>

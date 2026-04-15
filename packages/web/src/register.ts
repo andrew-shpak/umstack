@@ -18,6 +18,9 @@ import { UmCheckbox } from './elements/um-checkbox.js'
 import { UmRadioGroup } from './elements/um-radio-group.js'
 import { UmRadio } from './elements/um-radio.js'
 import { UmSwitch } from './elements/um-switch.js'
+import { UmSlider } from './elements/um-slider.js'
+import { UmToggleButton } from './elements/um-toggle-button.js'
+import { UmToggleButtonGroup } from './elements/um-toggle-button-group.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -39,3 +42,6 @@ customElements.define('um-checkbox', UmCheckbox)
 customElements.define('um-radio-group', UmRadioGroup)
 customElements.define('um-radio', UmRadio)
 customElements.define('um-switch', UmSwitch)
+customElements.define('um-slider', UmSlider)
+customElements.define('um-toggle-button', UmToggleButton)
+customElements.define('um-toggle-button-group', UmToggleButtonGroup)

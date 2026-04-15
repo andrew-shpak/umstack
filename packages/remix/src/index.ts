@@ -43,6 +43,15 @@ export type { RadioGroupSetup, RadioGroupProps, RadioSetup, RadioProps } from '.
 export { Switch } from './switch'
 export type { SwitchSetup, SwitchProps } from './switch'
 
+export { Slider } from './slider'
+export type { SliderSetup, SliderProps } from './slider'
+
+export { ToggleButton, ToggleButtonGroup } from './toggle-button'
+export type {
+  ToggleButtonSetup, ToggleButtonProps,
+  ToggleButtonGroupSetup, ToggleButtonGroupProps,
+} from './toggle-button'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -61,4 +70,5 @@ export type {
   SpinnerVariant,
   LinkColor,
   LinkUnderline,
+  ToggleVariant,
 } from '@umstack/core'

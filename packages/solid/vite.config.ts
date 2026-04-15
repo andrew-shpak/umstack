@@ -27,6 +27,8 @@ export default defineConfig({
         checkbox: resolve(import.meta.dirname, 'src/checkbox.tsx'),
         radio: resolve(import.meta.dirname, 'src/radio.tsx'),
         switch: resolve(import.meta.dirname, 'src/switch.tsx'),
+        slider: resolve(import.meta.dirname, 'src/slider.tsx'),
+        'toggle-button': resolve(import.meta.dirname, 'src/toggle-button.tsx'),
       },
       formats: ['es'],
     },

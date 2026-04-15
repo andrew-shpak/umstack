@@ -14,6 +14,8 @@ import './css/link.css'
 import './css/checkbox.css'
 import './css/radio.css'
 import './css/switch.css'
+import './css/slider.css'
+import './css/toggle-button.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')

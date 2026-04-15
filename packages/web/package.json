@@ -74,6 +74,18 @@
     "./switch": {
       "import": "./dist/elements/um-switch.js",
       "types": "./dist/elements/um-switch.d.ts"
+    },
+    "./slider": {
+      "import": "./dist/elements/um-slider.js",
+      "types": "./dist/elements/um-slider.d.ts"
+    },
+    "./toggle-button": {
+      "import": "./dist/elements/um-toggle-button.js",
+      "types": "./dist/elements/um-toggle-button.d.ts"
+    },
+    "./toggle-button-group": {
+      "import": "./dist/elements/um-toggle-button-group.js",
+      "types": "./dist/elements/um-toggle-button-group.d.ts"
     }
   },
   "sideEffects": [

@@ -1,0 +1,261 @@
+@layer components {
+	.toggle-btn {
+		/* Layout */
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		overflow: hidden;
+		white-space: nowrap;
+
+		/* Typography */
+		font-weight: 400;
+		-webkit-font-smoothing: subpixel-antialiased;
+
+		/* Appearance */
+		appearance: none;
+		outline: 2px solid transparent;
+		user-select: none;
+		cursor: pointer;
+		border: var(--um-border-width-medium) solid transparent;
+		-webkit-tap-highlight-color: transparent;
+
+		/* Animation */
+		transition-property: transform, scale, color, background-color, border-color, opacity;
+		transition-timing-function: var(--um-transition-easing);
+		transition-duration: var(--um-transition-duration);
+
+		/* ── Size ─────────────────────────────────── */
+
+		&[data-size="sm"] {
+			padding-inline: 0.75rem;
+			min-width: 2rem;
+			height: 2rem;
+			font-size: var(--um-font-size-tiny);
+			line-height: var(--um-line-height-tiny);
+			gap: 0.5rem;
+			border-radius: var(--um-radius-small);
+		}
+
+		&[data-size="md"] {
+			padding-inline: 1rem;
+			min-width: 2.5rem;
+			height: 2.5rem;
+			font-size: var(--um-font-size-small);
+			line-height: var(--um-line-height-small);
+			gap: 0.5rem;
+			border-radius: var(--um-radius-medium);
+		}
+
+		&[data-size="lg"] {
+			padding-inline: 1.5rem;
+			min-width: 3rem;
+			height: 3rem;
+			font-size: var(--um-font-size-medium);
+			line-height: var(--um-line-height-medium);
+			gap: 0.75rem;
+			border-radius: var(--um-radius-large);
+		}
+
+		/* ── Icon only ───────────────────────────── */
+
+		&[data-icon-only] {
+			padding-inline: 0;
+			gap: 0;
+
+			&[data-size="sm"] {
+				min-width: 2rem;
+				width: 2rem;
+			}
+			&[data-size="md"] {
+				min-width: 2.5rem;
+				width: 2.5rem;
+			}
+			&[data-size="lg"] {
+				min-width: 3rem;
+				width: 3rem;
+			}
+		}
+
+		&:not([data-icon-only]) {
+			& > svg {
+				max-width: 2rem;
+			}
+		}
+
+		/* ── Variant: default ────────────────────── */
+
+		&[data-variant="default"] {
+			background-color: color-mix(in oklch, var(--um-default) 40%, transparent);
+			color: var(--um-foreground);
+
+			&:is(:hover, [data-hover="true"]) {
+				background-color: color-mix(in oklch, var(--um-default) 60%, transparent);
+			}
+
+			&[data-selected="true"] {
+				&[data-color="default"] {
+					background-color: var(--um-default);
+					color: var(--um-default-foreground);
+				}
+				&[data-color="primary"] {
+					background-color: var(--um-primary);
+					color: var(--um-primary-foreground);
+				}
+				&[data-color="secondary"] {
+					background-color: var(--um-secondary);
+					color: var(--um-secondary-foreground);
+				}
+				&[data-color="success"] {
+					background-color: var(--um-success);
+					color: var(--um-success-foreground);
+				}
+				&[data-color="warning"] {
+					background-color: var(--um-warning);
+					color: var(--um-warning-foreground);
+				}
+				&[data-color="danger"] {
+					background-color: var(--um-danger);
+					color: var(--um-danger-foreground);
+				}
+			}
+		}
+
+		/* ── Variant: ghost ──────────────────────── */
+
+		&[data-variant="ghost"] {
+			background-color: transparent;
+			color: var(--um-foreground);
+
+			&:is(:hover, [data-hover="true"]) {
+				background-color: color-mix(in oklch, var(--um-default) 40%, transparent);
+			}
+
+			&[data-selected="true"] {
+				&[data-color="default"] {
+					background-color: color-mix(in oklch, var(--um-default) 40%, transparent);
+					color: var(--um-default-foreground);
+				}
+				&[data-color="primary"] {
+					background-color: color-mix(in oklch, var(--um-primary) 20%, transparent);
+					color: var(--um-primary);
+				}
+				&[data-color="secondary"] {
+					background-color: color-mix(in oklch, var(--um-secondary) 20%, transparent);
+					color: var(--um-secondary);
+				}
+				&[data-color="success"] {
+					background-color: color-mix(in oklch, var(--um-success) 20%, transparent);
+					color: var(--um-success);
+				}
+				&[data-color="warning"] {
+					background-color: color-mix(in oklch, var(--um-warning) 20%, transparent);
+					color: var(--um-warning);
+				}
+				&[data-color="danger"] {
+					background-color: color-mix(in oklch, var(--um-danger) 20%, transparent);
+					color: var(--um-danger);
+				}
+			}
+		}
+
+		/* ── Interactive states ───────────────────── */
+
+		&:is(:active, [data-pressed="true"]) {
+			scale: 0.97;
+		}
+
+		&:is(:focus-visible, [data-focus-visible="true"]) {
+			z-index: 10;
+			outline: 2px solid var(--um-focus);
+			outline-offset: 2px;
+		}
+
+		&:is(:disabled, [data-disabled="true"]) {
+			opacity: var(--um-opacity-disabled);
+			pointer-events: none;
+			cursor: default;
+		}
+
+		/* ── Animation opt-out ───────────────────── */
+
+		&[data-disable-animation] {
+			transition: none;
+
+			&:is(:active, [data-pressed="true"]) {
+				scale: 1;
+			}
+		}
+
+		/* ── Reduced motion ──────────────────────── */
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	/* ── ToggleButton Group ──────────────────────── */
+
+	.toggle-btn-group {
+		display: inline-flex;
+		align-items: center;
+		height: auto;
+		gap: 0;
+
+		&[data-disabled="true"] {
+			opacity: var(--um-opacity-disabled);
+			pointer-events: none;
+		}
+
+		/* ── Horizontal (default) ────────────────── */
+
+		&[data-orientation="horizontal"] {
+			flex-direction: row;
+
+			& > .toggle-btn:not(:first-child):not(:last-child) {
+				border-radius: 0;
+			}
+
+			& > .toggle-btn:first-child {
+				border-start-end-radius: 0;
+				border-end-end-radius: 0;
+			}
+
+			& > .toggle-btn:last-child {
+				border-start-start-radius: 0;
+				border-end-start-radius: 0;
+			}
+
+			/* Collapse adjacent borders */
+			& > .toggle-btn + .toggle-btn {
+				margin-inline-start: calc(var(--um-border-width-medium) * -1);
+			}
+		}
+
+		/* ── Vertical ────────────────────────────── */
+
+		&[data-orientation="vertical"] {
+			flex-direction: column;
+
+			& > .toggle-btn:not(:first-child):not(:last-child) {
+				border-radius: 0;
+			}
+
+			& > .toggle-btn:first-child {
+				border-end-start-radius: 0;
+				border-end-end-radius: 0;
+			}
+
+			& > .toggle-btn:last-child {
+				border-start-start-radius: 0;
+				border-start-end-radius: 0;
+			}
+
+			/* Collapse adjacent borders */
+			& > .toggle-btn + .toggle-btn {
+				margin-block-start: calc(var(--um-border-width-medium) * -1);
+			}
+		}
+	}
+}

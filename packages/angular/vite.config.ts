@@ -26,6 +26,8 @@ export default defineConfig({
         radio: resolve(import.meta.dirname, 'src/radio.component.ts'),
         'radio-group': resolve(import.meta.dirname, 'src/radio-group.component.ts'),
         switch: resolve(import.meta.dirname, 'src/switch.component.ts'),
+        slider: resolve(import.meta.dirname, 'src/slider.component.ts'),
+        'toggle-button': resolve(import.meta.dirname, 'src/toggle-button.component.ts'),
       },
       formats: ['es'],
     },

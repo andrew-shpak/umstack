@@ -75,6 +75,14 @@
     "./switch": {
       "import": "./dist/switch.js",
       "types": "./dist/switch.d.ts"
+    },
+    "./slider": {
+      "import": "./dist/slider.js",
+      "types": "./dist/slider.d.ts"
+    },
+    "./toggle-button": {
+      "import": "./dist/toggle-button.js",
+      "types": "./dist/toggle-button.d.ts"
     }
   },
   "files": [

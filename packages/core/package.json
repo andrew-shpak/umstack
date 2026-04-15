@@ -30,7 +30,9 @@
     "./css/link": "./dist/link.css",
     "./css/checkbox": "./dist/checkbox.css",
     "./css/radio": "./dist/radio.css",
-    "./css/switch": "./dist/switch.css"
+    "./css/switch": "./dist/switch.css",
+    "./css/slider": "./dist/slider.css",
+    "./css/toggle-button": "./dist/toggle-button.css"
   },
   "sideEffects": [
     "*.css"
