@@ -37,6 +37,7 @@ export { Navbar, NavbarBrand, NavbarContent, NavbarItem, NavbarMenuToggle, Navba
 export { Popover } from './popover'
 export { Tooltip } from './tooltip'
 export { Dropdown, DropdownItem } from './dropdown'
+export { Select } from './select'
 
 export type {
   ButtonVariant,
@@ -73,4 +74,5 @@ export type {
   TooltipPlacement,
   TooltipColor,
   PopoverPlacement,
+  SelectOption,
 } from '@umstack/core/types'

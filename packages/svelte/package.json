@@ -46,7 +46,8 @@
     "./navbar": { "svelte": "./dist/navbar.js", "import": "./dist/navbar.js" },
     "./popover": { "svelte": "./dist/popover.js", "import": "./dist/popover.js" },
     "./tooltip": { "svelte": "./dist/tooltip.js", "import": "./dist/tooltip.js" },
-    "./dropdown": { "svelte": "./dist/dropdown.js", "import": "./dist/dropdown.js" }
+    "./dropdown": { "svelte": "./dist/dropdown.js", "import": "./dist/dropdown.js" },
+    "./select": { "svelte": "./dist/select.js", "import": "./dist/select.js" }
   },
   "files": ["dist"],
   "scripts": {

@@ -138,6 +138,9 @@ export type { TooltipSetup, TooltipProps } from './tooltip'
 export { Dropdown, DropdownItem } from './dropdown'
 export type { DropdownSetup, DropdownProps, DropdownItemProps } from './dropdown'
 
+export { Select } from './select'
+export type { SelectSetup, SelectProps } from './select'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -173,4 +176,5 @@ export type {
   TooltipPlacement,
   TooltipColor,
   PopoverPlacement,
+  SelectOption,
 } from '@umstack/core'

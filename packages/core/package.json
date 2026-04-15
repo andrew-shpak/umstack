@@ -53,7 +53,8 @@
     "./css/navbar": "./dist/navbar.css",
     "./css/popover": "./dist/popover.css",
     "./css/tooltip": "./dist/tooltip.css",
-    "./css/dropdown": "./dist/dropdown.css"
+    "./css/dropdown": "./dist/dropdown.css",
+    "./css/select": "./dist/select.css"
   },
   "sideEffects": [
     "*.css"

@@ -61,3 +61,9 @@ export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom'
 export type TooltipPlacement = 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'
 export type TooltipColor = 'default' | 'foreground' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'
 export type PopoverPlacement = 'top' | 'bottom' | 'left' | 'right'
+
+export interface SelectOption {
+  value: string
+  label: string
+  disabled?: boolean
+}

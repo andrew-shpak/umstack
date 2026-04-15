@@ -167,6 +167,10 @@
     "./dropdown": {
       "import": "./dist/dropdown.js",
       "types": "./dist/dropdown.d.ts"
+    },
+    "./select": {
+      "import": "./dist/select.js",
+      "types": "./dist/select.d.ts"
     }
   },
   "files": [

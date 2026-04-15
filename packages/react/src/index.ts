@@ -132,6 +132,9 @@ export type { TooltipProps } from './tooltip.js'
 export { Dropdown, DropdownItem } from './dropdown.js'
 export type { DropdownProps, DropdownItemProps } from './dropdown.js'
 
+export { Select } from './select.js'
+export type { SelectProps } from './select.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -168,4 +171,5 @@ export type {
   TooltipPlacement,
   TooltipColor,
   PopoverPlacement,
+  SelectOption,
 } from '@umstack/core'

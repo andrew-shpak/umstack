@@ -46,6 +46,7 @@ export default defineConfig({
         popover: resolve(import.meta.dirname, 'src/popover.ts'),
         tooltip: resolve(import.meta.dirname, 'src/tooltip.ts'),
         dropdown: resolve(import.meta.dirname, 'src/dropdown.ts'),
+        select: resolve(import.meta.dirname, 'src/select.ts'),
       },
       formats: ['es'],
     },

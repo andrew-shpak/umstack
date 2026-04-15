@@ -170,6 +170,10 @@
     "./dropdown": {
       "import": "./dist/elements/um-dropdown.js",
       "types": "./dist/elements/um-dropdown.d.ts"
+    },
+    "./select": {
+      "import": "./dist/elements/um-select.js",
+      "types": "./dist/elements/um-select.d.ts"
     }
   },
   "sideEffects": [

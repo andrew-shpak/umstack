@@ -40,3 +40,4 @@ export { UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuTog
 export { UmPopover } from './popover.component.js'
 export { UmTooltip } from './tooltip.component.js'
 export { UmDropdown, UmDropdownItem } from './dropdown.component.js'
+export { UmSelect } from './select.component.js'

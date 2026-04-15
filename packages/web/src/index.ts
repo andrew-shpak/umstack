@@ -45,6 +45,7 @@ export { UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuTog
 export { UmPopover } from './elements/um-popover.js'
 export { UmTooltip } from './elements/um-tooltip.js'
 export { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
+export { UmSelect } from './elements/um-select.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -63,4 +64,5 @@ export type {
   TooltipPlacement,
   TooltipColor,
   PopoverPlacement,
+  SelectOption,
 } from '@umstack/core'
