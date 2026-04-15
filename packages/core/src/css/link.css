@@ -1,0 +1,146 @@
+@layer components {
+	.link {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		outline: 2px solid transparent;
+		-webkit-tap-highlight-color: transparent;
+
+		--link-color: var(--um-primary);
+
+		&[data-color="foreground"] {
+			--link-color: var(--um-foreground);
+		}
+		&:not([data-color]),
+		&[data-color="primary"] {
+			--link-color: var(--um-primary);
+		}
+		&[data-color="secondary"] {
+			--link-color: var(--um-secondary);
+		}
+		&[data-color="success"] {
+			--link-color: var(--um-success);
+		}
+		&[data-color="warning"] {
+			--link-color: var(--um-warning);
+		}
+		&[data-color="danger"] {
+			--link-color: var(--um-danger);
+		}
+
+		color: var(--link-color);
+
+		&[data-size="sm"] {
+			font-size: var(--um-font-size-small);
+		}
+		&:not([data-size]),
+		&[data-size="md"] {
+			font-size: var(--um-font-size-medium);
+		}
+		&[data-size="lg"] {
+			font-size: var(--um-font-size-large);
+		}
+
+		&[data-underline="none"],
+		&:not([data-underline]) {
+			text-decoration: none;
+		}
+		&[data-underline="always"] {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+		&[data-underline="hover"] {
+			&:hover {
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+		}
+		&[data-underline="active"] {
+			&:active {
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+		}
+		&[data-underline="focus"] {
+			&:focus {
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+		}
+
+		&:not([data-block]) {
+			transition: opacity 200ms;
+			&:hover {
+				opacity: var(--um-opacity-hover);
+			}
+			&:active {
+				opacity: var(--um-opacity-disabled);
+			}
+		}
+
+		&[data-block] {
+			padding: 0.25rem 0.5rem;
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				border-radius: 0.75rem;
+				opacity: 0;
+				transition: background-color 200ms;
+			}
+			&:hover::after {
+				opacity: 1;
+			}
+			&[data-color="foreground"]:hover::after {
+				background-color: color-mix(in oklch, var(--um-foreground) 10%, transparent);
+			}
+			&:not([data-color]):hover::after,
+			&[data-color="primary"]:hover::after {
+				background-color: color-mix(in oklch, var(--um-primary) 20%, transparent);
+			}
+			&[data-color="secondary"]:hover::after {
+				background-color: color-mix(in oklch, var(--um-secondary) 20%, transparent);
+			}
+			&[data-color="success"]:hover::after {
+				background-color: color-mix(in oklch, var(--um-success) 20%, transparent);
+			}
+			&[data-color="warning"]:hover::after {
+				background-color: color-mix(in oklch, var(--um-warning) 20%, transparent);
+			}
+			&[data-color="danger"]:hover::after {
+				background-color: color-mix(in oklch, var(--um-danger) 20%, transparent);
+			}
+		}
+
+		&[data-disabled="true"] {
+			opacity: var(--um-opacity-disabled);
+			cursor: default;
+			pointer-events: none;
+		}
+
+		&:focus-visible {
+			z-index: 10;
+			outline: 2px solid var(--um-focus);
+			outline-offset: 2px;
+		}
+
+		&[data-disable-animation] {
+			transition: none;
+			&::after {
+				transition: none;
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	.link-icon {
+		display: flex;
+		margin-inline: 0.25rem;
+		color: currentColor;
+		align-self: center;
+	}
+}

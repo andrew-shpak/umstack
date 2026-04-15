@@ -1,0 +1,39 @@
+import '@umstack/core/css/radio'
+import {
+  Component,
+  ChangeDetectionStrategy,
+  input,
+  model,
+  output,
+} from '@angular/core'
+import type { SemanticColor, Size, Orientation } from '@umstack/core'
+
+@Component({
+  selector: 'um-radio-group',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    style: 'display: contents',
+  },
+  template: `
+    <div
+      class="radio-group"
+      role="radiogroup"
+      [attr.data-orientation]="orientation() || null"
+      [attr.data-disabled]="disabled() ? 'true' : null"
+    >
+      <ng-content />
+    </div>
+  `,
+})
+export class UmRadioGroup {
+  readonly name = input<string | undefined>(undefined)
+  readonly value = model<string | undefined>(undefined)
+  readonly color = input<SemanticColor | undefined>(undefined)
+  readonly size = input<Size | undefined>(undefined)
+  readonly orientation = input<Orientation | undefined>(undefined)
+  readonly disabled = input(false)
+  readonly required = input(false)
+
+  readonly valueChange = output<string>()
+}

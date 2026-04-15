@@ -31,6 +31,18 @@ export type { ProgressSetup, ProgressProps } from './progress'
 export { ProgressCircle } from './progress-circle'
 export type { ProgressCircleSetup, ProgressCircleProps } from './progress-circle'
 
+export { Link } from './link'
+export type { LinkSetup, LinkProps } from './link'
+
+export { Checkbox } from './checkbox'
+export type { CheckboxSetup, CheckboxProps } from './checkbox'
+
+export { RadioGroup, Radio } from './radio'
+export type { RadioGroupSetup, RadioGroupProps, RadioSetup, RadioProps } from './radio'
+
+export { Switch } from './switch'
+export type { SwitchSetup, SwitchProps } from './switch'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -47,4 +59,6 @@ export type {
   Orientation,
   KbdKey,
   SpinnerVariant,
+  LinkColor,
+  LinkUnderline,
 } from '@umstack/core'

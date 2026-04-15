@@ -13,6 +13,11 @@ import { UmKbd } from './elements/um-kbd.js'
 import { UmSpinner } from './elements/um-spinner.js'
 import { UmProgress } from './elements/um-progress.js'
 import { UmProgressCircle } from './elements/um-progress-circle.js'
+import { UmLink } from './elements/um-link.js'
+import { UmCheckbox } from './elements/um-checkbox.js'
+import { UmRadioGroup } from './elements/um-radio-group.js'
+import { UmRadio } from './elements/um-radio.js'
+import { UmSwitch } from './elements/um-switch.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -29,3 +34,8 @@ customElements.define('um-kbd', UmKbd)
 customElements.define('um-spinner', UmSpinner)
 customElements.define('um-progress', UmProgress)
 customElements.define('um-progress-circle', UmProgressCircle)
+customElements.define('um-link', UmLink)
+customElements.define('um-checkbox', UmCheckbox)
+customElements.define('um-radio-group', UmRadioGroup)
+customElements.define('um-radio', UmRadio)
+customElements.define('um-switch', UmSwitch)

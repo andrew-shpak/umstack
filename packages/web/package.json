@@ -54,6 +54,26 @@
     "./progress-circle": {
       "import": "./dist/elements/um-progress-circle.js",
       "types": "./dist/elements/um-progress-circle.d.ts"
+    },
+    "./link": {
+      "import": "./dist/elements/um-link.js",
+      "types": "./dist/elements/um-link.d.ts"
+    },
+    "./checkbox": {
+      "import": "./dist/elements/um-checkbox.js",
+      "types": "./dist/elements/um-checkbox.d.ts"
+    },
+    "./radio-group": {
+      "import": "./dist/elements/um-radio-group.js",
+      "types": "./dist/elements/um-radio-group.d.ts"
+    },
+    "./radio": {
+      "import": "./dist/elements/um-radio.js",
+      "types": "./dist/elements/um-radio.d.ts"
+    },
+    "./switch": {
+      "import": "./dist/elements/um-switch.js",
+      "types": "./dist/elements/um-switch.d.ts"
     }
   },
   "sideEffects": [

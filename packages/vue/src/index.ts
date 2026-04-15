@@ -9,6 +9,10 @@ export { Kbd } from './kbd'
 export { Spinner } from './spinner'
 export { Progress } from './progress'
 export { ProgressCircle } from './progress-circle'
+export { Link } from './link'
+export { Checkbox } from './checkbox'
+export { RadioGroup, Radio } from './radio'
+export { Switch } from './switch'
 
 export type {
   ButtonVariant,
@@ -26,4 +30,6 @@ export type {
   Orientation,
   KbdKey,
   SpinnerVariant,
+  LinkColor,
+  LinkUnderline,
 } from '@umstack/core/types'

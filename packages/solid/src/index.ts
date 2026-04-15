@@ -31,6 +31,18 @@ export type { ProgressProps } from './progress.js'
 export { ProgressCircle } from './progress-circle.js'
 export type { ProgressCircleProps } from './progress-circle.js'
 
+export { Link } from './link.js'
+export type { LinkProps } from './link.js'
+
+export { Checkbox } from './checkbox.js'
+export type { CheckboxProps } from './checkbox.js'
+
+export { RadioGroup, Radio } from './radio.js'
+export type { RadioGroupProps, RadioProps } from './radio.js'
+
+export { Switch } from './switch.js'
+export type { SwitchProps } from './switch.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -48,4 +60,6 @@ export type {
   Orientation,
   KbdKey,
   SpinnerVariant,
+  LinkColor,
+  LinkUnderline,
 } from '@umstack/core'

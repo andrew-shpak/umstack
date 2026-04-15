@@ -19,7 +19,11 @@
     "./kbd": { "svelte": "./dist/kbd.js", "import": "./dist/kbd.js" },
     "./spinner": { "svelte": "./dist/spinner.js", "import": "./dist/spinner.js" },
     "./progress": { "svelte": "./dist/progress.js", "import": "./dist/progress.js" },
-    "./progress-circle": { "svelte": "./dist/progress-circle.js", "import": "./dist/progress-circle.js" }
+    "./progress-circle": { "svelte": "./dist/progress-circle.js", "import": "./dist/progress-circle.js" },
+    "./link": { "svelte": "./dist/link.js", "import": "./dist/link.js" },
+    "./checkbox": { "svelte": "./dist/checkbox.js", "import": "./dist/checkbox.js" },
+    "./radio": { "svelte": "./dist/radio.js", "import": "./dist/radio.js" },
+    "./switch": { "svelte": "./dist/switch.js", "import": "./dist/switch.js" }
   },
   "files": ["dist"],
   "scripts": {

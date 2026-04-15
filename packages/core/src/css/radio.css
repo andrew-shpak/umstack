@@ -1,0 +1,116 @@
+@layer components {
+	.radio-group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+
+		&[data-orientation="horizontal"] {
+			flex-direction: row;
+			gap: 1rem;
+		}
+	}
+
+	.radio {
+		--radio-color: var(--um-primary);
+		--radio-size: 1.25rem;
+
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		cursor: pointer;
+		user-select: none;
+		-webkit-tap-highlight-color: transparent;
+
+		&[data-color="default"] {
+			--radio-color: var(--um-default);
+		}
+		&[data-color="primary"] {
+			--radio-color: var(--um-primary);
+		}
+		&[data-color="secondary"] {
+			--radio-color: var(--um-secondary);
+		}
+		&[data-color="success"] {
+			--radio-color: var(--um-success);
+		}
+		&[data-color="warning"] {
+			--radio-color: var(--um-warning);
+		}
+		&[data-color="danger"] {
+			--radio-color: var(--um-danger);
+		}
+
+		&[data-size="sm"] {
+			--radio-size: 1rem;
+			font-size: var(--um-font-size-small);
+		}
+		&:not([data-size]),
+		&[data-size="md"] {
+			--radio-size: 1.25rem;
+			font-size: var(--um-font-size-medium);
+		}
+		&[data-size="lg"] {
+			--radio-size: 1.5rem;
+			font-size: var(--um-font-size-large);
+		}
+
+		&:has(input:disabled) {
+			opacity: var(--um-opacity-disabled);
+			pointer-events: none;
+		}
+	}
+
+	.radio-input {
+		appearance: none;
+		width: var(--radio-size);
+		height: var(--radio-size);
+		border: 2px solid var(--um-default);
+		border-radius: 9999px;
+		cursor: pointer;
+		transition: border-color 200ms;
+		flex-shrink: 0;
+		position: relative;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 3px;
+			border-radius: 9999px;
+			background-color: var(--radio-color);
+			scale: 0;
+			transition: scale 200ms;
+		}
+
+		&:checked {
+			border-color: var(--radio-color);
+			&::after {
+				scale: 1;
+			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--um-focus);
+			outline-offset: 2px;
+		}
+
+		&:user-invalid,
+		&[aria-invalid="true"] {
+			border-color: var(--um-danger);
+		}
+	}
+
+	.radio-label-wrapper {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.radio-label {
+		color: var(--um-foreground);
+		line-height: 1.5;
+	}
+
+	.radio-description {
+		font-size: var(--um-font-size-tiny);
+		color: var(--um-default-500);
+	}
+}

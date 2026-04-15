@@ -26,7 +26,11 @@
     "./css/kbd": "./dist/kbd.css",
     "./css/spinner": "./dist/spinner.css",
     "./css/progress": "./dist/progress.css",
-    "./css/progress-circle": "./dist/progress-circle.css"
+    "./css/progress-circle": "./dist/progress-circle.css",
+    "./css/link": "./dist/link.css",
+    "./css/checkbox": "./dist/checkbox.css",
+    "./css/radio": "./dist/radio.css",
+    "./css/switch": "./dist/switch.css"
   },
   "sideEffects": [
     "*.css"

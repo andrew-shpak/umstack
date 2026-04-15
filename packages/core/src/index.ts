@@ -10,6 +10,10 @@ import './css/kbd.css'
 import './css/spinner.css'
 import './css/progress.css'
 import './css/progress-circle.css'
+import './css/link.css'
+import './css/checkbox.css'
+import './css/radio.css'
+import './css/switch.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
