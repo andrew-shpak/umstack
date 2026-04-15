@@ -1,4 +1,5 @@
 import '@umstack/core/css/drawer'
+import { cls, xIcon } from '@umstack/core'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
 
@@ -11,8 +12,9 @@ export interface DrawerProps {
   disableAnimation?: boolean
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLDialogElement>
   onOpenChange?: (open: boolean) => void
+  onClose?: () => void
 }
 
 export function Drawer({
@@ -26,15 +28,16 @@ export function Drawer({
   children,
   ref,
   onOpenChange,
+  onClose,
 }: DrawerProps) {
-  const internalRef = useRef<HTMLElement>(null)
+  const internalRef = useRef<HTMLDialogElement>(null)
 
-  const setRef = (el: HTMLElement | null) => {
-    (internalRef as React.MutableRefObject<HTMLElement | null>).current = el
+  const setRef = (el: HTMLDialogElement | null) => {
+    (internalRef as React.MutableRefObject<HTMLDialogElement | null>).current = el
     if (typeof ref === 'function') {
       ref(el)
     } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLElement | null>).current = el
+      (ref as React.MutableRefObject<HTMLDialogElement | null>).current = el
     }
   }
 
@@ -42,35 +45,71 @@ export function Drawer({
     const el = internalRef.current
     if (!el) return
 
-    const handleOpenChange = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      onOpenChange?.(detail.open)
-    }
-
-    if (onOpenChange) {
-      el.addEventListener('um-open-change', handleOpenChange)
-    }
-
-    return () => {
-      if (onOpenChange) {
-        el.removeEventListener('um-open-change', handleOpenChange)
+    if (open) {
+      if (!el.open) {
+        el.showModal()
+      }
+    } else {
+      if (el.open) {
+        el.close()
       }
     }
-  }, [onOpenChange])
+  }, [open])
+
+  useEffect(() => {
+    const el = internalRef.current
+    if (!el) return
+
+    const handleCancel = (e: Event) => {
+      e.preventDefault()
+      if (!noDismiss) {
+        onOpenChange?.(false)
+        onClose?.()
+      }
+    }
+
+    const handleClick = (e: MouseEvent) => {
+      if (noDismiss) return
+      if (e.target === el) {
+        onOpenChange?.(false)
+        onClose?.()
+      }
+    }
+
+    el.addEventListener('cancel', handleCancel)
+    el.addEventListener('click', handleClick)
+
+    return () => {
+      el.removeEventListener('cancel', handleCancel)
+      el.removeEventListener('click', handleClick)
+    }
+  }, [noDismiss, onOpenChange, onClose])
 
   return (
-    <um-drawer
+    <dialog
       ref={setRef}
-      open={open || undefined}
-      placement={placement}
-      size={size}
-      no-dismiss={noDismiss || undefined}
-      hide-close-button={hideCloseButton || undefined}
-      disable-animation={disableAnimation || undefined}
-      className={className}
+      className={cls('drawer', className)}
+      data-placement={placement}
+      data-size={size}
+      {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
     >
+      {!hideCloseButton && (
+        <button
+          className="drawer-close"
+          type="button"
+          aria-label="Close"
+          onClick={() => {
+            onOpenChange?.(false)
+            onClose?.()
+          }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d={xIcon} />
+          </svg>
+        </button>
+      )}
       {children}
-    </um-drawer>
+    </dialog>
   )
 }
 
@@ -82,23 +121,23 @@ export interface DrawerHeaderProps {
 
 export function DrawerHeader({ className, children, ref }: DrawerHeaderProps) {
   return (
-    <um-drawer-header ref={ref} className={className}>
+    <header ref={ref} className={cls('drawer-header', className)}>
       {children}
-    </um-drawer-header>
+    </header>
   )
 }
 
 export interface DrawerBodyProps {
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLDivElement>
 }
 
 export function DrawerBody({ className, children, ref }: DrawerBodyProps) {
   return (
-    <um-drawer-body ref={ref} className={className}>
+    <div ref={ref} className={cls('drawer-body', className)}>
       {children}
-    </um-drawer-body>
+    </div>
   )
 }
 
@@ -110,8 +149,8 @@ export interface DrawerFooterProps {
 
 export function DrawerFooter({ className, children, ref }: DrawerFooterProps) {
   return (
-    <um-drawer-footer ref={ref} className={className}>
+    <footer ref={ref} className={cls('drawer-footer', className)}>
       {children}
-    </um-drawer-footer>
+    </footer>
   )
 }

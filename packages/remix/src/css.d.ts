@@ -40,3 +40,5 @@ declare module '@umstack/core/css/dropdown' {}
 declare module '@umstack/core/css/select' {}
 declare module '@umstack/core/css/autocomplete' {}
 declare module '@umstack/core/css/date-picker' {}
+declare module '@umstack/core/css/drawer' {}
+declare module '@umstack/core/css/alert-dialog' {}

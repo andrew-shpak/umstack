@@ -1,6 +1,7 @@
 import '@umstack/core/css/alert-dialog'
-import { splitProps, onMount, onCleanup } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { cls } from '@umstack/core'
+import { splitProps, createEffect, onCleanup } from 'solid-js'
+import type { ParentProps } from 'solid-js'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
 
 // ---------------------------------------------------------------------------
@@ -16,7 +17,7 @@ export interface AlertDialogProps extends ParentProps {
   noKeyboardDismiss?: boolean
   disableAnimation?: boolean
   class?: string
-  ref?: (el: HTMLElement) => void
+  ref?: (el: HTMLDialogElement) => void
   onOpenChange?: (open: boolean) => void
 }
 
@@ -47,33 +48,6 @@ export interface AlertDialogIconProps extends ParentProps {
 }
 
 // ---------------------------------------------------------------------------
-// JSX namespace augmentation
-// ---------------------------------------------------------------------------
-
-declare module 'solid-js' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'um-alert-dialog': JSX.HTMLAttributes<HTMLElement> & {
-        open?: boolean | string
-        size?: string
-        placement?: string
-        backdrop?: string
-        'no-dismiss'?: boolean | string
-        'no-keyboard-dismiss'?: boolean | string
-        'disable-animation'?: boolean | string
-      }
-      'um-alert-dialog-header': JSX.HTMLAttributes<HTMLElement>
-      'um-alert-dialog-heading': JSX.HTMLAttributes<HTMLElement>
-      'um-alert-dialog-body': JSX.HTMLAttributes<HTMLElement>
-      'um-alert-dialog-footer': JSX.HTMLAttributes<HTMLElement>
-      'um-alert-dialog-icon': JSX.HTMLAttributes<HTMLElement> & {
-        status?: string
-      }
-    }
-  }
-}
-
-// ---------------------------------------------------------------------------
 // Components
 // ---------------------------------------------------------------------------
 
@@ -84,39 +58,63 @@ const ALERT_DIALOG_LOCAL_KEYS = [
 
 export function AlertDialog(props: AlertDialogProps) {
   const [local, rest] = splitProps(props, [...ALERT_DIALOG_LOCAL_KEYS])
-  let el!: HTMLElement
+  let el!: HTMLDialogElement
 
-  onMount(() => {
-    const handleOpenChange = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      local.onOpenChange?.(detail.open)
+  createEffect(() => {
+    if (!el) return
+    if (local.open) {
+      if (!el.open) {
+        el.showModal()
+      }
+    } else {
+      if (el.open) {
+        el.close()
+      }
+    }
+  })
+
+  createEffect(() => {
+    if (!el) return
+
+    const handleCancel = (e: Event) => {
+      e.preventDefault()
+      if (!local.noKeyboardDismiss) {
+        local.onOpenChange?.(false)
+      }
     }
 
-    el.addEventListener('um-open-change', handleOpenChange)
+    const handleClick = (e: MouseEvent) => {
+      if (local.noDismiss) return
+      if (e.target === el) {
+        local.onOpenChange?.(false)
+      }
+    }
+
+    el.addEventListener('cancel', handleCancel)
+    el.addEventListener('click', handleClick)
 
     onCleanup(() => {
-      el.removeEventListener('um-open-change', handleOpenChange)
+      el.removeEventListener('cancel', handleCancel)
+      el.removeEventListener('click', handleClick)
     })
   })
 
   return (
-    <um-alert-dialog
-      ref={(node: HTMLElement) => {
+    <dialog
+      ref={(node: HTMLDialogElement) => {
         el = node
         local.ref?.(node)
       }}
-      class={local.class}
-      open={local.open || undefined}
-      size={local.size}
-      placement={local.placement}
-      backdrop={local.backdrop}
-      no-dismiss={local.noDismiss || undefined}
-      no-keyboard-dismiss={local.noKeyboardDismiss || undefined}
-      disable-animation={local.disableAnimation || undefined}
+      class={cls('alert-dialog', local.class)}
+      role="alertdialog"
+      data-size={local.size}
+      data-placement={local.placement}
+      data-backdrop={local.backdrop}
+      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
       {...rest}
     >
       {local.children}
-    </um-alert-dialog>
+    </dialog>
   )
 }
 
@@ -126,9 +124,9 @@ export function AlertDialogHeader(props: AlertDialogHeaderProps) {
   const [local, rest] = splitProps(props, [...ALERT_DIALOG_HEADER_LOCAL_KEYS])
 
   return (
-    <um-alert-dialog-header ref={local.ref} class={local.class} {...rest}>
+    <header ref={local.ref} class={cls('alert-dialog-header', local.class)} {...rest}>
       {local.children}
-    </um-alert-dialog-header>
+    </header>
   )
 }
 
@@ -138,9 +136,9 @@ export function AlertDialogHeading(props: AlertDialogHeadingProps) {
   const [local, rest] = splitProps(props, [...ALERT_DIALOG_HEADING_LOCAL_KEYS])
 
   return (
-    <um-alert-dialog-heading ref={local.ref} class={local.class} {...rest}>
+    <h2 ref={local.ref} class={cls('alert-dialog-heading', local.class)} {...rest}>
       {local.children}
-    </um-alert-dialog-heading>
+    </h2>
   )
 }
 
@@ -150,9 +148,9 @@ export function AlertDialogBody(props: AlertDialogBodyProps) {
   const [local, rest] = splitProps(props, [...ALERT_DIALOG_BODY_LOCAL_KEYS])
 
   return (
-    <um-alert-dialog-body ref={local.ref} class={local.class} {...rest}>
+    <div ref={local.ref} class={cls('alert-dialog-body', local.class)} {...rest}>
       {local.children}
-    </um-alert-dialog-body>
+    </div>
   )
 }
 
@@ -162,9 +160,9 @@ export function AlertDialogFooter(props: AlertDialogFooterProps) {
   const [local, rest] = splitProps(props, [...ALERT_DIALOG_FOOTER_LOCAL_KEYS])
 
   return (
-    <um-alert-dialog-footer ref={local.ref} class={local.class} {...rest}>
+    <footer ref={local.ref} class={cls('alert-dialog-footer', local.class)} {...rest}>
       {local.children}
-    </um-alert-dialog-footer>
+    </footer>
   )
 }
 
@@ -174,8 +172,8 @@ export function AlertDialogIcon(props: AlertDialogIconProps) {
   const [local, rest] = splitProps(props, [...ALERT_DIALOG_ICON_LOCAL_KEYS])
 
   return (
-    <um-alert-dialog-icon ref={local.ref} class={local.class} status={local.status} {...rest}>
+    <div ref={local.ref} class={cls('alert-dialog-icon', local.class)} data-status={local.status} aria-hidden="true" {...rest}>
       {local.children}
-    </um-alert-dialog-icon>
+    </div>
   )
 }

@@ -1,6 +1,7 @@
 import '@umstack/core/css/drawer'
-import { splitProps, onMount, onCleanup } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { cls, xIcon } from '@umstack/core'
+import { splitProps, createEffect, onCleanup } from 'solid-js'
+import type { ParentProps } from 'solid-js'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
 
 // ---------------------------------------------------------------------------
@@ -15,8 +16,9 @@ export interface DrawerProps extends ParentProps {
   hideCloseButton?: boolean
   disableAnimation?: boolean
   class?: string
-  ref?: (el: HTMLElement) => void
+  ref?: (el: HTMLDialogElement) => void
   onOpenChange?: (open: boolean) => void
+  onClose?: () => void
 }
 
 export interface DrawerHeaderProps extends ParentProps {
@@ -35,70 +37,88 @@ export interface DrawerFooterProps extends ParentProps {
 }
 
 // ---------------------------------------------------------------------------
-// JSX namespace augmentation
-// ---------------------------------------------------------------------------
-
-declare module 'solid-js' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'um-drawer': JSX.HTMLAttributes<HTMLElement> & {
-        open?: boolean | string
-        placement?: string
-        size?: string
-        'no-dismiss'?: boolean | string
-        'hide-close-button'?: boolean | string
-        'disable-animation'?: boolean | string
-      }
-      'um-drawer-header': JSX.HTMLAttributes<HTMLElement>
-      'um-drawer-body': JSX.HTMLAttributes<HTMLElement>
-      'um-drawer-footer': JSX.HTMLAttributes<HTMLElement>
-    }
-  }
-}
-
-// ---------------------------------------------------------------------------
 // Components
 // ---------------------------------------------------------------------------
 
 const DRAWER_LOCAL_KEYS = [
   'children', 'class', 'ref', 'open', 'placement', 'size',
-  'noDismiss', 'hideCloseButton', 'disableAnimation', 'onOpenChange',
+  'noDismiss', 'hideCloseButton', 'disableAnimation', 'onOpenChange', 'onClose',
 ] as const
 
 export function Drawer(props: DrawerProps) {
   const [local, rest] = splitProps(props, [...DRAWER_LOCAL_KEYS])
-  let el!: HTMLElement
+  let el!: HTMLDialogElement
 
-  onMount(() => {
-    const handleOpenChange = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      local.onOpenChange?.(detail.open)
+  createEffect(() => {
+    if (!el) return
+    if (local.open) {
+      if (!el.open) {
+        el.showModal()
+      }
+    } else {
+      if (el.open) {
+        el.close()
+      }
+    }
+  })
+
+  createEffect(() => {
+    if (!el) return
+
+    const handleCancel = (e: Event) => {
+      e.preventDefault()
+      if (!local.noDismiss) {
+        local.onOpenChange?.(false)
+        local.onClose?.()
+      }
     }
 
-    el.addEventListener('um-open-change', handleOpenChange)
+    const handleClick = (e: MouseEvent) => {
+      if (local.noDismiss) return
+      if (e.target === el) {
+        local.onOpenChange?.(false)
+        local.onClose?.()
+      }
+    }
+
+    el.addEventListener('cancel', handleCancel)
+    el.addEventListener('click', handleClick)
 
     onCleanup(() => {
-      el.removeEventListener('um-open-change', handleOpenChange)
+      el.removeEventListener('cancel', handleCancel)
+      el.removeEventListener('click', handleClick)
     })
   })
 
   return (
-    <um-drawer
-      ref={(node: HTMLElement) => {
+    <dialog
+      ref={(node: HTMLDialogElement) => {
         el = node
         local.ref?.(node)
       }}
-      class={local.class}
-      open={local.open || undefined}
-      placement={local.placement}
-      size={local.size}
-      no-dismiss={local.noDismiss || undefined}
-      hide-close-button={local.hideCloseButton || undefined}
-      disable-animation={local.disableAnimation || undefined}
+      class={cls('drawer', local.class)}
+      data-placement={local.placement}
+      data-size={local.size}
+      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
       {...rest}
     >
+      {!local.hideCloseButton && (
+        <button
+          class="drawer-close"
+          type="button"
+          aria-label="Close"
+          onClick={() => {
+            local.onOpenChange?.(false)
+            local.onClose?.()
+          }}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d={xIcon} />
+          </svg>
+        </button>
+      )}
       {local.children}
-    </um-drawer>
+    </dialog>
   )
 }
 
@@ -108,9 +128,9 @@ export function DrawerHeader(props: DrawerHeaderProps) {
   const [local, rest] = splitProps(props, [...DRAWER_HEADER_LOCAL_KEYS])
 
   return (
-    <um-drawer-header ref={local.ref} class={local.class} {...rest}>
+    <header ref={local.ref} class={cls('drawer-header', local.class)} {...rest}>
       {local.children}
-    </um-drawer-header>
+    </header>
   )
 }
 
@@ -120,9 +140,9 @@ export function DrawerBody(props: DrawerBodyProps) {
   const [local, rest] = splitProps(props, [...DRAWER_BODY_LOCAL_KEYS])
 
   return (
-    <um-drawer-body ref={local.ref} class={local.class} {...rest}>
+    <div ref={local.ref} class={cls('drawer-body', local.class)} {...rest}>
       {local.children}
-    </um-drawer-body>
+    </div>
   )
 }
 
@@ -132,8 +152,8 @@ export function DrawerFooter(props: DrawerFooterProps) {
   const [local, rest] = splitProps(props, [...DRAWER_FOOTER_LOCAL_KEYS])
 
   return (
-    <um-drawer-footer ref={local.ref} class={local.class} {...rest}>
+    <footer ref={local.ref} class={cls('drawer-footer', local.class)} {...rest}>
       {local.children}
-    </um-drawer-footer>
+    </footer>
   )
 }

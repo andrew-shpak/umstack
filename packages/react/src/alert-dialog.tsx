@@ -1,4 +1,5 @@
 import '@umstack/core/css/alert-dialog'
+import { cls } from '@umstack/core'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
 
@@ -12,7 +13,7 @@ export interface AlertDialogProps {
   disableAnimation?: boolean
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLDialogElement>
   onOpenChange?: (open: boolean) => void
 }
 
@@ -29,14 +30,14 @@ export function AlertDialog({
   ref,
   onOpenChange,
 }: AlertDialogProps) {
-  const internalRef = useRef<HTMLElement>(null)
+  const internalRef = useRef<HTMLDialogElement>(null)
 
-  const setRef = (el: HTMLElement | null) => {
-    (internalRef as React.MutableRefObject<HTMLElement | null>).current = el
+  const setRef = (el: HTMLDialogElement | null) => {
+    (internalRef as React.MutableRefObject<HTMLDialogElement | null>).current = el
     if (typeof ref === 'function') {
       ref(el)
     } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLElement | null>).current = el
+      (ref as React.MutableRefObject<HTMLDialogElement | null>).current = el
     }
   }
 
@@ -44,36 +45,56 @@ export function AlertDialog({
     const el = internalRef.current
     if (!el) return
 
-    const handleOpenChange = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      onOpenChange?.(detail.open)
-    }
-
-    if (onOpenChange) {
-      el.addEventListener('um-open-change', handleOpenChange)
-    }
-
-    return () => {
-      if (onOpenChange) {
-        el.removeEventListener('um-open-change', handleOpenChange)
+    if (open) {
+      if (!el.open) {
+        el.showModal()
+      }
+    } else {
+      if (el.open) {
+        el.close()
       }
     }
-  }, [onOpenChange])
+  }, [open])
+
+  useEffect(() => {
+    const el = internalRef.current
+    if (!el) return
+
+    const handleCancel = (e: Event) => {
+      e.preventDefault()
+      if (!noKeyboardDismiss) {
+        onOpenChange?.(false)
+      }
+    }
+
+    const handleClick = (e: MouseEvent) => {
+      if (noDismiss) return
+      if (e.target === el) {
+        onOpenChange?.(false)
+      }
+    }
+
+    el.addEventListener('cancel', handleCancel)
+    el.addEventListener('click', handleClick)
+
+    return () => {
+      el.removeEventListener('cancel', handleCancel)
+      el.removeEventListener('click', handleClick)
+    }
+  }, [noDismiss, noKeyboardDismiss, onOpenChange])
 
   return (
-    <um-alert-dialog
+    <dialog
       ref={setRef}
-      open={open || undefined}
-      size={size}
-      placement={placement}
-      backdrop={backdrop}
-      no-dismiss={noDismiss || undefined}
-      no-keyboard-dismiss={noKeyboardDismiss || undefined}
-      disable-animation={disableAnimation || undefined}
-      className={className}
+      className={cls('alert-dialog', className)}
+      role="alertdialog"
+      data-size={size}
+      data-placement={placement}
+      data-backdrop={backdrop}
+      {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
     >
       {children}
-    </um-alert-dialog>
+    </dialog>
   )
 }
 
@@ -85,37 +106,37 @@ export interface AlertDialogHeaderProps {
 
 export function AlertDialogHeader({ className, children, ref }: AlertDialogHeaderProps) {
   return (
-    <um-alert-dialog-header ref={ref} className={className}>
+    <header ref={ref} className={cls('alert-dialog-header', className)}>
       {children}
-    </um-alert-dialog-header>
+    </header>
   )
 }
 
 export interface AlertDialogHeadingProps {
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLHeadingElement>
 }
 
 export function AlertDialogHeading({ className, children, ref }: AlertDialogHeadingProps) {
   return (
-    <um-alert-dialog-heading ref={ref} className={className}>
+    <h2 ref={ref} className={cls('alert-dialog-heading', className)}>
       {children}
-    </um-alert-dialog-heading>
+    </h2>
   )
 }
 
 export interface AlertDialogBodyProps {
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLDivElement>
 }
 
 export function AlertDialogBody({ className, children, ref }: AlertDialogBodyProps) {
   return (
-    <um-alert-dialog-body ref={ref} className={className}>
+    <div ref={ref} className={cls('alert-dialog-body', className)}>
       {children}
-    </um-alert-dialog-body>
+    </div>
   )
 }
 
@@ -127,9 +148,9 @@ export interface AlertDialogFooterProps {
 
 export function AlertDialogFooter({ className, children, ref }: AlertDialogFooterProps) {
   return (
-    <um-alert-dialog-footer ref={ref} className={className}>
+    <footer ref={ref} className={cls('alert-dialog-footer', className)}>
       {children}
-    </um-alert-dialog-footer>
+    </footer>
   )
 }
 
@@ -137,13 +158,13 @@ export interface AlertDialogIconProps {
   status?: SemanticColor
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLDivElement>
 }
 
 export function AlertDialogIcon({ status, className, children, ref }: AlertDialogIconProps) {
   return (
-    <um-alert-dialog-icon ref={ref} status={status} className={className}>
+    <div ref={ref} className={cls('alert-dialog-icon', className)} data-status={status} aria-hidden="true">
       {children}
-    </um-alert-dialog-icon>
+    </div>
   )
 }

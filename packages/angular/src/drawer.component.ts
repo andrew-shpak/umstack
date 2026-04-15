@@ -1,12 +1,12 @@
 import '@umstack/core/css/drawer'
 import {
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   input,
   model,
   output,
   viewChild,
   afterNextRender,
+  effect,
   ElementRef,
 } from '@angular/core'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
@@ -14,24 +14,33 @@ import type { DrawerSize, DrawerPlacement } from '@umstack/core'
 @Component({
   selector: 'um-drw',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-drawer
-      #umDrawer
-      [attr.open]="open() ? '' : null"
-      [attr.placement]="placement()"
-      [attr.size]="size()"
-      [attr.no-dismiss]="noDismiss() ? '' : null"
-      [attr.hide-close-button]="hideCloseButton() ? '' : null"
-      [attr.disable-animation]="disableAnimation() ? '' : null"
+    <dialog
+      #dialogEl
+      class="drawer"
+      [attr.data-placement]="placement()"
+      [attr.data-size]="size()"
+      [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
+      @if (!hideCloseButton()) {
+        <button
+          type="button"
+          class="drawer-close"
+          aria-label="Close"
+          (click)="closeDrawer()"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      }
       <ng-content />
-    </um-drawer>
+    </dialog>
   `,
 })
 export class UmDrawer {
   open = model(false)
-  placement = input<DrawerPlacement>()
+  placement = input<DrawerPlacement>('right')
   size = input<DrawerSize>()
   noDismiss = input(false)
   hideCloseButton = input(false)
@@ -39,30 +48,59 @@ export class UmDrawer {
 
   openChange = output<boolean>()
 
-  private umDrawer = viewChild<ElementRef<HTMLElement>>('umDrawer')
+  private dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl')
 
   constructor() {
     afterNextRender(() => {
-      const el = this.umDrawer()?.nativeElement
+      const el = this.dialogEl()?.nativeElement
       if (!el) return
 
-      el.addEventListener('um-open-change', (e: Event) => {
-        const detail = (e as CustomEvent).detail
-        this.open.set(detail.open)
-        this.openChange.emit(detail.open)
+      el.addEventListener('cancel', (e) => {
+        e.preventDefault()
+        if (!this.noDismiss()) {
+          this.open.set(false)
+          this.openChange.emit(false)
+        }
+      })
+
+      el.addEventListener('click', (e) => {
+        if (this.noDismiss()) return
+        if (e.target === el) {
+          this.open.set(false)
+          this.openChange.emit(false)
+        }
       })
     })
+
+    effect(() => {
+      const el = this.dialogEl()?.nativeElement
+      if (!el) return
+
+      if (this.open()) {
+        if (!el.open) {
+          el.showModal()
+        }
+      } else {
+        if (el.open) {
+          el.close()
+        }
+      }
+    })
+  }
+
+  closeDrawer() {
+    this.open.set(false)
+    this.openChange.emit(false)
   }
 }
 
 @Component({
   selector: 'um-drw-header',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-drawer-header>
+    <header class="drawer-header">
       <ng-content />
-    </um-drawer-header>
+    </header>
   `,
 })
 export class UmDrawerHeader {}
@@ -70,11 +108,10 @@ export class UmDrawerHeader {}
 @Component({
   selector: 'um-drw-body',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-drawer-body>
+    <div class="drawer-body">
       <ng-content />
-    </um-drawer-body>
+    </div>
   `,
 })
 export class UmDrawerBody {}
@@ -82,11 +119,10 @@ export class UmDrawerBody {}
 @Component({
   selector: 'um-drw-footer',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-drawer-footer>
+    <footer class="drawer-footer">
       <ng-content />
-    </um-drawer-footer>
+    </footer>
   `,
 })
 export class UmDrawerFooter {}

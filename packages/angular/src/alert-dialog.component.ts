@@ -1,12 +1,12 @@
 import '@umstack/core/css/alert-dialog'
 import {
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   input,
   model,
   output,
   viewChild,
   afterNextRender,
+  effect,
   ElementRef,
 } from '@angular/core'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
@@ -14,45 +14,68 @@ import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } fr
 @Component({
   selector: 'um-alert-dlg',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-alert-dialog
-      #umAlertDialog
-      [attr.open]="open() ? '' : null"
-      [attr.size]="size()"
-      [attr.placement]="placement()"
-      [attr.backdrop]="backdrop()"
-      [attr.no-dismiss]="noDismiss() ? '' : null"
-      [attr.no-keyboard-dismiss]="noKeyboardDismiss() ? '' : null"
-      [attr.disable-animation]="disableAnimation() ? '' : null"
+    <dialog
+      #dialogEl
+      class="alert-dialog"
+      role="alertdialog"
+      [attr.data-size]="size()"
+      [attr.data-placement]="placement()"
+      [attr.data-backdrop]="backdrop()"
+      [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
       <ng-content />
-    </um-alert-dialog>
+    </dialog>
   `,
 })
 export class UmAlertDialog {
   open = model(false)
-  size = input<AlertDialogSize>()
-  placement = input<ModalPlacement>()
-  backdrop = input<ModalBackdrop>()
+  size = input<AlertDialogSize>('sm')
+  placement = input<ModalPlacement>('center')
+  backdrop = input<ModalBackdrop>('opaque')
   noDismiss = input(false)
-  noKeyboardDismiss = input(false)
+  noKeyboardDismiss = input(true)
   disableAnimation = input(false)
 
   openChange = output<boolean>()
 
-  private umAlertDialog = viewChild<ElementRef<HTMLElement>>('umAlertDialog')
+  private dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl')
 
   constructor() {
     afterNextRender(() => {
-      const el = this.umAlertDialog()?.nativeElement
+      const el = this.dialogEl()?.nativeElement
       if (!el) return
 
-      el.addEventListener('um-open-change', (e: Event) => {
-        const detail = (e as CustomEvent).detail
-        this.open.set(detail.open)
-        this.openChange.emit(detail.open)
+      el.addEventListener('cancel', (e) => {
+        e.preventDefault()
+        if (!this.noKeyboardDismiss()) {
+          this.open.set(false)
+          this.openChange.emit(false)
+        }
       })
+
+      el.addEventListener('click', (e) => {
+        if (this.noDismiss()) return
+        if (e.target === el) {
+          this.open.set(false)
+          this.openChange.emit(false)
+        }
+      })
+    })
+
+    effect(() => {
+      const el = this.dialogEl()?.nativeElement
+      if (!el) return
+
+      if (this.open()) {
+        if (!el.open) {
+          el.showModal()
+        }
+      } else {
+        if (el.open) {
+          el.close()
+        }
+      }
     })
   }
 }
@@ -60,11 +83,10 @@ export class UmAlertDialog {
 @Component({
   selector: 'um-alert-dlg-header',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-alert-dialog-header>
+    <header class="alert-dialog-header">
       <ng-content />
-    </um-alert-dialog-header>
+    </header>
   `,
 })
 export class UmAlertDialogHeader {}
@@ -72,11 +94,10 @@ export class UmAlertDialogHeader {}
 @Component({
   selector: 'um-alert-dlg-heading',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-alert-dialog-heading>
+    <h2 class="alert-dialog-heading">
       <ng-content />
-    </um-alert-dialog-heading>
+    </h2>
   `,
 })
 export class UmAlertDialogHeading {}
@@ -84,11 +105,10 @@ export class UmAlertDialogHeading {}
 @Component({
   selector: 'um-alert-dlg-body',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-alert-dialog-body>
+    <div class="alert-dialog-body">
       <ng-content />
-    </um-alert-dialog-body>
+    </div>
   `,
 })
 export class UmAlertDialogBody {}
@@ -96,11 +116,10 @@ export class UmAlertDialogBody {}
 @Component({
   selector: 'um-alert-dlg-footer',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-alert-dialog-footer>
+    <footer class="alert-dialog-footer">
       <ng-content />
-    </um-alert-dialog-footer>
+    </footer>
   `,
 })
 export class UmAlertDialogFooter {}
@@ -108,11 +127,10 @@ export class UmAlertDialogFooter {}
 @Component({
   selector: 'um-alert-dlg-icon',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-alert-dialog-icon [attr.status]="status()">
+    <div class="alert-dialog-icon" [attr.data-status]="status()" aria-hidden="true">
       <ng-content />
-    </um-alert-dialog-icon>
+    </div>
   `,
 })
 export class UmAlertDialogIcon {
