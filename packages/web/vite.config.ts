@@ -1,0 +1,36 @@
+import { resolve } from 'node:path'
+import { defineConfig } from 'vite'
+import dts from 'vite-plugin-dts'
+
+export default defineConfig({
+  plugins: [
+    dts({ include: ['src'] }),
+  ],
+  build: {
+    lib: {
+      entry: {
+        index: resolve(import.meta.dirname, 'src/index.ts'),
+        'elements/um-button': resolve(import.meta.dirname, 'src/elements/um-button.ts'),
+        'elements/um-button-group': resolve(import.meta.dirname, 'src/elements/um-button-group.ts'),
+        'elements/um-input': resolve(import.meta.dirname, 'src/elements/um-input.ts'),
+        'elements/um-modal': resolve(import.meta.dirname, 'src/elements/um-modal.ts'),
+        'elements/um-modal-header': resolve(import.meta.dirname, 'src/elements/um-modal-header.ts'),
+        'elements/um-modal-body': resolve(import.meta.dirname, 'src/elements/um-modal-body.ts'),
+        'elements/um-modal-footer': resolve(import.meta.dirname, 'src/elements/um-modal-footer.ts'),
+        'elements/um-divider': resolve(import.meta.dirname, 'src/elements/um-divider.ts'),
+        'elements/um-spacer': resolve(import.meta.dirname, 'src/elements/um-spacer.ts'),
+        'elements/um-skeleton': resolve(import.meta.dirname, 'src/elements/um-skeleton.ts'),
+        'elements/um-code': resolve(import.meta.dirname, 'src/elements/um-code.ts'),
+        'elements/um-kbd': resolve(import.meta.dirname, 'src/elements/um-kbd.ts'),
+        register: resolve(import.meta.dirname, 'src/register.ts'),
+      },
+      formats: ['es'],
+    },
+    rolldownOptions: {
+      external: [/^@umstack\//],
+      output: {
+        entryFileNames: '[name].js',
+      },
+    },
+  },
+})

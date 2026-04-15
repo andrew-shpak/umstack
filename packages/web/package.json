@@ -1,0 +1,67 @@
+{
+  "name": "@umstack/web",
+  "version": "0.1.0",
+  "description": "Web Components for the umstack design system — use with vanilla HTML/JS",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./button": {
+      "import": "./dist/elements/um-button.js",
+      "types": "./dist/elements/um-button.d.ts"
+    },
+    "./input": {
+      "import": "./dist/elements/um-input.js",
+      "types": "./dist/elements/um-input.d.ts"
+    },
+    "./modal": {
+      "import": "./dist/elements/um-modal.js",
+      "types": "./dist/elements/um-modal.d.ts"
+    },
+    "./divider": {
+      "import": "./dist/elements/um-divider.js",
+      "types": "./dist/elements/um-divider.d.ts"
+    },
+    "./spacer": {
+      "import": "./dist/elements/um-spacer.js",
+      "types": "./dist/elements/um-spacer.d.ts"
+    },
+    "./skeleton": {
+      "import": "./dist/elements/um-skeleton.js",
+      "types": "./dist/elements/um-skeleton.d.ts"
+    },
+    "./code": {
+      "import": "./dist/elements/um-code.js",
+      "types": "./dist/elements/um-code.d.ts"
+    },
+    "./kbd": {
+      "import": "./dist/elements/um-kbd.js",
+      "types": "./dist/elements/um-kbd.d.ts"
+    }
+  },
+  "sideEffects": [
+    "./dist/register.js",
+    "./dist/index.js"
+  ],
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsgo --emitDeclarationOnly && vite build",
+    "typecheck": "tsgo --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@umstack/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@typescript/native-preview": "7.0.0-dev.20260413.1",
+    "jsdom": "^26.1.0",
+    "vite": "^8.0.8",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^4.1.4"
+  }
+}

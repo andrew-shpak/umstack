@@ -1,0 +1,27 @@
+@layer components {
+  .divider {
+    flex-shrink: 0;
+    border: 0;
+    background-color: var(--um-divider);
+
+    &:not([data-orientation]),
+    &[data-orientation="horizontal"] {
+      inline-size: 100%;
+      block-size: var(--um-divider-weight);
+    }
+
+    &[data-orientation="vertical"] {
+      inline-size: var(--um-divider-weight);
+      min-block-size: 1.5rem;
+      align-self: stretch;
+    }
+
+    &[data-color="primary"] {
+      background-color: color-mix(in oklch, var(--um-primary) 32%, transparent);
+    }
+
+    &[data-color="secondary"] {
+      background-color: color-mix(in oklch, var(--um-secondary) 32%, transparent);
+    }
+  }
+}

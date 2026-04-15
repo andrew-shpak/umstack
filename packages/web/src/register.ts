@@ -1,0 +1,25 @@
+import { UmButton } from './elements/um-button.js'
+import { UmButtonGroup } from './elements/um-button-group.js'
+import { UmInput } from './elements/um-input.js'
+import { UmModal } from './elements/um-modal.js'
+import { UmModalHeader } from './elements/um-modal-header.js'
+import { UmModalBody } from './elements/um-modal-body.js'
+import { UmModalFooter } from './elements/um-modal-footer.js'
+import { UmDivider } from './elements/um-divider.js'
+import { UmSpacer } from './elements/um-spacer.js'
+import { UmSkeleton } from './elements/um-skeleton.js'
+import { UmCode } from './elements/um-code.js'
+import { UmKbd } from './elements/um-kbd.js'
+
+customElements.define('um-button', UmButton)
+customElements.define('um-button-group', UmButtonGroup)
+customElements.define('um-input', UmInput)
+customElements.define('um-modal', UmModal)
+customElements.define('um-modal-header', UmModalHeader)
+customElements.define('um-modal-body', UmModalBody)
+customElements.define('um-modal-footer', UmModalFooter)
+customElements.define('um-divider', UmDivider)
+customElements.define('um-spacer', UmSpacer)
+customElements.define('um-skeleton', UmSkeleton)
+customElements.define('um-code', UmCode)
+customElements.define('um-kbd', UmKbd)

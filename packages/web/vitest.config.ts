@@ -1,0 +1,22 @@
+import { resolve } from 'node:path'
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  resolve: {
+    alias: {
+      '@umstack/core/css/button': resolve(import.meta.dirname, '../core/src/css/button.css'),
+      '@umstack/core/css/input': resolve(import.meta.dirname, '../core/src/css/input.css'),
+      '@umstack/core/css/modal': resolve(import.meta.dirname, '../core/src/css/modal.css'),
+      '@umstack/core/css/divider': resolve(import.meta.dirname, '../core/src/css/divider.css'),
+      '@umstack/core/css/spacer': resolve(import.meta.dirname, '../core/src/css/spacer.css'),
+      '@umstack/core/css/skeleton': resolve(import.meta.dirname, '../core/src/css/skeleton.css'),
+      '@umstack/core/css/code': resolve(import.meta.dirname, '../core/src/css/code.css'),
+      '@umstack/core/css/kbd': resolve(import.meta.dirname, '../core/src/css/kbd.css'),
+      '@umstack/core/css': resolve(import.meta.dirname, '../core/src/css'),
+    },
+  },
+  test: {
+    environment: 'jsdom',
+    include: ['src/**/__tests__/**/*.test.ts'],
+  },
+})

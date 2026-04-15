@@ -1,0 +1,27 @@
+import { resolve } from 'node:path'
+import { defineConfig } from 'vite'
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+
+export default defineConfig({
+  plugins: [svelte()],
+  build: {
+    lib: {
+      entry: {
+        index: resolve(import.meta.dirname, 'src/index.ts'),
+        button: resolve(import.meta.dirname, 'src/button.ts'),
+        input: resolve(import.meta.dirname, 'src/input.ts'),
+        modal: resolve(import.meta.dirname, 'src/modal.ts'),
+        divider: resolve(import.meta.dirname, 'src/divider.ts'),
+        spacer: resolve(import.meta.dirname, 'src/spacer.ts'),
+        skeleton: resolve(import.meta.dirname, 'src/skeleton.ts'),
+        code: resolve(import.meta.dirname, 'src/code.ts'),
+        kbd: resolve(import.meta.dirname, 'src/kbd.ts'),
+      },
+      formats: ['es'],
+    },
+    rolldownOptions: {
+      external: ['svelte', 'svelte/internal', /^@umstack\//],
+      output: { entryFileNames: '[name].js' },
+    },
+  },
+})

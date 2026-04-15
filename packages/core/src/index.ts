@@ -2,6 +2,11 @@
 import './css/button.css'
 import './css/input.css'
 import './css/modal.css'
+import './css/divider.css'
+import './css/spacer.css'
+import './css/skeleton.css'
+import './css/code.css'
+import './css/kbd.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -27,4 +32,5 @@ export type {
   LinkColor,
   LinkUnderline,
   ToggleVariant,
+  KbdKey,
 } from './types.js'

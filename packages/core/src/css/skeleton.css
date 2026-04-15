@@ -1,0 +1,43 @@
+@layer components {
+  .skeleton {
+    position: relative;
+    overflow: clip;
+    background-color: color-mix(in oklch, var(--um-default) 12%, var(--um-content2));
+    border-radius: var(--um-radius-medium);
+    isolation: isolate;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      translate: -150% 0;
+      background: linear-gradient(
+        110deg,
+        transparent 20%,
+        color-mix(in oklch, var(--um-white) 48%, transparent) 45%,
+        transparent 70%
+      );
+      animation: var(--um-animation-shimmer);
+    }
+
+    &[data-loaded="true"] {
+      background: transparent;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &[data-radius="none"] { border-radius: 0; }
+    &[data-radius="sm"] { border-radius: var(--um-radius-small); }
+    &[data-radius="md"] { border-radius: var(--um-radius-medium); }
+    &[data-radius="lg"] { border-radius: var(--um-radius-large); }
+    &[data-radius="full"] { border-radius: 999px; }
+
+    &[data-disable-animation]::after {
+      animation: none;
+      translate: 0 0;
+      opacity: 0.4;
+    }
+  }
+}

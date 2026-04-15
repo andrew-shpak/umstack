@@ -1,51 +1,43 @@
 {
   "name": "@umstack/core",
   "version": "0.1.0",
-  "description": "Framework-agnostic Web Component core for umstack",
+  "description": "Shared utilities, types and CSS for the umstack design system",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
     },
-    "./button": {
-      "import": "./dist/elements/um-button.js",
-      "types": "./dist/elements/um-button.d.ts"
-    },
-    "./input": {
-      "import": "./dist/elements/um-input.js",
-      "types": "./dist/elements/um-input.d.ts"
-    },
-    "./modal": {
-      "import": "./dist/elements/um-modal.js",
-      "types": "./dist/elements/um-modal.d.ts"
+    "./types": {
+      "import": "./dist/types.js",
+      "types": "./dist/types.d.ts"
     },
     "./css": "./dist/index.css",
-    "./css/button": "./dist/um-button.css",
-    "./css/input": "./dist/um-input.css",
-    "./css/modal": "./dist/um-modal.css"
+    "./css/button": "./dist/button.css",
+    "./css/input": "./dist/input.css",
+    "./css/modal": "./dist/modal.css",
+    "./css/divider": "./dist/divider.css",
+    "./css/spacer": "./dist/spacer.css",
+    "./css/skeleton": "./dist/skeleton.css",
+    "./css/code": "./dist/code.css",
+    "./css/kbd": "./dist/kbd.css"
   },
   "sideEffects": [
-    "*.css",
-    "./dist/register.js"
+    "*.css"
   ],
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "vite build && cat dist/um-button.css dist/um-input.css dist/um-modal.css > dist/index.css",
-    "typecheck": "tsgo --noEmit",
-    "test": "vitest run"
+    "build": "tsgo --emitDeclarationOnly && vite build",
+    "typecheck": "tsgo --noEmit"
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260413.1",
-    "jsdom": "^26.1.0",
     "vite": "^8.0.8",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^4.1.4"
+    "vite-plugin-dts": "^4.5.4"
   }
 }

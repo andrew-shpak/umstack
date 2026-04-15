@@ -1,0 +1,39 @@
+{
+  "name": "@umstack/svelte",
+  "version": "0.1.0",
+  "description": "Svelte 5 adapter for umstack UI components",
+  "license": "MIT",
+  "type": "module",
+  "svelte": "./dist/index.js",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "svelte": "./dist/index.js", "import": "./dist/index.js", "types": "./dist/index.d.ts" },
+    "./button": { "svelte": "./dist/button.js", "import": "./dist/button.js" },
+    "./input": { "svelte": "./dist/input.js", "import": "./dist/input.js" },
+    "./modal": { "svelte": "./dist/modal.js", "import": "./dist/modal.js" },
+    "./divider": { "svelte": "./dist/divider.js", "import": "./dist/divider.js" },
+    "./spacer": { "svelte": "./dist/spacer.js", "import": "./dist/spacer.js" },
+    "./skeleton": { "svelte": "./dist/skeleton.js", "import": "./dist/skeleton.js" },
+    "./code": { "svelte": "./dist/code.js", "import": "./dist/code.js" },
+    "./kbd": { "svelte": "./dist/kbd.js", "import": "./dist/kbd.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "svelte-check"
+  },
+  "dependencies": {
+    "@umstack/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.0.0"
+  },
+  "devDependencies": {
+    "svelte": "^5.0.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "vite": "^8.0.8",
+    "vite-plugin-dts": "^4.5.4"
+  }
+}

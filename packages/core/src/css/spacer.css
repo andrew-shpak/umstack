@@ -1,0 +1,12 @@
+@layer components {
+  .spacer {
+    display: block;
+    inline-size: var(--spacer-x, 1px);
+    block-size: var(--spacer-y, 1px);
+    flex: none;
+
+    &[data-inline] {
+      display: inline-block;
+    }
+  }
+}
