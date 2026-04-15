@@ -53,6 +53,8 @@ export default defineConfig({
         select: resolve(import.meta.dirname, 'src/select.ts'),
         autocomplete: resolve(import.meta.dirname, 'src/autocomplete.ts'),
         'date-picker': resolve(import.meta.dirname, 'src/date-picker.ts'),
+        drawer: resolve(import.meta.dirname, 'src/drawer.ts'),
+        'alert-dialog': resolve(import.meta.dirname, 'src/alert-dialog.ts'),
       },
       formats: ['es'],
     },

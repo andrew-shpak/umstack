@@ -45,6 +45,8 @@ import { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 import { UmSelect } from './elements/um-select.js'
 import { UmAutocomplete } from './elements/um-autocomplete.js'
 import { UmDatePicker } from './elements/um-date-picker.js'
+import { UmDrawer, UmDrawerHeader, UmDrawerBody, UmDrawerFooter } from './elements/um-drawer.js'
+import { UmAlertDialog, UmAlertDialogHeader, UmAlertDialogHeading, UmAlertDialogBody, UmAlertDialogFooter, UmAlertDialogIcon } from './elements/um-alert-dialog.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -114,3 +116,13 @@ customElements.define('um-dropdown-item', UmDropdownItem)
 customElements.define('um-select', UmSelect)
 customElements.define('um-autocomplete', UmAutocomplete)
 customElements.define('um-date-picker', UmDatePicker)
+customElements.define('um-drawer', UmDrawer)
+customElements.define('um-drawer-header', UmDrawerHeader)
+customElements.define('um-drawer-body', UmDrawerBody)
+customElements.define('um-drawer-footer', UmDrawerFooter)
+customElements.define('um-alert-dialog', UmAlertDialog)
+customElements.define('um-alert-dialog-header', UmAlertDialogHeader)
+customElements.define('um-alert-dialog-heading', UmAlertDialogHeading)
+customElements.define('um-alert-dialog-body', UmAlertDialogBody)
+customElements.define('um-alert-dialog-footer', UmAlertDialogFooter)
+customElements.define('um-alert-dialog-icon', UmAlertDialogIcon)

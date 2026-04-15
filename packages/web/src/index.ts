@@ -48,6 +48,8 @@ export { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 export { UmSelect } from './elements/um-select.js'
 export { UmAutocomplete } from './elements/um-autocomplete.js'
 export { UmDatePicker } from './elements/um-date-picker.js'
+export { UmDrawer, UmDrawerHeader, UmDrawerBody, UmDrawerFooter } from './elements/um-drawer.js'
+export { UmAlertDialog, UmAlertDialogHeader, UmAlertDialogHeading, UmAlertDialogBody, UmAlertDialogFooter, UmAlertDialogIcon } from './elements/um-alert-dialog.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -68,4 +70,7 @@ export type {
   PopoverPlacement,
   SelectOption,
   AutocompleteItem,
+  DrawerSize,
+  DrawerPlacement,
+  AlertDialogSize,
 } from '@umstack/core'

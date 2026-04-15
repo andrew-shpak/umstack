@@ -56,7 +56,9 @@
     "./css/dropdown": "./dist/dropdown.css",
     "./css/select": "./dist/select.css",
     "./css/autocomplete": "./dist/autocomplete.css",
-    "./css/date-picker": "./dist/date-picker.css"
+    "./css/date-picker": "./dist/date-picker.css",
+    "./css/drawer": "./dist/drawer.css",
+    "./css/alert-dialog": "./dist/alert-dialog.css"
   },
   "sideEffects": [
     "*.css"

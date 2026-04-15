@@ -47,7 +47,9 @@
     "./popover": { "svelte": "./dist/popover.js", "import": "./dist/popover.js" },
     "./tooltip": { "svelte": "./dist/tooltip.js", "import": "./dist/tooltip.js" },
     "./dropdown": { "svelte": "./dist/dropdown.js", "import": "./dist/dropdown.js" },
-    "./select": { "svelte": "./dist/select.js", "import": "./dist/select.js" }
+    "./select": { "svelte": "./dist/select.js", "import": "./dist/select.js" },
+    "./drawer": { "svelte": "./dist/drawer.js", "import": "./dist/drawer.js" },
+    "./alert-dialog": { "svelte": "./dist/alert-dialog.js", "import": "./dist/alert-dialog.js" }
   },
   "files": ["dist"],
   "scripts": {

@@ -40,6 +40,8 @@ export { Dropdown, DropdownItem } from './dropdown'
 export { Select } from './select'
 export { Autocomplete } from './autocomplete'
 export { DatePicker } from './date-picker'
+export { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from './drawer'
+export { AlertDialog, AlertDialogHeader, AlertDialogHeading, AlertDialogBody, AlertDialogFooter, AlertDialogIcon } from './alert-dialog'
 
 export type {
   ButtonVariant,
@@ -78,4 +80,7 @@ export type {
   PopoverPlacement,
   SelectOption,
   AutocompleteItem,
+  DrawerSize,
+  DrawerPlacement,
+  AlertDialogSize,
 } from '@umstack/core/types'

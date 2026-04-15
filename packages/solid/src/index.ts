@@ -136,6 +136,24 @@ export type { AutocompleteProps } from './autocomplete.js'
 export { DatePicker } from './date-picker.js'
 export type { DatePickerProps } from './date-picker.js'
 
+export { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from './drawer.js'
+export type {
+  DrawerProps,
+  DrawerHeaderProps,
+  DrawerBodyProps,
+  DrawerFooterProps,
+} from './drawer.js'
+
+export { AlertDialog, AlertDialogHeader, AlertDialogHeading, AlertDialogBody, AlertDialogFooter, AlertDialogIcon } from './alert-dialog.js'
+export type {
+  AlertDialogProps,
+  AlertDialogHeaderProps,
+  AlertDialogHeadingProps,
+  AlertDialogBodyProps,
+  AlertDialogFooterProps,
+  AlertDialogIconProps,
+} from './alert-dialog.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -174,4 +192,7 @@ export type {
   PopoverPlacement,
   SelectOption,
   AutocompleteItem,
+  DrawerSize,
+  DrawerPlacement,
+  AlertDialogSize,
 } from '@umstack/core'

@@ -182,6 +182,14 @@
     "./date-picker": {
       "import": "./dist/elements/um-date-picker.js",
       "types": "./dist/elements/um-date-picker.d.ts"
+    },
+    "./drawer": {
+      "import": "./dist/elements/um-drawer.js",
+      "types": "./dist/elements/um-drawer.d.ts"
+    },
+    "./alert-dialog": {
+      "import": "./dist/elements/um-alert-dialog.js",
+      "types": "./dist/elements/um-alert-dialog.d.ts"
     }
   },
   "sideEffects": [

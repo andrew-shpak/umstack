@@ -1,0 +1,242 @@
+/*
+ * AlertDialog Component
+ *
+ * A high-priority dialog requiring explicit user acknowledgement.
+ * Unlike Modal, AlertDialog is not dismissable by default — users must
+ * choose an action. Uses native <dialog> with role="alertdialog".
+ *
+ * Usage:
+ *   <dialog class="alert-dialog" role="alertdialog" data-size="md"
+ *           data-placement="center" data-backdrop="opaque">
+ *     <header class="alert-dialog-header">
+ *       <div class="alert-dialog-icon" data-status="danger">...</div>
+ *       <h2 class="alert-dialog-heading">Delete item?</h2>
+ *     </header>
+ *     <div class="alert-dialog-body">This action cannot be undone.</div>
+ *     <footer class="alert-dialog-footer">
+ *       <button>Cancel</button>
+ *       <button>Delete</button>
+ *     </footer>
+ *   </dialog>
+ */
+
+@layer components {
+  .alert-dialog {
+    /* ── Surface ─────────────────────────────── */
+
+    background-color: var(--um-content1);
+    color: var(--um-content1-foreground);
+    width: 100%;
+    max-width: 28rem;
+    box-sizing: border-box;
+    border: none;
+    border-radius: var(--um-radius-large);
+    box-shadow: var(--um-shadow-large);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    /* ── Entry / exit animation ──────────────── */
+
+    opacity: 0;
+    scale: 1.03;
+    transition:
+      opacity 300ms ease,
+      scale 300ms ease,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+
+    &[open] {
+      opacity: 1;
+      scale: 1;
+
+      @starting-style {
+        opacity: 0;
+        scale: 1.03;
+      }
+    }
+
+    /* ── Size ────────────────────────────────── */
+
+    &[data-size="xs"] {
+      max-width: 20rem;
+    }
+    &[data-size="sm"] {
+      max-width: 24rem;
+    }
+    &[data-size="md"] {
+      max-width: 28rem;
+    }
+    &[data-size="lg"] {
+      max-width: 32rem;
+    }
+
+    /* ── Placement ───────────────────────────── */
+
+    &[data-placement="center"],
+    &[data-placement="auto"] {
+      margin: auto;
+    }
+
+    &[data-placement="top"],
+    &[data-placement="top-center"] {
+      margin-block: 1rem auto;
+    }
+
+    &[data-placement="bottom"],
+    &[data-placement="bottom-center"] {
+      margin-block: auto 1rem;
+    }
+
+    /* ── Animation opt-out ───────────────────── */
+
+    &[data-disable-animation] {
+      transition: none;
+
+      &::backdrop {
+        transition: none;
+      }
+    }
+
+    /* ── Reduced motion ──────────────────────── */
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &::backdrop {
+        transition: none;
+      }
+    }
+  }
+
+  /* ── Backdrop ────────────────────────────────── */
+
+  .alert-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 300ms ease,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  .alert-dialog[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .alert-dialog[data-backdrop="opaque"]::backdrop {
+    background: color-mix(in oklch, var(--um-overlay) 50%, transparent);
+  }
+
+  .alert-dialog[data-backdrop="blur"]::backdrop {
+    background: color-mix(in oklch, var(--um-overlay) 30%, transparent);
+    backdrop-filter: blur(12px) saturate(1.5);
+    transition:
+      opacity 300ms ease,
+      backdrop-filter 300ms ease,
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  .alert-dialog[data-backdrop="transparent"]::backdrop {
+    background: transparent;
+  }
+
+  /* ── Header ──────────────────────────────────── */
+
+  .alert-dialog-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1.5rem 0.5rem;
+    text-align: center;
+  }
+
+  .alert-dialog-heading {
+    margin: 0;
+    font-size: var(--um-font-size-large);
+    font-weight: 600;
+    line-height: var(--um-line-height-large);
+  }
+
+  /* ── Icon ─────────────────────────────────────── */
+
+  .alert-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    flex-shrink: 0;
+
+    & > svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    &[data-status="default"] {
+      background-color: color-mix(in oklch, var(--um-default) 20%, transparent);
+      color: var(--um-default-foreground);
+    }
+
+    &[data-status="primary"] {
+      background-color: color-mix(in oklch, var(--um-primary) 20%, transparent);
+      color: var(--um-primary);
+    }
+
+    &[data-status="secondary"] {
+      background-color: color-mix(in oklch, var(--um-secondary) 20%, transparent);
+      color: var(--um-secondary);
+    }
+
+    &[data-status="success"] {
+      background-color: color-mix(in oklch, var(--um-success) 20%, transparent);
+      color: var(--um-success);
+    }
+
+    &[data-status="warning"] {
+      background-color: color-mix(in oklch, var(--um-warning) 20%, transparent);
+      color: var(--um-warning);
+    }
+
+    &[data-status="danger"] {
+      background-color: color-mix(in oklch, var(--um-danger) 20%, transparent);
+      color: var(--um-danger);
+    }
+  }
+
+  /* ── Body ─────────────────────────────────────── */
+
+  .alert-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.5rem 1.5rem;
+    text-align: center;
+    color: var(--um-default-500);
+    font-size: var(--um-font-size-small);
+    line-height: var(--um-line-height-small);
+  }
+
+  /* ── Footer ──────────────────────────────────── */
+
+  .alert-dialog-footer {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem 1.5rem;
+    justify-content: center;
+  }
+
+  /* ── Scroll lock ─────────────────────────────── */
+
+  body:has(dialog[open].alert-dialog) {
+    overflow: hidden;
+  }
+}

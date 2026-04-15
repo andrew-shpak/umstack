@@ -74,3 +74,6 @@ export interface AutocompleteItem {
   description?: string
   disabled?: boolean
 }
+
+// Phase 4 types
+export type AlertDialogSize = 'xs' | 'sm' | 'md' | 'lg'

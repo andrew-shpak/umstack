@@ -57,6 +57,8 @@ export default defineConfig({
         'elements/um-select': resolve(import.meta.dirname, 'src/elements/um-select.ts'),
         'elements/um-autocomplete': resolve(import.meta.dirname, 'src/elements/um-autocomplete.ts'),
         'elements/um-date-picker': resolve(import.meta.dirname, 'src/elements/um-date-picker.ts'),
+        'elements/um-drawer': resolve(import.meta.dirname, 'src/elements/um-drawer.ts'),
+        'elements/um-alert-dialog': resolve(import.meta.dirname, 'src/elements/um-alert-dialog.ts'),
         register: resolve(import.meta.dirname, 'src/register.ts'),
       },
       formats: ['es'],

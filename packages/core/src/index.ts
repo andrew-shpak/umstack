@@ -40,6 +40,8 @@ import './css/dropdown.css'
 import './css/select.css'
 import './css/autocomplete.css'
 import './css/date-picker.css'
+import './css/drawer.css'
+import './css/alert-dialog.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -86,4 +88,5 @@ export type {
   PopoverPlacement,
   SelectOption,
   AutocompleteItem,
+  AlertDialogSize,
 } from './types.js'

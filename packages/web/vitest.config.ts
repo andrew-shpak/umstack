@@ -45,6 +45,8 @@ export default defineConfig({
       '@umstack/core/css/select': resolve(import.meta.dirname, '../core/src/css/select.css'),
       '@umstack/core/css/autocomplete': resolve(import.meta.dirname, '../core/src/css/autocomplete.css'),
       '@umstack/core/css/date-picker': resolve(import.meta.dirname, '../core/src/css/date-picker.css'),
+      '@umstack/core/css/drawer': resolve(import.meta.dirname, '../core/src/css/drawer.css'),
+      '@umstack/core/css/alert-dialog': resolve(import.meta.dirname, '../core/src/css/alert-dialog.css'),
       '@umstack/core/css': resolve(import.meta.dirname, '../core/src/css'),
     },
   },

@@ -147,6 +147,18 @@ export type { AutocompleteSetup, AutocompleteProps } from './autocomplete'
 export { DatePicker } from './date-picker'
 export type { DatePickerSetup, DatePickerProps } from './date-picker'
 
+export { Drawer, DrawerHeader, DrawerBody, DrawerFooter } from './drawer'
+export type { DrawerSetup, DrawerProps, DrawerSlotProps } from './drawer'
+
+export { AlertDialog, AlertDialogHeader, AlertDialogHeading, AlertDialogBody, AlertDialogFooter, AlertDialogIcon } from './alert-dialog'
+export type {
+  AlertDialogSetup,
+  AlertDialogProps,
+  AlertDialogSlotProps,
+  AlertDialogIconSetup,
+  AlertDialogIconProps,
+} from './alert-dialog'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -184,4 +196,7 @@ export type {
   PopoverPlacement,
   SelectOption,
   AutocompleteItem,
+  DrawerSize,
+  DrawerPlacement,
+  AlertDialogSize,
 } from '@umstack/core'

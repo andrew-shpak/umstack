@@ -51,6 +51,8 @@ export default defineConfig({
         select: resolve(import.meta.dirname, 'src/select.tsx'),
         autocomplete: resolve(import.meta.dirname, 'src/autocomplete.tsx'),
         'date-picker': resolve(import.meta.dirname, 'src/date-picker.tsx'),
+        drawer: resolve(import.meta.dirname, 'src/drawer.tsx'),
+        'alert-dialog': resolve(import.meta.dirname, 'src/alert-dialog.tsx'),
       },
       formats: ['es'],
     },

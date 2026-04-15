@@ -171,6 +171,14 @@
     "./select": {
       "import": "./dist/select.js",
       "types": "./dist/select.d.ts"
+    },
+    "./drawer": {
+      "import": "./dist/drawer.js",
+      "types": "./dist/drawer.d.ts"
+    },
+    "./alert-dialog": {
+      "import": "./dist/alert-dialog.js",
+      "types": "./dist/alert-dialog.d.ts"
     }
   },
   "files": [

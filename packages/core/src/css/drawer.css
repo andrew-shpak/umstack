@@ -1,0 +1,211 @@
+@layer components {
+  .drawer {
+    --drawer-size: 24rem;
+
+    position: fixed;
+    margin: 0;
+    border: none;
+    background-color: var(--um-content1);
+    color: var(--um-foreground);
+    box-shadow: var(--um-shadow-large);
+    overflow-y: auto;
+    max-height: 100dvh;
+    max-width: 100dvw;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+
+    &[data-size="sm"] {
+      --drawer-size: 16rem;
+    }
+    &:not([data-size]),
+    &[data-size="md"] {
+      --drawer-size: 24rem;
+    }
+    &[data-size="lg"] {
+      --drawer-size: 32rem;
+    }
+    &[data-size="xl"] {
+      --drawer-size: 40rem;
+    }
+    &[data-size="full"] {
+      --drawer-size: 100%;
+    }
+
+    &:not([data-placement]),
+    &[data-placement="right"] {
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: var(--drawer-size);
+      height: 100dvh;
+      translate: 100% 0;
+      &[open] {
+        translate: 0 0;
+      }
+    }
+
+    &[data-placement="left"] {
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--drawer-size);
+      height: 100dvh;
+      translate: -100% 0;
+      &[open] {
+        translate: 0 0;
+      }
+    }
+
+    &[data-placement="top"] {
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--drawer-size);
+      width: 100dvw;
+      translate: 0 -100%;
+      &[open] {
+        translate: 0 0;
+      }
+    }
+
+    &[data-placement="bottom"] {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--drawer-size);
+      width: 100dvw;
+      translate: 0 100%;
+      &[open] {
+        translate: 0 0;
+      }
+    }
+
+    transition:
+      translate var(--um-transition-duration) var(--um-transition-easing),
+      display var(--um-transition-duration) var(--um-transition-easing) allow-discrete,
+      overlay var(--um-transition-duration) var(--um-transition-easing) allow-discrete;
+
+    &::backdrop {
+      background-color: color-mix(in oklch, var(--um-overlay) 50%, transparent);
+      opacity: 0;
+      transition:
+        opacity var(--um-transition-duration),
+        display var(--um-transition-duration) allow-discrete,
+        overlay var(--um-transition-duration) allow-discrete;
+    }
+
+    &[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      &[open] {
+        &:not([data-placement]),
+        &[data-placement="right"] {
+          translate: 100% 0;
+        }
+        &[data-placement="left"] {
+          translate: -100% 0;
+        }
+        &[data-placement="top"] {
+          translate: 0 -100%;
+        }
+        &[data-placement="bottom"] {
+          translate: 0 100%;
+        }
+      }
+      &[open]::backdrop {
+        opacity: 0;
+      }
+    }
+
+    &[data-disable-animation] {
+      transition: none;
+      &::backdrop {
+        transition: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      &::backdrop {
+        transition: none;
+      }
+    }
+  }
+
+  /* ── Close button ────────────────────────────── */
+
+  .drawer-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    border-radius: var(--um-radius-full);
+    color: var(--um-default-500);
+    appearance: none;
+    cursor: pointer;
+    transition-property: background-color, color;
+    transition-duration: var(--um-transition-duration);
+    transition-timing-function: var(--um-transition-easing);
+
+    &:hover {
+      background-color: color-mix(in oklch, var(--um-default) 20%, transparent);
+      color: var(--um-foreground);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--um-focus);
+      outline-offset: 2px;
+    }
+
+    & > svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  /* ── Sub-component slots ─────────────────────── */
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    padding-inline-end: 4rem;
+    font-size: var(--um-font-size-large);
+    font-weight: 600;
+
+    & :where(h1, h2, h3, h4, h5, h6, p) {
+      margin: 0;
+    }
+  }
+
+  .drawer-body {
+    padding: 0.25rem 1.5rem 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid color-mix(in oklch, var(--um-foreground) 8%, transparent);
+  }
+
+  /* ── Scroll lock ─────────────────────────────── */
+
+  body:has(dialog[open].drawer) {
+    overflow: hidden;
+  }
+}
