@@ -88,6 +88,15 @@ export type { BreadcrumbsSetup, BreadcrumbsProps, BreadcrumbItemSetup, Breadcrum
 export { NumberInput } from './number-input'
 export type { NumberInputSetup, NumberInputProps } from './number-input'
 
+export { Accordion, AccordionItem } from './accordion'
+export type { AccordionSetup, AccordionProps, AccordionItemSetup, AccordionItemProps } from './accordion'
+
+export { Tabs, TabList, Tab, TabPanel } from './tabs'
+export type { TabsSetup, TabsProps, TabListSetup, TabListProps, TabSetup, TabProps, TabPanelSetup, TabPanelProps } from './tabs'
+
+export { Upload } from './upload'
+export type { UploadSetup, UploadProps } from './upload'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -115,4 +124,7 @@ export type {
   BadgeShape,
   SnippetVariant,
   BreadcrumbUnderline,
+  TabsVariant,
+  AccordionVariant,
+  SelectionMode,
 } from '@umstack/core'

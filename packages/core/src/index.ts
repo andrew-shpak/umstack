@@ -28,6 +28,9 @@ import './css/snippet.css'
 import './css/user.css'
 import './css/breadcrumbs.css'
 import './css/number-input.css'
+import './css/accordion.css'
+import './css/tabs.css'
+import './css/upload.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')

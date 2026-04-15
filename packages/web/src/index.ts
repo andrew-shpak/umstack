@@ -36,6 +36,9 @@ export { UmSnippet } from './elements/um-snippet.js'
 export { UmUser } from './elements/um-user.js'
 export { UmBreadcrumbs, UmBreadcrumbItem } from './elements/um-breadcrumbs.js'
 export { UmNumberInput } from './elements/um-number-input.js'
+export { UmAccordion, UmAccordionItem } from './elements/um-accordion.js'
+export { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
+export { UmUpload } from './elements/um-upload.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -46,4 +49,7 @@ export type {
   BadgeVariant, BadgePlacement, BadgeShape,
   SnippetVariant,
   BreadcrumbUnderline,
+  TabsVariant,
+  AccordionVariant,
+  SelectionMode,
 } from '@umstack/core'

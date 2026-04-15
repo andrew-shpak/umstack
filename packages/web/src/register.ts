@@ -33,6 +33,9 @@ import { UmSnippet } from './elements/um-snippet.js'
 import { UmUser } from './elements/um-user.js'
 import { UmBreadcrumbs, UmBreadcrumbItem } from './elements/um-breadcrumbs.js'
 import { UmNumberInput } from './elements/um-number-input.js'
+import { UmAccordion, UmAccordionItem } from './elements/um-accordion.js'
+import { UmTabs, UmTabList, UmTab, UmTabPanel } from './elements/um-tabs.js'
+import { UmUpload } from './elements/um-upload.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -74,3 +77,10 @@ customElements.define('um-user', UmUser)
 customElements.define('um-breadcrumbs', UmBreadcrumbs)
 customElements.define('um-breadcrumb-item', UmBreadcrumbItem)
 customElements.define('um-number-input', UmNumberInput)
+customElements.define('um-accordion', UmAccordion)
+customElements.define('um-accordion-item', UmAccordionItem)
+customElements.define('um-tabs', UmTabs)
+customElements.define('um-tab-list', UmTabList)
+customElements.define('um-tab', UmTab)
+customElements.define('um-tab-panel', UmTabPanel)
+customElements.define('um-upload', UmUpload)

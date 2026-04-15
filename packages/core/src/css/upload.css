@@ -1,0 +1,199 @@
+@layer components {
+	.upload-wrapper {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		width: 100%;
+
+		&[data-disabled="true"] {
+			opacity: var(--um-opacity-disabled);
+			pointer-events: none;
+		}
+	}
+
+	.upload-label {
+		font-size: var(--um-font-size-small);
+		color: var(--um-default-600);
+		font-weight: 500;
+		padding-bottom: 0.125rem;
+	}
+
+	.upload-wrapper[data-required="true"] .upload-label::after {
+		content: " *";
+		color: var(--um-danger);
+	}
+
+	/* ── Drop zone ──────────────────────────── */
+
+	.upload-dropzone {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		width: 100%;
+		padding: 1.5rem;
+		border: var(--um-border-width-medium) dashed var(--um-default-300);
+		border-radius: var(--um-radius-medium);
+		background-color: var(--um-content1);
+		cursor: pointer;
+		text-align: center;
+		transition:
+			border-color var(--um-transition-duration) var(--um-transition-easing),
+			background-color var(--um-transition-duration) var(--um-transition-easing),
+			box-shadow var(--um-transition-duration) var(--um-transition-easing);
+
+		&:hover {
+			border-color: var(--um-primary);
+			background-color: var(--um-primary-50);
+		}
+
+		&[data-dragging="true"] {
+			border-color: var(--um-primary);
+			background-color: var(--um-primary-50);
+			box-shadow: 0 0 0 2px var(--um-primary-200);
+		}
+	}
+
+	.upload-wrapper[data-invalid="true"] .upload-dropzone {
+		border-color: var(--um-danger);
+
+		&:hover {
+			background-color: var(--um-danger-50);
+		}
+	}
+
+	.upload-dropzone-icon {
+		width: 2.5rem;
+		height: 2.5rem;
+		color: var(--um-default-400);
+		transition: color var(--um-transition-duration) var(--um-transition-easing);
+
+		.upload-dropzone:hover &,
+		.upload-dropzone[data-dragging="true"] & {
+			color: var(--um-primary);
+		}
+	}
+
+	.upload-dropzone-text {
+		font-size: var(--um-font-size-small);
+		font-weight: 500;
+		color: var(--um-default-600);
+		transition: color var(--um-transition-duration) var(--um-transition-easing);
+
+		.upload-dropzone:hover &,
+		.upload-dropzone[data-dragging="true"] & {
+			color: var(--um-primary);
+		}
+	}
+
+	.upload-dropzone-hint {
+		font-size: var(--um-font-size-tiny);
+		color: var(--um-default-500);
+	}
+
+	.upload-dropzone input[type="file"] {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	/* ── Description / Error ────────────────── */
+
+	.upload-description {
+		font-size: var(--um-font-size-tiny);
+		color: var(--um-default-400);
+	}
+
+	.upload-error-message {
+		font-size: var(--um-font-size-tiny);
+		color: var(--um-danger);
+	}
+
+	/* ── File list ──────────────────────────── */
+
+	.upload-file-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+	}
+
+	.upload-file-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.625rem 0.75rem;
+		border: var(--um-border-width-small) solid var(--um-default-200);
+		border-radius: var(--um-radius-medium);
+		background-color: var(--um-default-50);
+		transition: background-color var(--um-transition-duration) var(--um-transition-easing);
+
+		&:hover {
+			background-color: var(--um-default-100);
+		}
+	}
+
+	.upload-file-info {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	.upload-file-icon {
+		flex-shrink: 0;
+		width: 1.25rem;
+		height: 1.25rem;
+		color: var(--um-default-400);
+	}
+
+	.upload-file-details {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.upload-file-name {
+		font-size: var(--um-font-size-small);
+		font-weight: 500;
+		color: var(--um-foreground);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.upload-file-size {
+		font-size: var(--um-font-size-tiny);
+		color: var(--um-default-500);
+	}
+
+	.upload-file-remove {
+		flex-shrink: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.25rem;
+		border: none;
+		border-radius: var(--um-radius-small);
+		background: transparent;
+		color: var(--um-default-400);
+		cursor: pointer;
+		transition:
+			background-color var(--um-transition-duration) var(--um-transition-easing),
+			color var(--um-transition-duration) var(--um-transition-easing);
+
+		& svg {
+			width: 1rem;
+			height: 1rem;
+		}
+
+		&:hover {
+			background-color: var(--um-danger-50);
+			color: var(--um-danger);
+		}
+	}
+}

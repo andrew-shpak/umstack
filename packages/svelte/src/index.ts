@@ -27,6 +27,9 @@ export { Snippet } from './snippet'
 export { User } from './user'
 export { Breadcrumbs, BreadcrumbItem } from './breadcrumbs'
 export { NumberInput } from './number-input'
+export { Accordion, AccordionItem } from './accordion'
+export { Tabs, TabList, Tab, TabPanel } from './tabs'
+export { Upload } from './upload'
 
 export type {
   ButtonVariant,
@@ -55,4 +58,7 @@ export type {
   BadgeShape,
   SnippetVariant,
   BreadcrumbUnderline,
+  TabsVariant,
+  AccordionVariant,
+  SelectionMode,
 } from '@umstack/core/types'

@@ -1,0 +1,85 @@
+<script lang="ts">
+  import '@umstack/core/css/upload'
+  import type { Snippet } from 'svelte'
+
+  interface Props {
+    name?: string
+    label?: string
+    description?: string
+    errorMessage?: string
+    placeholder?: string
+    hint?: string
+    accept?: string
+    multiple?: boolean
+    maxSize?: number
+    maxFiles?: number
+    disabled?: boolean
+    required?: boolean
+    children?: Snippet
+  }
+
+  let {
+    name,
+    label,
+    description,
+    errorMessage,
+    placeholder = 'Drop files here or click to browse',
+    hint,
+    accept,
+    multiple,
+    maxSize,
+    maxFiles,
+    disabled,
+    required,
+    children,
+  }: Props = $props()
+</script>
+
+<div
+  class="upload-wrapper"
+  data-disabled={disabled ? 'true' : undefined}
+  data-required={required ? 'true' : undefined}
+  data-invalid={errorMessage ? 'true' : undefined}
+>
+  {#if label}
+    <label class="upload-label">{label}</label>
+  {/if}
+
+  <div
+    class="upload-dropzone"
+    data-disabled={disabled ? 'true' : undefined}
+  >
+    <input
+      type="file"
+      {name}
+      {accept}
+      {multiple}
+      {disabled}
+      {required}
+    />
+    <svg
+      class="upload-dropzone-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z"
+      />
+    </svg>
+    <p class="upload-dropzone-text">{placeholder}</p>
+    {#if hint || accept}
+      <p class="upload-dropzone-hint">{hint ?? accept}</p>
+    {/if}
+  </div>
+
+  {#if description}
+    <p class="upload-description">{description}</p>
+  {/if}
+  {#if errorMessage}
+    <p class="upload-error-message">{errorMessage}</p>
+  {/if}
+</div>

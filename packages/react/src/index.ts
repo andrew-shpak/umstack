@@ -90,6 +90,15 @@ export type { BreadcrumbsProps, BreadcrumbItemProps } from './breadcrumbs.js'
 export { NumberInput } from './number-input.js'
 export type { NumberInputProps } from './number-input.js'
 
+export { Accordion, AccordionItem } from './accordion.js'
+export type { AccordionProps, AccordionItemProps } from './accordion.js'
+
+export { Tabs, TabList, Tab, TabPanel } from './tabs.js'
+export type { TabsProps, TabListProps, TabProps, TabPanelProps } from './tabs.js'
+
+export { Upload } from './upload.js'
+export type { UploadProps } from './upload.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -118,4 +127,7 @@ export type {
   BadgeShape,
   SnippetVariant,
   BreadcrumbUnderline,
+  TabsVariant,
+  AccordionVariant,
+  SelectionMode,
 } from '@umstack/core'

@@ -127,6 +127,18 @@
     "./number-input": {
       "import": "./dist/number-input.js",
       "types": "./dist/number-input.d.ts"
+    },
+    "./accordion": {
+      "import": "./dist/accordion.js",
+      "types": "./dist/accordion.d.ts"
+    },
+    "./tabs": {
+      "import": "./dist/tabs.js",
+      "types": "./dist/tabs.d.ts"
+    },
+    "./upload": {
+      "import": "./dist/upload.js",
+      "types": "./dist/upload.d.ts"
     }
   },
   "files": [

@@ -134,6 +134,18 @@
     "./number-input": {
       "import": "./dist/elements/um-number-input.js",
       "types": "./dist/elements/um-number-input.d.ts"
+    },
+    "./accordion": {
+      "import": "./dist/elements/um-accordion.js",
+      "types": "./dist/elements/um-accordion.d.ts"
+    },
+    "./tabs": {
+      "import": "./dist/elements/um-tabs.js",
+      "types": "./dist/elements/um-tabs.d.ts"
+    },
+    "./upload": {
+      "import": "./dist/elements/um-upload.js",
+      "types": "./dist/elements/um-upload.d.ts"
     }
   },
   "sideEffects": [

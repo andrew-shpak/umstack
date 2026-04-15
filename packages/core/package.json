@@ -44,7 +44,10 @@
     "./css/snippet": "./dist/snippet.css",
     "./css/user": "./dist/user.css",
     "./css/breadcrumbs": "./dist/breadcrumbs.css",
-    "./css/number-input": "./dist/number-input.css"
+    "./css/number-input": "./dist/number-input.css",
+    "./css/accordion": "./dist/accordion.css",
+    "./css/tabs": "./dist/tabs.css",
+    "./css/upload": "./dist/upload.css"
   },
   "sideEffects": [
     "*.css"

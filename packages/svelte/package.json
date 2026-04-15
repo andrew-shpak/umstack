@@ -37,7 +37,10 @@
     "./snippet": { "svelte": "./dist/snippet.js", "import": "./dist/snippet.js" },
     "./user": { "svelte": "./dist/user.js", "import": "./dist/user.js" },
     "./breadcrumbs": { "svelte": "./dist/breadcrumbs.js", "import": "./dist/breadcrumbs.js" },
-    "./number-input": { "svelte": "./dist/number-input.js", "import": "./dist/number-input.js" }
+    "./number-input": { "svelte": "./dist/number-input.js", "import": "./dist/number-input.js" },
+    "./accordion": { "svelte": "./dist/accordion.js", "import": "./dist/accordion.js" },
+    "./tabs": { "svelte": "./dist/tabs.js", "import": "./dist/tabs.js" },
+    "./upload": { "svelte": "./dist/upload.js", "import": "./dist/upload.js" }
   },
   "files": ["dist"],
   "scripts": {

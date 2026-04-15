@@ -28,3 +28,6 @@ declare module '@umstack/core/css/snippet' {}
 declare module '@umstack/core/css/user' {}
 declare module '@umstack/core/css/breadcrumbs' {}
 declare module '@umstack/core/css/number-input' {}
+declare module '@umstack/core/css/accordion' {}
+declare module '@umstack/core/css/tabs' {}
+declare module '@umstack/core/css/upload' {}
