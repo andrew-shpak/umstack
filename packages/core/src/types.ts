@@ -77,3 +77,13 @@ export interface AutocompleteItem {
 
 // Phase 4 types
 export type AlertDialogSize = 'xs' | 'sm' | 'md' | 'lg'
+
+// Phase 5 types
+export type ToastVariant = 'solid' | 'bordered' | 'flat' | 'faded'
+export type ToastPlacement =
+  | 'top-right'
+  | 'top-left'
+  | 'top-center'
+  | 'bottom-right'
+  | 'bottom-left'
+  | 'bottom-center'

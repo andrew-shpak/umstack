@@ -58,7 +58,10 @@
     "./css/autocomplete": "./dist/autocomplete.css",
     "./css/date-picker": "./dist/date-picker.css",
     "./css/drawer": "./dist/drawer.css",
-    "./css/alert-dialog": "./dist/alert-dialog.css"
+    "./css/alert-dialog": "./dist/alert-dialog.css",
+    "./css/listbox": "./dist/listbox.css",
+    "./css/menu": "./dist/menu.css",
+    "./css/toast": "./dist/toast.css"
   },
   "sideEffects": [
     "*.css"

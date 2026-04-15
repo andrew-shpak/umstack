@@ -47,6 +47,9 @@ import { UmAutocomplete } from './elements/um-autocomplete.js'
 import { UmDatePicker } from './elements/um-date-picker.js'
 import { UmDrawer, UmDrawerHeader, UmDrawerBody, UmDrawerFooter } from './elements/um-drawer.js'
 import { UmAlertDialog, UmAlertDialogHeader, UmAlertDialogHeading, UmAlertDialogBody, UmAlertDialogFooter, UmAlertDialogIcon } from './elements/um-alert-dialog.js'
+import { UmListbox, UmListboxItem, UmListboxSection } from './elements/um-listbox.js'
+import { UmMenu, UmMenuItem, UmMenuSection, UmMenuDivider } from './elements/um-menu.js'
+import { UmToastRegion, UmToast } from './elements/um-toast.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -126,3 +129,12 @@ customElements.define('um-alert-dialog-heading', UmAlertDialogHeading)
 customElements.define('um-alert-dialog-body', UmAlertDialogBody)
 customElements.define('um-alert-dialog-footer', UmAlertDialogFooter)
 customElements.define('um-alert-dialog-icon', UmAlertDialogIcon)
+customElements.define('um-listbox', UmListbox)
+customElements.define('um-listbox-item', UmListboxItem)
+customElements.define('um-listbox-section', UmListboxSection)
+customElements.define('um-menu', UmMenu)
+customElements.define('um-menu-item', UmMenuItem)
+customElements.define('um-menu-section', UmMenuSection)
+customElements.define('um-menu-divider', UmMenuDivider)
+customElements.define('um-toast-region', UmToastRegion)
+customElements.define('um-toast', UmToast)
