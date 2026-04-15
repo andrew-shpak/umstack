@@ -1,7 +1,7 @@
-import { ref } from '@remix-run/component'
+import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
+import { cls, xIcon } from '@umstack/core'
 import type { InputVariant, LabelPlacement, Radius, SemanticColor, Size } from '@umstack/core'
-import '@umstack/core/input'
 import '@umstack/core/css/input'
 
 export interface InputSetup {
@@ -47,7 +47,15 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
     clearable = true,
   } = setup
 
+  let inputEl: HTMLInputElement | undefined
   let currentOnValueChange: InputProps['onValueChange']
+
+  function clear() {
+    if (!inputEl) return
+    inputEl.value = ''
+    inputEl.focus()
+    inputEl.dispatchEvent(new Event('input', { bubbles: true }))
+  }
 
   return ({
     name,
@@ -69,45 +77,81 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
     class: className,
   }: InputProps) => {
     currentOnValueChange = onValueChange
+    let isInside = labelPlacement === 'inside'
+    let labelEl = label ? <label class="input-label">{label}</label> : null
 
     return (
-      <um-input
-        type={type}
-        variant={variant}
-        color={color}
-        size={size}
-        radius={radius}
-        label-placement={labelPlacement}
-        autocomplete={autoComplete}
-        clearable={clearable ? undefined : 'false'}
-        name={name}
-        value={value}
-        placeholder={placeholder}
-        label={label}
-        description={description}
-        error-message={errorMessage}
-        disabled={disabled ? '' : undefined}
-        readonly={readOnly ? '' : undefined}
-        required={required ? '' : undefined}
-        minlength={minLength != null ? String(minLength) : undefined}
-        maxlength={maxLength != null ? String(maxLength) : undefined}
-        min={min != null ? String(min) : undefined}
-        max={max != null ? String(max) : undefined}
-        step={step != null ? String(step) : undefined}
-        pattern={pattern}
-        class={className}
-        mix={[
-          ref((node: HTMLElement, signal: AbortSignal) => {
-            node.addEventListener(
-              'um-value-change',
-              (e) => {
-                currentOnValueChange?.((e as CustomEvent).detail.value)
-              },
-              { signal },
-            )
-          }),
-        ]}
-      />
+      <div
+        class={cls('input-wrapper', className)}
+        data-variant={variant}
+        data-color={color}
+        data-size={size}
+        data-radius={radius}
+        data-label-placement={labelPlacement}
+        data-disabled={disabled ? 'true' : undefined}
+        data-required={required ? 'true' : undefined}
+        data-invalid={errorMessage ? 'true' : undefined}
+      >
+        {!isInside && labelEl}
+        <div class="input-field-wrapper">
+          {isInside && labelEl}
+          <div class="input-inner-wrapper">
+            <input
+              class="input"
+              type={type as 'text'}
+              name={name}
+              value={value}
+              placeholder={placeholder ?? (clearable ? ' ' : undefined)}
+              disabled={disabled}
+              readOnly={readOnly}
+              required={required}
+              minLength={minLength}
+              maxLength={maxLength}
+              min={min != null ? String(min) : undefined}
+              max={max != null ? String(max) : undefined}
+              step={step != null ? String(step) : undefined}
+              pattern={pattern}
+              autoComplete={autoComplete}
+              aria-invalid={errorMessage ? true : undefined}
+              mix={[
+                ref((node: HTMLInputElement, signal: AbortSignal) => {
+                  inputEl = node
+                  node.addEventListener(
+                    'input',
+                    (e) => {
+                      currentOnValueChange?.((e.target as HTMLInputElement).value)
+                    },
+                    { signal },
+                  )
+                  signal.addEventListener('abort', () => {
+                    inputEl = undefined
+                  })
+                }),
+              ]}
+            />
+            {clearable && !disabled && !readOnly && (
+              <button
+                class="input-clear-btn"
+                type="button"
+                aria-label="Clear"
+                tabIndex={-1}
+                mix={[on('click', clear)]}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={xIcon} />
+                </svg>
+              </button>
+            )}
+          </div>
+        </div>
+        {(description || errorMessage) && (
+          <div class="input-helper">
+            {errorMessage
+              ? <span class="input-error">{errorMessage}</span>
+              : <span class="input-description">{description}</span>}
+          </div>
+        )}
+      </div>
     )
   }
 }

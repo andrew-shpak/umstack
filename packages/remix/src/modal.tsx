@@ -1,5 +1,6 @@
-import { ref } from '@remix-run/component'
+import { on, ref } from '@remix-run/component'
 import type { Handle, MixValue, RemixNode } from '@remix-run/component'
+import { cls, xIcon } from '@umstack/core'
 import type {
   ModalBackdrop,
   ModalPlacement,
@@ -8,7 +9,6 @@ import type {
   ModalSize,
   Shadow,
 } from '@umstack/core'
-import '@umstack/core/modal'
 import '@umstack/core/css/modal'
 
 export interface ModalSetup {
@@ -52,7 +52,12 @@ export function Modal(handle: Handle, setup: ModalSetup = {}) {
     disableAnimation = false,
   } = setup
 
+  let dialogEl: HTMLDialogElement | undefined
   let currentOnOpenChange: ModalProps['onOpenChange']
+
+  function close() {
+    dialogEl?.close()
+  }
 
   return ({
     open = false,
@@ -64,58 +69,105 @@ export function Modal(handle: Handle, setup: ModalSetup = {}) {
     currentOnOpenChange = onOpenChange
 
     return (
-      <um-modal
-        open={open ? '' : undefined}
-        size={size}
-        radius={radius}
-        placement={placement}
-        shadow={shadow}
-        backdrop={backdrop}
-        scroll-behavior={scrollBehavior}
-        no-dismiss={!dismissable ? '' : undefined}
-        no-keyboard-dismiss={keyboardDismissDisabled ? '' : undefined}
-        hide-close-button={hideCloseButton ? '' : undefined}
-        disable-animation={disableAnimation ? '' : undefined}
-        class={className}
+      <dialog
+        class={cls('modal', className)}
+        data-size={size}
+        data-radius={radius}
+        data-placement={placement}
+        data-shadow={shadow}
+        data-backdrop={backdrop}
+        data-scroll-behavior={scrollBehavior}
+        {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
+        data-has-close-button={!hideCloseButton ? 'true' : undefined}
         mix={[
-          ref((node: HTMLElement, signal: AbortSignal) => {
+          ref((node: HTMLDialogElement, signal: AbortSignal) => {
+            dialogEl = node
+
+            // Sync open state
+            if (open && !node.open) {
+              node.showModal()
+            } else if (!open && node.open) {
+              node.close()
+            }
+
+            // Handle native close (Escape or dialog.close())
             node.addEventListener(
-              'um-open-change',
-              (e) => {
-                currentOnOpenChange?.((e as CustomEvent).detail.open)
+              'close',
+              () => {
+                currentOnOpenChange?.(false)
               },
               { signal },
             )
+
+            // Handle backdrop click for dismissable modals
+            if (dismissable) {
+              node.addEventListener(
+                'click',
+                (e) => {
+                  if (e.target === node) {
+                    node.close()
+                  }
+                },
+                { signal },
+              )
+            }
+
+            // Handle Escape key when keyboard dismiss is disabled
+            if (keyboardDismissDisabled) {
+              node.addEventListener(
+                'cancel',
+                (e) => {
+                  e.preventDefault()
+                },
+                { signal },
+              )
+            }
+
+            signal.addEventListener('abort', () => {
+              dialogEl = undefined
+            })
           }),
           ...(Array.isArray(mix) ? mix : mix ? [mix] : []),
         ]}
       >
+        {!hideCloseButton && (
+          <button
+            class="modal-close-btn"
+            type="button"
+            aria-label="Close"
+            mix={[on('click', close)]}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d={xIcon} />
+            </svg>
+          </button>
+        )}
         {children}
-      </um-modal>
+      </dialog>
     )
   }
 }
 
 export function ModalHeader(handle: Handle, _setup: {} = {}) {
   return ({ id, class: className, children }: ModalSlotProps) => (
-    <um-modal-header id={id} class={className}>
+    <header id={id} class={cls('modal-header', className)}>
       {children}
-    </um-modal-header>
+    </header>
   )
 }
 
 export function ModalBody(handle: Handle, _setup: {} = {}) {
   return ({ id, class: className, children }: ModalSlotProps) => (
-    <um-modal-body id={id} class={className}>
+    <div id={id} class={cls('modal-body', className)}>
       {children}
-    </um-modal-body>
+    </div>
   )
 }
 
 export function ModalFooter(handle: Handle, _setup: {} = {}) {
   return ({ class: className, children }: Omit<ModalSlotProps, 'id'>) => (
-    <um-modal-footer class={className}>
+    <footer class={cls('modal-footer', className)}>
       {children}
-    </um-modal-footer>
+    </footer>
   )
 }

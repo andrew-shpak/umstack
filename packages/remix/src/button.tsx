@@ -1,6 +1,6 @@
 import type { Handle, MixValue, RemixNode } from '@remix-run/component'
+import { cls } from '@umstack/core'
 import type { ButtonVariant, Radius, SemanticColor, Size } from '@umstack/core'
-import '@umstack/core/button'
 import '@umstack/core/css/button'
 
 export interface ButtonSetup {
@@ -33,9 +33,9 @@ export interface ButtonProps {
 export function Button(handle: Handle, setup: ButtonSetup = {}) {
   let {
     type = 'button',
-    variant = 'flat',
-    color = 'default',
-    size = 'md',
+    variant,
+    color,
+    size,
     radius,
     fullWidth,
     iconOnly,
@@ -56,32 +56,65 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
     class: className,
     children,
     mix,
-  }: ButtonProps) => (
-    <um-button
-      type={type}
-      variant={variant}
-      color={color}
-      size={size}
-      radius={radius}
-      full-width={fullWidth ? '' : undefined}
-      icon-only={iconOnly ? '' : undefined}
-      spinner-placement={spinnerPlacement}
-      disable-animation={disableAnimation ? '' : undefined}
-      href={href}
-      name={name}
-      value={value}
-      form={form}
-      title={title}
-      disabled={disabled || loading ? '' : undefined}
-      loading={loading ? '' : undefined}
-      class={className}
-      mix={mix}
-    >
-      {startContent}
-      {children}
-      {endContent}
-    </um-button>
-  )
+  }: ButtonProps) => {
+    let isDisabled = disabled || loading
+
+    let spinner = loading ? (
+      <span class="btn-spinner" aria-hidden="true" />
+    ) : null
+
+    let content = (
+      <>
+        {spinnerPlacement === 'start' && spinner}
+        {startContent}
+        {children}
+        {endContent}
+        {spinnerPlacement === 'end' && spinner}
+      </>
+    )
+
+    let dataAttrs = {
+      'data-variant': variant,
+      'data-color': color,
+      'data-size': size,
+      'data-radius': radius,
+      ...(fullWidth ? { 'data-full-width': '' } : {}),
+      ...(iconOnly ? { 'data-icon-only': '' } : {}),
+      ...(disableAnimation ? { 'data-disable-animation': '' } : {}),
+      ...(loading ? { 'data-loading': '' } : {}),
+    }
+
+    if (href && !isDisabled) {
+      return (
+        <a
+          href={href}
+          class={cls('btn', className)}
+          title={title}
+          role="button"
+          {...dataAttrs}
+          mix={mix}
+        >
+          {content}
+        </a>
+      )
+    }
+
+    return (
+      <button
+        type={type}
+        class={cls('btn', className)}
+        name={name}
+        value={value}
+        form={form}
+        title={title}
+        disabled={isDisabled || undefined}
+        {...dataAttrs}
+        mix={mix}
+      >
+        {content}
+      </button>
+    )
+  }
 }
 
 export interface ButtonGroupSetup {
@@ -100,14 +133,14 @@ export function ButtonGroup(handle: Handle, setup: ButtonGroupSetup = {}) {
   let { variant, color, size, fullWidth } = setup
 
   return ({ class: className, children }: ButtonGroupProps) => (
-    <um-button-group
-      variant={variant}
-      color={color}
-      size={size}
-      full-width={fullWidth ? '' : undefined}
-      class={className}
+    <div
+      class={cls('btn-group', className)}
+      data-variant={variant}
+      data-color={color}
+      data-size={size}
+      {...(fullWidth ? { 'data-full-width': '' } : {})}
     >
       {children}
-    </um-button-group>
+    </div>
   )
 }
