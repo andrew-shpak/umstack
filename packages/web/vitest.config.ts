@@ -43,6 +43,7 @@ export default defineConfig({
       '@umstack/core/css/tooltip': resolve(import.meta.dirname, '../core/src/css/tooltip.css'),
       '@umstack/core/css/dropdown': resolve(import.meta.dirname, '../core/src/css/dropdown.css'),
       '@umstack/core/css/select': resolve(import.meta.dirname, '../core/src/css/select.css'),
+      '@umstack/core/css/autocomplete': resolve(import.meta.dirname, '../core/src/css/autocomplete.css'),
       '@umstack/core/css': resolve(import.meta.dirname, '../core/src/css'),
     },
   },

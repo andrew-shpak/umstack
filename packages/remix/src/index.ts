@@ -141,6 +141,9 @@ export type { DropdownSetup, DropdownProps, DropdownItemProps } from './dropdown
 export { Select } from './select'
 export type { SelectSetup, SelectProps } from './select'
 
+export { Autocomplete } from './autocomplete'
+export type { AutocompleteSetup, AutocompleteProps } from './autocomplete'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -177,4 +180,5 @@ export type {
   TooltipColor,
   PopoverPlacement,
   SelectOption,
+  AutocompleteItem,
 } from '@umstack/core'

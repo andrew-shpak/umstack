@@ -67,3 +67,10 @@ export interface SelectOption {
   label: string
   disabled?: boolean
 }
+
+export interface AutocompleteItem {
+  value: string
+  label: string
+  description?: string
+  disabled?: boolean
+}

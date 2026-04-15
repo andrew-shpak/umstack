@@ -38,6 +38,7 @@ import './css/popover.css'
 import './css/tooltip.css'
 import './css/dropdown.css'
 import './css/select.css'
+import './css/autocomplete.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
@@ -83,4 +84,5 @@ export type {
   TooltipColor,
   PopoverPlacement,
   SelectOption,
+  AutocompleteItem,
 } from './types.js'

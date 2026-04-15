@@ -135,6 +135,9 @@ export type { DropdownProps, DropdownItemProps } from './dropdown.js'
 export { Select } from './select.js'
 export type { SelectProps } from './select.js'
 
+export { Autocomplete } from './autocomplete.js'
+export type { AutocompleteProps } from './autocomplete.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -172,4 +175,5 @@ export type {
   TooltipColor,
   PopoverPlacement,
   SelectOption,
+  AutocompleteItem,
 } from '@umstack/core'

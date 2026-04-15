@@ -46,6 +46,7 @@ export { UmPopover } from './elements/um-popover.js'
 export { UmTooltip } from './elements/um-tooltip.js'
 export { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 export { UmSelect } from './elements/um-select.js'
+export { UmAutocomplete } from './elements/um-autocomplete.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
@@ -65,4 +66,5 @@ export type {
   TooltipColor,
   PopoverPlacement,
   SelectOption,
+  AutocompleteItem,
 } from '@umstack/core'

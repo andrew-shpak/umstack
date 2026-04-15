@@ -38,6 +38,7 @@ export { Popover } from './popover'
 export { Tooltip } from './tooltip'
 export { Dropdown, DropdownItem } from './dropdown'
 export { Select } from './select'
+export { Autocomplete } from './autocomplete'
 
 export type {
   ButtonVariant,
@@ -75,4 +76,5 @@ export type {
   TooltipColor,
   PopoverPlacement,
   SelectOption,
+  AutocompleteItem,
 } from '@umstack/core/types'

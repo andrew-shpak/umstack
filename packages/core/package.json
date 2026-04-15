@@ -54,7 +54,8 @@
     "./css/popover": "./dist/popover.css",
     "./css/tooltip": "./dist/tooltip.css",
     "./css/dropdown": "./dist/dropdown.css",
-    "./css/select": "./dist/select.css"
+    "./css/select": "./dist/select.css",
+    "./css/autocomplete": "./dist/autocomplete.css"
   },
   "sideEffects": [
     "*.css"

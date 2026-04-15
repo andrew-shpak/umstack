@@ -43,6 +43,7 @@ import { UmPopover } from './elements/um-popover.js'
 import { UmTooltip } from './elements/um-tooltip.js'
 import { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 import { UmSelect } from './elements/um-select.js'
+import { UmAutocomplete } from './elements/um-autocomplete.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -110,3 +111,4 @@ customElements.define('um-tooltip', UmTooltip)
 customElements.define('um-dropdown', UmDropdown)
 customElements.define('um-dropdown-item', UmDropdownItem)
 customElements.define('um-select', UmSelect)
+customElements.define('um-autocomplete', UmAutocomplete)
