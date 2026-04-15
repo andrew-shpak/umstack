@@ -52,6 +52,24 @@ export type {
   ToggleButtonGroupSetup, ToggleButtonGroupProps,
 } from './toggle-button'
 
+export { Textarea } from './textarea'
+export type { TextareaSetup, TextareaProps } from './textarea'
+
+export { Card, CardHeader, CardBody, CardFooter } from './card'
+export type { CardSetup, CardProps, CardSlotProps } from './card'
+
+export { Alert } from './alert'
+export type { AlertSetup, AlertProps } from './alert'
+
+export { Avatar, AvatarGroup } from './avatar'
+export type { AvatarSetup, AvatarProps, AvatarGroupSetup, AvatarGroupProps } from './avatar'
+
+export { Badge } from './badge'
+export type { BadgeSetup, BadgeProps } from './badge'
+
+export { Chip } from './chip'
+export type { ChipSetup, ChipProps } from './chip'
+
 export type {
   ButtonVariant,
   InputVariant,
@@ -71,4 +89,10 @@ export type {
   LinkColor,
   LinkUnderline,
   ToggleVariant,
+  CardRadius,
+  AlertVariant,
+  ChipVariant,
+  BadgeVariant,
+  BadgePlacement,
+  BadgeShape,
 } from '@umstack/core'

@@ -86,6 +86,30 @@
     "./toggle-button-group": {
       "import": "./dist/elements/um-toggle-button-group.js",
       "types": "./dist/elements/um-toggle-button-group.d.ts"
+    },
+    "./textarea": {
+      "import": "./dist/elements/um-textarea.js",
+      "types": "./dist/elements/um-textarea.d.ts"
+    },
+    "./card": {
+      "import": "./dist/elements/um-card.js",
+      "types": "./dist/elements/um-card.d.ts"
+    },
+    "./alert": {
+      "import": "./dist/elements/um-alert.js",
+      "types": "./dist/elements/um-alert.d.ts"
+    },
+    "./avatar": {
+      "import": "./dist/elements/um-avatar.js",
+      "types": "./dist/elements/um-avatar.d.ts"
+    },
+    "./badge": {
+      "import": "./dist/elements/um-badge.js",
+      "types": "./dist/elements/um-badge.d.ts"
+    },
+    "./chip": {
+      "import": "./dist/elements/um-chip.js",
+      "types": "./dist/elements/um-chip.d.ts"
     }
   },
   "sideEffects": [

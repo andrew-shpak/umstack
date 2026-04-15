@@ -24,10 +24,18 @@ export { UmSwitch } from './elements/um-switch.js'
 export { UmSlider } from './elements/um-slider.js'
 export { UmToggleButton } from './elements/um-toggle-button.js'
 export { UmToggleButtonGroup } from './elements/um-toggle-button-group.js'
+export { UmTextarea } from './elements/um-textarea.js'
+export { UmCard, UmCardHeader, UmCardBody, UmCardFooter } from './elements/um-card.js'
+export { UmAlert } from './elements/um-alert.js'
+export { UmAvatar, UmAvatarGroup } from './elements/um-avatar.js'
+export { UmBadge } from './elements/um-badge.js'
+export { UmChip } from './elements/um-chip.js'
 
 export type {
   ButtonVariant, InputVariant, SemanticColor, Size, Radius, Shadow,
   LabelPlacement, ModalSize, ModalRadius, ModalPlacement,
   ModalBackdrop, ModalScrollBehavior, Orientation, KbdKey,
   SpinnerVariant, LinkColor, LinkUnderline, ToggleVariant,
+  CardRadius, AlertVariant, ChipVariant,
+  BadgeVariant, BadgePlacement, BadgeShape,
 } from '@umstack/core'

@@ -32,7 +32,13 @@
     "./css/radio": "./dist/radio.css",
     "./css/switch": "./dist/switch.css",
     "./css/slider": "./dist/slider.css",
-    "./css/toggle-button": "./dist/toggle-button.css"
+    "./css/toggle-button": "./dist/toggle-button.css",
+    "./css/textarea": "./dist/textarea.css",
+    "./css/card": "./dist/card.css",
+    "./css/alert": "./dist/alert.css",
+    "./css/avatar": "./dist/avatar.css",
+    "./css/badge": "./dist/badge.css",
+    "./css/chip": "./dist/chip.css"
   },
   "sideEffects": [
     "*.css"

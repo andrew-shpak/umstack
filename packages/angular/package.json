@@ -83,6 +83,30 @@
     "./toggle-button": {
       "import": "./dist/toggle-button.js",
       "types": "./dist/toggle-button.d.ts"
+    },
+    "./textarea": {
+      "import": "./dist/textarea.js",
+      "types": "./dist/textarea.d.ts"
+    },
+    "./card": {
+      "import": "./dist/card.js",
+      "types": "./dist/card.d.ts"
+    },
+    "./alert": {
+      "import": "./dist/alert.js",
+      "types": "./dist/alert.d.ts"
+    },
+    "./avatar": {
+      "import": "./dist/avatar.js",
+      "types": "./dist/avatar.d.ts"
+    },
+    "./badge": {
+      "import": "./dist/badge.js",
+      "types": "./dist/badge.d.ts"
+    },
+    "./chip": {
+      "import": "./dist/chip.js",
+      "types": "./dist/chip.d.ts"
     }
   },
   "files": [

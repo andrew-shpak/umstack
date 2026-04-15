@@ -15,6 +15,12 @@ export { RadioGroup, Radio } from './radio'
 export { Switch } from './switch'
 export { Slider } from './slider'
 export { ToggleButton, ToggleButtonGroup } from './toggle-button'
+export { Textarea } from './textarea'
+export { Card, CardHeader, CardBody, CardFooter } from './card'
+export { Alert } from './alert'
+export { Avatar, AvatarGroup } from './avatar'
+export { Badge } from './badge'
+export { Chip } from './chip'
 
 export type {
   ButtonVariant,
@@ -35,4 +41,10 @@ export type {
   LinkColor,
   LinkUnderline,
   ToggleVariant,
+  CardRadius,
+  AlertVariant,
+  ChipVariant,
+  BadgeVariant,
+  BadgePlacement,
+  BadgeShape,
 } from '@umstack/core/types'

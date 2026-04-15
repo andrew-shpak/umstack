@@ -1,0 +1,74 @@
+import { on } from '@remix-run/component'
+import type { Handle, RemixNode } from '@remix-run/component'
+import { cls, xIcon } from '@umstack/core'
+import type { ChipVariant, SemanticColor, Size, Radius } from '@umstack/core'
+import '@umstack/core/css/chip'
+
+export interface ChipSetup {
+  variant?: ChipVariant
+  color?: SemanticColor
+  size?: Size
+  radius?: Radius
+  disabled?: boolean
+}
+
+export interface ChipProps {
+  onClose?: () => void
+  avatar?: RemixNode
+  startContent?: RemixNode
+  endContent?: RemixNode
+  children?: RemixNode
+  class?: string
+}
+
+export function Chip(handle: Handle, setup: ChipSetup = {}) {
+  const { variant, color, size, radius, disabled } = setup
+
+  let currentOnClose: ChipProps['onClose']
+
+  function handleClose() {
+    currentOnClose?.()
+  }
+
+  return ({
+    onClose,
+    avatar,
+    startContent,
+    endContent,
+    children,
+    class: className,
+  }: ChipProps) => {
+    currentOnClose = onClose
+    const isCloseable = !!onClose
+    const isDot = variant === 'dot'
+
+    return (
+      <span
+        class={cls('chip', className)}
+        data-variant={variant}
+        data-color={color}
+        data-size={size}
+        data-radius={radius}
+        data-disabled={disabled ? 'true' : undefined}
+        {...(isCloseable ? { 'data-closeable': '' } : {})}
+      >
+        {isDot && <span class="chip-dot" />}
+        {avatar && <span class="chip-avatar">{avatar}</span>}
+        {startContent}
+        <span class="chip-content">{children}</span>
+        {endContent}
+        {isCloseable && (
+          <button
+            class="chip-close"
+            aria-label="Close"
+            mix={[on('click', handleClose)]}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d={xIcon} />
+            </svg>
+          </button>
+        )}
+      </span>
+    )
+  }
+}

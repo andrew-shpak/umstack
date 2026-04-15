@@ -1,0 +1,189 @@
+@layer components {
+	.badge-wrapper {
+		position: relative;
+		display: inline-flex;
+		flex-shrink: 0;
+	}
+
+	.badge {
+		display: flex;
+		z-index: 10;
+		flex-wrap: wrap;
+		position: absolute;
+		box-sizing: border-box;
+		border-radius: 9999px;
+		white-space: nowrap;
+		place-content: center;
+		origin: center;
+		align-items: center;
+		color: inherit;
+		user-select: none;
+		font-weight: 400;
+		-webkit-font-smoothing: subpixel-antialiased;
+		scale: 1;
+		opacity: 1;
+		transition: transform, opacity;
+		transition-timing-function: cubic-bezier(0.155, 1.105, 0.295, 1.12);
+		transition-duration: 300ms;
+
+		&[data-invisible="true"] {
+			scale: 0;
+			opacity: 0;
+		}
+
+		--badge-color: var(--um-default);
+		--badge-fg: var(--um-default-foreground);
+
+		&[data-color="primary"] {
+			--badge-color: var(--um-primary);
+			--badge-fg: var(--um-primary-foreground);
+		}
+		&[data-color="secondary"] {
+			--badge-color: var(--um-secondary);
+			--badge-fg: var(--um-secondary-foreground);
+		}
+		&[data-color="success"] {
+			--badge-color: var(--um-success);
+			--badge-fg: var(--um-success-foreground);
+		}
+		&[data-color="warning"] {
+			--badge-color: var(--um-warning);
+			--badge-fg: var(--um-warning-foreground);
+		}
+		&[data-color="danger"] {
+			--badge-color: var(--um-danger);
+			--badge-fg: var(--um-danger-foreground);
+		}
+
+		&[data-variant="solid"],
+		&:not([data-variant]) {
+			background-color: var(--badge-color);
+			color: var(--badge-fg);
+		}
+		&[data-variant="flat"] {
+			background-color: color-mix(in oklch, var(--badge-color) 20%, transparent);
+			color: var(--badge-fg);
+		}
+		&[data-variant="faded"] {
+			border: var(--um-border-width-medium) solid var(--um-default);
+			background-color: var(--um-default-100);
+			color: var(--badge-color);
+		}
+		&[data-variant="shadow"] {
+			background-color: var(--badge-color);
+			color: var(--badge-fg);
+			box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--badge-color) 40%, transparent);
+		}
+
+		&[data-size="sm"] {
+			padding-inline: 0.25rem;
+			font-size: var(--um-font-size-tiny);
+		}
+		&:not([data-size]),
+		&[data-size="md"] {
+			padding-inline: 0.25rem;
+			font-size: var(--um-font-size-small);
+		}
+		&[data-size="lg"] {
+			padding-inline: 0.25rem;
+			font-size: var(--um-font-size-small);
+		}
+
+		&[data-one-char] {
+			padding-inline: 0;
+			&[data-size="sm"] {
+				width: 1rem;
+				height: 1rem;
+				min-width: 1rem;
+			}
+			&:not([data-size]),
+			&[data-size="md"] {
+				width: 1.25rem;
+				height: 1.25rem;
+				min-width: 1.25rem;
+			}
+			&[data-size="lg"] {
+				width: 1.5rem;
+				height: 1.5rem;
+				min-width: 1.5rem;
+			}
+		}
+
+		&[data-dot] {
+			&[data-size="sm"] {
+				width: 0.75rem;
+				height: 0.75rem;
+				min-width: 0.75rem;
+			}
+			&:not([data-size]),
+			&[data-size="md"] {
+				width: 0.875rem;
+				height: 0.875rem;
+				min-width: 0.875rem;
+			}
+			&[data-size="lg"] {
+				width: 1rem;
+				height: 1rem;
+				min-width: 1rem;
+			}
+		}
+
+		&:not([data-show-outline="false"]) {
+			border: 2px solid var(--um-background);
+		}
+		&[data-show-outline="false"] {
+			border: none;
+		}
+
+		&[data-placement="top-right"]:not([data-shape="circle"]),
+		&:not([data-placement]):not([data-shape="circle"]) {
+			top: 5%;
+			right: 5%;
+			translate: 50% -50%;
+		}
+		&[data-placement="top-left"]:not([data-shape="circle"]) {
+			top: 5%;
+			left: 5%;
+			translate: -50% -50%;
+		}
+		&[data-placement="bottom-right"]:not([data-shape="circle"]) {
+			bottom: 5%;
+			right: 5%;
+			translate: 50% 50%;
+		}
+		&[data-placement="bottom-left"]:not([data-shape="circle"]) {
+			bottom: 5%;
+			left: 5%;
+			translate: -50% 50%;
+		}
+
+		&[data-placement="top-right"][data-shape="circle"],
+		&:not([data-placement])[data-shape="circle"] {
+			top: 10%;
+			right: 10%;
+			translate: 50% -50%;
+		}
+		&[data-placement="top-left"][data-shape="circle"] {
+			top: 10%;
+			left: 10%;
+			translate: -50% -50%;
+		}
+		&[data-placement="bottom-right"][data-shape="circle"] {
+			bottom: 10%;
+			right: 10%;
+			translate: 50% 50%;
+		}
+		&[data-placement="bottom-left"][data-shape="circle"] {
+			bottom: 10%;
+			left: 10%;
+			translate: -50% 50%;
+		}
+
+		&[data-disable-animation] {
+			transition: none;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+}

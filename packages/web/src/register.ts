@@ -21,6 +21,12 @@ import { UmSwitch } from './elements/um-switch.js'
 import { UmSlider } from './elements/um-slider.js'
 import { UmToggleButton } from './elements/um-toggle-button.js'
 import { UmToggleButtonGroup } from './elements/um-toggle-button-group.js'
+import { UmTextarea } from './elements/um-textarea.js'
+import { UmCard, UmCardHeader, UmCardBody, UmCardFooter } from './elements/um-card.js'
+import { UmAlert } from './elements/um-alert.js'
+import { UmAvatar, UmAvatarGroup } from './elements/um-avatar.js'
+import { UmBadge } from './elements/um-badge.js'
+import { UmChip } from './elements/um-chip.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -45,3 +51,13 @@ customElements.define('um-switch', UmSwitch)
 customElements.define('um-slider', UmSlider)
 customElements.define('um-toggle-button', UmToggleButton)
 customElements.define('um-toggle-button-group', UmToggleButtonGroup)
+customElements.define('um-textarea', UmTextarea)
+customElements.define('um-card', UmCard)
+customElements.define('um-card-header', UmCardHeader)
+customElements.define('um-card-body', UmCardBody)
+customElements.define('um-card-footer', UmCardFooter)
+customElements.define('um-alert', UmAlert)
+customElements.define('um-avatar', UmAvatar)
+customElements.define('um-avatar-group', UmAvatarGroup)
+customElements.define('um-badge', UmBadge)
+customElements.define('um-chip', UmChip)

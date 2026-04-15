@@ -49,6 +49,24 @@ export type { SliderProps } from './slider.js'
 export { ToggleButton, ToggleButtonGroup } from './toggle-button.js'
 export type { ToggleButtonProps, ToggleButtonGroupProps } from './toggle-button.js'
 
+export { Textarea } from './textarea.js'
+export type { TextareaProps } from './textarea.js'
+
+export { Card, CardHeader, CardBody, CardFooter } from './card.js'
+export type { CardProps, CardHeaderProps, CardBodyProps, CardFooterProps } from './card.js'
+
+export { Alert } from './alert.js'
+export type { AlertProps } from './alert.js'
+
+export { Avatar, AvatarGroup } from './avatar.js'
+export type { AvatarProps, AvatarGroupProps } from './avatar.js'
+
+export { Badge } from './badge.js'
+export type { BadgeProps } from './badge.js'
+
+export { Chip } from './chip.js'
+export type { ChipProps } from './chip.js'
+
 // Re-export core types for convenience
 export type {
   ButtonVariant,
@@ -69,4 +87,10 @@ export type {
   LinkColor,
   LinkUnderline,
   ToggleVariant,
+  CardRadius,
+  AlertVariant,
+  ChipVariant,
+  BadgeVariant,
+  BadgePlacement,
+  BadgeShape,
 } from '@umstack/core'

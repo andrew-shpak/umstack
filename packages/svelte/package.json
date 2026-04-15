@@ -25,7 +25,13 @@
     "./radio": { "svelte": "./dist/radio.js", "import": "./dist/radio.js" },
     "./switch": { "svelte": "./dist/switch.js", "import": "./dist/switch.js" },
     "./slider": { "svelte": "./dist/slider.js", "import": "./dist/slider.js" },
-    "./toggle-button": { "svelte": "./dist/toggle-button.js", "import": "./dist/toggle-button.js" }
+    "./toggle-button": { "svelte": "./dist/toggle-button.js", "import": "./dist/toggle-button.js" },
+    "./textarea": { "svelte": "./dist/textarea.js", "import": "./dist/textarea.js" },
+    "./card": { "svelte": "./dist/card.js", "import": "./dist/card.js" },
+    "./alert": { "svelte": "./dist/alert.js", "import": "./dist/alert.js" },
+    "./avatar": { "svelte": "./dist/avatar.js", "import": "./dist/avatar.js" },
+    "./badge": { "svelte": "./dist/badge.js", "import": "./dist/badge.js" },
+    "./chip": { "svelte": "./dist/chip.js", "import": "./dist/chip.js" }
   },
   "files": ["dist"],
   "scripts": {

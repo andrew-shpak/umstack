@@ -16,3 +16,9 @@ declare module '@umstack/core/css/radio' {}
 declare module '@umstack/core/css/switch' {}
 declare module '@umstack/core/css/slider' {}
 declare module '@umstack/core/css/toggle-button' {}
+declare module '@umstack/core/css/textarea' {}
+declare module '@umstack/core/css/card' {}
+declare module '@umstack/core/css/alert' {}
+declare module '@umstack/core/css/avatar' {}
+declare module '@umstack/core/css/badge' {}
+declare module '@umstack/core/css/chip' {}

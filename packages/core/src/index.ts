@@ -16,6 +16,12 @@ import './css/radio.css'
 import './css/switch.css'
 import './css/slider.css'
 import './css/toggle-button.css'
+import './css/textarea.css'
+import './css/card.css'
+import './css/alert.css'
+import './css/avatar.css'
+import './css/badge.css'
+import './css/chip.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')

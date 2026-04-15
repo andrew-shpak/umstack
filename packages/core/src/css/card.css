@@ -1,0 +1,174 @@
+@layer components {
+	.card {
+		display: flex;
+		flex-direction: column;
+		position: relative;
+		overflow: clip;
+		height: auto;
+		outline: 2px solid transparent;
+		color: var(--um-foreground);
+		box-sizing: border-box;
+		background-color: var(--um-content1);
+		border: 1px solid color-mix(in oklch, var(--um-divider) 70%, transparent);
+		container-type: inline-size;
+
+		&:not([data-radius]),
+		&[data-radius="lg"] {
+			border-radius: var(--um-radius-large);
+		}
+		&[data-radius="none"] {
+			border-radius: 0;
+		}
+		&[data-radius="sm"] {
+			border-radius: var(--um-radius-small);
+		}
+		&[data-radius="md"] {
+			border-radius: var(--um-radius-medium);
+		}
+
+		&:not([data-shadow]),
+		&[data-shadow="md"] {
+			box-shadow: var(--um-shadow-medium);
+		}
+		&[data-shadow="none"] {
+			box-shadow: none;
+		}
+		&[data-shadow="sm"] {
+			box-shadow: var(--um-shadow-small);
+		}
+		&[data-shadow="lg"] {
+			box-shadow: var(--um-shadow-large);
+		}
+
+		&[data-full-width] {
+			width: 100%;
+		}
+
+		&[data-hoverable] {
+			transition: background-color var(--um-transition-duration) var(--um-transition-easing);
+			&:hover {
+				background-color: var(--um-content2);
+			}
+		}
+
+		&[data-pressable] {
+			cursor: pointer;
+			&:active {
+				scale: 0.97;
+			}
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		&[data-blurred] {
+			background-color: color-mix(in oklch, var(--um-background) 80%, transparent);
+			backdrop-filter: blur(12px) saturate(1.5);
+		}
+
+		&[data-disabled="true"] {
+			opacity: var(--um-opacity-disabled);
+			cursor: not-allowed;
+		}
+
+		&:is(:focus-visible, [data-focus-visible="true"]) {
+			outline: 2px solid var(--um-focus);
+			outline-offset: 2px;
+		}
+
+		&[data-disable-animation] {
+			transition: none;
+			&:active {
+				scale: 1;
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+
+	.card-header {
+		display: flex;
+		padding: var(--space-4) var(--space-4) 0;
+		z-index: 1;
+		width: 100%;
+		justify-content: flex-start;
+		align-items: center;
+		flex-shrink: 0;
+		overflow: inherit;
+		color: inherit;
+		-webkit-font-smoothing: subpixel-antialiased;
+
+		.card:not([data-radius]) &,
+		.card[data-radius="lg"] & {
+			border-start-start-radius: var(--um-radius-large);
+			border-start-end-radius: var(--um-radius-large);
+		}
+		.card[data-radius="none"] & {
+			border-radius: 0;
+		}
+		.card[data-radius="sm"] & {
+			border-start-start-radius: var(--um-radius-small);
+			border-start-end-radius: var(--um-radius-small);
+		}
+		.card[data-radius="md"] & {
+			border-start-start-radius: var(--um-radius-medium);
+			border-start-end-radius: var(--um-radius-medium);
+		}
+	}
+
+	.card-header + .card-body {
+		border-top: 1px solid var(--um-divider);
+		padding-top: var(--space-2);
+	}
+
+	.card-body {
+		position: relative;
+		display: flex;
+		flex: 1 1 auto;
+		width: 100%;
+		padding: var(--space-4);
+		flex-direction: column;
+		height: auto;
+		overflow-wrap: break-word;
+		text-align: start;
+		overflow-y: auto;
+		-webkit-font-smoothing: subpixel-antialiased;
+		text-wrap: pretty;
+	}
+
+	.card-body + .card-footer {
+		border-top: 1px solid var(--um-divider);
+	}
+
+	.card-footer {
+		padding: var(--space-4);
+		height: auto;
+		display: flex;
+		width: 100%;
+		align-items: center;
+		overflow: hidden;
+		color: inherit;
+		-webkit-font-smoothing: subpixel-antialiased;
+
+		.card:not([data-radius]) &,
+		.card[data-radius="lg"] & {
+			border-end-start-radius: var(--um-radius-large);
+			border-end-end-radius: var(--um-radius-large);
+		}
+		.card[data-radius="none"] & {
+			border-radius: 0;
+		}
+		.card[data-radius="sm"] & {
+			border-end-start-radius: var(--um-radius-small);
+			border-end-end-radius: var(--um-radius-small);
+		}
+		.card[data-radius="md"] & {
+			border-end-start-radius: var(--um-radius-medium);
+			border-end-end-radius: var(--um-radius-medium);
+		}
+
+		.card[data-footer-blurred] & {
+			background-color: color-mix(in oklch, var(--um-background) 10%, transparent);
+			backdrop-filter: blur(10px) saturate(1.5);
+		}
+	}
+}
