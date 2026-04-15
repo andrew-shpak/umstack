@@ -115,7 +115,7 @@ export interface DropdownItemProps {
   danger?: boolean
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLDivElement>
   onClick?: MouseEventHandler<HTMLDivElement>
 }
 

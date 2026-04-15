@@ -104,10 +104,9 @@ export function DatePicker(props: DatePickerProps) {
   const resolvedValue = () => isControlled() ? (local.value ?? '') : internalValue()
 
   const [isOpen, setIsOpen] = createSignal(false)
-  const [displayedMonth, setDisplayedMonth] = createSignal(() => {
-    const p = parseDateValue(resolvedValue())
-    return getMonthStart(p ?? new Date())
-  })
+  const [displayedMonth, setDisplayedMonth] = createSignal(
+    getMonthStart(parseDateValue(resolvedValue()) ?? new Date())
+  )
 
   const selectedDate = createMemo(() => parseDateValue(resolvedValue()))
   const minDate = createMemo(() => parseDateValue(local.min))
@@ -133,7 +132,7 @@ export function DatePicker(props: DatePickerProps) {
       syncPopover(false)
     } else {
       const p = parseDateValue(resolvedValue())
-      setDisplayedMonth(() => getMonthStart(p ?? new Date()))
+      setDisplayedMonth(getMonthStart(p ?? new Date()))
       setIsOpen(true)
       syncPopover(true)
     }
@@ -142,7 +141,7 @@ export function DatePicker(props: DatePickerProps) {
   function selectDate(date: Date) {
     const val = formatDateValue(date)
     if (!isControlled()) setInternalValue(val)
-    setDisplayedMonth(() => getMonthStart(date))
+    setDisplayedMonth(getMonthStart(date))
     setIsOpen(false)
     syncPopover(false)
     local.onValueChange?.(val)
@@ -168,9 +167,9 @@ export function DatePicker(props: DatePickerProps) {
 
   const weekdayLabels = createMemo(() => isOpen() ? getWeekdayLabels() : [])
   const calendarDays = createMemo(() =>
-    isOpen() ? getCalendarDays(displayedMonth()(), selectedDate(), minDate(), maxDate()) : []
+    isOpen() ? getCalendarDays(displayedMonth(), selectedDate(), minDate(), maxDate()) : []
   )
-  const monthTitle = createMemo(() => getMonthTitle(displayedMonth()()))
+  const monthTitle = createMemo(() => getMonthTitle(displayedMonth()))
 
   const labelEl = () => local.label ? <label class="date-picker-label">{local.label}</label> : null
 
@@ -261,7 +260,7 @@ export function DatePicker(props: DatePickerProps) {
                     type="button"
                     class="date-picker-calendar-nav-button"
                     aria-label="Previous month"
-                    onClick={() => setDisplayedMonth(() => addMonths(displayedMonth()(), -1))}
+                    onClick={() => setDisplayedMonth(addMonths(displayedMonth(), -1))}
                   >
                     &#8249;
                   </button>
@@ -269,7 +268,7 @@ export function DatePicker(props: DatePickerProps) {
                     type="button"
                     class="date-picker-calendar-nav-button"
                     aria-label="Next month"
-                    onClick={() => setDisplayedMonth(() => addMonths(displayedMonth()(), 1))}
+                    onClick={() => setDisplayedMonth(addMonths(displayedMonth(), 1))}
                   >
                     &#8250;
                   </button>

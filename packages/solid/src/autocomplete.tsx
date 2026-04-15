@@ -206,7 +206,7 @@ export function Autocomplete(props: AutocompleteProps) {
                 aria-activedescendant={
                   activeIndex() >= 0 ? `${listboxId}-option-${activeIndex()}` : undefined
                 }
-                autoComplete="off"
+                autocomplete="off"
                 onFocus={() => {
                   if (local.disabled || local.readOnly) return
                   open()

@@ -1,4 +1,4 @@
-import { on, ref } from '@remix-run/component'
+import { ref } from '@remix-run/component'
 import type { Handle, MixValue, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { PopoverPlacement } from '@umstack/core'
@@ -77,17 +77,17 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
             class="popover-trigger"
             popovertarget={!controlled ? resolvedId : undefined}
             aria-controls={resolvedId}
-            aria-haspopup={role}
+            aria-haspopup={role as 'dialog' | 'menu' | 'listbox' | 'tree' | 'true'}
             aria-expanded={controlled ? Boolean(open) : undefined}
             mix={[
               ref((node: HTMLButtonElement, signal: AbortSignal) => {
                 triggerEl = node
+                node.addEventListener('click', (event: Event) => {
+                  if (!controlled) return
+                  event.preventDefault()
+                  onOpenChange?.(!open)
+                }, { signal })
                 signal.addEventListener('abort', () => { triggerEl = undefined })
-              }),
-              on('click', (event: Event) => {
-                if (!controlled) return
-                event.preventDefault()
-                onOpenChange?.(!open)
               }),
             ]}
           >
@@ -104,19 +104,19 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
           mix={[
             ref((node: HTMLElement, signal: AbortSignal) => {
               popoverEl = node
+              node.addEventListener('toggle', (event: Event) => {
+                let nextState =
+                  'newState' in event
+                    ? (event as Event & { newState?: string }).newState
+                    : popoverEl?.matches(':popover-open')
+                      ? 'open'
+                      : 'closed'
+                let nextOpen = nextState === 'open'
+                prevOpen = nextOpen
+                syncTrigger(nextOpen)
+                onOpenChange?.(nextOpen)
+              }, { signal })
               signal.addEventListener('abort', () => { popoverEl = undefined })
-            }),
-            on('toggle', (event: Event) => {
-              let nextState =
-                'newState' in event
-                  ? (event as Event & { newState?: string }).newState
-                  : popoverEl?.matches(':popover-open')
-                    ? 'open'
-                    : 'closed'
-              let nextOpen = nextState === 'open'
-              prevOpen = nextOpen
-              syncTrigger(nextOpen)
-              onOpenChange?.(nextOpen)
             }),
           ]}
         >

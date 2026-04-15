@@ -199,47 +199,47 @@ export function Autocomplete(handle: Handle, setup: AutocompleteSetup = {}) {
                   mix={[
                     ref((node: HTMLInputElement, signal: AbortSignal) => {
                       inputEl = node
-                      signal.addEventListener('abort', () => { inputEl = undefined })
-                    }),
-                    on('focus', async () => {
-                      if (disabled || readOnly) return
-                      await open()
-                    }),
-                    on('input', async (e: Event) => {
-                      const query = (e.target as HTMLInputElement).value
-                      inputValue = query
-                      selectedValue = ''
-                      activeIndex = -1
-                      if (!isOpen) isOpen = true
-                      await handle.update()
-                      syncPopover(true)
-                      currentOnInputChange?.(query)
-                    }),
-                    on('keydown', async (e: KeyboardEvent) => {
-                      switch (e.key) {
-                        case 'ArrowDown':
-                          e.preventDefault()
-                          if (!isOpen) { await open(); return }
-                          if (filteredItems.length === 0) return
-                          activeIndex = Math.min(activeIndex + 1, filteredItems.length - 1)
-                          await handle.update()
-                          break
-                        case 'ArrowUp':
-                          e.preventDefault()
-                          if (!isOpen || filteredItems.length === 0) return
-                          activeIndex = Math.max(activeIndex - 1, 0)
-                          await handle.update()
-                          break
-                        case 'Enter':
-                          if (activeIndex >= 0 && filteredItems[activeIndex]) {
+                      node.addEventListener('focus', async () => {
+                        if (disabled || readOnly) return
+                        await open()
+                      }, { signal })
+                      node.addEventListener('input', async (e: Event) => {
+                        const query = (e.target as HTMLInputElement).value
+                        inputValue = query
+                        selectedValue = ''
+                        activeIndex = -1
+                        if (!isOpen) isOpen = true
+                        await handle.update()
+                        syncPopover(true)
+                        currentOnInputChange?.(query)
+                      }, { signal })
+                      node.addEventListener('keydown', async (e: KeyboardEvent) => {
+                        switch (e.key) {
+                          case 'ArrowDown':
                             e.preventDefault()
-                            await selectItem(filteredItems, activeIndex)
-                          }
-                          break
-                        case 'Escape':
-                          if (isOpen) { e.preventDefault(); await close() }
-                          break
-                      }
+                            if (!isOpen) { await open(); return }
+                            if (filteredItems.length === 0) return
+                            activeIndex = Math.min(activeIndex + 1, filteredItems.length - 1)
+                            await handle.update()
+                            break
+                          case 'ArrowUp':
+                            e.preventDefault()
+                            if (!isOpen || filteredItems.length === 0) return
+                            activeIndex = Math.max(activeIndex - 1, 0)
+                            await handle.update()
+                            break
+                          case 'Enter':
+                            if (activeIndex >= 0 && filteredItems[activeIndex]) {
+                              e.preventDefault()
+                              await selectItem(filteredItems, activeIndex)
+                            }
+                            break
+                          case 'Escape':
+                            if (isOpen) { e.preventDefault(); await close() }
+                            break
+                        }
+                      }, { signal })
+                      signal.addEventListener('abort', () => { inputEl = undefined })
                     }),
                   ]}
                 />
@@ -249,13 +249,15 @@ export function Autocomplete(handle: Handle, setup: AutocompleteSetup = {}) {
                 <span
                   class="autocomplete-clear"
                   mix={[
-                    on('mousedown', (event: MouseEvent) => {
-                      event.preventDefault()
-                      event.stopPropagation()
-                    }),
-                    on('click', (event: MouseEvent) => {
-                      event.stopPropagation()
-                      void clearInput()
+                    ref((node: HTMLElement, signal: AbortSignal) => {
+                      node.addEventListener('mousedown', (event: MouseEvent) => {
+                        event.preventDefault()
+                        event.stopPropagation()
+                      }, { signal })
+                      node.addEventListener('click', (event: MouseEvent) => {
+                        event.stopPropagation()
+                        void clearInput()
+                      }, { signal })
                     }),
                   ]}
                 >
@@ -271,12 +273,14 @@ export function Autocomplete(handle: Handle, setup: AutocompleteSetup = {}) {
                   class="autocomplete-icon"
                   aria-hidden="true"
                   mix={[
-                    on('mousedown', async (e: MouseEvent) => {
-                      e.preventDefault()
-                      if (disabled || readOnly) return
-                      if (isOpen) await close()
-                      else await open()
-                      inputEl?.focus()
+                    ref((node: HTMLElement, signal: AbortSignal) => {
+                      node.addEventListener('mousedown', async (e: MouseEvent) => {
+                        e.preventDefault()
+                        if (disabled || readOnly) return
+                        if (isOpen) await close()
+                        else await open()
+                        inputEl?.focus()
+                      }, { signal })
                     }),
                   ]}
                 >
@@ -314,9 +318,11 @@ export function Autocomplete(handle: Handle, setup: AutocompleteSetup = {}) {
                     data-active={activeIndex === index ? 'true' : undefined}
                     aria-selected={selectedValue === item.value || undefined}
                     mix={[
-                      on('mousedown', async (e: MouseEvent) => {
-                        e.preventDefault()
-                        await selectItem(filteredItems, index)
+                      ref((node: HTMLElement, signal: AbortSignal) => {
+                        node.addEventListener('mousedown', async (e: MouseEvent) => {
+                          e.preventDefault()
+                          await selectItem(filteredItems, index)
+                        }, { signal })
                       }),
                     ]}
                   >

@@ -1,4 +1,4 @@
-import { on, ref } from '@remix-run/component'
+import { ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import '@umstack/core/css/dropdown'
@@ -77,12 +77,12 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
             mix={[
               ref((node: HTMLButtonElement, signal: AbortSignal) => {
                 triggerEl = node
+                node.addEventListener('click', (event: Event) => {
+                  if (!controlled) return
+                  event.preventDefault()
+                  onOpenChange?.(!open)
+                }, { signal })
                 signal.addEventListener('abort', () => { triggerEl = undefined })
-              }),
-              on('click', (event: Event) => {
-                if (!controlled) return
-                event.preventDefault()
-                onOpenChange?.(!open)
               }),
             ]}
           >
@@ -98,19 +98,19 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
           mix={[
             ref((node: HTMLElement, signal: AbortSignal) => {
               menuEl = node
+              node.addEventListener('toggle', (event: Event) => {
+                let nextState =
+                  'newState' in event
+                    ? (event as Event & { newState?: string }).newState
+                    : menuEl?.matches(':popover-open')
+                      ? 'open'
+                      : 'closed'
+                let nextOpen = nextState === 'open'
+                prevOpen = nextOpen
+                syncTrigger(nextOpen)
+                onOpenChange?.(nextOpen)
+              }, { signal })
               signal.addEventListener('abort', () => { menuEl = undefined })
-            }),
-            on('toggle', (event: Event) => {
-              let nextState =
-                'newState' in event
-                  ? (event as Event & { newState?: string }).newState
-                  : menuEl?.matches(':popover-open')
-                    ? 'open'
-                    : 'closed'
-              let nextOpen = nextState === 'open'
-              prevOpen = nextOpen
-              syncTrigger(nextOpen)
-              onOpenChange?.(nextOpen)
             }),
           ]}
           {...(disableAnimation && { 'data-disable-animation': '' })}

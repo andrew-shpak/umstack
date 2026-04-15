@@ -57,7 +57,7 @@ export function Popover(props: PopoverProps) {
           class="popover-trigger"
           popovertarget={!controlled() ? resolvedId() : undefined}
           aria-controls={resolvedId()}
-          aria-haspopup={local.role || 'dialog'}
+          aria-haspopup={(local.role || 'dialog') as 'dialog' | 'menu' | 'listbox' | 'tree' | 'true'}
           aria-expanded={controlled() ? Boolean(local.open) : undefined}
           onClick={(e) => {
             if (!controlled()) return

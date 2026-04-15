@@ -164,76 +164,76 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
             mix={[
               ref((node: HTMLElement, signal: AbortSignal) => {
                 fieldEl = node
+                node.addEventListener('click', async () => {
+                  if (disabled) return
+                  if (isOpen) await close()
+                  else await open(options)
+                }, { signal })
+                node.addEventListener('keydown', async (e: KeyboardEvent) => {
+                  if (disabled) return
+                  switch (e.key) {
+                    case 'Enter':
+                    case ' ':
+                      e.preventDefault()
+                      if (isOpen && activeIndex >= 0) {
+                        await selectOption(options, activeIndex)
+                      } else {
+                        if (isOpen) await close()
+                        else await open(options)
+                      }
+                      break
+                    case 'ArrowDown':
+                      e.preventDefault()
+                      if (!isOpen) { await open(options); return }
+                      for (let i = activeIndex + 1; i < options.length; i++) {
+                        if (!options[i].disabled) {
+                          activeIndex = i
+                          await handle.update()
+                          return
+                        }
+                      }
+                      break
+                    case 'ArrowUp':
+                      e.preventDefault()
+                      if (!isOpen) { await open(options); return }
+                      for (let i = activeIndex - 1; i >= 0; i--) {
+                        if (!options[i].disabled) {
+                          activeIndex = i
+                          await handle.update()
+                          return
+                        }
+                      }
+                      break
+                    case 'Escape':
+                      if (isOpen) { e.preventDefault(); await close() }
+                      break
+                    case 'Home':
+                      if (isOpen) {
+                        e.preventDefault()
+                        for (let i = 0; i < options.length; i++) {
+                          if (!options[i].disabled) {
+                            activeIndex = i
+                            await handle.update()
+                            return
+                          }
+                        }
+                      }
+                      break
+                    case 'End':
+                      if (isOpen) {
+                        e.preventDefault()
+                        for (let i = options.length - 1; i >= 0; i--) {
+                          if (!options[i].disabled) {
+                            activeIndex = i
+                            await handle.update()
+                            return
+                          }
+                        }
+                      }
+                      break
+                  }
+                }, { signal })
                 signal.addEventListener('abort', () => { fieldEl = undefined })
-              }),
-              on('click', async () => {
-                if (disabled) return
-                if (isOpen) await close()
-                else await open(options)
-              }),
-              on('keydown', async (e: KeyboardEvent) => {
-                if (disabled) return
-                switch (e.key) {
-                  case 'Enter':
-                  case ' ':
-                    e.preventDefault()
-                    if (isOpen && activeIndex >= 0) {
-                      await selectOption(options, activeIndex)
-                    } else {
-                      if (isOpen) await close()
-                      else await open(options)
-                    }
-                    break
-                  case 'ArrowDown':
-                    e.preventDefault()
-                    if (!isOpen) { await open(options); return }
-                    for (let i = activeIndex + 1; i < options.length; i++) {
-                      if (!options[i].disabled) {
-                        activeIndex = i
-                        await handle.update()
-                        return
-                      }
-                    }
-                    break
-                  case 'ArrowUp':
-                    e.preventDefault()
-                    if (!isOpen) { await open(options); return }
-                    for (let i = activeIndex - 1; i >= 0; i--) {
-                      if (!options[i].disabled) {
-                        activeIndex = i
-                        await handle.update()
-                        return
-                      }
-                    }
-                    break
-                  case 'Escape':
-                    if (isOpen) { e.preventDefault(); await close() }
-                    break
-                  case 'Home':
-                    if (isOpen) {
-                      e.preventDefault()
-                      for (let i = 0; i < options.length; i++) {
-                        if (!options[i].disabled) {
-                          activeIndex = i
-                          await handle.update()
-                          return
-                        }
-                      }
-                    }
-                    break
-                  case 'End':
-                    if (isOpen) {
-                      e.preventDefault()
-                      for (let i = options.length - 1; i >= 0; i--) {
-                        if (!options[i].disabled) {
-                          activeIndex = i
-                          await handle.update()
-                          return
-                        }
-                      }
-                    }
-                    break
-                }
               }),
             ]}
           >
@@ -246,13 +246,15 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
                 <span
                   class="select-clear"
                   mix={[
-                    on('mousedown', (event: MouseEvent) => {
-                      event.preventDefault()
-                      event.stopPropagation()
-                    }),
-                    on('click', (event: MouseEvent) => {
-                      event.stopPropagation()
-                      void clearSelection()
+                    ref((node: HTMLElement, signal: AbortSignal) => {
+                      node.addEventListener('mousedown', (event: MouseEvent) => {
+                        event.preventDefault()
+                        event.stopPropagation()
+                      }, { signal })
+                      node.addEventListener('click', (event: MouseEvent) => {
+                        event.stopPropagation()
+                        void clearSelection()
+                      }, { signal })
                     }),
                   ]}
                 >
@@ -295,9 +297,11 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
                 data-active={activeIndex === index ? 'true' : undefined}
                 aria-selected={resolvedValue === option.value || undefined}
                 mix={[
-                  on('mousedown', async (e: MouseEvent) => {
-                    e.preventDefault()
-                    await selectOption(options, index)
+                  ref((node: HTMLElement, signal: AbortSignal) => {
+                    node.addEventListener('mousedown', async (e: MouseEvent) => {
+                      e.preventDefault()
+                      await selectOption(options, index)
+                    }, { signal })
                   }),
                 ]}
               >

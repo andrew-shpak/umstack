@@ -234,9 +234,11 @@ export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
                 autoComplete="off"
                 aria-invalid={isInvalid ? true : undefined}
                 mix={[
-                  on('click', async () => {
-                    if (disabled) return
-                    await toggleOpen()
+                  ref((node: HTMLElement, signal: AbortSignal) => {
+                    node.addEventListener('click', async () => {
+                      if (disabled) return
+                      await toggleOpen()
+                    }, { signal })
                   }),
                 ]}
               />
@@ -244,8 +246,10 @@ export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
                 <span
                   data-slot="clearButton"
                   mix={[
-                    on('mousedown', (e: MouseEvent) => { e.preventDefault(); e.stopPropagation() }),
-                    on('click', (e: MouseEvent) => { e.stopPropagation(); void clearDate() }),
+                    ref((node: HTMLElement, signal: AbortSignal) => {
+                      node.addEventListener('mousedown', (e: MouseEvent) => { e.preventDefault(); e.stopPropagation() }, { signal })
+                      node.addEventListener('click', (e: MouseEvent) => { e.stopPropagation(); void clearDate() }, { signal })
+                    }),
                   ]}
                 >
                   <button type="button" class="date-picker-clear-btn" aria-label="Clear date" tabIndex={-1}>
@@ -264,9 +268,11 @@ export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
                 tabIndex={-1}
                 disabled={disabled}
                 mix={[
-                  on('click', async () => {
-                    if (disabled) return
-                    await toggleOpen()
+                  ref((node: HTMLElement, signal: AbortSignal) => {
+                    node.addEventListener('click', async () => {
+                      if (disabled) return
+                      await toggleOpen()
+                    }, { signal })
                   }),
                 ]}
               >
@@ -303,9 +309,11 @@ export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
                       class="date-picker-calendar-nav-button"
                       aria-label="Previous month"
                       disabled={disabled}
-                      mix={[on('click', async () => {
-                        displayedMonth = addMonths(displayedMonth, -1)
-                        await handle.update()
+                      mix={[ref((node: HTMLElement, signal: AbortSignal) => {
+                        node.addEventListener('click', async () => {
+                          displayedMonth = addMonths(displayedMonth, -1)
+                          await handle.update()
+                        }, { signal })
                       })]}
                     >
                       &#8249;
@@ -315,9 +323,11 @@ export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
                       class="date-picker-calendar-nav-button"
                       aria-label="Next month"
                       disabled={disabled}
-                      mix={[on('click', async () => {
-                        displayedMonth = addMonths(displayedMonth, 1)
-                        await handle.update()
+                      mix={[ref((node: HTMLElement, signal: AbortSignal) => {
+                        node.addEventListener('click', async () => {
+                          displayedMonth = addMonths(displayedMonth, 1)
+                          await handle.update()
+                        }, { signal })
                       })]}
                     >
                       &#8250;
@@ -339,9 +349,11 @@ export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
                       data-disabled={day.disabled ? 'true' : undefined}
                       disabled={day.disabled || disabled}
                       aria-label={day.key}
-                      mix={[on('mousedown', async (e: MouseEvent) => {
-                        e.preventDefault()
-                        await selectDate(day.date)
+                      mix={[ref((node: HTMLElement, signal: AbortSignal) => {
+                        node.addEventListener('mousedown', async (e: MouseEvent) => {
+                          e.preventDefault()
+                          await selectDate(day.date)
+                        }, { signal })
                       })]}
                     >
                       {day.label}
