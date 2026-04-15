@@ -11,7 +11,7 @@ import {
   ElementRef,
   ChangeDetectionStrategy,
 } from '@angular/core'
-import { NgFor, NgIf } from '@angular/common'
+
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
 let datePickerCounter = 0
@@ -76,7 +76,6 @@ function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefi
 @Component({
   selector: 'um-date-picker',
   standalone: true,
-  imports: [NgFor, NgIf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`:host { display: contents; }`],
   template: `
@@ -95,10 +94,14 @@ function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefi
       [attr.data-full-width]="fullWidth() ? 'true' : null"
       (focusout)="handleFocusOut($event)"
     >
-      <label *ngIf="label() && labelPlacement() !== 'inside'" class="date-picker-label">{{ label() }}</label>
+      @if (label() && labelPlacement() !== 'inside') {
+        <label class="date-picker-label">{{ label() }}</label>
+      }
       <div class="date-picker-main-wrapper">
         <div class="date-picker-field-wrapper" [style]="'anchor-name: ' + anchorName">
-          <label *ngIf="label() && labelPlacement() === 'inside'" class="date-picker-label">{{ label() }}</label>
+          @if (label() && labelPlacement() === 'inside') {
+            <label class="date-picker-label">{{ label() }}</label>
+          }
           <div class="date-picker-field">
             <input type="hidden" [name]="name()" [value]="value()" />
             <input
@@ -113,21 +116,23 @@ function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefi
               [attr.aria-invalid]="errorMessage() ? true : null"
               (click)="toggleOpen()"
             />
-            <span *ngIf="clearable() && !disabled()" data-slot="clearButton">
-              <button
-                type="button"
-                class="date-picker-clear-btn"
-                aria-label="Clear date"
-                tabindex="-1"
-                (mousedown)="$event.preventDefault(); $event.stopPropagation()"
-                (click)="$event.stopPropagation(); clearDate()"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </span>
+            @if (clearable() && !disabled()) {
+              <span data-slot="clearButton">
+                <button
+                  type="button"
+                  class="date-picker-clear-btn"
+                  aria-label="Clear date"
+                  tabindex="-1"
+                  (mousedown)="$event.preventDefault(); $event.stopPropagation()"
+                  (click)="$event.stopPropagation(); clearDate()"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </span>
+            }
             <button
               type="button"
               class="date-picker-selector-button"
@@ -166,30 +171,38 @@ function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefi
                 </div>
               </div>
               <div class="date-picker-calendar-grid">
-                <div *ngFor="let wd of weekdays()" class="date-picker-calendar-weekday">{{ wd }}</div>
-                <button
-                  *ngFor="let day of calendarDays()"
-                  type="button"
-                  class="date-picker-calendar-day"
-                  [attr.data-selected]="day.selected ? 'true' : null"
-                  [attr.data-today]="day.today ? 'true' : null"
-                  [attr.data-outside]="day.outside ? 'true' : null"
-                  [attr.data-disabled]="day.disabled ? 'true' : null"
-                  [disabled]="day.disabled || disabled()"
-                  [attr.aria-label]="day.key"
-                  (mousedown)="$event.preventDefault(); selectDate(day.date)"
-                >
-                  {{ day.label }}
-                </button>
+                @for (wd of weekdays(); track wd) {
+                  <div class="date-picker-calendar-weekday">{{ wd }}</div>
+                }
+                @for (day of calendarDays(); track day.key) {
+                  <button
+                    type="button"
+                    class="date-picker-calendar-day"
+                    [attr.data-selected]="day.selected ? 'true' : null"
+                    [attr.data-today]="day.today ? 'true' : null"
+                    [attr.data-outside]="day.outside ? 'true' : null"
+                    [attr.data-disabled]="day.disabled ? 'true' : null"
+                    [disabled]="day.disabled || disabled()"
+                    [attr.aria-label]="day.key"
+                    (mousedown)="$event.preventDefault(); selectDate(day.date)"
+                  >
+                    {{ day.label }}
+                  </button>
+                }
               </div>
             </div>
           </div>
         </div>
 
-        <div *ngIf="errorMessage() || description()" class="date-picker-helper">
-          <span *ngIf="errorMessage()" class="date-picker-error">{{ errorMessage() }}</span>
-          <span *ngIf="!errorMessage() && description()" class="date-picker-description">{{ description() }}</span>
-        </div>
+        @if (errorMessage() || description()) {
+          <div class="date-picker-helper">
+            @if (errorMessage()) {
+              <span class="date-picker-error">{{ errorMessage() }}</span>
+            } @else if (description()) {
+              <span class="date-picker-description">{{ description() }}</span>
+            }
+          </div>
+        }
       </div>
     </div>
   `,

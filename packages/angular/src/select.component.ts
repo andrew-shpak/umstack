@@ -11,7 +11,7 @@ import {
   ElementRef,
   ChangeDetectionStrategy,
 } from '@angular/core'
-import { NgFor, NgIf } from '@angular/common'
+
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 
 let selectCounter = 0
@@ -19,7 +19,6 @@ let selectCounter = 0
 @Component({
   selector: 'um-select',
   standalone: true,
-  imports: [NgFor, NgIf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`:host { display: contents; }`],
   template: `
@@ -36,7 +35,9 @@ let selectCounter = 0
       [attr.data-has-value]="resolvedValue() ? 'true' : null"
       (focusout)="handleFocusOut($event)"
     >
-      <label *ngIf="label() && labelPlacement() !== 'inside'" class="select-label">{{ label() }}</label>
+      @if (label() && labelPlacement() !== 'inside') {
+        <label class="select-label">{{ label() }}</label>
+      }
       <div class="select-main-wrapper">
         <input type="hidden" [name]="name()" [value]="resolvedValue()" />
         <div
@@ -54,24 +55,27 @@ let selectCounter = 0
           (click)="handleFieldClick()"
           (keydown)="handleKeyDown($event)"
         >
-          <label *ngIf="label() && labelPlacement() === 'inside'" class="select-label">{{ label() }}</label>
+          @if (label() && labelPlacement() === 'inside') {
+            <label class="select-label">{{ label() }}</label>
+          }
           <div class="select-control-row">
             <span [class]="resolvedLabel() ? 'select-value' : 'select-value select-placeholder'">
               {{ resolvedLabel() || placeholder() || '' }}
             </span>
-            <span
-              *ngIf="clearable() && !disabled()"
-              class="select-clear"
-              (mousedown)="$event.preventDefault(); $event.stopPropagation()"
-              (click)="$event.stopPropagation(); clearSelection()"
-            >
-              <button type="button" class="select-clear-btn" aria-label="Clear selection" tabindex="-1">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </span>
+            @if (clearable() && !disabled()) {
+              <span
+                class="select-clear"
+                (mousedown)="$event.preventDefault(); $event.stopPropagation()"
+                (click)="$event.stopPropagation(); clearSelection()"
+              >
+                <button type="button" class="select-clear-btn" aria-label="Clear selection" tabindex="-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </span>
+            }
             <span class="select-icon" aria-hidden="true">
               <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
                 <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
@@ -87,25 +91,31 @@ let selectCounter = 0
           role="listbox"
           [style]="'position-anchor: ' + anchorName"
         >
-          <div
-            *ngFor="let option of options(); let i = index"
-            class="select-option"
-            role="option"
-            [id]="listboxId + '-option-' + i"
-            [attr.data-value]="option.value"
-            [attr.data-disabled]="option.disabled ? 'true' : null"
-            [attr.data-selected]="resolvedValue() === option.value ? 'true' : null"
-            [attr.data-active]="activeIndex() === i ? 'true' : null"
-            [attr.aria-selected]="resolvedValue() === option.value || null"
-            (mousedown)="$event.preventDefault(); selectOption(i)"
-          >
-            {{ option.label }}
+          @for (option of options(); track option.value; let i = $index) {
+            <div
+              class="select-option"
+              role="option"
+              [id]="listboxId + '-option-' + i"
+              [attr.data-value]="option.value"
+              [attr.data-disabled]="option.disabled ? 'true' : null"
+              [attr.data-selected]="resolvedValue() === option.value ? 'true' : null"
+              [attr.data-active]="activeIndex() === i ? 'true' : null"
+              [attr.aria-selected]="resolvedValue() === option.value || null"
+              (mousedown)="$event.preventDefault(); selectOption(i)"
+            >
+              {{ option.label }}
+            </div>
+          }
+        </div>
+        @if (errorMessage() || description()) {
+          <div class="select-helper">
+            @if (errorMessage()) {
+              <span class="select-error">{{ errorMessage() }}</span>
+            } @else if (description()) {
+              <span class="select-description">{{ description() }}</span>
+            }
           </div>
-        </div>
-        <div *ngIf="errorMessage() || description()" class="select-helper">
-          <span *ngIf="errorMessage()" class="select-error">{{ errorMessage() }}</span>
-          <span *ngIf="!errorMessage() && description()" class="select-description">{{ description() }}</span>
-        </div>
+        }
       </div>
     </div>
   `,

@@ -10,7 +10,7 @@ import {
   ElementRef,
   ChangeDetectionStrategy,
 } from '@angular/core'
-import { NgFor, NgIf } from '@angular/common'
+
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 
 let autocompleteCounter = 0
@@ -18,7 +18,6 @@ let autocompleteCounter = 0
 @Component({
   selector: 'um-autocomplete',
   standalone: true,
-  imports: [NgFor, NgIf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [`:host { display: contents; }`],
   template: `
@@ -36,13 +35,17 @@ let autocompleteCounter = 0
       [attr.data-has-value]="value() ? 'true' : null"
       (focusout)="handleFocusOut($event)"
     >
-      <label *ngIf="label() && labelPlacement() !== 'inside'" class="autocomplete-label">{{ label() }}</label>
+      @if (label() && labelPlacement() !== 'inside') {
+        <label class="autocomplete-label">{{ label() }}</label>
+      }
       <div class="autocomplete-main-wrapper">
         <div
           class="autocomplete-input-wrapper"
           [style]="'anchor-name: ' + anchorName"
         >
-          <label *ngIf="label() && labelPlacement() === 'inside'" class="autocomplete-label">{{ label() }}</label>
+          @if (label() && labelPlacement() === 'inside') {
+            <label class="autocomplete-label">{{ label() }}</label>
+          }
           <div class="autocomplete-control-row">
             <div class="autocomplete-inner-wrapper">
               <ng-content select="[startContent]" />
@@ -70,29 +73,31 @@ let autocompleteCounter = 0
               />
               <ng-content select="[endContent]" />
             </div>
-            <span
-              *ngIf="clearable() && !disabled() && !readOnly()"
-              class="autocomplete-clear"
-              (mousedown)="$event.preventDefault(); $event.stopPropagation()"
-              (click)="$event.stopPropagation(); clearInput()"
-            >
-              <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabindex="-1">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
+            @if (clearable() && !disabled() && !readOnly()) {
+              <span
+                class="autocomplete-clear"
+                (mousedown)="$event.preventDefault(); $event.stopPropagation()"
+                (click)="$event.stopPropagation(); clearInput()"
+              >
+                <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabindex="-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </span>
+            }
+            @if (!readOnly()) {
+              <span
+                class="autocomplete-icon"
+                aria-hidden="true"
+                (mousedown)="handleChevronMouseDown($event)"
+              >
+                <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
+                  <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
                 </svg>
-              </button>
-            </span>
-            <span
-              *ngIf="!readOnly()"
-              class="autocomplete-icon"
-              aria-hidden="true"
-              (mousedown)="handleChevronMouseDown($event)"
-            >
-              <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
-                <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
-              </svg>
-            </span>
+              </span>
+            }
           </div>
         </div>
         <div
@@ -103,35 +108,46 @@ let autocompleteCounter = 0
           role="listbox"
           [style]="'position-anchor: ' + anchorName"
         >
-          <div *ngIf="filteredItems().length > 0" class="autocomplete-items">
-            <div
-              *ngFor="let item of filteredItems(); let i = index"
-              class="autocomplete-item"
-              role="option"
-              [id]="listboxId + '-option-' + i"
-              [attr.data-value]="item.value"
-              [attr.data-disabled]="item.disabled ? 'true' : null"
-              [attr.data-selected]="selectedValue() === item.value ? 'true' : null"
-              [attr.data-active]="activeIndex() === i ? 'true' : null"
-              [attr.aria-selected]="selectedValue() === item.value || null"
-              (mousedown)="$event.preventDefault(); selectItem(i)"
-            >
-              <span class="autocomplete-item-content">
-                {{ item.label }}
-                <span *ngIf="item.description" class="autocomplete-item-description">
-                  {{ item.description }}
-                </span>
-              </span>
+          @if (filteredItems().length > 0) {
+            <div class="autocomplete-items">
+              @for (item of filteredItems(); track item.value; let i = $index) {
+                <div
+                  class="autocomplete-item"
+                  role="option"
+                  [id]="listboxId + '-option-' + i"
+                  [attr.data-value]="item.value"
+                  [attr.data-disabled]="item.disabled ? 'true' : null"
+                  [attr.data-selected]="selectedValue() === item.value ? 'true' : null"
+                  [attr.data-active]="activeIndex() === i ? 'true' : null"
+                  [attr.aria-selected]="selectedValue() === item.value || null"
+                  (mousedown)="$event.preventDefault(); selectItem(i)"
+                >
+                  <span class="autocomplete-item-content">
+                    {{ item.label }}
+                    @if (item.description) {
+                      <span class="autocomplete-item-description">
+                        {{ item.description }}
+                      </span>
+                    }
+                  </span>
+                </div>
+              }
             </div>
-          </div>
-          <div *ngIf="filteredItems().length === 0" class="autocomplete-empty">
-            {{ emptyContent() }}
-          </div>
+          } @else {
+            <div class="autocomplete-empty">
+              {{ emptyContent() }}
+            </div>
+          }
         </div>
-        <div *ngIf="errorMessage() || description()" class="autocomplete-helper">
-          <span *ngIf="errorMessage()" class="autocomplete-error">{{ errorMessage() }}</span>
-          <span *ngIf="!errorMessage() && description()" class="autocomplete-description">{{ description() }}</span>
-        </div>
+        @if (errorMessage() || description()) {
+          <div class="autocomplete-helper">
+            @if (errorMessage()) {
+              <span class="autocomplete-error">{{ errorMessage() }}</span>
+            } @else if (description()) {
+              <span class="autocomplete-description">{{ description() }}</span>
+            }
+          </div>
+        }
       </div>
     </div>
   `,
