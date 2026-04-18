@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import '@umstack/core/button'
+import '@umstack/core/css/button'
 import type { ButtonVariant, SemanticColor, Size } from '@umstack/core'
 
 defineProps<{

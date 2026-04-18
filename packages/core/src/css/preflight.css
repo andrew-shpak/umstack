@@ -1,0 +1,275 @@
+/*!
+ * Modern CSS reset for @umstack/core.
+ *
+ * Uses @layer base so component styles always override it, and :where() so
+ * consumer styles override without specificity battles. Drops historical
+ * vendor prefixes for features that reached baseline (tab-size, appearance,
+ * text-size-adjust kept only where a real browser still needs them).
+ *
+ * @see https://tailwindcss.com/docs/preflight — baseline inspiration
+ */
+
+@layer base {
+  /* ── Box model, borders ──────────────────────── */
+
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+
+  ::before,
+  ::after {
+    --um-content: '';
+  }
+
+  /* ── Document root ───────────────────────────── */
+
+  :where(html, :host) {
+    line-height: 1.5;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(
+      --um-font-sans,
+      ui-sans-serif,
+      system-ui,
+      sans-serif,
+      'Apple Color Emoji',
+      'Segoe UI Emoji',
+      'Segoe UI Symbol',
+      'Noto Color Emoji'
+    );
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light dark;
+  }
+
+  :where(body) {
+    margin: 0;
+    min-block-size: 100svb;
+    line-height: inherit;
+  }
+
+  /* ── Typography ──────────────────────────────── */
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    text-wrap: balance;
+  }
+
+  :where(p, li, figcaption, dt, dd) {
+    text-wrap: pretty;
+  }
+
+  :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(abbr[title]) {
+    text-decoration: underline dotted;
+  }
+
+  :where(code, kbd, samp, pre) {
+    font-family: var(
+      --um-font-mono,
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      'Liberation Mono',
+      'Courier New',
+      monospace
+    );
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    font-size: 1em;
+  }
+
+  :where(small) {
+    font-size: 80%;
+  }
+
+  :where(sub, sup) {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  :where(sub) { inset-block-end: -0.25em; }
+  :where(sup) { inset-block-start: -0.5em; }
+
+  /* ── Spacing resets ──────────────────────────── */
+
+  :where(
+    blockquote, dl, dd, h1, h2, h3, h4, h5, h6,
+    hr, figure, p, pre, fieldset, legend, ol, ul, menu
+  ) {
+    margin: 0;
+  }
+
+  :where(fieldset, legend) {
+    padding: 0;
+  }
+
+  :where(ol, ul, menu) {
+    list-style: none;
+    padding: 0;
+  }
+
+  :where(hr) {
+    block-size: 0;
+    color: inherit;
+    border-block-start-width: 1px;
+  }
+
+  /* ── Tables ──────────────────────────────────── */
+
+  :where(table) {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+
+  /* ── Forms ───────────────────────────────────── */
+
+  :where(button, input, optgroup, select, textarea) {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  :where(button, select) {
+    text-transform: none;
+  }
+
+  :where(button, [type='button'], [type='reset'], [type='submit']) {
+    appearance: button;
+    -webkit-appearance: button;
+  }
+
+  :where(button, [role='button']) {
+    cursor: pointer;
+  }
+
+  :where(:disabled) {
+    cursor: default;
+  }
+
+  :where(textarea) {
+    resize: vertical;
+  }
+
+  :where(input::placeholder, textarea::placeholder) {
+    opacity: 1;
+    color: var(--um-default-400, color-mix(in oklch, currentColor 50%, transparent));
+  }
+
+  :where(:root) {
+    accent-color: var(--um-primary, currentColor);
+    caret-color: var(--um-primary, currentColor);
+  }
+
+  /* Hide Safari auto-fill yellow. */
+  :where(input:-webkit-autofill) {
+    -webkit-text-fill-color: currentColor;
+  }
+
+  /* Search UI. */
+  :where([type='search']) {
+    appearance: textfield;
+    -webkit-appearance: textfield;
+    outline-offset: -2px;
+  }
+
+  ::-webkit-search-decoration,
+  ::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  ::-webkit-file-upload-button {
+    appearance: button;
+    -webkit-appearance: button;
+    font: inherit;
+  }
+
+  ::-webkit-inner-spin-button,
+  ::-webkit-outer-spin-button {
+    block-size: auto;
+  }
+
+  /* Firefox-only tweaks (preserved — no modern equivalent). */
+  :-moz-focusring { outline: auto; }
+  :-moz-ui-invalid { box-shadow: none; }
+
+  /* ── Media ───────────────────────────────────── */
+
+  :where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(img, video) {
+    block-size: auto;
+    max-inline-size: 100%;
+  }
+
+  /* ── Interactive ─────────────────────────────── */
+
+  :where(summary) {
+    display: list-item;
+    cursor: pointer;
+  }
+
+  :where(dialog) {
+    padding: 0;
+  }
+
+  :where(progress) {
+    vertical-align: baseline;
+  }
+
+  :where([hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+
+  /* ── Motion ──────────────────────────────────── */
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ── Focus ring ──────────────────────────────── */
+
+  :where(:focus-visible) {
+    outline: 2px solid var(--um-focus, currentColor);
+    outline-offset: 2px;
+  }
+
+  :where(:focus:not(:focus-visible)) {
+    outline: none;
+  }
+}

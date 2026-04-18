@@ -16,6 +16,7 @@
       "types": "./dist/types.d.ts"
     },
     "./css": "./dist/index.css",
+    "./css/preflight": "./dist/preflight.css",
     "./css/button": "./dist/button.css",
     "./css/input": "./dist/input.css",
     "./css/modal": "./dist/modal.css",

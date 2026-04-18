@@ -52,16 +52,26 @@ function buttonPreview(c: HTMLElement) {
       item('lg', '<um-button variant="solid" color="primary" size="lg">Large</um-button>'),
     ].join('')),
     section('Radius', [
-      item('full', '<um-button variant="solid" color="primary" radius="full">Pill</um-button>'),
       item('none', '<um-button variant="solid" color="primary" radius="none">Sharp</um-button>'),
+      item('sm', '<um-button variant="solid" color="primary" radius="sm">Small</um-button>'),
+      item('md', '<um-button variant="solid" color="primary" radius="md">Medium</um-button>'),
+      item('lg', '<um-button variant="solid" color="primary" radius="lg">Large</um-button>'),
+      item('full', '<um-button variant="solid" color="primary" radius="full">Pill</um-button>'),
     ].join('')),
     section('Icon only', [
-      item('sm', '<um-button variant="solid" color="primary" size="sm" icon-only>&#10005;</um-button>'),
-      item('md', '<um-button variant="solid" color="primary" size="md" icon-only>&#10005;</um-button>'),
-      item('lg', '<um-button variant="solid" color="primary" size="lg" icon-only>&#10005;</um-button>'),
+      item('sm', '<um-button variant="solid" color="primary" size="sm" icon-only aria-label="close">&#10005;</um-button>'),
+      item('md', '<um-button variant="solid" color="primary" size="md" icon-only aria-label="close">&#10005;</um-button>'),
+      item('lg', '<um-button variant="solid" color="primary" size="lg" icon-only aria-label="close">&#10005;</um-button>'),
+    ].join('')),
+    section('Full width',
+      '<um-button variant="solid" color="primary" full-width>Full width button</um-button>'
+    ),
+    section('As anchor (href)', [
+      item('anchor', '<um-button variant="flat" color="primary" href="#">Go to section</um-button>'),
     ].join('')),
     section('States', [
       item('loading', '<um-button variant="solid" color="primary" loading>Saving...</um-button>'),
+      item('loading end', '<um-button variant="solid" color="primary" loading spinner-placement="end">Processing</um-button>'),
       item('disabled', '<um-button variant="solid" color="primary" disabled>Disabled</um-button>'),
     ].join('')),
     section('Button Group',
@@ -101,11 +111,20 @@ function inputPreview(c: HTMLElement) {
         `<um-input variant="bordered" color="${color}" label-placement="outside" label="${color}" placeholder="Focus to see ${color} color"></um-input>`
       ).join('')
     )),
+    section('Types', grid([
+      '<um-input variant="bordered" type="email" label-placement="outside" label="Email" placeholder="you@example.com"></um-input>',
+      '<um-input variant="bordered" type="password" label-placement="outside" label="Password" placeholder="••••••"></um-input>',
+      '<um-input variant="bordered" type="number" label-placement="outside" label="Age" placeholder="0" min="0" max="120"></um-input>',
+      '<um-input variant="bordered" type="url" label-placement="outside" label="Website" placeholder="https://"></um-input>',
+      '<um-input variant="bordered" type="search" label-placement="outside" label="Search" placeholder="Search..."></um-input>',
+    ].join(''))),
     section('States', grid([
       '<um-input variant="bordered" label-placement="outside" label="With error" placeholder="Invalid input" error-message="This field is required"></um-input>',
       '<um-input variant="bordered" label-placement="outside" label="Required" placeholder="Required field" required></um-input>',
       '<um-input variant="bordered" label-placement="outside" label="Disabled" placeholder="Cannot type here" disabled></um-input>',
+      '<um-input variant="bordered" label-placement="outside" label="Readonly" value="Read only value" readonly></um-input>',
       '<um-input variant="bordered" label-placement="outside" label="No clear button" placeholder="clearable: false" clearable="false"></um-input>',
+      '<um-input variant="bordered" label-placement="outside" label="With description" placeholder="Type something" description="Helper text below the field"></um-input>',
     ].join(''))),
   )
 }
@@ -114,11 +133,17 @@ function inputPreview(c: HTMLElement) {
 
 function textareaPreview(c: HTMLElement) {
   const VARIANTS = ['flat', 'bordered', 'faded', 'underlined'] as const
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
 
   c.innerHTML = showcase(
     section('Variants', grid(
       VARIANTS.map(v =>
         `<um-textarea variant="${v}" label-placement="outside" label="${v}" placeholder="${v} variant"></um-textarea>`
+      ).join('')
+    )),
+    section('Colors', grid(
+      COLORS.map(color =>
+        `<um-textarea variant="bordered" color="${color}" label-placement="outside" label="${color}" placeholder="Focus to see ${color}"></um-textarea>`
       ).join('')
     )),
     section('Sizes', grid([
@@ -130,6 +155,17 @@ function textareaPreview(c: HTMLElement) {
       '<um-textarea variant="bordered" label-placement="inside" label="Inside" placeholder="Label inside..."></um-textarea>',
       '<um-textarea variant="bordered" label-placement="outside" label="Outside" placeholder="Label above..."></um-textarea>',
       '<um-textarea variant="bordered" label-placement="outside-left" label="Left" placeholder="Label left..."></um-textarea>',
+    ].join(''))),
+    section('Row count', grid([
+      '<um-textarea variant="bordered" rows="2" label-placement="outside" label="2 rows" placeholder="Two rows"></um-textarea>',
+      '<um-textarea variant="bordered" rows="5" label-placement="outside" label="5 rows" placeholder="Five rows"></um-textarea>',
+      '<um-textarea variant="bordered" rows="8" label-placement="outside" label="8 rows" placeholder="Eight rows"></um-textarea>',
+    ].join(''))),
+    section('States', grid([
+      '<um-textarea variant="bordered" label-placement="outside" label="With error" placeholder="Invalid" error-message="Please enter at least 10 characters"></um-textarea>',
+      '<um-textarea variant="bordered" label-placement="outside" label="Disabled" placeholder="Disabled" disabled></um-textarea>',
+      '<um-textarea variant="bordered" label-placement="outside" label="Readonly" value="This value cannot be edited." readonly></um-textarea>',
+      '<um-textarea variant="bordered" label-placement="outside" label="With description" placeholder="Type here" description="Markdown supported"></um-textarea>',
     ].join(''))),
   )
 }
@@ -164,7 +200,7 @@ function checkboxPreview(c: HTMLElement) {
 /* ── Radio ────────────────────────────────────── */
 
 function radioPreview(c: HTMLElement) {
-  const COLORS = ['primary', 'secondary', 'success', 'warning', 'danger'] as const
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
 
   c.innerHTML = showcase(
     section('Radio group',
@@ -188,6 +224,26 @@ function radioPreview(c: HTMLElement) {
         </um-radio-group>`)
       ).join('')
     ),
+    section('Sizes',
+      `<um-radio-group name="radio-sizes" orientation="horizontal">
+        <um-radio value="sm" size="sm" checked>Small</um-radio>
+        <um-radio value="md" size="md">Medium</um-radio>
+        <um-radio value="lg" size="lg">Large</um-radio>
+      </um-radio-group>`
+    ),
+    section('With description',
+      `<um-radio-group name="plan" orientation="vertical">
+        <um-radio value="free" description="Basic features only" checked>Free</um-radio>
+        <um-radio value="pro" description="All features unlocked">Pro</um-radio>
+      </um-radio-group>`
+    ),
+    section('States',
+      `<um-radio-group name="radio-states" orientation="horizontal">
+        <um-radio value="e" checked>Enabled</um-radio>
+        <um-radio value="d" disabled>Disabled</um-radio>
+        <um-radio value="dc" disabled checked>Disabled checked</um-radio>
+      </um-radio-group>`
+    ),
   )
 }
 
@@ -210,6 +266,9 @@ function switchPreview(c: HTMLElement) {
     section('States', [
       item('checked', '<um-switch color="primary" checked>Checked</um-switch>'),
       item('unchecked', '<um-switch color="primary">Unchecked</um-switch>'),
+      item('disabled on', '<um-switch color="primary" checked disabled>Disabled on</um-switch>'),
+      item('disabled off', '<um-switch color="primary" disabled>Disabled off</um-switch>'),
+      item('readonly', '<um-switch color="primary" checked readonly>Readonly</um-switch>'),
     ].join('')),
   )
 }
@@ -217,6 +276,9 @@ function switchPreview(c: HTMLElement) {
 /* ── Select ───────────────────────────────────── */
 
 function selectPreview(c: HTMLElement) {
+  const VARIANTS = ['flat', 'bordered', 'faded', 'underlined'] as const
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   const options = JSON.stringify([
     { value: 'apple', label: 'Apple' },
     { value: 'banana', label: 'Banana' },
@@ -225,32 +287,76 @@ function selectPreview(c: HTMLElement) {
   ])
   const escaped = options.replace(/"/g, '&quot;')
 
-  c.innerHTML = showcase(
-    section('With options', grid([
-      `<um-select variant="bordered" label="Fruit" placeholder="Pick a fruit" options="${escaped}"></um-select>`,
-      `<um-select variant="flat" label="Variant: flat" placeholder="Select..." options="${escaped}"></um-select>`,
+  const markup = showcase(
+    section('Variants', grid(
+      VARIANTS.map(v =>
+        `<um-select variant="${v}" label-placement="outside" label="${v}" placeholder="${v} variant" options="${escaped}"></um-select>`
+      ).join('')
+    )),
+    section('Colors', grid(
+      COLORS.map(color =>
+        `<um-select variant="bordered" color="${color}" label-placement="outside" label="${color}" placeholder="Focus to see ${color}" options="${escaped}" value="banana"></um-select>`
+      ).join('')
+    )),
+    section('Sizes', grid([
+      `<um-select variant="bordered" size="sm" label-placement="outside" label="Small" placeholder="sm" options="${escaped}"></um-select>`,
+      `<um-select variant="bordered" size="md" label-placement="outside" label="Medium" placeholder="md" options="${escaped}"></um-select>`,
+      `<um-select variant="bordered" size="lg" label-placement="outside" label="Large" placeholder="lg" options="${escaped}"></um-select>`,
     ].join(''))),
-    section('Placeholder & clearable', grid([
-      `<um-select variant="bordered" label="Clearable" placeholder="Clear me" clearable options="${escaped}" value="banana"></um-select>`,
+    section('Label placements', grid([
+      `<um-select variant="bordered" label-placement="inside" label="Inside" placeholder="Label inside..." options="${escaped}"></um-select>`,
+      `<um-select variant="bordered" label-placement="outside" label="Outside" placeholder="Label above..." options="${escaped}"></um-select>`,
+      `<um-select variant="bordered" label-placement="outside-left" label="Left" placeholder="Label left..." options="${escaped}"></um-select>`,
+    ].join(''))),
+    section('States', grid([
+      `<um-select variant="bordered" label-placement="outside" label="Clearable" placeholder="Clear me" clearable options="${escaped}" value="banana"></um-select>`,
+      `<um-select variant="bordered" label-placement="outside" label="With error" placeholder="Pick one" error-message="Selection required" options="${escaped}"></um-select>`,
+      `<um-select variant="bordered" label-placement="outside" label="Required" placeholder="Required" required options="${escaped}"></um-select>`,
+      `<um-select variant="bordered" label-placement="outside" label="Disabled" placeholder="Disabled" disabled options="${escaped}" value="apple"></um-select>`,
     ].join(''))),
   )
+  c.innerHTML = markup
 }
 
 /* ── NumberInput ──────────────────────────────── */
 
 function numberInputPreview(c: HTMLElement) {
+  const VARIANTS = ['flat', 'bordered', 'faded', 'underlined'] as const
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
-    section('Default',
-      grid('<um-number-input variant="bordered" label="Quantity" placeholder="0" min="0" max="100" step="1"></um-number-input>')
-    ),
-    section('Variants', grid([
-      '<um-number-input variant="flat" label="Flat" placeholder="0"></um-number-input>',
-      '<um-number-input variant="bordered" label="Bordered" placeholder="0"></um-number-input>',
-      '<um-number-input variant="faded" label="Faded" placeholder="0"></um-number-input>',
+    section('Variants', grid(
+      VARIANTS.map(v =>
+        `<um-number-input variant="${v}" label-placement="outside" label="${v}" placeholder="0" value="${1}"></um-number-input>`
+      ).join('')
+    )),
+    section('Colors', grid(
+      COLORS.map(color =>
+        `<um-number-input variant="bordered" color="${color}" label-placement="outside" label="${color}" placeholder="0" value="1"></um-number-input>`
+      ).join('')
+    )),
+    section('Sizes', grid([
+      '<um-number-input variant="bordered" size="sm" label-placement="outside" label="Small" placeholder="sm"></um-number-input>',
+      '<um-number-input variant="bordered" size="md" label-placement="outside" label="Medium" placeholder="md"></um-number-input>',
+      '<um-number-input variant="bordered" size="lg" label-placement="outside" label="Large" placeholder="lg"></um-number-input>',
     ].join(''))),
-    section('With stepper',
-      grid('<um-number-input variant="bordered" label="Step 0.5" min="0" max="10" step="0.5" value="2.5"></um-number-input>')
+    section('Min / max / step',
+      grid('<um-number-input variant="bordered" label-placement="outside" label="Quantity" placeholder="0" min="0" max="100" step="1"></um-number-input>')
     ),
+    section('Fractional step',
+      grid('<um-number-input variant="bordered" label-placement="outside" label="Step 0.5" min="0" max="10" step="0.5" value="2.5"></um-number-input>')
+    ),
+    section('Hide stepper',
+      grid('<um-number-input variant="bordered" label-placement="outside" label="No stepper" placeholder="Type a number" hide-stepper></um-number-input>')
+    ),
+    section('Full width',
+      '<um-number-input variant="bordered" label-placement="outside" label="Full width" placeholder="Type a number" full-width></um-number-input>'
+    ),
+    section('States', grid([
+      '<um-number-input variant="bordered" label-placement="outside" label="With error" placeholder="0" error-message="Out of range"></um-number-input>',
+      '<um-number-input variant="bordered" label-placement="outside" label="Disabled" placeholder="Disabled" disabled value="5"></um-number-input>',
+      '<um-number-input variant="bordered" label-placement="outside" label="Readonly" value="42" readonly></um-number-input>',
+    ].join(''))),
   )
 }
 
@@ -276,16 +382,36 @@ function sliderPreview(c: HTMLElement) {
 /* ── ToggleButton ─────────────────────────────── */
 
 function toggleButtonPreview(c: HTMLElement) {
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
-    section('Variants', [
-      item('default', '<um-toggle-button variant="default">Default</um-toggle-button>'),
-      item('selected', '<um-toggle-button variant="default" selected>Selected</um-toggle-button>'),
+    section('States', [
+      item('default', '<um-toggle-button>Default</um-toggle-button>'),
+      item('selected', '<um-toggle-button selected>Selected</um-toggle-button>'),
+      item('disabled', '<um-toggle-button disabled>Disabled</um-toggle-button>'),
+    ].join('')),
+    section('Colors (selected)',
+      COLORS.map(color =>
+        item(color, `<um-toggle-button color="${color}" selected>${color}</um-toggle-button>`)
+      ).join('')
+    ),
+    section('Sizes', [
+      item('sm', '<um-toggle-button size="sm" selected>Small</um-toggle-button>'),
+      item('md', '<um-toggle-button size="md" selected>Medium</um-toggle-button>'),
+      item('lg', '<um-toggle-button size="lg" selected>Large</um-toggle-button>'),
     ].join('')),
     section('Toggle button group',
       `<um-toggle-button-group>
         <um-toggle-button selected>Bold</um-toggle-button>
         <um-toggle-button>Italic</um-toggle-button>
         <um-toggle-button>Underline</um-toggle-button>
+      </um-toggle-button-group>`
+    ),
+    section('Group (exclusive)',
+      `<um-toggle-button-group selection-mode="single">
+        <um-toggle-button selected>Left</um-toggle-button>
+        <um-toggle-button>Center</um-toggle-button>
+        <um-toggle-button>Right</um-toggle-button>
       </um-toggle-button-group>`
     ),
   )
@@ -295,8 +421,23 @@ function toggleButtonPreview(c: HTMLElement) {
 
 function inputOtpPreview(c: HTMLElement) {
   c.innerHTML = showcase(
-    section('Default (6 cells)',
-      '<um-input-otp length="6"></um-input-otp>'
+    section('Length variants', [
+      item('4 cells', '<um-input-otp length="4"></um-input-otp>'),
+      item('6 cells', '<um-input-otp length="6"></um-input-otp>'),
+    ].join('')),
+    section('Sizes', [
+      item('sm', '<um-input-otp length="6" size="sm"></um-input-otp>'),
+      item('md', '<um-input-otp length="6" size="md"></um-input-otp>'),
+      item('lg', '<um-input-otp length="6" size="lg"></um-input-otp>'),
+    ].join('')),
+    section('Variants', [
+      item('flat', '<um-input-otp length="6" variant="flat"></um-input-otp>'),
+      item('bordered', '<um-input-otp length="6" variant="bordered"></um-input-otp>'),
+      item('faded', '<um-input-otp length="6" variant="faded"></um-input-otp>'),
+      item('underlined', '<um-input-otp length="6" variant="underlined"></um-input-otp>'),
+    ].join('')),
+    section('Pre-filled',
+      item('value', '<um-input-otp length="6" value="123456"></um-input-otp>')
     ),
   )
 }
@@ -340,8 +481,21 @@ function avatarPreview(c: HTMLElement) {
         item(color, `<um-avatar name="${color}" color="${color}"></um-avatar>`)
       ).join('')
     ),
+    section('Radius', [
+      item('none', '<um-avatar name="NR" color="primary" radius="none"></um-avatar>'),
+      item('sm', '<um-avatar name="SM" color="primary" radius="sm"></um-avatar>'),
+      item('md', '<um-avatar name="MD" color="primary" radius="md"></um-avatar>'),
+      item('lg', '<um-avatar name="LG" color="primary" radius="lg"></um-avatar>'),
+      item('full', '<um-avatar name="FL" color="primary" radius="full"></um-avatar>'),
+    ].join('')),
     section('With image',
       item('image', '<um-avatar src="https://i.pravatar.cc/150?u=a" alt="User avatar" size="lg"></um-avatar>')
+    ),
+    section('Bordered',
+      item('bordered', '<um-avatar name="BD" color="primary" bordered size="lg"></um-avatar>')
+    ),
+    section('Disabled',
+      item('disabled', '<um-avatar name="DS" color="primary" disabled></um-avatar>')
     ),
     section('Avatar group',
       `<um-avatar-group max="3">
@@ -358,6 +512,8 @@ function avatarPreview(c: HTMLElement) {
 /* ── Badge ────────────────────────────────────── */
 
 function badgePreview(c: HTMLElement) {
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
     section('On button', [
       item('count', `<um-badge content="5" color="danger">
@@ -372,14 +528,6 @@ function badgePreview(c: HTMLElement) {
         <um-avatar name="Online" color="default"></um-avatar>
       </um-badge>`)
     ),
-    section('Placements', [
-      item('top-right', `<um-badge content="3" color="danger" placement="top-right">
-        <um-button variant="flat" icon-only>&#9993;</um-button>
-      </um-badge>`),
-      item('bottom-right', `<um-badge content="3" color="danger" placement="bottom-right">
-        <um-button variant="flat" icon-only>&#9993;</um-button>
-      </um-badge>`),
-    ].join('')),
     section('Variants', [
       item('solid', `<um-badge content="4" variant="solid" color="primary">
         <um-button variant="flat">Solid</um-button>
@@ -390,7 +538,60 @@ function badgePreview(c: HTMLElement) {
       item('faded', `<um-badge content="4" variant="faded" color="primary">
         <um-button variant="flat">Faded</um-button>
       </um-badge>`),
+      item('shadow', `<um-badge content="4" variant="shadow" color="primary">
+        <um-button variant="flat">Shadow</um-button>
+      </um-badge>`),
     ].join('')),
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<um-badge content="${color.charAt(0).toUpperCase()}" color="${color}">
+          <um-button variant="flat" icon-only>&#9993;</um-button>
+        </um-badge>`)
+      ).join('')
+    ),
+    section('Sizes', [
+      item('sm', `<um-badge content="3" size="sm" color="danger">
+        <um-button variant="flat" size="sm">sm</um-button>
+      </um-badge>`),
+      item('md', `<um-badge content="3" size="md" color="danger">
+        <um-button variant="flat">md</um-button>
+      </um-badge>`),
+      item('lg', `<um-badge content="3" size="lg" color="danger">
+        <um-button variant="flat" size="lg">lg</um-button>
+      </um-badge>`),
+    ].join('')),
+    section('Placements', [
+      item('top-right', `<um-badge content="3" color="danger" placement="top-right">
+        <um-button variant="flat" icon-only>&#9993;</um-button>
+      </um-badge>`),
+      item('top-left', `<um-badge content="3" color="danger" placement="top-left">
+        <um-button variant="flat" icon-only>&#9993;</um-button>
+      </um-badge>`),
+      item('bottom-right', `<um-badge content="3" color="danger" placement="bottom-right">
+        <um-button variant="flat" icon-only>&#9993;</um-button>
+      </um-badge>`),
+      item('bottom-left', `<um-badge content="3" color="danger" placement="bottom-left">
+        <um-button variant="flat" icon-only>&#9993;</um-button>
+      </um-badge>`),
+    ].join('')),
+    section('Shape', [
+      item('rectangle', `<um-badge content="42" shape="rectangle" color="primary">
+        <um-button variant="flat" icon-only>&#9993;</um-button>
+      </um-badge>`),
+      item('circle', `<um-badge content="9" shape="circle" color="primary">
+        <um-button variant="flat" icon-only>&#9993;</um-button>
+      </um-badge>`),
+    ].join('')),
+    section('With outline',
+      item('show-outline', `<um-badge content="1" color="danger" show-outline>
+        <um-button variant="flat" icon-only>&#9993;</um-button>
+      </um-badge>`)
+    ),
+    section('Invisible',
+      item('invisible', `<um-badge content="0" color="danger" invisible>
+        <um-button variant="flat">Hidden badge</um-button>
+      </um-badge>`)
+    ),
   )
 }
 
@@ -411,11 +612,26 @@ function chipPreview(c: HTMLElement) {
         item(color, `<um-chip variant="solid" color="${color}">${color}</um-chip>`)
       ).join('')
     ),
+    section('Sizes', [
+      item('sm', '<um-chip variant="solid" color="primary" size="sm">Small</um-chip>'),
+      item('md', '<um-chip variant="solid" color="primary" size="md">Medium</um-chip>'),
+      item('lg', '<um-chip variant="solid" color="primary" size="lg">Large</um-chip>'),
+    ].join('')),
+    section('Radius', [
+      item('none', '<um-chip variant="solid" color="primary" radius="none">Sharp</um-chip>'),
+      item('sm', '<um-chip variant="solid" color="primary" radius="sm">Small</um-chip>'),
+      item('md', '<um-chip variant="solid" color="primary" radius="md">Medium</um-chip>'),
+      item('lg', '<um-chip variant="solid" color="primary" radius="lg">Large</um-chip>'),
+      item('full', '<um-chip variant="solid" color="primary" radius="full">Pill</um-chip>'),
+    ].join('')),
     section('Closeable',
       item('closeable', '<um-chip variant="solid" color="primary" closeable>Closeable</um-chip>')
     ),
     section('With dot',
       item('dot', '<um-chip variant="dot" color="success">Active</um-chip>')
+    ),
+    section('Disabled',
+      item('disabled', '<um-chip variant="solid" color="primary" disabled>Disabled</um-chip>')
     ),
   )
 }
@@ -487,20 +703,29 @@ function tablePreview(c: HTMLElement) {
 /* ── Divider ──────────────────────────────────── */
 
 function dividerPreview(c: HTMLElement) {
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
     section('Horizontal',
       `<div style="width:100%">
-        <p>Above the divider</p>
+        <p style="margin:0 0 8px 0">Above the divider</p>
         <um-divider></um-divider>
-        <p>Below the divider</p>
+        <p style="margin:8px 0 0 0">Below the divider</p>
       </div>`
     ),
     section('Vertical',
       `<div style="display:flex;align-items:center;height:40px;gap:12px">
         <span>Left</span>
         <um-divider orientation="vertical"></um-divider>
+        <span>Center</span>
+        <um-divider orientation="vertical"></um-divider>
         <span>Right</span>
       </div>`
+    ),
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<div style="width:180px"><um-divider color="${color}"></um-divider></div>`)
+      ).join('')
     ),
   )
 }
@@ -514,6 +739,29 @@ function skeletonPreview(c: HTMLElement) {
       item('circle', '<um-skeleton radius="full" style="width:48px;height:48px"></um-skeleton>'),
       item('rect', '<um-skeleton style="width:300px;height:100px"></um-skeleton>'),
     ].join('')),
+    section('Radius', [
+      item('none', '<um-skeleton radius="none" style="width:160px;height:24px"></um-skeleton>'),
+      item('sm', '<um-skeleton radius="sm" style="width:160px;height:24px"></um-skeleton>'),
+      item('md', '<um-skeleton radius="md" style="width:160px;height:24px"></um-skeleton>'),
+      item('lg', '<um-skeleton radius="lg" style="width:160px;height:24px"></um-skeleton>'),
+      item('full', '<um-skeleton radius="full" style="width:160px;height:24px"></um-skeleton>'),
+    ].join('')),
+    section('Card placeholder',
+      `<div style="display:flex;flex-direction:column;gap:8px;width:260px">
+        <um-skeleton style="width:100%;height:120px;border-radius:12px"></um-skeleton>
+        <um-skeleton style="width:80%;height:16px"></um-skeleton>
+        <um-skeleton style="width:60%;height:12px"></um-skeleton>
+      </div>`
+    ),
+    section('Avatar + text row',
+      `<div style="display:flex;align-items:center;gap:12px">
+        <um-skeleton radius="full" style="width:40px;height:40px"></um-skeleton>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <um-skeleton style="width:140px;height:14px"></um-skeleton>
+          <um-skeleton style="width:90px;height:10px"></um-skeleton>
+        </div>
+      </div>`
+    ),
   )
 }
 
@@ -528,6 +776,14 @@ function codePreview(c: HTMLElement) {
         item(color, `<um-code color="${color}">console.log("${color}")</um-code>`)
       ).join('')
     ),
+    section('Sizes', [
+      item('sm', '<um-code size="sm">npm run sm</um-code>'),
+      item('md', '<um-code size="md">npm run md</um-code>'),
+      item('lg', '<um-code size="lg">npm run lg</um-code>'),
+    ].join('')),
+    section('Inline usage',
+      `<p style="margin:0">Run <um-code color="primary">pnpm install</um-code> to add dependencies, then <um-code color="success">pnpm dev</um-code> to start the server.</p>`
+    ),
   )
 }
 
@@ -540,7 +796,23 @@ function kbdPreview(c: HTMLElement) {
       item('Paste', '<um-kbd keys="command">V</um-kbd>'),
       item('Undo', '<um-kbd keys="command">Z</um-kbd>'),
       item('Search', '<um-kbd keys="command">K</um-kbd>'),
-      item('Save', '<um-kbd keys="command,shift">S</um-kbd>'),
+      item('Save as', '<um-kbd keys="command,shift">S</um-kbd>'),
+      item('Close tab', '<um-kbd keys="command">W</um-kbd>'),
+    ].join('')),
+    section('Modifier combos', [
+      item('Ctrl+Alt', '<um-kbd keys="ctrl,alt">Del</um-kbd>'),
+      item('Command+Option', '<um-kbd keys="command,option">P</um-kbd>'),
+      item('Shift+Enter', '<um-kbd keys="shift">Enter</um-kbd>'),
+    ].join('')),
+    section('Without modifier', [
+      item('Enter', '<um-kbd>Enter</um-kbd>'),
+      item('Esc', '<um-kbd>Esc</um-kbd>'),
+      item('Tab', '<um-kbd>Tab</um-kbd>'),
+    ].join('')),
+    section('Sizes', [
+      item('sm', '<um-kbd size="sm" keys="command">C</um-kbd>'),
+      item('md', '<um-kbd size="md" keys="command">C</um-kbd>'),
+      item('lg', '<um-kbd size="lg" keys="command">C</um-kbd>'),
     ].join('')),
   )
 }
@@ -548,13 +820,27 @@ function kbdPreview(c: HTMLElement) {
 /* ── Snippet ──────────────────────────────────── */
 
 function snippetPreview(c: HTMLElement) {
+  const VARIANTS = ['solid', 'bordered', 'flat', 'shadow'] as const
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
-    section('Code snippet',
+    section('Default',
       `<um-snippet>pnpm add @umstack/web</um-snippet>`
     ),
     section('Variants', [
-      item('bordered', '<um-snippet variant="bordered">npm install @umstack/web</um-snippet>'),
-      item('flat', '<um-snippet variant="flat">yarn add @umstack/web</um-snippet>'),
+      ...VARIANTS.map(v =>
+        item(v, `<um-snippet variant="${v}">${v} variant</um-snippet>`)
+      ),
+    ].join('')),
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<um-snippet color="${color}">npm run ${color}</um-snippet>`)
+      ).join('')
+    ),
+    section('Sizes', [
+      item('sm', '<um-snippet size="sm">pnpm add tiny</um-snippet>'),
+      item('md', '<um-snippet size="md">pnpm add medium</um-snippet>'),
+      item('lg', '<um-snippet size="lg">pnpm add large</um-snippet>'),
     ].join('')),
   )
 }
@@ -566,6 +852,18 @@ function imagePreview(c: HTMLElement) {
     section('With src',
       `<um-image src="https://picsum.photos/300/200" alt="Sample image" width="300" height="200" radius="lg" shadow="md"></um-image>`
     ),
+    section('Radius variants', [
+      item('none', `<um-image src="https://picsum.photos/seed/1/200/120" alt="" width="200" height="120" radius="none"></um-image>`),
+      item('md', `<um-image src="https://picsum.photos/seed/2/200/120" alt="" width="200" height="120" radius="md"></um-image>`),
+      item('lg', `<um-image src="https://picsum.photos/seed/3/200/120" alt="" width="200" height="120" radius="lg"></um-image>`),
+      item('full', `<um-image src="https://picsum.photos/seed/4/120/120" alt="" width="120" height="120" radius="full"></um-image>`),
+    ].join('')),
+    section('Shadow variants', [
+      item('none', `<um-image src="https://picsum.photos/seed/s1/200/120" alt="" width="200" height="120" radius="md"></um-image>`),
+      item('sm', `<um-image src="https://picsum.photos/seed/s2/200/120" alt="" width="200" height="120" radius="md" shadow="sm"></um-image>`),
+      item('md', `<um-image src="https://picsum.photos/seed/s3/200/120" alt="" width="200" height="120" radius="md" shadow="md"></um-image>`),
+      item('lg', `<um-image src="https://picsum.photos/seed/s4/200/120" alt="" width="200" height="120" radius="md" shadow="lg"></um-image>`),
+    ].join('')),
     section('With fallback',
       `<um-image src="https://invalid-url.test/nothing.jpg" alt="Missing" fallback="No Image" width="300" height="200" radius="lg"></um-image>`
     ),
@@ -575,6 +873,8 @@ function imagePreview(c: HTMLElement) {
 /* ── Tabs ─────────────────────────────────────── */
 
 function tabsPreview(c: HTMLElement) {
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
     section('Default',
       `<um-tabs default-selected-key="tab1" color="primary">
@@ -595,21 +895,49 @@ function tabsPreview(c: HTMLElement) {
       item('bordered', `<um-tabs variant="bordered" color="primary" default-selected-key="a">
         <um-tab-list><um-tab tab-id="a">One</um-tab><um-tab tab-id="b">Two</um-tab></um-tab-list>
       </um-tabs>`),
+      item('light', `<um-tabs variant="light" color="primary" default-selected-key="a">
+        <um-tab-list><um-tab tab-id="a">One</um-tab><um-tab tab-id="b">Two</um-tab></um-tab-list>
+      </um-tabs>`),
       item('underlined', `<um-tabs variant="underlined" color="primary" default-selected-key="a">
         <um-tab-list><um-tab tab-id="a">One</um-tab><um-tab tab-id="b">Two</um-tab></um-tab-list>
       </um-tabs>`),
     ].join('')),
-    section('Colors', [
-      item('primary', `<um-tabs color="primary" default-selected-key="a">
-        <um-tab-list><um-tab tab-id="a">Tab</um-tab><um-tab tab-id="b">Tab</um-tab></um-tab-list>
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<um-tabs color="${color}" default-selected-key="a">
+          <um-tab-list><um-tab tab-id="a">${color}</um-tab><um-tab tab-id="b">Tab</um-tab></um-tab-list>
+        </um-tabs>`)
+      ).join('')
+    ),
+    section('Sizes', [
+      item('sm', `<um-tabs size="sm" color="primary" default-selected-key="a">
+        <um-tab-list><um-tab tab-id="a">Small</um-tab><um-tab tab-id="b">Tab</um-tab></um-tab-list>
       </um-tabs>`),
-      item('secondary', `<um-tabs color="secondary" default-selected-key="a">
-        <um-tab-list><um-tab tab-id="a">Tab</um-tab><um-tab tab-id="b">Tab</um-tab></um-tab-list>
+      item('md', `<um-tabs size="md" color="primary" default-selected-key="a">
+        <um-tab-list><um-tab tab-id="a">Medium</um-tab><um-tab tab-id="b">Tab</um-tab></um-tab-list>
       </um-tabs>`),
-      item('success', `<um-tabs color="success" default-selected-key="a">
-        <um-tab-list><um-tab tab-id="a">Tab</um-tab><um-tab tab-id="b">Tab</um-tab></um-tab-list>
+      item('lg', `<um-tabs size="lg" color="primary" default-selected-key="a">
+        <um-tab-list><um-tab tab-id="a">Large</um-tab><um-tab tab-id="b">Tab</um-tab></um-tab-list>
       </um-tabs>`),
     ].join('')),
+    section('Full width',
+      `<um-tabs color="primary" full-width default-selected-key="a">
+        <um-tab-list>
+          <um-tab tab-id="a">Account</um-tab>
+          <um-tab tab-id="b">Billing</um-tab>
+          <um-tab tab-id="c">Team</um-tab>
+        </um-tab-list>
+      </um-tabs>`
+    ),
+    section('Disabled tab',
+      `<um-tabs color="primary" default-selected-key="a">
+        <um-tab-list>
+          <um-tab tab-id="a">Active</um-tab>
+          <um-tab tab-id="b" disabled>Disabled</um-tab>
+          <um-tab tab-id="c">Other</um-tab>
+        </um-tab-list>
+      </um-tabs>`
+    ),
   )
 }
 
@@ -625,25 +953,104 @@ function accordionPreview(c: HTMLElement) {
       </um-accordion>`
     ),
     section('Variants', [
+      item('light', `<um-accordion variant="light">
+        <um-accordion-item title="Light variant">Default lightweight style with minimal chrome.</um-accordion-item>
+        <um-accordion-item title="Second section">More content to expand.</um-accordion-item>
+      </um-accordion>`),
       item('bordered', `<um-accordion variant="bordered">
         <um-accordion-item title="Bordered variant">Content inside a bordered accordion.</um-accordion-item>
+        <um-accordion-item title="Second section">More content to expand.</um-accordion-item>
       </um-accordion>`),
       item('splitted', `<um-accordion variant="splitted">
         <um-accordion-item title="Splitted variant">Content inside a splitted accordion.</um-accordion-item>
+        <um-accordion-item title="Second section">More content to expand.</um-accordion-item>
+      </um-accordion>`),
+      item('shadow', `<um-accordion variant="shadow">
+        <um-accordion-item title="Shadow variant">Soft shadowed container.</um-accordion-item>
+        <um-accordion-item title="Second section">More content to expand.</um-accordion-item>
       </um-accordion>`),
     ].join('')),
+    section('Multiple selection',
+      `<um-accordion selection-mode="multiple">
+        <um-accordion-item title="One">Open many at once.</um-accordion-item>
+        <um-accordion-item title="Two">Another section.</um-accordion-item>
+        <um-accordion-item title="Three">Yet another.</um-accordion-item>
+      </um-accordion>`
+    ),
+    section('Disabled item',
+      `<um-accordion>
+        <um-accordion-item title="Enabled">You can open this one.</um-accordion-item>
+        <um-accordion-item title="Disabled" disabled>You cannot open this one.</um-accordion-item>
+      </um-accordion>`
+    ),
   )
 }
 
 /* ── Breadcrumbs ──────────────────────────────── */
 
 function breadcrumbPreview(c: HTMLElement) {
+  const COLORS = ['foreground', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
     section('Default',
       `<um-breadcrumbs>
         <um-breadcrumb-item href="#">Home</um-breadcrumb-item>
         <um-breadcrumb-item href="#">Components</um-breadcrumb-item>
         <um-breadcrumb-item current>Breadcrumbs</um-breadcrumb-item>
+      </um-breadcrumbs>`
+    ),
+    section('Sizes', [
+      item('sm', `<um-breadcrumbs size="sm">
+        <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+        <um-breadcrumb-item current>Leaf</um-breadcrumb-item>
+      </um-breadcrumbs>`),
+      item('md', `<um-breadcrumbs size="md">
+        <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+        <um-breadcrumb-item current>Leaf</um-breadcrumb-item>
+      </um-breadcrumbs>`),
+      item('lg', `<um-breadcrumbs size="lg">
+        <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+        <um-breadcrumb-item current>Leaf</um-breadcrumb-item>
+      </um-breadcrumbs>`),
+    ].join('')),
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<um-breadcrumbs color="${color}">
+          <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+          <um-breadcrumb-item current>${color}</um-breadcrumb-item>
+        </um-breadcrumbs>`)
+      ).join('')
+    ),
+    section('Custom separator',
+      `<um-breadcrumbs>
+        <um-breadcrumb-item href="#" separator="›">Home</um-breadcrumb-item>
+        <um-breadcrumb-item href="#" separator="›">Docs</um-breadcrumb-item>
+        <um-breadcrumb-item current>Guide</um-breadcrumb-item>
+      </um-breadcrumbs>`
+    ),
+    section('Underline variants', [
+      item('none', `<um-breadcrumbs underline="none">
+        <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+        <um-breadcrumb-item current>None</um-breadcrumb-item>
+      </um-breadcrumbs>`),
+      item('hover', `<um-breadcrumbs underline="hover">
+        <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+        <um-breadcrumb-item current>Hover</um-breadcrumb-item>
+      </um-breadcrumbs>`),
+      item('always', `<um-breadcrumbs underline="always">
+        <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+        <um-breadcrumb-item current>Always</um-breadcrumb-item>
+      </um-breadcrumbs>`),
+      item('active', `<um-breadcrumbs underline="active">
+        <um-breadcrumb-item href="#">Root</um-breadcrumb-item>
+        <um-breadcrumb-item current>Active</um-breadcrumb-item>
+      </um-breadcrumbs>`),
+    ].join('')),
+    section('Disabled item',
+      `<um-breadcrumbs>
+        <um-breadcrumb-item href="#">Home</um-breadcrumb-item>
+        <um-breadcrumb-item disabled>Locked</um-breadcrumb-item>
+        <um-breadcrumb-item current>Here</um-breadcrumb-item>
       </um-breadcrumbs>`
     ),
   )
@@ -666,6 +1073,46 @@ function navbarPreview(c: HTMLElement) {
         </um-navbar-content>
       </um-navbar>`
     ),
+    section('Without border',
+      `<um-navbar>
+        <um-navbar-brand>acme</um-navbar-brand>
+        <um-navbar-content justify="center">
+          <um-navbar-item active>Home</um-navbar-item>
+          <um-navbar-item>Pricing</um-navbar-item>
+          <um-navbar-item>FAQ</um-navbar-item>
+        </um-navbar-content>
+        <um-navbar-content justify="end">
+          <um-navbar-item><um-button variant="solid" color="primary" size="sm">Sign up</um-button></um-navbar-item>
+        </um-navbar-content>
+      </um-navbar>`
+    ),
+    section('With toggle (mobile)',
+      `<um-navbar bordered>
+        <um-navbar-content>
+          <um-navbar-toggle></um-navbar-toggle>
+          <um-navbar-brand>umstack</um-navbar-brand>
+        </um-navbar-content>
+        <um-navbar-content justify="end">
+          <um-navbar-item><um-button variant="flat" size="sm">Sign in</um-button></um-navbar-item>
+        </um-navbar-content>
+      </um-navbar>`
+    ),
+    section('Blurred',
+      `<um-navbar bordered blurred>
+        <um-navbar-brand>blurred</um-navbar-brand>
+        <um-navbar-content justify="end">
+          <um-navbar-item><um-button variant="flat" color="primary" size="sm">Upgrade</um-button></um-navbar-item>
+        </um-navbar-content>
+      </um-navbar>`
+    ),
+    section('Max width (md)',
+      `<um-navbar bordered max-width="md">
+        <um-navbar-brand>centered</um-navbar-brand>
+        <um-navbar-content justify="end">
+          <um-navbar-item>Docs</um-navbar-item>
+        </um-navbar-content>
+      </um-navbar>`
+    ),
   )
 }
 
@@ -680,12 +1127,26 @@ function linkPreview(c: HTMLElement) {
         item(color, `<um-link color="${color}" href="#">${color} link</um-link>`)
       ).join('')
     ),
+    section('Sizes', [
+      item('sm', '<um-link size="sm" href="#" color="primary">Small link</um-link>'),
+      item('md', '<um-link size="md" href="#" color="primary">Medium link</um-link>'),
+      item('lg', '<um-link size="lg" href="#" color="primary">Large link</um-link>'),
+    ].join('')),
     section('Underline variants', [
       item('none', '<um-link underline="none" href="#" color="primary">No underline</um-link>'),
       item('hover', '<um-link underline="hover" href="#" color="primary">Underline on hover</um-link>'),
       item('always', '<um-link underline="always" href="#" color="primary">Always underlined</um-link>'),
       item('active', '<um-link underline="active" href="#" color="primary">Active underline</um-link>'),
     ].join('')),
+    section('External',
+      item('external', '<um-link href="https://anthropic.com" color="primary" external show-anchor-icon>External link</um-link>')
+    ),
+    section('Block',
+      item('block', '<um-link href="#" color="primary" block>Block-level link</um-link>')
+    ),
+    section('Disabled',
+      item('disabled', '<um-link href="#" color="primary" disabled>Disabled link</um-link>')
+    ),
   )
 }
 
@@ -704,9 +1165,19 @@ function alertPreview(c: HTMLElement) {
       item('solid', '<um-alert variant="solid" color="primary" title="Solid">Solid variant alert.</um-alert>'),
       item('bordered', '<um-alert variant="bordered" color="primary" title="Bordered">Bordered variant alert.</um-alert>'),
       item('flat', '<um-alert variant="flat" color="primary" title="Flat">Flat variant alert.</um-alert>'),
+      item('faded', '<um-alert variant="faded" color="primary" title="Faded">Faded variant alert.</um-alert>'),
+    ].join('')),
+    section('Radius', [
+      item('none', '<um-alert radius="none" color="primary" title="Sharp">Radius none.</um-alert>'),
+      item('sm', '<um-alert radius="sm" color="primary" title="Small">Radius small.</um-alert>'),
+      item('md', '<um-alert radius="md" color="primary" title="Medium">Radius medium.</um-alert>'),
+      item('lg', '<um-alert radius="lg" color="primary" title="Large">Radius large.</um-alert>'),
     ].join('')),
     section('Dismissible',
       '<um-alert color="warning" title="Heads up!" dismissible>You can dismiss this alert by clicking the close button.</um-alert>'
+    ),
+    section('Without title',
+      '<um-alert color="primary">A short alert without a heading.</um-alert>'
     ),
   )
 }
@@ -751,11 +1222,19 @@ function progressPreview(c: HTMLElement) {
         item(color, `<um-progress value="60" color="${color}"></um-progress>`)
       ).join('')
     ),
+    section('Sizes', [
+      item('sm', '<um-progress value="60" color="primary" size="sm"></um-progress>'),
+      item('md', '<um-progress value="60" color="primary" size="md"></um-progress>'),
+      item('lg', '<um-progress value="60" color="primary" size="lg"></um-progress>'),
+    ].join('')),
     section('Striped',
       item('striped', '<um-progress value="70" color="primary" striped label="Striped" show-value-label></um-progress>')
     ),
     section('Indeterminate',
       item('indeterminate', '<um-progress indeterminate color="primary" label="Loading..."></um-progress>')
+    ),
+    section('Custom value label',
+      item('custom', '<um-progress value="42" color="primary" label="Downloading" value-label="42 / 100 MB" show-value-label></um-progress>')
     ),
   )
 }
@@ -899,20 +1378,30 @@ function drawerPreview(c: HTMLElement) {
 /* ── Popover ──────────────────────────────────── */
 
 function popoverPreview(c: HTMLElement) {
+  const PLACEMENTS = ['top', 'bottom', 'left', 'right'] as const
+
   c.innerHTML = showcase(
-    section('Default',
-      `<um-popover placement="bottom">
-        Click me
-        <div style="padding: 12px; max-width: 200px;">
-          <p>This is a popover content panel. It can contain any HTML.</p>
-        </div>
-      </um-popover>`
+    section('Placements',
+      PLACEMENTS.map(p =>
+        item(p, `<um-popover placement="${p}">
+          <um-button variant="flat" size="sm">${p}</um-button>
+          <div style="padding:12px;max-width:200px"><p style="margin:0">Popover placed on the <b>${p}</b>.</p></div>
+        </um-popover>`)
+      ).join('')
     ),
     section('With arrow',
-      `<um-popover placement="top" show-arrow>
-        Hover target
-        <div style="padding: 12px; max-width: 200px;">
-          <p>Popover with an arrow pointing to the trigger.</p>
+      item('arrow', `<um-popover placement="top" show-arrow>
+        <um-button variant="flat" size="sm">With arrow</um-button>
+        <div style="padding:12px;max-width:200px"><p style="margin:0">Popover with an arrow pointing to the trigger.</p></div>
+      </um-popover>`)
+    ),
+    section('Rich content',
+      `<um-popover placement="bottom">
+        <um-button variant="solid" color="primary" size="sm">Settings</um-button>
+        <div style="padding:16px;max-width:240px;display:flex;flex-direction:column;gap:8px">
+          <strong>Profile</strong>
+          <p style="margin:0;color:var(--um-default-600)">Manage your account preferences.</p>
+          <um-button variant="flat" color="primary" size="sm">Open</um-button>
         </div>
       </um-popover>`
     ),
@@ -922,6 +1411,8 @@ function popoverPreview(c: HTMLElement) {
 /* ── Tooltip ──────────────────────────────────── */
 
 function tooltipPreview(c: HTMLElement) {
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
   c.innerHTML = showcase(
     section('Default',
       `<um-tooltip content="This is a tooltip">
@@ -942,6 +1433,28 @@ function tooltipPreview(c: HTMLElement) {
         <um-button variant="flat" size="sm">Right</um-button>
       </um-tooltip>`),
     ].join('')),
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<um-tooltip content="${color} tooltip" color="${color}">
+          <um-button variant="flat" size="sm">${color}</um-button>
+        </um-tooltip>`)
+      ).join('')
+    ),
+    section('With arrow', [
+      item('arrow', `<um-tooltip content="With an arrow" show-arrow>
+        <um-button variant="flat" size="sm">arrow</um-button>
+      </um-tooltip>`),
+    ].join('')),
+    section('Delay',
+      item('500ms', `<um-tooltip content="Appears after 500ms" delay="500">
+        <um-button variant="flat" size="sm">Slow</um-button>
+      </um-tooltip>`)
+    ),
+    section('Disabled',
+      item('disabled', `<um-tooltip content="You won't see me" is-disabled>
+        <um-button variant="flat" size="sm">No tooltip</um-button>
+      </um-tooltip>`)
+    ),
   )
 }
 
@@ -958,7 +1471,314 @@ function dropdownPreview(c: HTMLElement) {
         <um-dropdown-item danger>Delete</um-dropdown-item>
       </um-dropdown>`
     ),
+    section('Placements', [
+      item('bottom', `<um-dropdown placement="bottom">
+        Bottom
+        <um-dropdown-item>Item 1</um-dropdown-item>
+        <um-dropdown-item>Item 2</um-dropdown-item>
+      </um-dropdown>`),
+      item('top', `<um-dropdown placement="top">
+        Top
+        <um-dropdown-item>Item 1</um-dropdown-item>
+        <um-dropdown-item>Item 2</um-dropdown-item>
+      </um-dropdown>`),
+      item('right', `<um-dropdown placement="right">
+        Right
+        <um-dropdown-item>Item 1</um-dropdown-item>
+        <um-dropdown-item>Item 2</um-dropdown-item>
+      </um-dropdown>`),
+    ].join('')),
+    section('With disabled items',
+      `<um-dropdown>
+        Actions
+        <um-dropdown-item>Enabled</um-dropdown-item>
+        <um-dropdown-item disabled>Disabled</um-dropdown-item>
+        <um-dropdown-item>Another enabled</um-dropdown-item>
+        <um-dropdown-item danger>Delete</um-dropdown-item>
+      </um-dropdown>`
+    ),
   )
+}
+
+/* ── Toggle (alias to toggle-button) ──────────── */
+
+function togglePreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Basic toggle', [
+      item('default', '<um-toggle-button>Toggle me</um-toggle-button>'),
+      item('selected', '<um-toggle-button selected>On</um-toggle-button>'),
+      item('disabled', '<um-toggle-button disabled>Disabled</um-toggle-button>'),
+    ].join('')),
+    section('Colors',
+      ['default', 'primary', 'secondary', 'success', 'warning', 'danger']
+        .map(color => item(color, `<um-toggle-button color="${color}" selected>${color}</um-toggle-button>`))
+        .join('')
+    ),
+  )
+}
+
+/* ── ButtonGroup ──────────────────────────────── */
+
+function buttonGroupPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Default',
+      `<um-button-group>
+        <um-button>One</um-button>
+        <um-button>Two</um-button>
+        <um-button>Three</um-button>
+      </um-button-group>`
+    ),
+    section('Variants', [
+      item('solid', `<um-button-group>
+        <um-button variant="solid" color="primary">A</um-button>
+        <um-button variant="solid" color="primary">B</um-button>
+        <um-button variant="solid" color="primary">C</um-button>
+      </um-button-group>`),
+      item('bordered', `<um-button-group>
+        <um-button variant="bordered" color="primary">A</um-button>
+        <um-button variant="bordered" color="primary">B</um-button>
+        <um-button variant="bordered" color="primary">C</um-button>
+      </um-button-group>`),
+      item('flat', `<um-button-group>
+        <um-button variant="flat" color="primary">A</um-button>
+        <um-button variant="flat" color="primary">B</um-button>
+        <um-button variant="flat" color="primary">C</um-button>
+      </um-button-group>`),
+      item('ghost', `<um-button-group>
+        <um-button variant="ghost" color="primary">A</um-button>
+        <um-button variant="ghost" color="primary">B</um-button>
+        <um-button variant="ghost" color="primary">C</um-button>
+      </um-button-group>`),
+    ].join('')),
+    section('Sizes', [
+      item('sm', `<um-button-group>
+        <um-button variant="solid" color="primary" size="sm">One</um-button>
+        <um-button variant="solid" color="primary" size="sm">Two</um-button>
+      </um-button-group>`),
+      item('md', `<um-button-group>
+        <um-button variant="solid" color="primary" size="md">One</um-button>
+        <um-button variant="solid" color="primary" size="md">Two</um-button>
+      </um-button-group>`),
+      item('lg', `<um-button-group>
+        <um-button variant="solid" color="primary" size="lg">One</um-button>
+        <um-button variant="solid" color="primary" size="lg">Two</um-button>
+      </um-button-group>`),
+    ].join('')),
+    section('Icon-only group',
+      `<um-button-group>
+        <um-button variant="bordered" color="primary" icon-only aria-label="left">&#8592;</um-button>
+        <um-button variant="bordered" color="primary" icon-only aria-label="up">&#8593;</um-button>
+        <um-button variant="bordered" color="primary" icon-only aria-label="down">&#8595;</um-button>
+        <um-button variant="bordered" color="primary" icon-only aria-label="right">&#8594;</um-button>
+      </um-button-group>`
+    ),
+  )
+}
+
+/* ── DatePicker ───────────────────────────────── */
+
+function datePickerPreview(c: HTMLElement) {
+  const VARIANTS = ['flat', 'bordered', 'faded', 'underlined'] as const
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
+  c.innerHTML = showcase(
+    section('Variants', grid(
+      VARIANTS.map(v =>
+        `<um-date-picker variant="${v}" label-placement="outside" label="${v}" placeholder="Pick a date"></um-date-picker>`
+      ).join('')
+    )),
+    section('Colors', grid(
+      COLORS.map(color =>
+        `<um-date-picker variant="bordered" color="${color}" label-placement="outside" label="${color}" placeholder="Focus to see ${color}"></um-date-picker>`
+      ).join('')
+    )),
+    section('Sizes', grid([
+      '<um-date-picker variant="bordered" size="sm" label-placement="outside" label="Small" placeholder="sm"></um-date-picker>',
+      '<um-date-picker variant="bordered" size="md" label-placement="outside" label="Medium" placeholder="md"></um-date-picker>',
+      '<um-date-picker variant="bordered" size="lg" label-placement="outside" label="Large" placeholder="lg"></um-date-picker>',
+    ].join(''))),
+    section('With min/max',
+      grid('<um-date-picker variant="bordered" label-placement="outside" label="Within 2026" placeholder="2026 only" min="2026-01-01" max="2026-12-31"></um-date-picker>')
+    ),
+    section('States', grid([
+      '<um-date-picker variant="bordered" label-placement="outside" label="With error" placeholder="Invalid" error-message="Please pick a future date"></um-date-picker>',
+      '<um-date-picker variant="bordered" label-placement="outside" label="Disabled" placeholder="Disabled" disabled></um-date-picker>',
+    ].join(''))),
+  )
+}
+
+/* ── FileUpload ───────────────────────────────── */
+
+function fileUploadPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Single file',
+      `<um-upload label="Profile photo" description="PNG or JPG up to 2MB" accept="image/png,image/jpeg" max-size="2097152"></um-upload>`
+    ),
+    section('Multiple files',
+      `<um-upload label="Attachments" description="Drop files here or click to browse" multiple max-files="5"></um-upload>`
+    ),
+    section('With hint',
+      `<um-upload label="Resume" description="PDF only" accept="application/pdf" hint="Maximum 10MB"></um-upload>`
+    ),
+    section('Required',
+      `<um-upload label="ID document" description="Upload a scan of your ID" required></um-upload>`
+    ),
+    section('Disabled',
+      `<um-upload label="Locked" description="Upload disabled while plan is free" disabled></um-upload>`
+    ),
+    section('With error',
+      `<um-upload label="Broken upload" description="Retry after fixing" error-message="File too large"></um-upload>`
+    ),
+  )
+}
+
+/* ── Spacer ───────────────────────────────────── */
+
+function spacerPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Block spacer (y)',
+      `<div style="display:flex;flex-direction:column;align-items:stretch;background:var(--bg-surface);border:1px dashed var(--border);border-radius:8px;padding:8px">
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Above</div>
+        <um-spacer y="24"></um-spacer>
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Below (24px)</div>
+      </div>`
+    ),
+    section('Inline spacer (x)',
+      `<div style="display:flex;align-items:center;background:var(--bg-surface);border:1px dashed var(--border);border-radius:8px;padding:8px">
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Left</div>
+        <um-spacer x="40" inline></um-spacer>
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Right (40px gap)</div>
+      </div>`
+    ),
+  )
+}
+
+/* ── List (Listbox) ───────────────────────────── */
+
+function listPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Default',
+      `<um-listbox style="max-width:320px">
+        <um-listbox-item>New file</um-listbox-item>
+        <um-listbox-item>Open file</um-listbox-item>
+        <um-listbox-item>Save</um-listbox-item>
+        <um-listbox-item>Export</um-listbox-item>
+      </um-listbox>`
+    ),
+    section('With sections',
+      `<um-listbox style="max-width:320px">
+        <um-listbox-section heading="Actions">
+          <um-listbox-item>Edit</um-listbox-item>
+          <um-listbox-item>Duplicate</um-listbox-item>
+        </um-listbox-section>
+        <um-listbox-section heading="Danger">
+          <um-listbox-item disabled>Archive (locked)</um-listbox-item>
+          <um-listbox-item>Delete</um-listbox-item>
+        </um-listbox-section>
+      </um-listbox>`
+    ),
+    section('Single selection',
+      `<um-listbox selection-mode="single" style="max-width:320px">
+        <um-listbox-item selected>Option A</um-listbox-item>
+        <um-listbox-item>Option B</um-listbox-item>
+        <um-listbox-item>Option C</um-listbox-item>
+      </um-listbox>`
+    ),
+    section('Multiple selection',
+      `<um-listbox selection-mode="multiple" style="max-width:320px">
+        <um-listbox-item selected>Apple</um-listbox-item>
+        <um-listbox-item selected>Banana</um-listbox-item>
+        <um-listbox-item>Cherry</um-listbox-item>
+      </um-listbox>`
+    ),
+  )
+}
+
+/* ── ScrollArea (scroll-shadow) ───────────────── */
+
+function scrollAreaPreview(c: HTMLElement) {
+  const tallContent = Array.from({length: 30}, (_, i) =>
+    `<div style="padding:8px 12px;border-bottom:1px solid var(--border)">Row ${i + 1}</div>`
+  ).join('')
+  const wideContent = Array.from({length: 30}, (_, i) =>
+    `<div style="padding:8px 12px;border-right:1px solid var(--border);min-width:120px">Col ${i + 1}</div>`
+  ).join('')
+
+  c.innerHTML = showcase(
+    section('Vertical',
+      `<um-scroll-shadow style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+        ${tallContent}
+      </um-scroll-shadow>`
+    ),
+    section('Horizontal',
+      `<um-scroll-shadow orientation="horizontal" style="height:60px;width:360px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+        <div style="display:flex">${wideContent}</div>
+      </um-scroll-shadow>`
+    ),
+    section('Custom shadow size',
+      `<um-scroll-shadow size="60" style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+        ${tallContent}
+      </um-scroll-shadow>`
+    ),
+  )
+}
+
+/* ── IconButton ───────────────────────────────── */
+
+function iconButtonPreview(c: HTMLElement) {
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+  const VARIANTS = ['solid', 'bordered', 'light', 'flat', 'faded', 'shadow', 'ghost'] as const
+  const heart = '&#9825;'
+
+  c.innerHTML = showcase(
+    section('Variants',
+      VARIANTS.map(v =>
+        item(v, `<um-button variant="${v}" color="primary" icon-only aria-label="${v}">${heart}</um-button>`)
+      ).join('')
+    ),
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<um-button variant="solid" color="${color}" icon-only aria-label="${color}">${heart}</um-button>`)
+      ).join('')
+    ),
+    section('Sizes', [
+      item('sm', `<um-button variant="solid" color="primary" size="sm" icon-only aria-label="sm">${heart}</um-button>`),
+      item('md', `<um-button variant="solid" color="primary" size="md" icon-only aria-label="md">${heart}</um-button>`),
+      item('lg', `<um-button variant="solid" color="primary" size="lg" icon-only aria-label="lg">${heart}</um-button>`),
+    ].join('')),
+    section('States', [
+      item('loading', `<um-button variant="solid" color="primary" icon-only loading aria-label="loading">${heart}</um-button>`),
+      item('disabled', `<um-button variant="solid" color="primary" icon-only disabled aria-label="disabled">${heart}</um-button>`),
+    ].join('')),
+  )
+}
+
+/* ── Toast ────────────────────────────────────── */
+
+function toastPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Trigger toasts', [
+      `<button class="showcase__trigger" data-toast='{"title":"Saved","description":"Your changes are safe.","color":"success"}'>Success</button>`,
+      `<button class="showcase__trigger" data-toast='{"title":"Heads up","description":"Something needs your attention.","color":"warning"}'>Warning</button>`,
+      `<button class="showcase__trigger" data-toast='{"title":"Error","description":"Something went wrong.","color":"danger"}'>Error</button>`,
+      `<button class="showcase__trigger" data-toast='{"title":"Info","description":"Just a heads up.","color":"primary"}'>Info</button>`,
+    ].join('')),
+    `<um-toast-region placement="top-right"></um-toast-region>`,
+  )
+
+  const region = c.querySelector('um-toast-region') as HTMLElement & { addToast?: (opts: Record<string, unknown>) => void }
+  c.querySelectorAll<HTMLButtonElement>('[data-toast]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = JSON.parse(btn.dataset.toast!)
+      if (region?.addToast) {
+        region.addToast(data)
+      } else {
+        const toast = document.createElement('um-toast')
+        for (const [k, v] of Object.entries(data)) toast.setAttribute(k, String(v))
+        region?.appendChild(toast)
+      }
+    })
+  })
 }
 
 /* ── Preview registry ─────────────────────────── */
@@ -1000,6 +1820,15 @@ const previews: Record<string, (container: HTMLElement) => void> = {
   popover: popoverPreview,
   tooltip: tooltipPreview,
   dropdown: dropdownPreview,
+  'icon-button': iconButtonPreview,
+  toast: toastPreview,
+  toggle: togglePreview,
+  'button-group': buttonGroupPreview,
+  'date-picker': datePickerPreview,
+  'file-upload': fileUploadPreview,
+  spacer: spacerPreview,
+  list: listPreview,
+  'scroll-area': scrollAreaPreview,
 }
 
 export function renderPreview(slug: string, container: HTMLElement): boolean {

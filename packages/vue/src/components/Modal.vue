@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import '@umstack/core/modal'
+import '@umstack/core/css/modal'
 import type {
   ModalSize,
   ModalRadius,

@@ -9,14 +9,25 @@ export class UmButton extends HTMLElement {
     'href', 'type', 'name', 'value', 'form', 'title',
   ]
 
+  private _slot: Node[] | null = null
+
   connectedCallback() {
+    this._captureSlot()
     this._render()
   }
 
   attributeChangedCallback() {
     if (this.isConnected) {
+      this._captureSlot()
       this._render()
     }
+  }
+
+  private _captureSlot() {
+    if (this._slot !== null) return
+    this._slot = Array.from(this.childNodes).filter(
+      (n) => !(n instanceof HTMLElement && (n.classList.contains('btn') || n.classList.contains('btn-spinner'))),
+    )
   }
 
   private _render() {
@@ -92,12 +103,11 @@ export class UmButton extends HTMLElement {
       el.appendChild(spinner)
     }
 
-    // Move children into the inner element
-    const childNodes = Array.from(this.childNodes).filter(
-      (n) => !(n instanceof HTMLElement && n.tagName.toLowerCase() === tag && n.classList.contains('btn'))
-    )
-    for (const child of childNodes) {
-      el.appendChild(child)
+    // Move captured slot content into the inner element
+    if (this._slot) {
+      for (const child of this._slot) {
+        el.appendChild(child)
+      }
     }
 
     if (isLoading && spinnerPlacement === 'end') {

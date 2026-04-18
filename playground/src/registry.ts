@@ -84,14 +84,14 @@ export const registry: ComponentEntry[] = [
     slug: 'copy-button',
     category: 'Actions',
     description: 'Copies text to clipboard with visual confirmation.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'FloatingAction',
     slug: 'floating-action',
     category: 'Actions',
     description: 'Fixed-position action button for primary app actions.',
-    status: 'stable',
+    status: 'planned',
   },
 
   // ── Forms ────────────────────────────────────────────────
@@ -195,7 +195,7 @@ export const registry: ComponentEntry[] = [
     slug: 'search-input',
     category: 'Forms',
     description: 'Search field with debounced input and clear button.',
-    status: 'stable',
+    status: 'planned',
   },
 
   // ── Layout ───────────────────────────────────────────────
@@ -204,7 +204,7 @@ export const registry: ComponentEntry[] = [
     slug: 'stack',
     category: 'Layout',
     description: 'Vertical or horizontal flex layout with gap control.',
-    status: 'stable',
+    status: 'planned',
     props: [
       { name: 'direction', type: "'horizontal' | 'vertical'", default: "'vertical'", description: 'Stack direction.' },
       { name: 'gap', type: 'string | number', default: '8', description: 'Gap between children in pixels.' },
@@ -216,14 +216,14 @@ export const registry: ComponentEntry[] = [
     slug: 'grid',
     category: 'Layout',
     description: 'CSS grid layout with responsive column control.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'Container',
     slug: 'container',
     category: 'Layout',
     description: 'Centered content container with max-width constraints.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'Divider',
@@ -244,13 +244,13 @@ export const registry: ComponentEntry[] = [
     slug: 'aspect-ratio',
     category: 'Layout',
     description: 'Constrains children to a specific aspect ratio.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'ScrollArea',
     slug: 'scroll-area',
     category: 'Layout',
-    description: 'Custom-styled scrollable container.',
+    description: 'Custom-styled scrollable container with shadow hints.',
     status: 'stable',
   },
 
@@ -319,15 +319,15 @@ export const registry: ComponentEntry[] = [
     name: 'Tag',
     slug: 'tag',
     category: 'Data Display',
-    description: 'Removable label for categorization and filtering.',
-    status: 'stable',
+    description: 'Removable label for categorization and filtering (see Chip).',
+    status: 'planned',
   },
   {
     name: 'Counter',
     slug: 'counter',
     category: 'Data Display',
-    description: 'An increment/decrement counter component.',
-    status: 'stable',
+    description: 'An increment/decrement counter component (see NumberInput).',
+    status: 'planned',
     props: [
       { name: 'initial', type: 'number', default: '0', description: 'Starting count value.' },
       { name: 'step', type: 'number', default: '1', description: 'Amount to increment or decrement by.' },
@@ -341,7 +341,7 @@ export const registry: ComponentEntry[] = [
     name: 'List',
     slug: 'list',
     category: 'Data Display',
-    description: 'Structured list with dividers and action slots.',
+    description: 'Structured list with dividers, selection, and sections.',
     status: 'stable',
   },
   {
@@ -356,21 +356,21 @@ export const registry: ComponentEntry[] = [
     slug: 'stat',
     category: 'Data Display',
     description: 'Metric display with label, value, and trend indicator.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'Timeline',
     slug: 'timeline',
     category: 'Data Display',
     description: 'Vertical timeline of sequential events.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'KeyValue',
     slug: 'key-value',
     category: 'Data Display',
     description: 'Key-value pair display for metadata and details.',
-    status: 'stable',
+    status: 'planned',
   },
 
   // ── Feedback ─────────────────────────────────────────────
@@ -425,15 +425,15 @@ export const registry: ComponentEntry[] = [
     name: 'Banner',
     slug: 'banner',
     category: 'Feedback',
-    description: 'Full-width announcement or status bar.',
-    status: 'stable',
+    description: 'Full-width announcement or status bar (see Alert).',
+    status: 'planned',
   },
   {
     name: 'EmptyState',
     slug: 'empty-state',
     category: 'Feedback',
     description: 'Placeholder for empty content areas with action prompts.',
-    status: 'stable',
+    status: 'planned',
   },
 
   // ── Navigation ───────────────────────────────────────────
@@ -481,28 +481,28 @@ export const registry: ComponentEntry[] = [
     slug: 'pagination',
     category: 'Navigation',
     description: 'Page navigation with customizable page sizes.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'Stepper',
     slug: 'stepper',
     category: 'Navigation',
     description: 'Multi-step process indicator and navigator.',
-    status: 'stable',
+    status: 'planned',
   },
   {
     name: 'NavLink',
     slug: 'nav-link',
     category: 'Navigation',
-    description: 'Navigation link with active state detection.',
-    status: 'stable',
+    description: 'Navigation link with active state detection (see Link).',
+    status: 'planned',
   },
   {
     name: 'SidebarNav',
     slug: 'sidebar-nav',
     category: 'Navigation',
     description: 'Vertical sidebar navigation with nested groups.',
-    status: 'stable',
+    status: 'planned',
   },
 
   // ── Overlay ──────────────────────────────────────────────

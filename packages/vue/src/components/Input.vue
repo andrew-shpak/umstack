@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import '@umstack/core/input'
+import '@umstack/core/css/input'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 import { ref, onMounted } from 'vue'
 
