@@ -348,6 +348,12 @@ importers:
 
   playground:
     dependencies:
+      '@remix-run/component':
+        specifier: ^0.7.0
+        version: 0.7.0
+      '@umstack/remix':
+        specifier: workspace:*
+        version: link:../packages/remix
       '@umstack/web':
         specifier: workspace:*
         version: link:../packages/web

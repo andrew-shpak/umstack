@@ -127,6 +127,6 @@ export type { AutocompleteOptions, AutocompleteRow, AutocompleteWindow } from '.
 export { AutocompleteController } from './autocomplete-controller.js'
 export type { AutocompleteElements } from './autocomplete-controller.js'
 export { DialogController } from './dialog.js'
-export type { DialogOptions, DialogCloseReason } from './dialog.js'
+export type { DialogOptions, DialogCloseReason, DialogCloseDetails } from './dialog.js'
 export { avatarInitials, AvatarImageController, avatarGroupCount, AvatarGroupController } from './avatar.js'
 export type { AvatarImageStatus, AvatarImageOptions, AvatarGroupOptions } from './avatar.js'

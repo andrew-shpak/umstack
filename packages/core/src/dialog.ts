@@ -1,4 +1,8 @@
 export type DialogCloseReason = 'escape' | 'backdrop' | 'action' | 'native' | 'programmatic'
+export interface DialogCloseDetails {
+  reason: DialogCloseReason
+  returnValue: string
+}
 export interface DialogOptions {
   open: boolean
   dismissable?: boolean
@@ -55,8 +59,11 @@ export class DialogController {
       if (this.pendingCloses) { this.pendingCloses--; return }
       if (dialog.open || !this.wasOpen) return
       const value = dialog.returnValue
-      this.finishClose('native')
-      if (this.options.open && !dialog.open) this.options.onRequestClose?.('native', value)
+      const onClose = this.options.onClose
+      const onRequestClose = this.options.open ? this.options.onRequestClose : undefined
+      this.finishClose('native', false)
+      onRequestClose?.('native', value)
+      onClose?.('native', value)
     }, { signal })
     const observer = new MutationObserver(() => this.label())
     observer.observe(dialog, { subtree: true, childList: true, attributes: true, attributeFilter: ['id', 'class'] })
@@ -86,29 +93,25 @@ export class DialogController {
       this.finishClose(this.reason)
     } else if (options.open && this.dialog.open) {
       this.wasOpen = true
+      // An owner update that keeps the dialog open rejects the pending request.
+      this.reason = 'programmatic'
+      this.returnValue = undefined
     }
   }
   requestClose(reason: DialogCloseReason = 'action', returnValue = '') {
     if (!this.dialog.open) return
     this.reason = reason
     this.returnValue = returnValue
-    try {
-      this.options.onRequestClose?.(reason, returnValue)
-    } finally {
-      if (this.dialog.open) {
-        this.reason = 'programmatic'
-        this.returnValue = undefined
-      }
-    }
+    this.options.onRequestClose?.(reason, returnValue)
   }
-  private finishClose(reason: DialogCloseReason) {
+  private finishClose(reason: DialogCloseReason, notify = true) {
     if (!this.wasOpen) return
     this.wasOpen = false
     const value = this.dialog.returnValue
     this.reason = 'programmatic'
     this.returnValue = undefined
     this.restoreFocus()
-    this.options.onClose?.(reason, value)
+    if (notify) this.options.onClose?.(reason, value)
   }
   private restoreFocus() {
     const target = this.previousFocus

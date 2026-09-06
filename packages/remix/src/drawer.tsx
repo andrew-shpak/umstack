@@ -1,25 +1,20 @@
-import { on, ref } from '@remix-run/component'
-import type { Handle, MixValue, RemixNode } from '@remix-run/component'
+import type { Handle, RemixNode } from '@remix-run/component'
 import { cls, xIcon } from '@umstack/core'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
+import { createDialogBinding } from './dialog.js'
+import type { DialogProps } from './dialog.js'
 import '@umstack/core/css/drawer'
 
 export interface DrawerSetup {
   placement?: DrawerPlacement
   size?: DrawerSize
   dismissable?: boolean
+  keyboardDismissDisabled?: boolean
   hideCloseButton?: boolean
   disableAnimation?: boolean
 }
 
-export interface DrawerProps {
-  open?: boolean
-  onOpenChange?: (open: boolean) => void
-  onClose?: () => void
-  class?: string
-  children?: RemixNode
-  mix?: MixValue<HTMLElement>
-}
+export interface DrawerProps extends DialogProps, DrawerSetup {}
 
 export interface DrawerSlotProps {
   id?: string
@@ -28,100 +23,19 @@ export interface DrawerSlotProps {
 }
 
 export function Drawer(handle: Handle, setup: DrawerSetup = {}) {
-  let {
-    placement = 'right',
-    size = 'md',
-    dismissable = true,
-    hideCloseButton = false,
-    disableAnimation = false,
-  } = setup
-
-  let dialogEl: HTMLDialogElement | undefined
-  let currentOnOpenChange: DrawerProps['onOpenChange']
-  let currentOnClose: DrawerProps['onClose']
-
-  function close() {
-    dialogEl?.close()
-  }
-
-  return ({
-    open = false,
-    onOpenChange,
-    onClose,
-    class: className,
-    children,
-    mix,
-  }: DrawerProps) => {
-    currentOnOpenChange = onOpenChange
-    currentOnClose = onClose
-
+  const binding = createDialogBinding(handle, 'drawer')
+  return (props: DrawerProps) => {
+    const { placement = 'right', size = 'md', dismissable = true, keyboardDismissDisabled = !dismissable,
+      hideCloseButton = false, disableAnimation = false } = { ...setup, ...props }
+    binding.update(props, { dismissable, keyboardDismissDisabled })
     return (
-      <dialog
-        class={cls('drawer', className)}
-        data-placement={placement}
-        data-size={size}
+      <dialog id={props.id} class={cls('drawer', props.class)} role="dialog" aria-modal="true" data-placement={placement} data-size={size}
         {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
-        mix={[
-          ref((node: HTMLDialogElement, signal: AbortSignal) => {
-            dialogEl = node
-
-            // Sync open state
-            if (open && !node.open) {
-              node.showModal()
-            } else if (!open && node.open) {
-              node.close()
-            }
-
-            // Handle backdrop click for dismissable drawers
-            if (dismissable) {
-              node.addEventListener(
-                'click',
-                (e) => {
-                  if (e.target === node) {
-                    currentOnOpenChange?.(false)
-                    currentOnClose?.()
-                  }
-                },
-                { signal },
-              )
-            }
-
-            // Handle Escape key
-            node.addEventListener(
-              'cancel',
-              (e) => {
-                e.preventDefault()
-                if (dismissable) {
-                  currentOnOpenChange?.(false)
-                  currentOnClose?.()
-                }
-              },
-              { signal },
-            )
-
-            signal.addEventListener('abort', () => {
-              dialogEl = undefined
-            })
-          }),
-          ...(Array.isArray(mix) ? mix : mix ? [mix] : []),
-        ]}
-      >
-        {!hideCloseButton && (
-          <button
-            class="drawer-close"
-            type="button"
-            aria-label="Close"
-            mix={[on('click', () => {
-              currentOnOpenChange?.(false)
-              currentOnClose?.()
-            })]}
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d={xIcon} />
-            </svg>
-          </button>
-        )}
-        {children}
+        mix={[binding.mix, ...(Array.isArray(props.mix) ? props.mix : props.mix ? [props.mix] : [])]}>
+        <button class="drawer-close" type="button" aria-label="Close" data-dialog-close="" hidden={hideCloseButton}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={xIcon} /></svg>
+        </button>
+        {props.children}
       </dialog>
     )
   }

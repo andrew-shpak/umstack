@@ -18,8 +18,11 @@ test.describe('Drawer', () => {
     await expect(drawer.dialog).toHaveAttribute('open', '')
   })
 
-  test('has close button', async () => {
+  test('close button dismisses the drawer and restores focus', async () => {
     await drawer.open()
     await expect(drawer.closeButton).toBeVisible()
+    await drawer.close()
+    await expect(drawer.dialog).toBeHidden()
+    await expect(drawer.trigger).toBeFocused()
   })
 })

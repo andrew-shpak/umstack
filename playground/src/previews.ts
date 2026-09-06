@@ -1,4 +1,5 @@
 import '@umstack/web'
+import { mountRemixDialog } from './remix-dialogs'
 import type { UmToastOptions, UmToastRegion } from '@umstack/web'
 
 /* ── Helpers ───────────────────────────────────── */
@@ -1310,6 +1311,7 @@ function progressCirclePreview(c: HTMLElement) {
 
 function modalPreview(c: HTMLElement) {
   c.innerHTML = showcase(
+    section('Remix lifecycle', '<div id="remix-modal-demo"></div>'),
     section('Open modals', [
       `<button class="showcase__trigger" data-modal="modal-default">Default (md)</button>`,
       `<button class="showcase__trigger" data-modal="modal-blur">Blur backdrop</button>`,
@@ -1370,12 +1372,14 @@ function modalPreview(c: HTMLElement) {
       if (!e.detail.open) modal.removeAttribute('open')
     }) as EventListener)
   })
+  return mountRemixDialog(c.querySelector('#remix-modal-demo')!, 'modal')
 }
 
 /* ── Drawer ───────────────────────────────────── */
 
 function drawerPreview(c: HTMLElement) {
   c.innerHTML = showcase(
+    section('Remix lifecycle', '<div id="remix-drawer-demo"></div>'),
     section('Open drawers', [
       `<button class="showcase__trigger" data-drawer="drawer-right">Right drawer</button>`,
       `<button class="showcase__trigger" data-drawer="drawer-left">Left drawer</button>`,
@@ -1416,6 +1420,26 @@ function drawerPreview(c: HTMLElement) {
       if (!e.detail.open) drawer.removeAttribute('open')
     }) as EventListener)
   })
+  return mountRemixDialog(c.querySelector('#remix-drawer-demo')!, 'drawer')
+}
+
+function alertDialogPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Confirmation', `<button type="button" id="web-alert-open" class="showcase__trigger">Delete draft</button>
+      <um-alert-dialog id="web-alert" initial-focus="#web-alert-cancel">
+        <um-alert-dialog-heading>Delete this draft?</um-alert-dialog-heading>
+        <um-alert-dialog-body>This example requires an explicit choice.</um-alert-dialog-body>
+        <um-alert-dialog-footer><button id="web-alert-cancel" type="button" data-dialog-close="cancel">Cancel</button><button type="button" data-dialog-close="delete">Delete</button></um-alert-dialog-footer>
+      </um-alert-dialog>
+      <output id="web-alert-result" aria-live="polite"></output>`),
+    section('Remix lifecycle', '<div id="remix-alert-demo"></div>'),
+  )
+  const dialog = c.querySelector('#web-alert')!
+  c.querySelector('#web-alert-open')!.addEventListener('click', () => dialog.setAttribute('open', ''))
+  dialog.addEventListener('um-close', event => {
+    c.querySelector('#web-alert-result')!.textContent = (event as CustomEvent).detail.returnValue === 'delete' ? 'Draft deleted' : 'Draft kept'
+  })
+  return mountRemixDialog(c.querySelector('#remix-alert-demo')!, 'alert-dialog')
 }
 
 /* ── Popover ──────────────────────────────────── */
@@ -2027,7 +2051,7 @@ function checkboxGroupPreview(c: HTMLElement) {
   })
 }
 
-const previews: Record<string, (container: HTMLElement) => void> = {
+const previews: Record<string, (container: HTMLElement) => void | (() => void)> = {
   autocomplete: autocompletePreview,
   "multi-autocomplete": multiAutocompletePreview,
   calendar: calendarPreview,
@@ -2068,6 +2092,7 @@ const previews: Record<string, (container: HTMLElement) => void> = {
   progress: progressPreview,
   'progress-circle': progressCirclePreview,
   modal: modalPreview,
+  'alert-dialog': alertDialogPreview,
   drawer: drawerPreview,
   popover: popoverPreview,
   tooltip: tooltipPreview,
@@ -2084,10 +2109,17 @@ const previews: Record<string, (container: HTMLElement) => void> = {
   'scroll-area': scrollAreaPreview,
 }
 
+let activeCleanup: (() => void) | undefined
+export function disposePreview() {
+  activeCleanup?.()
+  activeCleanup = undefined
+}
+
 export function renderPreview(slug: string, container: HTMLElement): boolean {
+  disposePreview()
   const render = previews[slug]
   if (!render) return false
-  render(container)
+  activeCleanup = render(container) || undefined
   return true
 }
 

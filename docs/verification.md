@@ -113,3 +113,15 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - Image events and cached state are simulated in unit tests; Chromium establishes real loading and decoding against a checked-in SVG asset. No external portrait service is needed for these workflows.
 - `pnpm outdated -r`: no outdated direct dependencies reported. `pnpm audit --audit-level=low`: no known vulnerabilities found. No dependencies changed in this checkpoint.
 - Added API docs and User/Avatar demos. Other adapter integrations, group-wide appearance inheritance, custom count rendering, slot styling, and the broader parity backlog remain open.
+
+## Remix dialog checkpoint: 2026-09-06
+
+- Frozen strict-peer installation: passed after declaring the playground's Remix workspace dependency and existing `@remix-run/component` 0.7.0 runtime.
+- Full workspace build: passed; all 765 runtime/declaration entry points exist.
+- Workspace typecheck: passed with `pnpm -r run typecheck` against the final rebuilt packages. Svelte reports zero errors and warnings.
+- Unit tests: 663 passed (71 core, 84 Remix, 508 Web Components), including 27 new Remix dialog regressions for controlled/default-open state, guards, callbacks, native form return values, rejected native closes, reopening, labels, preservation, and cleanup.
+- Chromium E2E: 152 passed with `pnpm test:e2e --workers=4 --reporter=line`. Thirteen new workflows run the actual Remix runtime and Web AlertDialog example. They verify native validation, accepted/rejected controlled requests, current styling/callbacks, backdrop hit testing, nested default-open focus restoration, native-close rejection/reopening, and cleanup while navigating away from an open dialog.
+- Existing Web Drawer tests now select their explicit example and use real pointer clicks, including close/focus restoration. The initial browser run exposed their former generic-first-dialog selector after the Remix example was added.
+- jsdom stubs native dialog methods for state/event tests. Chromium establishes actual modal focus, top-layer behavior, form validation, pointer interaction, and route teardown.
+- `pnpm outdated -r`: no outdated direct dependencies reported. `pnpm audit --audit-level=low`: no known vulnerabilities found.
+- The controller now covers Web and Remix dialogs. Other adapter integrations and the wider component/parity backlog remain open.

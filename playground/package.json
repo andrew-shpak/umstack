@@ -9,7 +9,9 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@umstack/web": "workspace:*"
+    "@umstack/web": "workspace:*",
+    "@umstack/remix": "workspace:*",
+    "@remix-run/component": "^0.7.0"
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260707.2",

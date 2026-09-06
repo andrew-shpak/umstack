@@ -3,7 +3,7 @@ import { ComponentPreview } from './component-preview'
 
 export class DrawerPage extends ComponentPreview {
   readonly trigger = this.preview.locator('[data-drawer="drawer-right"]')
-  readonly dialog = this.preview.locator('dialog.drawer').first()
+  readonly dialog = this.preview.locator('um-drawer#drawer-right > dialog.drawer')
   readonly closeButton = this.dialog.locator('.drawer-close')
 
   constructor(page: Page) {
@@ -11,10 +11,10 @@ export class DrawerPage extends ComponentPreview {
   }
 
   async open() {
-    await this.trigger.dispatchEvent('click')
+    await this.trigger.click()
   }
 
   async close() {
-    await this.closeButton.dispatchEvent('click')
+    await this.closeButton.click()
   }
 }

@@ -224,3 +224,5 @@ export type {
   ToastVariant,
   ToastPlacement,
 } from '@umstack/core'
+
+export type { DialogProps, DialogCloseDetails } from './dialog.js'

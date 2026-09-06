@@ -25,6 +25,15 @@ export const categories = [
   'Overlay',
 ] as const
 
+const dialogLifecycleProps: PropEntry[] = [
+  { name: 'open / defaultOpen', type: 'boolean', description: 'Controlled visibility or an uncontrolled initial state in Remix. Web uses open.' },
+  { name: 'onOpenChange / um-open-change', type: '(open, details) => void / CustomEvent', description: 'Close request with reason and returnValue. Controlled owners choose whether to close.' },
+  { name: 'onClose / um-close', type: '(details) => void / CustomEvent', description: 'One notification for each actual close.' },
+  { name: 'onBeforeClose', type: '(details) => boolean | void', description: 'Return false to reject a Remix request. Web requests support preventDefault().' },
+  { name: 'initialFocus / initial-focus', type: 'string | (() => HTMLElement) / string', description: 'An initial focus target inside the dialog.' },
+  { name: 'aria-label / aria-labelledby / aria-describedby', type: 'string', description: 'Explicit names and descriptions override the automatic heading/body associations.' },
+]
+
 const collectionProps: PropEntry[] = [
   { name: 'label / aria-label', type: 'string', description: 'Accessible collection name.' },
   { name: 'selection-mode', type: "'none' | 'single' | 'multiple'", default: "'none'", description: 'Action-only, single selection, or multiple selection. Remix: selectionMode.' },
@@ -675,11 +684,10 @@ export const registry: ComponentEntry[] = [
     name: 'Modal',
     slug: 'modal',
     category: 'Overlay',
-    description: 'Dialog overlay using native <dialog> with backdrop, focus trap, and CSS animations.',
+    description: 'Native modal dialog with controlled state, accessible labels, dismissal policies, and focus restoration.',
     status: 'stable',
     props: [
-      { name: 'open', type: 'boolean', default: 'false', description: 'Controls visibility.' },
-      { name: 'onOpenChange', type: '(open: boolean) => void', description: 'Open/close state change handler.' },
+      ...dialogLifecycleProps,
       { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | 'full'", default: "'md'", description: 'Dialog max-width.' },
       { name: 'backdrop', type: "'transparent' | 'opaque' | 'blur'", default: "'opaque'", description: 'Backdrop style.' },
       { name: 'dismissable', type: 'boolean', default: 'true', description: 'Allow closing by clicking backdrop.' },
@@ -698,6 +706,22 @@ export const registry: ComponentEntry[] = [
     category: 'Overlay',
     description: 'Slide-in panel from screen edge.',
     status: 'stable',
+    props: [
+      ...dialogLifecycleProps,
+      { name: 'placement', type: "'left' | 'right' | 'top' | 'bottom'", default: "'right'", description: 'Drawer edge.' },
+      { name: 'dismissable / keyboardDismissDisabled', type: 'boolean', description: 'Current backdrop and Escape policy; both are enabled by default.' },
+    ],
+  },
+  {
+    name: 'AlertDialog',
+    slug: 'alert-dialog',
+    category: 'Overlay',
+    description: 'A modal confirmation requiring an explicit action by default.',
+    status: 'stable',
+    props: [
+      ...dialogLifecycleProps,
+      { name: 'dismissable / keyboardDismissDisabled', type: 'boolean', default: 'false / true', description: 'Backdrop and Escape policies. Web opt-ins: dismissable / keyboard-dismiss.' },
+    ],
   },
   {
     name: 'Popover',

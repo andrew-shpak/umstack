@@ -233,7 +233,7 @@ Autocomplete now submits selected keys rather than display labels. Input nodes a
 - Web Modal, Drawer, and AlertDialog now share a native dialog controller. Styling updates and reconnects preserve children, values, caller IDs/classes, and event listeners. Dynamic headings and bodies update accessible associations.
 - Close requests are cancelable and close accepted requests automatically. Dialog form validation, action/programmatic return values, native close synchronization, current dismissal flags, and close-callback reopening have focused regressions. AlertDialog now uses the existing Remix explicit-action dismissal defaults.
 - Chromium workflows cover real interior/backdrop clicks, initial and restored focus, inert page controls, native Tab behavior, required dialog forms, and content preservation. These use isolated fixtures with the shipped Web components and CSS.
-- The new controller is integrated with Web only; Remix and the other adapters still need lifecycle convergence. User/Avatar behavior and broader adapter/parity work remain open. See [Web dialog API](components/dialogs.md).
+- That checkpoint integrated the controller with Web. The later Remix integration is recorded below; other adapters still need lifecycle convergence. Broader adapter/parity work remains open. See [Dialog API](components/dialogs.md).
 
 ## Avatar and User checkpoint: 2026-09-06
 
@@ -242,3 +242,9 @@ Read local HeroUI User/Avatar/AvatarGroup implementations, composition tests, an
 Avatar groups now limit actual Web custom-element children and Remix avatars, retain hidden members for expansion, expose an accessible remaining count, support dynamic members and explicit counts, and provide RTL overlap or grid layout. The browser layout check also exposed the playground's unlayered global reset overriding component margins and padding; the reset now runs in the base layer. Restored padding then exposed virtualized Autocomplete scrolling past its content viewport; its shared controller now accounts for actual popup height and both padding edges.
 
 Added a User playground page, interactive AvatarGroup and recovery examples, a local image fixture, API docs, and focused core/Web/Remix/browser tests. All previously named missing E2E families now have Web workflows, but older smoke tests and other adapters remain incomplete. Avatar/User still need the other adapter integrations, group appearance inheritance, custom count rendering, and expanded slot styling before claiming full parity. See [Avatar and User API](components/avatar-user.md).
+
+## Remix dialog checkpoint: 2026-09-06
+
+Read local HeroUI modal state and dismissal handling. Remix Modal, Drawer, and AlertDialog now use the shared native dialog controller with stable bindings, controlled/default-open state, current callback and appearance props, cancelable close guards, automatic accessible labels, dialog form actions, and nested focus restoration. The controller retains request details across deferred owner commits and delivers native close requests before actual-close callbacks so controlled owners can reopen safely.
+
+Added actual Remix playground examples and their disposal on route changes, a Web/Remix AlertDialog docs page, and direct native browser workflows. The playground now declares its Remix workspace/runtime dependencies at the existing current versions. Remaining adapters still need dialog lifecycle convergence; the other component, field, collection, and styling gaps remain active.
