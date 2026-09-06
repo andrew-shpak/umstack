@@ -1,6 +1,7 @@
 <script lang="ts">
   import '@umstack/core/css/button'
-  import { cls } from '@umstack/core'
+  import '@umstack/core/css/ripple'
+  import { cls, triggerRipple } from '@umstack/core'
   import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core/types'
   import type { Snippet } from 'svelte'
 
@@ -14,6 +15,7 @@
     fullWidth?: boolean
     iconOnly?: boolean
     disableAnimation?: boolean
+    disableRipple?: boolean
     spinnerPlacement?: 'start' | 'end'
     href?: string
     type?: 'button' | 'submit' | 'reset'
@@ -22,6 +24,7 @@
     form?: string
     title?: string
     children?: Snippet
+    spinner?: Snippet
     onclick?: (e: MouseEvent) => void
   }
 
@@ -35,6 +38,7 @@
     fullWidth = false,
     iconOnly = false,
     disableAnimation = false,
+    disableRipple = false,
     spinnerPlacement = 'start',
     href,
     type = 'button',
@@ -43,10 +47,17 @@
     form,
     title,
     children,
+    spinner,
     onclick,
   }: Props = $props()
 
   let isDisabled = $derived(disabled || loading)
+
+  function onPointerDown(e: PointerEvent) {
+    if (e.button !== 0) return
+    if (disableRipple || disableAnimation || isDisabled) return
+    triggerRipple(e.currentTarget as HTMLElement, e)
+  }
 </script>
 
 {#if href && !isDisabled}
@@ -61,13 +72,14 @@
     data-icon-only={iconOnly || undefined}
     data-disable-animation={disableAnimation || undefined}
     {title}
+    onpointerdown={onPointerDown}
   >
     {#if loading && spinnerPlacement === 'start'}
-      <span class="btn-spinner" aria-hidden="true"></span>
+      {#if spinner}{@render spinner()}{:else}<span class="btn-spinner" aria-hidden="true"></span>{/if}
     {/if}
     {#if children}{@render children()}{/if}
     {#if loading && spinnerPlacement === 'end'}
-      <span class="btn-spinner" aria-hidden="true"></span>
+      {#if spinner}{@render spinner()}{:else}<span class="btn-spinner" aria-hidden="true"></span>{/if}
     {/if}
   </a>
 {:else}
@@ -87,13 +99,14 @@
     {form}
     {title}
     {onclick}
+    onpointerdown={onPointerDown}
   >
     {#if loading && spinnerPlacement === 'start'}
-      <span class="btn-spinner" aria-hidden="true"></span>
+      {#if spinner}{@render spinner()}{:else}<span class="btn-spinner" aria-hidden="true"></span>{/if}
     {/if}
     {#if children}{@render children()}{/if}
     {#if loading && spinnerPlacement === 'end'}
-      <span class="btn-spinner" aria-hidden="true"></span>
+      {#if spinner}{@render spinner()}{:else}<span class="btn-spinner" aria-hidden="true"></span>{/if}
     {/if}
   </button>
 {/if}

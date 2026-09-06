@@ -14,6 +14,8 @@ export interface ButtonProps {
   iconOnly?: boolean
   href?: string
   disableAnimation?: boolean
+  disableRipple?: boolean
+  spinner?: ReactNode
   spinnerPlacement?: 'start' | 'end'
   type?: 'button' | 'submit' | 'reset'
   name?: string
@@ -37,6 +39,8 @@ export function Button({
   iconOnly,
   href,
   disableAnimation,
+  disableRipple,
+  spinner,
   spinnerPlacement,
   type,
   name,
@@ -60,6 +64,7 @@ export function Button({
       full-width={fullWidth || undefined}
       icon-only={iconOnly || undefined}
       disable-animation={disableAnimation || undefined}
+      disable-ripple={disableRipple || undefined}
       spinner-placement={spinnerPlacement}
       href={href}
       type={type}
@@ -70,6 +75,7 @@ export function Button({
       className={className}
       onClick={onClick}
     >
+      {spinner != null && <span slot="spinner">{spinner}</span>}
       {children}
     </um-button>
   )

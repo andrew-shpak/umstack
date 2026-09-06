@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import '@umstack/core/css/button'
-import { cls } from '@umstack/core'
+import '@umstack/core/css/ripple'
+import { cls, triggerRipple } from '@umstack/core'
 import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core/types'
+import { computed } from 'vue'
 
 const props = withDefaults(defineProps<{
   variant?: ButtonVariant
@@ -13,6 +15,7 @@ const props = withDefaults(defineProps<{
   fullWidth?: boolean
   iconOnly?: boolean
   disableAnimation?: boolean
+  disableRipple?: boolean
   spinnerPlacement?: 'start' | 'end'
   href?: string
   type?: 'button' | 'submit' | 'reset'
@@ -30,7 +33,11 @@ const props = withDefaults(defineProps<{
 
 const isDisabled = computed(() => props.disabled || props.loading)
 
-import { computed } from 'vue'
+function onPointerDown(e: PointerEvent) {
+  if (e.button !== 0) return
+  if (props.disableRipple || props.disableAnimation || isDisabled.value) return
+  triggerRipple(e.currentTarget as HTMLElement, e)
+}
 </script>
 
 <template>
@@ -46,10 +53,15 @@ import { computed } from 'vue'
     :data-icon-only="iconOnly || undefined"
     :data-disable-animation="disableAnimation || undefined"
     :title="title"
+    @pointerdown="onPointerDown"
   >
-    <span v-if="loading && spinnerPlacement === 'start'" class="btn-spinner" aria-hidden="true" />
+    <template v-if="loading && spinnerPlacement === 'start'">
+      <slot name="spinner"><span class="btn-spinner" aria-hidden="true" /></slot>
+    </template>
     <slot />
-    <span v-if="loading && spinnerPlacement === 'end'" class="btn-spinner" aria-hidden="true" />
+    <template v-if="loading && spinnerPlacement === 'end'">
+      <slot name="spinner"><span class="btn-spinner" aria-hidden="true" /></slot>
+    </template>
   </a>
   <button
     v-else
@@ -67,9 +79,14 @@ import { computed } from 'vue'
     :value="value"
     :form="form"
     :title="title"
+    @pointerdown="onPointerDown"
   >
-    <span v-if="loading && spinnerPlacement === 'start'" class="btn-spinner" aria-hidden="true" />
+    <template v-if="loading && spinnerPlacement === 'start'">
+      <slot name="spinner"><span class="btn-spinner" aria-hidden="true" /></slot>
+    </template>
     <slot />
-    <span v-if="loading && spinnerPlacement === 'end'" class="btn-spinner" aria-hidden="true" />
+    <template v-if="loading && spinnerPlacement === 'end'">
+      <slot name="spinner"><span class="btn-spinner" aria-hidden="true" /></slot>
+    </template>
   </button>
 </template>

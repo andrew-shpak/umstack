@@ -1,4 +1,5 @@
 export { UmButton, UmButtonGroup } from './button.component.js'
+export { UmForm } from './form.component.js'
 export { UmInput } from './input.component.js'
 export { UmModal } from './modal.component.js'
 export { UmModalHeader } from './modal-header.component.js'

@@ -12,7 +12,6 @@
       "types": "./dist/index.d.ts"
     },
     "./types": {
-      "import": "./dist/types.js",
       "types": "./dist/types.d.ts"
     },
     "./css": "./dist/index.css",
@@ -62,7 +61,14 @@
     "./css/alert-dialog": "./dist/alert-dialog.css",
     "./css/listbox": "./dist/listbox.css",
     "./css/menu": "./dist/menu.css",
-    "./css/toast": "./dist/toast.css"
+    "./css/toast": "./dist/toast.css",
+    "./css/ripple": "./dist/ripple.css",
+    "./css/form": "./dist/form.css",
+    "./css/pagination": "./dist/pagination.css",
+    "./ripple": {
+      "types": "./dist/ripple.d.ts",
+      "import": "./dist/ripple.js"
+    }
   },
   "sideEffects": [
     "*.css"
@@ -71,12 +77,16 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsgo --emitDeclarationOnly && vite build && cp src/css/*.css dist/",
-    "typecheck": "tsgo --noEmit"
+    "build": "vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly && cp src/css/*.css dist/",
+    "typecheck": "tsgo --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "@typescript/native-preview": "7.0.0-dev.20260413.1",
-    "vite": "^8.0.8",
-    "vite-plugin-dts": "^4.5.4"
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "vite": "^8.2.2",
+    "vite-plugin-dts": "^5.1.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "jsdom": "^30.0.1",
+    "vitest": "^5.0.0"
   }
 }

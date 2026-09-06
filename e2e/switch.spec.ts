@@ -20,7 +20,9 @@ test.describe('Switch', () => {
   })
 
   test('disabled switch cannot be toggled', async () => {
-    // The checked switches in the Colors section have checked attribute
-    await expect(switchPage.checkedSwitch).toBeChecked()
+    await expect(switchPage.disabledSwitch).toBeDisabled()
+    await expect(switchPage.disabledSwitch).toBeChecked()
+    await switchPage.disabledSwitch.evaluate((node: HTMLInputElement) => node.click())
+    await expect(switchPage.disabledSwitch).toBeChecked()
   })
 })

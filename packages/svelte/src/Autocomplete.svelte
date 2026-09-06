@@ -1,7 +1,10 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import '@umstack/core/css/autocomplete'
   import { xIcon } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
+
+  const fieldId = $props.id()
 
   interface Props {
     variant?: InputVariant
@@ -61,9 +64,9 @@
   const anchorName = `--autocomplete-anchor-${id}`
 
   // Initialize from defaultValue
-  if (defaultValue && !value) {
-    value = defaultValue
-  }
+  untrack(() => {
+    if (defaultValue && !value) value = defaultValue
+  })
 
   let filteredItems = $derived(
     items.filter((item) => !value || item.label.toLowerCase().includes(value.toLowerCase()))
@@ -177,7 +180,7 @@
   onfocusout={handleFocusOut}
 >
   {#if label && !isInside}
-    <label class="autocomplete-label">{label}</label>
+    <label for={fieldId} class="autocomplete-label">{label}</label>
   {/if}
   <div class="autocomplete-main-wrapper">
     <div
@@ -185,11 +188,12 @@
       style="anchor-name: {anchorName}"
     >
       {#if label && isInside}
-        <label class="autocomplete-label">{label}</label>
+        <label for={fieldId} class="autocomplete-label">{label}</label>
       {/if}
       <div class="autocomplete-control-row">
         <div class="autocomplete-inner-wrapper">
           <input
+        id={fieldId}
             bind:this={inputRef}
             class="autocomplete-input"
             type="text"
@@ -213,12 +217,11 @@
           />
         </div>
         {#if clearable && !disabled && !readOnly}
-          <span
-            class="autocomplete-clear"
-            onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
-            onclick={(e) => { e.stopPropagation(); clearInput() }}
-          >
-            <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabindex="-1">
+          <span class="autocomplete-clear">
+            <button type="button" class="autocomplete-clear-btn" aria-label="Clear input"
+              onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
+              onclick={(e) => { e.stopPropagation(); clearInput() }}
+            >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d={xIcon} />
               </svg>
@@ -258,6 +261,7 @@
             <div
               class="autocomplete-item"
               role="option"
+              tabindex="-1"
               id="{listboxId}-option-{index}"
               data-value={item.value}
               data-disabled={item.disabled ? 'true' : undefined}

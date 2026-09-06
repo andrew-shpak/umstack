@@ -1,5 +1,6 @@
 export { Button, ButtonGroup } from './button'
 export { Input } from './input'
+export { Form } from './form'
 export { Modal, ModalHeader, ModalBody, ModalFooter } from './modal'
 export { Divider } from './divider'
 export { Spacer } from './spacer'
@@ -88,4 +89,6 @@ export type {
   AlertDialogSize,
   ToastVariant,
   ToastPlacement,
+  ValidationBehavior,
+  ValidationState,
 } from '@umstack/core/types'

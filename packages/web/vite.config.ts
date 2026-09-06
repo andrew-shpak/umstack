@@ -4,11 +4,16 @@ import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   plugins: [
-    dts({ include: ['src'] }),
+    dts({ include: ['src'], exclude: ['src/**/__tests__/**'] }),
   ],
   build: {
     lib: {
       entry: {
+        'elements/um-toast': resolve(import.meta.dirname, 'src/elements/um-toast.ts'),
+        'elements/um-menu': resolve(import.meta.dirname, 'src/elements/um-menu.ts'),
+        'elements/um-listbox': resolve(import.meta.dirname, 'src/elements/um-listbox.ts'),
+        'elements/um-form': resolve(import.meta.dirname, 'src/elements/um-form.ts'),
+        'elements/um-pagination': resolve(import.meta.dirname, 'src/elements/um-pagination.ts'),
         index: resolve(import.meta.dirname, 'src/index.ts'),
         'elements/um-button': resolve(import.meta.dirname, 'src/elements/um-button.ts'),
         'elements/um-button-group': resolve(import.meta.dirname, 'src/elements/um-button-group.ts'),

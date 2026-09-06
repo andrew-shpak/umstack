@@ -1,6 +1,6 @@
 import '@umstack/core/css/input'
 import '@umstack/core/css/input'
-import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
+import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, ValidationState } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
 
 export interface InputProps {
@@ -9,6 +9,7 @@ export interface InputProps {
   size?: Size
   radius?: Radius
   labelPlacement?: LabelPlacement
+  validationState?: ValidationState
   type?: string
   name?: string
   value?: string
@@ -40,6 +41,7 @@ export function Input({
   size,
   radius,
   labelPlacement,
+  validationState,
   type,
   name,
   value,
@@ -114,6 +116,7 @@ export function Input({
       size={size}
       radius={radius}
       label-placement={labelPlacement}
+      validation-state={validationState}
       type={type}
       name={name}
       value={value}

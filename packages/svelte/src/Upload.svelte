@@ -2,6 +2,8 @@
   import '@umstack/core/css/upload'
   import type { Snippet } from 'svelte'
 
+  const fieldId = $props.id()
+
   interface Props {
     name?: string
     label?: string
@@ -42,7 +44,7 @@
   data-invalid={errorMessage ? 'true' : undefined}
 >
   {#if label}
-    <label class="upload-label">{label}</label>
+    <label for={fieldId} class="upload-label">{label}</label>
   {/if}
 
   <div
@@ -50,6 +52,7 @@
     data-disabled={disabled ? 'true' : undefined}
   >
     <input
+        id={fieldId}
       type="file"
       {name}
       {accept}

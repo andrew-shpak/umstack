@@ -20,4 +20,4 @@
   style:--spacer-y={y}
   aria-hidden="true"
   data-inline={inline || undefined}
-/>
+></div>

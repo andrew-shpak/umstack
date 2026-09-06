@@ -1,0 +1,27 @@
+@layer components {
+  .ripple {
+    position: absolute;
+    left: var(--ripple-x, 50%);
+    top: var(--ripple-y, 50%);
+    width: var(--ripple-size, 100px);
+    height: var(--ripple-size, 100px);
+    background-color: var(--ripple-color, currentColor);
+    border-radius: 9999px;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.35;
+    animation: ripple-expand var(--ripple-duration, 500ms) ease-out forwards;
+    z-index: 0;
+  }
+
+  @keyframes ripple-expand {
+    to {
+      transform: translate(-50%, -50%) scale(2);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ripple { animation: none; opacity: 0; }
+  }
+}

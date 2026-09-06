@@ -11,7 +11,7 @@ test.describe('Textarea', () => {
 
   test('renders all textarea variants', async () => {
     await expect(textarea.textareas.first()).toBeVisible()
-    await expect(textarea.textareas).toHaveCount(10)
+    await expect(textarea.textareas).toHaveCount(4)
   })
 
   test('typing into bordered textarea updates value', async () => {

@@ -35,7 +35,14 @@
   data-selected={selected ? 'true' : undefined}
   data-disabled={disabled ? 'true' : undefined}
   data-danger={danger ? 'true' : undefined}
-  {onclick}
+  aria-disabled={disabled || undefined}
+  onclick={(event) => { if (!disabled) onclick?.(event) }}
+  onkeydown={(event) => {
+    if (!disabled && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault()
+      event.currentTarget.click()
+    }
+  }}
 >
   {#if icon}<span class="menu-item-icon">{@render icon()}</span>{/if}
   <span class="menu-item-content">

@@ -1,204 +1,226 @@
 {
   "name": "@umstack/web",
   "version": "0.1.0",
-  "description": "Web Components for the umstack design system — use with vanilla HTML/JS",
+  "description": "Web Components for the umstack design system \u2014 use with vanilla HTML/JS",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
     "./button": {
-      "import": "./dist/elements/um-button.js",
-      "types": "./dist/elements/um-button.d.ts"
+      "types": "./dist/elements/um-button.d.ts",
+      "import": "./dist/elements/um-button.js"
     },
     "./input": {
-      "import": "./dist/elements/um-input.js",
-      "types": "./dist/elements/um-input.d.ts"
+      "types": "./dist/elements/um-input.d.ts",
+      "import": "./dist/elements/um-input.js"
     },
     "./modal": {
-      "import": "./dist/elements/um-modal.js",
-      "types": "./dist/elements/um-modal.d.ts"
+      "types": "./dist/elements/um-modal.d.ts",
+      "import": "./dist/elements/um-modal.js"
     },
     "./divider": {
-      "import": "./dist/elements/um-divider.js",
-      "types": "./dist/elements/um-divider.d.ts"
+      "types": "./dist/elements/um-divider.d.ts",
+      "import": "./dist/elements/um-divider.js"
     },
     "./spacer": {
-      "import": "./dist/elements/um-spacer.js",
-      "types": "./dist/elements/um-spacer.d.ts"
+      "types": "./dist/elements/um-spacer.d.ts",
+      "import": "./dist/elements/um-spacer.js"
     },
     "./skeleton": {
-      "import": "./dist/elements/um-skeleton.js",
-      "types": "./dist/elements/um-skeleton.d.ts"
+      "types": "./dist/elements/um-skeleton.d.ts",
+      "import": "./dist/elements/um-skeleton.js"
     },
     "./code": {
-      "import": "./dist/elements/um-code.js",
-      "types": "./dist/elements/um-code.d.ts"
+      "types": "./dist/elements/um-code.d.ts",
+      "import": "./dist/elements/um-code.js"
     },
     "./kbd": {
-      "import": "./dist/elements/um-kbd.js",
-      "types": "./dist/elements/um-kbd.d.ts"
+      "types": "./dist/elements/um-kbd.d.ts",
+      "import": "./dist/elements/um-kbd.js"
     },
     "./spinner": {
-      "import": "./dist/elements/um-spinner.js",
-      "types": "./dist/elements/um-spinner.d.ts"
+      "types": "./dist/elements/um-spinner.d.ts",
+      "import": "./dist/elements/um-spinner.js"
     },
     "./progress": {
-      "import": "./dist/elements/um-progress.js",
-      "types": "./dist/elements/um-progress.d.ts"
+      "types": "./dist/elements/um-progress.d.ts",
+      "import": "./dist/elements/um-progress.js"
     },
     "./progress-circle": {
-      "import": "./dist/elements/um-progress-circle.js",
-      "types": "./dist/elements/um-progress-circle.d.ts"
+      "types": "./dist/elements/um-progress-circle.d.ts",
+      "import": "./dist/elements/um-progress-circle.js"
     },
     "./link": {
-      "import": "./dist/elements/um-link.js",
-      "types": "./dist/elements/um-link.d.ts"
+      "types": "./dist/elements/um-link.d.ts",
+      "import": "./dist/elements/um-link.js"
     },
     "./checkbox": {
-      "import": "./dist/elements/um-checkbox.js",
-      "types": "./dist/elements/um-checkbox.d.ts"
+      "types": "./dist/elements/um-checkbox.d.ts",
+      "import": "./dist/elements/um-checkbox.js"
     },
     "./radio-group": {
-      "import": "./dist/elements/um-radio-group.js",
-      "types": "./dist/elements/um-radio-group.d.ts"
+      "types": "./dist/elements/um-radio-group.d.ts",
+      "import": "./dist/elements/um-radio-group.js"
     },
     "./radio": {
-      "import": "./dist/elements/um-radio.js",
-      "types": "./dist/elements/um-radio.d.ts"
+      "types": "./dist/elements/um-radio.d.ts",
+      "import": "./dist/elements/um-radio.js"
     },
     "./switch": {
-      "import": "./dist/elements/um-switch.js",
-      "types": "./dist/elements/um-switch.d.ts"
+      "types": "./dist/elements/um-switch.d.ts",
+      "import": "./dist/elements/um-switch.js"
     },
     "./slider": {
-      "import": "./dist/elements/um-slider.js",
-      "types": "./dist/elements/um-slider.d.ts"
+      "types": "./dist/elements/um-slider.d.ts",
+      "import": "./dist/elements/um-slider.js"
     },
     "./toggle-button": {
-      "import": "./dist/elements/um-toggle-button.js",
-      "types": "./dist/elements/um-toggle-button.d.ts"
+      "types": "./dist/elements/um-toggle-button.d.ts",
+      "import": "./dist/elements/um-toggle-button.js"
     },
     "./toggle-button-group": {
-      "import": "./dist/elements/um-toggle-button-group.js",
-      "types": "./dist/elements/um-toggle-button-group.d.ts"
+      "types": "./dist/elements/um-toggle-button-group.d.ts",
+      "import": "./dist/elements/um-toggle-button-group.js"
     },
     "./textarea": {
-      "import": "./dist/elements/um-textarea.js",
-      "types": "./dist/elements/um-textarea.d.ts"
+      "types": "./dist/elements/um-textarea.d.ts",
+      "import": "./dist/elements/um-textarea.js"
     },
     "./card": {
-      "import": "./dist/elements/um-card.js",
-      "types": "./dist/elements/um-card.d.ts"
+      "types": "./dist/elements/um-card.d.ts",
+      "import": "./dist/elements/um-card.js"
     },
     "./alert": {
-      "import": "./dist/elements/um-alert.js",
-      "types": "./dist/elements/um-alert.d.ts"
+      "types": "./dist/elements/um-alert.d.ts",
+      "import": "./dist/elements/um-alert.js"
     },
     "./avatar": {
-      "import": "./dist/elements/um-avatar.js",
-      "types": "./dist/elements/um-avatar.d.ts"
+      "types": "./dist/elements/um-avatar.d.ts",
+      "import": "./dist/elements/um-avatar.js"
     },
     "./badge": {
-      "import": "./dist/elements/um-badge.js",
-      "types": "./dist/elements/um-badge.d.ts"
+      "types": "./dist/elements/um-badge.d.ts",
+      "import": "./dist/elements/um-badge.js"
     },
     "./chip": {
-      "import": "./dist/elements/um-chip.js",
-      "types": "./dist/elements/um-chip.d.ts"
+      "types": "./dist/elements/um-chip.d.ts",
+      "import": "./dist/elements/um-chip.js"
     },
     "./image": {
-      "import": "./dist/elements/um-image.js",
-      "types": "./dist/elements/um-image.d.ts"
+      "types": "./dist/elements/um-image.d.ts",
+      "import": "./dist/elements/um-image.js"
     },
     "./scroll-shadow": {
-      "import": "./dist/elements/um-scroll-shadow.js",
-      "types": "./dist/elements/um-scroll-shadow.d.ts"
+      "types": "./dist/elements/um-scroll-shadow.d.ts",
+      "import": "./dist/elements/um-scroll-shadow.js"
     },
     "./snippet": {
-      "import": "./dist/elements/um-snippet.js",
-      "types": "./dist/elements/um-snippet.d.ts"
+      "types": "./dist/elements/um-snippet.d.ts",
+      "import": "./dist/elements/um-snippet.js"
     },
     "./user": {
-      "import": "./dist/elements/um-user.js",
-      "types": "./dist/elements/um-user.d.ts"
+      "types": "./dist/elements/um-user.d.ts",
+      "import": "./dist/elements/um-user.js"
     },
     "./breadcrumbs": {
-      "import": "./dist/elements/um-breadcrumbs.js",
-      "types": "./dist/elements/um-breadcrumbs.d.ts"
+      "types": "./dist/elements/um-breadcrumbs.d.ts",
+      "import": "./dist/elements/um-breadcrumbs.js"
     },
     "./number-input": {
-      "import": "./dist/elements/um-number-input.js",
-      "types": "./dist/elements/um-number-input.d.ts"
+      "types": "./dist/elements/um-number-input.d.ts",
+      "import": "./dist/elements/um-number-input.js"
     },
     "./accordion": {
-      "import": "./dist/elements/um-accordion.js",
-      "types": "./dist/elements/um-accordion.d.ts"
+      "types": "./dist/elements/um-accordion.d.ts",
+      "import": "./dist/elements/um-accordion.js"
     },
     "./tabs": {
-      "import": "./dist/elements/um-tabs.js",
-      "types": "./dist/elements/um-tabs.d.ts"
+      "types": "./dist/elements/um-tabs.d.ts",
+      "import": "./dist/elements/um-tabs.js"
     },
     "./upload": {
-      "import": "./dist/elements/um-upload.js",
-      "types": "./dist/elements/um-upload.d.ts"
+      "types": "./dist/elements/um-upload.d.ts",
+      "import": "./dist/elements/um-upload.js"
     },
     "./input-otp": {
-      "import": "./dist/elements/um-input-otp.js",
-      "types": "./dist/elements/um-input-otp.d.ts"
+      "types": "./dist/elements/um-input-otp.d.ts",
+      "import": "./dist/elements/um-input-otp.js"
     },
     "./table": {
-      "import": "./dist/elements/um-table.js",
-      "types": "./dist/elements/um-table.d.ts"
+      "types": "./dist/elements/um-table.d.ts",
+      "import": "./dist/elements/um-table.js"
     },
     "./navbar": {
-      "import": "./dist/elements/um-navbar.js",
-      "types": "./dist/elements/um-navbar.d.ts"
+      "types": "./dist/elements/um-navbar.d.ts",
+      "import": "./dist/elements/um-navbar.js"
     },
     "./popover": {
-      "import": "./dist/elements/um-popover.js",
-      "types": "./dist/elements/um-popover.d.ts"
+      "types": "./dist/elements/um-popover.d.ts",
+      "import": "./dist/elements/um-popover.js"
     },
     "./tooltip": {
-      "import": "./dist/elements/um-tooltip.js",
-      "types": "./dist/elements/um-tooltip.d.ts"
+      "types": "./dist/elements/um-tooltip.d.ts",
+      "import": "./dist/elements/um-tooltip.js"
     },
     "./dropdown": {
-      "import": "./dist/elements/um-dropdown.js",
-      "types": "./dist/elements/um-dropdown.d.ts"
+      "types": "./dist/elements/um-dropdown.d.ts",
+      "import": "./dist/elements/um-dropdown.js"
     },
     "./select": {
-      "import": "./dist/elements/um-select.js",
-      "types": "./dist/elements/um-select.d.ts"
+      "types": "./dist/elements/um-select.d.ts",
+      "import": "./dist/elements/um-select.js"
     },
     "./autocomplete": {
-      "import": "./dist/elements/um-autocomplete.js",
-      "types": "./dist/elements/um-autocomplete.d.ts"
+      "types": "./dist/elements/um-autocomplete.d.ts",
+      "import": "./dist/elements/um-autocomplete.js"
     },
     "./date-picker": {
-      "import": "./dist/elements/um-date-picker.js",
-      "types": "./dist/elements/um-date-picker.d.ts"
+      "types": "./dist/elements/um-date-picker.d.ts",
+      "import": "./dist/elements/um-date-picker.js"
     },
     "./drawer": {
-      "import": "./dist/elements/um-drawer.js",
-      "types": "./dist/elements/um-drawer.d.ts"
+      "types": "./dist/elements/um-drawer.d.ts",
+      "import": "./dist/elements/um-drawer.js"
     },
     "./alert-dialog": {
-      "import": "./dist/elements/um-alert-dialog.js",
-      "types": "./dist/elements/um-alert-dialog.d.ts"
+      "types": "./dist/elements/um-alert-dialog.d.ts",
+      "import": "./dist/elements/um-alert-dialog.js"
+    },
+    "./pagination": {
+      "types": "./dist/elements/um-pagination.d.ts",
+      "import": "./dist/elements/um-pagination.js"
+    },
+    "./form": {
+      "types": "./dist/elements/um-form.d.ts",
+      "import": "./dist/elements/um-form.js"
+    },
+    "./listbox": {
+      "types": "./dist/elements/um-listbox.d.ts",
+      "import": "./dist/elements/um-listbox.js"
+    },
+    "./menu": {
+      "types": "./dist/elements/um-menu.d.ts",
+      "import": "./dist/elements/um-menu.js"
+    },
+    "./toast": {
+      "types": "./dist/elements/um-toast.d.ts",
+      "import": "./dist/elements/um-toast.js"
     }
   },
   "sideEffects": [
     "./dist/register.js",
     "./dist/index.js"
   ],
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "tsgo --emitDeclarationOnly && vite build",
+    "build": "vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly",
     "typecheck": "tsgo --noEmit",
     "test": "vitest run"
   },
@@ -206,10 +228,11 @@
     "@umstack/core": "workspace:*"
   },
   "devDependencies": {
-    "@typescript/native-preview": "7.0.0-dev.20260413.1",
-    "jsdom": "^26.1.0",
-    "vite": "^8.0.8",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^4.1.4"
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "jsdom": "^30.0.1",
+    "vite": "^8.2.2",
+    "vite-plugin-dts": "^5.1.0",
+    "vitest": "^5.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }

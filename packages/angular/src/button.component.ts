@@ -18,6 +18,7 @@ import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
       [attr.full-width]="fullWidth() ? '' : null"
       [attr.icon-only]="iconOnly() ? '' : null"
       [attr.disable-animation]="disableAnimation() ? '' : null"
+      [attr.disable-ripple]="disableRipple() ? '' : null"
       [attr.spinner-placement]="spinnerPlacement()"
       [attr.href]="href()"
       [attr.type]="type()"
@@ -26,6 +27,7 @@ import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
       [attr.form]="formId()"
       [attr.title]="title()"
     >
+      <ng-content select="[slot=spinner]" />
       <ng-content />
     </um-button>
   `,
@@ -40,6 +42,7 @@ export class UmButton {
   fullWidth = input(false)
   iconOnly = input(false)
   disableAnimation = input(false)
+  disableRipple = input(false)
   spinnerPlacement = input<'start' | 'end'>()
   href = input<string>()
   type = input<'button' | 'submit' | 'reset'>()

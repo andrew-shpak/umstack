@@ -11,9 +11,9 @@ test.describe('Select', () => {
 
   test('renders with placeholder', async () => {
     const placeholder = select.preview
-      .locator('um-select[variant="bordered"][label="Fruit"]')
+      .locator('um-select[variant="bordered"][label="bordered"]')
       .locator('.select-placeholder')
-    await expect(placeholder).toHaveText('Pick a fruit')
+    await expect(placeholder).toHaveText('bordered variant')
   })
 
   test('clicking opens listbox', async () => {
@@ -26,7 +26,7 @@ test.describe('Select', () => {
     await expect(select.select).toHaveAttribute('aria-expanded', 'false')
 
     const value = select.preview
-      .locator('um-select[variant="bordered"][label="Fruit"]')
+      .locator('um-select[variant="bordered"][label="bordered"]')
       .locator('.select-value')
     await expect(value).toHaveText('Cherry')
   })

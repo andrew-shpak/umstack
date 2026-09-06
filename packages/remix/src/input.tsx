@@ -1,7 +1,14 @@
 import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls, xIcon } from '@umstack/core'
-import type { InputVariant, LabelPlacement, Radius, SemanticColor, Size } from '@umstack/core'
+import type {
+  InputVariant,
+  LabelPlacement,
+  Radius,
+  SemanticColor,
+  Size,
+  ValidationState,
+} from '@umstack/core'
 import '@umstack/core/css/input'
 
 export interface InputSetup {
@@ -22,6 +29,7 @@ export interface InputProps {
   label?: string
   description?: string
   errorMessage?: string
+  validationState?: ValidationState
   disabled?: boolean
   readOnly?: boolean
   required?: boolean
@@ -64,6 +72,7 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
     label,
     description,
     errorMessage,
+    validationState,
     disabled,
     readOnly,
     required,
@@ -78,7 +87,9 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
   }: InputProps) => {
     currentOnValueChange = onValueChange
     let isInside = labelPlacement === 'inside'
-    let labelEl = label ? <label class="input-label">{label}</label> : null
+    let resolvedValidationState = errorMessage ? 'invalid' : validationState
+    let isInvalid = resolvedValidationState === 'invalid'
+    let labelEl = label ? <label for={`${handle.id}-input`} class="input-label">{label}</label> : null
 
     return (
       <div
@@ -88,9 +99,10 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
         data-size={size}
         data-radius={radius}
         data-label-placement={labelPlacement}
+        data-validation-state={resolvedValidationState}
         data-disabled={disabled ? 'true' : undefined}
         data-required={required ? 'true' : undefined}
-        data-invalid={errorMessage ? 'true' : undefined}
+        data-invalid={isInvalid ? 'true' : undefined}
       >
         {!isInside && labelEl}
         <div class="input-field-wrapper">
@@ -98,6 +110,8 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
           <div class="input-inner-wrapper">
             <input
               class="input"
+              id={`${handle.id}-input`}
+              aria-describedby={description || errorMessage ? `${handle.id}-helper` : undefined}
               type={type as 'text'}
               name={name}
               value={value}
@@ -112,7 +126,7 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
               step={step != null ? String(step) : undefined}
               pattern={pattern}
               autoComplete={autoComplete}
-              aria-invalid={errorMessage ? true : undefined}
+              aria-invalid={isInvalid ? true : undefined}
               mix={[
                 ref((node: HTMLInputElement, signal: AbortSignal) => {
                   inputEl = node
@@ -145,7 +159,7 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
           </div>
         </div>
         {(description || errorMessage) && (
-          <div class="input-helper">
+          <div class="input-helper" id={`${handle.id}-helper`}>
             {errorMessage
               ? <span class="input-error">{errorMessage}</span>
               : <span class="input-description">{description}</span>}

@@ -2,6 +2,8 @@
   import '@umstack/core/css/slider'
   import type { SemanticColor, Size } from '@umstack/core/types'
 
+  const fieldId = $props.id()
+
   interface Props {
     color?: SemanticColor
     size?: Size
@@ -45,7 +47,7 @@
   {#if label || showValue}
     <div class="slider-label-wrapper">
       {#if label}
-        <label class="slider-label">{label}</label>
+        <label for={fieldId} class="slider-label">{label}</label>
       {/if}
       {#if showValue}
         <span class="slider-value">{resolvedValue}</span>
@@ -53,6 +55,7 @@
     </div>
   {/if}
   <input
+        id={fieldId}
     class="slider-input"
     type="range"
     {name}

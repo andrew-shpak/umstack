@@ -11,12 +11,12 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsgo --emitDeclarationOnly && vite build",
+    "build": "vite build && tsgo --emitDeclarationOnly",
     "typecheck": "tsgo --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
-    "@typescript/native-preview": "*",
-    "vite": "^8.0.0"
+    "@types/node": "^26.4.1",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "vite": "^8.2.2"
   }
 }

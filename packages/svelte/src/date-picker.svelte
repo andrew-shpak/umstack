@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import '@umstack/core/css/date-picker'
   import { xIcon } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
@@ -114,9 +115,9 @@
   const anchorName = `--date-picker-anchor-${id}`
 
   // Initialize from defaultValue
-  if (defaultValue && !value) {
-    value = defaultValue
-  }
+  untrack(() => {
+    if (defaultValue && !value) value = defaultValue
+  })
 
   let selectedDate = $derived(parseDateValue(value))
   let minDate = $derived(parseDateValue(min))
@@ -193,17 +194,19 @@
   onfocusout={handleFocusOut}
 >
   {#if label && !isInside}
-    <label class="date-picker-label">{label}</label>
+    <label for={id} class="date-picker-label">{label}</label>
   {/if}
   <div class="date-picker-main-wrapper">
-    <div class="date-picker-field-wrapper" style="anchor-name: {anchorName}">
+    <div class="date-picker-field-wrapper"
+      style="anchor-name: {anchorName}">
       {#if label && isInside}
-        <label class="date-picker-label">{label}</label>
+        <label for={id} class="date-picker-label">{label}</label>
       {/if}
       <div class="date-picker-field">
         <input type="hidden" {name} {value} />
         <input
           class="date-picker-input"
+          {id}
           type="text"
           {value}
           {placeholder}
@@ -215,12 +218,11 @@
           onclick={toggleOpen}
         />
         {#if clearable && !disabled}
-          <span
-            data-slot="clearButton"
-            onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
-            onclick={(e) => { e.stopPropagation(); clearDate() }}
-          >
-            <button type="button" class="date-picker-clear-btn" aria-label="Clear date" tabindex="-1">
+          <span data-slot="clearButton">
+            <button type="button" class="date-picker-clear-btn" aria-label="Clear date"
+              onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
+              onclick={(e) => { e.stopPropagation(); clearDate() }}
+            >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d={xIcon} />
               </svg>

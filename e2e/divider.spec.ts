@@ -15,7 +15,9 @@ test.describe('Divider', () => {
   })
 
   test('vertical divider has data-orientation="vertical"', async () => {
-    await expect(divider.verticalDivider).toHaveCount(1)
-    await expect(divider.verticalDivider).toHaveAttribute('data-orientation', 'vertical')
+    await expect(divider.verticalDivider).toHaveCount(2)
+    for (const node of await divider.verticalDivider.all()) {
+      await expect(node).toHaveAttribute('data-orientation', 'vertical')
+    }
   })
 })

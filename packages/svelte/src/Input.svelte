@@ -3,6 +3,9 @@
   import { xIcon } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
   import type { Snippet } from 'svelte'
+  import type { HTMLInputAttributes } from 'svelte/elements'
+
+  const fieldId = $props.id()
 
   interface Props {
     variant?: InputVariant
@@ -20,7 +23,7 @@
     readOnly?: boolean
     required?: boolean
     clearable?: boolean
-    autoComplete?: string
+    autoComplete?: HTMLInputAttributes['autocomplete']
     minLength?: number
     maxLength?: number
     min?: number | string
@@ -89,15 +92,16 @@
   data-invalid={isInvalid ? 'true' : undefined}
 >
   {#if label && !isInside}
-    <label class="input-label">{label}</label>
+    <label for={fieldId} class="input-label">{label}</label>
   {/if}
   <div class="input-field-wrapper">
     {#if label && isInside}
-      <label class="input-label">{label}</label>
+      <label for={fieldId} class="input-label">{label}</label>
     {/if}
     <div class="input-inner-wrapper">
       {#if start}{@render start()}{/if}
       <input
+        id={fieldId}
         bind:this={inputRef}
         class="input"
         {type}

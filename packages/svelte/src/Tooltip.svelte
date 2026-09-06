@@ -48,8 +48,8 @@
     return () => clearTimeouts()
   })
 
-  const side = getPlacementSide(placement)
-  const offset = showArrow ? 7 : 3
+  const side = $derived(getPlacementSide(placement))
+  const offset = $derived(showArrow ? 7 : 3)
 
   function clearTimeouts() {
     if (showTimeout) { clearTimeout(showTimeout); showTimeout = undefined }
@@ -92,9 +92,12 @@
   }
 </script>
 
+<svelte:window onkeydown={handleKeydown} />
+
 <span
   bind:this={triggerRef}
   class="tooltip-trigger"
+  role="group"
   style="anchor-name: {anchorName}"
   aria-describedby={!isDisabled ? id : undefined}
   data-disabled={isDisabled || undefined}
@@ -102,7 +105,6 @@
   onpointerleave={() => hideTooltip(closeDelay)}
   onfocusin={() => showTooltip(delay)}
   onfocusout={handleFocusout}
-  onkeydown={handleKeydown}
 >
   {#if children}{@render children()}{/if}
 </span>

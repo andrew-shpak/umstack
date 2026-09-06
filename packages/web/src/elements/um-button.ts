@@ -1,15 +1,18 @@
 import '@umstack/core/css/button'
+import '@umstack/core/css/ripple'
+import { triggerRipple } from '@umstack/core'
 
 const CLOSE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
 
 export class UmButton extends HTMLElement {
   static observedAttributes = [
     'variant', 'color', 'size', 'radius', 'full-width', 'icon-only',
-    'disable-animation', 'disabled', 'loading', 'spinner-placement',
+    'disable-animation', 'disable-ripple', 'disabled', 'loading', 'spinner-placement',
     'href', 'type', 'name', 'value', 'form', 'title',
   ]
 
   private _slot: Node[] | null = null
+  private _spinnerSlot: Node[] | null = null
 
   connectedCallback() {
     this._captureSlot()
@@ -25,9 +28,20 @@ export class UmButton extends HTMLElement {
 
   private _captureSlot() {
     if (this._slot !== null) return
-    this._slot = Array.from(this.childNodes).filter(
-      (n) => !(n instanceof HTMLElement && (n.classList.contains('btn') || n.classList.contains('btn-spinner'))),
-    )
+    const content: Node[] = []
+    const spinner: Node[] = []
+    for (const n of Array.from(this.childNodes)) {
+      if (n instanceof HTMLElement) {
+        if (n.classList.contains('btn') || n.classList.contains('btn-spinner')) continue
+        if (n.getAttribute('slot') === 'spinner') {
+          spinner.push(n)
+          continue
+        }
+      }
+      content.push(n)
+    }
+    this._slot = content
+    this._spinnerSlot = spinner.length > 0 ? spinner : null
   }
 
   private _render() {
@@ -36,6 +50,7 @@ export class UmButton extends HTMLElement {
     const isDisabled = this.hasAttribute('disabled')
     const isLoading = this.hasAttribute('loading')
     const spinnerPlacement = this.getAttribute('spinner-placement') || 'start'
+    const disableRipple = this.hasAttribute('disable-ripple') || this.hasAttribute('disable-animation')
 
     const tag = isAnchor ? 'a' : 'button'
     const el = document.createElement(tag)
@@ -95,12 +110,18 @@ export class UmButton extends HTMLElement {
     const titleAttr = this.getAttribute('title')
     if (titleAttr) el.title = titleAttr
 
-    // Build content
-    const spinner = document.createElement('span')
-    spinner.className = 'btn-spinner'
+    // Build content — custom spinner (slot="spinner") wins over default
+    const spinnerNodes: Node[] = this._spinnerSlot
+      ? this._spinnerSlot
+      : [(() => {
+          const s = document.createElement('span')
+          s.className = 'btn-spinner'
+          s.setAttribute('aria-hidden', 'true')
+          return s
+        })()]
 
     if (isLoading && spinnerPlacement === 'start') {
-      el.appendChild(spinner)
+      for (const n of spinnerNodes) el.appendChild(n)
     }
 
     // Move captured slot content into the inner element
@@ -111,7 +132,14 @@ export class UmButton extends HTMLElement {
     }
 
     if (isLoading && spinnerPlacement === 'end') {
-      el.appendChild(spinner)
+      for (const n of spinnerNodes) el.appendChild(n)
+    }
+
+    if (!disableRipple && !isDisabled && !isLoading) {
+      el.addEventListener('pointerdown', (e) => {
+        if ((e as PointerEvent).button !== 0) return
+        triggerRipple(el, e as PointerEvent)
+      })
     }
 
     this.replaceChildren(el)

@@ -10,9 +10,11 @@ test.describe('Alert', () => {
   })
 
   test('renders alerts with different variants', async () => {
-    // Colors section has 6 alerts, Variants section has 3, Dismissible section has 1
+    // Verify every documented variant independently of other demo sections.
     await expect(alert.alerts.first()).toBeVisible()
-    await expect(alert.alerts).toHaveCount(10)
+    for (const variant of ['solid', 'bordered', 'flat', 'faded']) {
+      await expect(alert.section('Variants').locator(`.alert[data-variant="${variant}"]`)).toBeVisible()
+    }
   })
 
   test('dismissible alert has close button', async () => {

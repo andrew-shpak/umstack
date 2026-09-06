@@ -1,7 +1,7 @@
 <script lang="ts">
   import '@umstack/core/css/popover'
   import type { PopoverPlacement } from '@umstack/core/types'
-  import type { Snippet } from 'svelte'
+  import { untrack, type Snippet } from 'svelte'
 
   interface Props {
     id?: string
@@ -18,7 +18,7 @@
 
   let {
     id: propsId,
-    open = $bindable(false),
+    open = $bindable(),
     defaultOpen = false,
     placement = 'bottom',
     showArrow = false,
@@ -31,15 +31,22 @@
 
   let popoverRef: HTMLElement | undefined = $state(undefined)
 
-  const resolvedId = propsId || `popover-${crypto.randomUUID().slice(0, 8)}`
-  const controlled = open !== undefined
+  const generatedId = $props.id()
+  const resolvedId = $derived(propsId || generatedId)
+  const controlled = untrack(() => open !== undefined)
+  const triggerHasPopup = $derived(
+    role === 'dialog' || role === 'menu' || role === 'listbox' || role === 'tree'
+      ? role
+      : role === 'alertdialog'
+        ? 'dialog'
+        : undefined)
 
   $effect(() => {
     if (!popoverRef) return
     try {
-      if (open && !popoverRef.matches(':popover-open')) {
+      if ((open ?? defaultOpen) && !popoverRef.matches(':popover-open')) {
         popoverRef.showPopover()
-      } else if (!open && popoverRef.matches(':popover-open')) {
+      } else if (!(open ?? defaultOpen) && popoverRef.matches(':popover-open')) {
         popoverRef.hidePopover()
       }
     } catch {}
@@ -49,13 +56,12 @@
     if (!controlled) return
     e.preventDefault()
     open = !open
-    onOpenChange?.(open)
   }
 
   function handleToggle(e: Event) {
     const toggleEvent = e as ToggleEvent
     const nextOpen = toggleEvent.newState === 'open'
-    open = nextOpen
+    if (controlled) open = nextOpen
     onOpenChange?.(nextOpen)
   }
 </script>
@@ -66,7 +72,7 @@
     class="popover-trigger"
     popovertarget={!controlled ? resolvedId : undefined}
     aria-controls={resolvedId}
-    aria-haspopup={role}
+    aria-haspopup={triggerHasPopup}
     aria-expanded={controlled ? Boolean(open) : undefined}
     onclick={handleTriggerClick}
   >

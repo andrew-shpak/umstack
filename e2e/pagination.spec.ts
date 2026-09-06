@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => { await page.goto('/#pagination') })
+test('selects pages and announces the result', async ({ page }) => {
+  const nav = page.getByRole('navigation', { name: 'Results pages' })
+  await expect(nav.getByRole('button', { name: 'Previous page', exact: true })).toBeDisabled()
+  await nav.getByRole('button', { name: 'Next page', exact: true }).click()
+  await expect(nav.getByRole('button', { name: 'Page 2', exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('.preview__mount output')).toHaveText('Page 2')
+  await nav.getByRole('button', { name: 'Jump forward' }).click()
+  await expect(page.locator('.preview__mount output')).toHaveText('Page 7')
+})
+test('supports keyboard navigation and retains focus', async ({ page }) => {
+  const nav = page.getByRole('navigation', { name: 'Results pages' })
+  await nav.getByRole('button', { name: 'Page 1', exact: true }).focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(nav.getByRole('button', { name: 'Page 2', exact: true })).toBeFocused()
+  await page.keyboard.press('End')
+  await expect(nav.getByRole('button', { name: 'Page 20', exact: true })).toBeFocused()
+  await page.keyboard.press('Home')
+  await expect(nav.getByRole('button', { name: 'Page 1', exact: true })).toBeFocused()
+})
+test('wraps compact pages and keeps disabled pages inert', async ({ page }) => {
+  const compact = page.getByRole('navigation', { name: 'Compact pages' })
+  await compact.getByRole('button', { name: 'Previous page' }).click()
+  await expect(compact.locator('[aria-live]')).toHaveText('5 / 5')
+  await compact.getByRole('button', { name: 'Next page' }).click()
+  await expect(compact.locator('[aria-live]')).toHaveText('1 / 5')
+  const disabled = page.getByRole('navigation', { name: 'Disabled pages' })
+  for (const button of await disabled.getByRole('button').all()) await expect(button).toBeDisabled()
+})

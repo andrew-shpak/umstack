@@ -1,0 +1,197 @@
+# HeroUI Parity Audit
+
+This document compares the current Umstack library surface against the HeroUI component and docs surface in `/Users/andrewshpak/Workspace/Github/heroui`.
+
+## Baseline
+
+Local sources inspected:
+- `packages/core/src/css`
+- `packages/web/src/elements`
+- `packages/react/src`
+- `packages/remix/src`
+- `playground/src/previews.ts`
+- `e2e/*`
+
+HeroUI sources inspected:
+- `packages/components/*`
+- `apps/docs/content/components/*`
+
+Parity target:
+- Behavioral parity, not strict HeroUI API cloning
+- Preserve current Umstack naming where possible
+- Match documented user-facing features, variants, styles, and behaviors
+
+## Component Inventory
+
+Shared surface already present in Umstack and HeroUI:
+- `accordion`
+- `alert`
+- `autocomplete`
+- `avatar`
+- `badge`
+- `breadcrumbs`
+- `button`
+- `card`
+- `checkbox`
+- `chip`
+- `code`
+- `date-picker`
+- `divider`
+- `drawer`
+- `dropdown`
+- `form`
+- `image`
+- `input`
+- `input-otp`
+- `kbd`
+- `link`
+- `listbox`
+- `menu`
+- `modal`
+- `navbar`
+- `number-input`
+- `popover`
+- `progress`
+- `radio`
+- `scroll-shadow`
+- `select`
+- `skeleton`
+- `slider`
+- `snippet`
+- `spacer`
+- `spinner`
+- `switch`
+- `table`
+- `tabs`
+- `toast`
+- `tooltip`
+- `user`
+
+Only in Umstack today:
+- `alert-dialog`
+- `progress-circle`
+- `textarea`
+- `toggle-button`
+- `upload`
+
+Present in HeroUI but missing in Umstack:
+- `calendar`
+- `checkbox-group`
+- `date-input`
+- `multi-autocomplete`
+
+## Highest-Priority Gaps
+
+### Missing component families
+
+These are the largest parity holes because HeroUI documents them as first-class components and Umstack has no equivalent export yet.
+
+| Component | Why it matters | Recommended order |
+| --- | --- | --- |
+| `checkbox-group` | HeroUI treats grouped checkbox validation/orientation as a separate surface | 1 |
+| `calendar` | Required to properly split date primitives from `date-picker` | 3 |
+| `date-input` | Needed for structured date entry parity and to support richer `date-picker` behavior | 4 |
+| `multi-autocomplete` | Depends on collection primitives already needed for `select` and `autocomplete` parity | 5 |
+
+### Existing components with major behavioral gaps
+
+| Component | Current local signal | Main missing HeroUI behaviors |
+| --- | --- | --- |
+| `select` | local preview has 5 sections vs HeroUI 35 examples | multiple selection, chips, sections, disabled keys, render value, async loading, virtualization, open-state control |
+| `autocomplete` | local preview has 5 sections vs HeroUI 31 examples | sections, disabled items, async loading, custom filtering, virtualization, selector customization, no-scroll-shadow |
+| `table` | local preview has 3 sections vs HeroUI 26 examples | sorting, controlled selection, row actions, async pagination, load-more, virtualization, wrapper/header variants |
+| `date-picker` | local preview has 5 sections vs HeroUI 23 examples | visible months, presets, unavailable dates, month/year pickers, time-zone and granularity support |
+| `slider` | local preview has 2 sections vs HeroUI 27 examples | range mode, vertical mode, marks, tooltips, formatting, visible steps, hide thumb/value |
+| `input` | local preview has 6 sections vs HeroUI 22 examples | start/end content, richer validation states, built-in and server validation flows, password affordances |
+| `number-input` | local preview has 8 sections vs HeroUI 24 examples | clear button, formatted values, wheel behavior, validation lifecycle, start/end content parity |
+| `accordion` | local preview has 4 sections vs HeroUI 17 examples | compact mode, controlled/default expanded keys, custom indicators, subtitles, start content |
+| `breadcrumbs` | local preview has 6 sections vs HeroUI 15 examples | collapsing, ellipsis customization, menu type, routing helpers, start/end content |
+| `navbar` | local preview has 5 sections vs HeroUI 12 examples | controlled mobile menu, hide on scroll, active item customization, richer menu compositions |
+| `modal` | local preview has 1 section vs HeroUI 12 examples | backdrop variants, non-dismissable mode, overflow behavior, custom motion and style hooks |
+| `drawer` | local preview has 1 section vs HeroUI 8 examples | size matrix, placements, backdrop options, form flow, non-dismissable mode |
+| `toast` | local preview has 1 section vs HeroUI 9 examples | placement matrix, close behavior, radius, variants, custom close icon/styles |
+
+### Existing components with moderate gaps
+
+These already cover core use cases but still miss notable HeroUI options:
+- `textarea`: autosize toggles, controlled patterns, clear button parity
+- `input-otp`: allowed keys, password mode, richer form/validation coverage
+- `dropdown` and `menu`: sections, shortcuts, selection modes, backdrop/style hooks
+- `popover` and `tooltip`: controlled state, offset, custom motion, richer content hooks
+- `tabs`: dynamic tabs, vertical placement, radius coverage, icon and form scenarios
+- `avatar`, `badge`, `chip`, `card`, `image`, `snippet`, `spinner`, `switch`, `link`, `user`: mostly parity backlog in variants, slot content, and composition demos
+
+## Cross-Cutting Gaps
+
+### Shared field-state parity
+
+HeroUI repeatedly demonstrates the same field behaviors across `input`, `textarea`, `number-input`, `select`, `autocomplete`, `date-input`, `date-picker`, and `input-otp`.
+
+Needed shared capabilities:
+- `validationState` support beyond just `errorMessage`
+- consistent `description` and helper text rendering
+- `readOnly`, `required`, `disabled`, and clear-button parity
+- `startContent` and `endContent` support across all input-like controls
+- consistent controlled and uncontrolled value handling
+
+Notes from current code:
+- `packages/core/src/css/input.css` already supports `data-validation-state="valid|warning|invalid"`.
+- `packages/web/src/elements/um-input.ts` already exposes `validation-state`.
+- Remix `Input` was missing that prop and has been updated in this slice.
+
+### Shared collection parity
+
+HeroUI uses the same collection features across `listbox`, `menu`, `select`, `autocomplete`, `table`, and `multi-autocomplete`.
+
+Needed shared capabilities:
+- sections
+- disabled keys and disabled items
+- single and multiple selection
+- controlled selection state
+- async loading and empty states
+- optional virtualization
+
+### Demo and test coverage
+
+Local preview and test coverage trail current implementation, especially for:
+- `autocomplete`
+- `date-picker`
+- `listbox`
+- `menu`
+- `scroll-shadow`
+- `toast`
+- `upload`
+- `user`
+
+Missing or thin e2e coverage increases parity risk even where the base implementation exists.
+
+## Recommended Execution Order
+
+1. Build a parity matrix issue or checklist from this document and map every shared component to HeroUI example filenames.
+2. Finish shared field-state parity for input-like controls.
+3. Build shared collection primitives and refactor `select`, `autocomplete`, `listbox`, `menu`, and `table` onto them.
+4. Add `checkbox-group` and `pagination`.
+5. Split date primitives into `calendar` and `date-input`, then deepen `date-picker`.
+6. Add `multi-autocomplete`.
+7. Backfill demos and e2e coverage after each component family lands.
+
+## Delivery status - 2026-09-06
+
+Completed and verified in this checkpoint:
+- Updated every workspace dependency to its current published release and pnpm to 12.3.4. Native checks use the latest `@typescript/native-preview` (`tsgo`). Vue/Svelte/declaration tooling still needs the upstream-supported `@typescript/typescript6` JavaScript compiler API; it is explicitly installed under the `typescript` alias rather than forcing unsupported TypeScript 7 APIs.
+- Added Pagination to core, Remix, and Web Components with bounded page windows, controlled/uncontrolled Remix state, previous/next and ellipsis navigation, keyboard navigation, compact mode, disabled state, and looping. Added API docs and a live playground demo. Pagination remains to be added to the other framework adapters.
+- Completed the existing Form and ripple work: cancellable Web Component submits, submitter-aware FormData, native validation/reset, form-state preservation, public ripple entry point and types, and regression tests.
+- Added Remix Input regression tests and accessible label/helper associations. Web Input keeps typed values, focus, and selection while validation props change.
+- Fixed stale E2E selectors using exact demo section headings, and strengthened disabled-switch coverage. Added Form and Pagination E2E workflows.
+- Fixed all 43 original Svelte diagnostics by associating labels, correcting interactive semantics, and making derived state reactive. The Svelte source check now fails on warnings and excludes generated output.
+- Fixed missing Angular declarations, missing Svelte declaration output, declaration files erased by bundling, incomplete CSS aggregation, and absent Form/Listbox/Menu/Toast subpath exports. The build now checks every manifest entry point against emitted files.
+- Updated CI actions and Node 24; corrected publishing to target the actual workspace packages instead of the private root package.
+
+Remaining work required by the active objective:
+- Implement CheckboxGroup, Calendar, DateInput, and MultiAutocomplete, with exports, docs, demos, and behavior tests.
+- Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
+- Backfill all missing E2E families (Autocomplete, DatePicker, Listbox, Menu, ScrollShadow, Toast, Upload, User, AlertDialog, Spacer) and deepen interaction assertions in the existing smoke-heavy specs.
+- Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
+- Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
+
+Verification commands and environment notes are recorded in `docs/verification.md`.

@@ -7,6 +7,7 @@ export default defineConfig({
   server: { port: 3000 },
   resolve: {
     alias: {
+      '@umstack/core/css/pagination': cssAlias('pagination'),
       '@umstack/core/css/button': cssAlias('button'),
       '@umstack/core/css/input': cssAlias('input'),
       '@umstack/core/css/modal': cssAlias('modal'),
@@ -53,6 +54,8 @@ export default defineConfig({
       '@umstack/core/css/listbox': cssAlias('listbox'),
       '@umstack/core/css/menu': cssAlias('menu'),
       '@umstack/core/css/toast': cssAlias('toast'),
+      '@umstack/core/css/ripple': cssAlias('ripple'),
+      '@umstack/core/css/form': cssAlias('form'),
       '@umstack/core/css': cssAlias('index'),
     },
   },

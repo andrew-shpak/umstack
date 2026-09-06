@@ -33,7 +33,14 @@
   data-active={active ? 'true' : undefined}
   data-disabled={disabled ? 'true' : undefined}
   tabindex={disabled ? -1 : 0}
-  {onclick}
+  aria-disabled={disabled || undefined}
+  onclick={(event) => { if (!disabled) onclick?.(event) }}
+  onkeydown={(event) => {
+    if (!disabled && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault()
+      event.currentTarget.click()
+    }
+  }}
 >
   {#if startContent}<span class="listbox-item-start">{@render startContent()}</span>{/if}
   <span class="listbox-item-content">

@@ -17,6 +17,8 @@ export interface ButtonProps extends ParentProps {
   fullWidth?: boolean
   iconOnly?: boolean
   disableAnimation?: boolean
+  disableRipple?: boolean
+  spinner?: JSX.Element
   spinnerPlacement?: 'start' | 'end'
   href?: string
   type?: 'submit' | 'reset' | 'button'
@@ -53,6 +55,7 @@ declare module 'solid-js' {
         'full-width'?: boolean | string
         'icon-only'?: boolean | string
         'disable-animation'?: boolean | string
+        'disable-ripple'?: boolean | string
         disabled?: boolean | string
         loading?: boolean | string
         'spinner-placement'?: string
@@ -79,7 +82,7 @@ declare module 'solid-js' {
 
 const BUTTON_LOCAL_KEYS = [
   'children', 'class', 'onClick', 'ref', 'disabled', 'loading',
-  'fullWidth', 'iconOnly', 'disableAnimation', 'spinnerPlacement',
+  'fullWidth', 'iconOnly', 'disableAnimation', 'disableRipple', 'spinner', 'spinnerPlacement',
   'variant', 'color', 'size', 'radius', 'href', 'type', 'name',
   'value', 'form', 'title',
 ] as const
@@ -100,6 +103,7 @@ export function Button(props: ButtonProps) {
       full-width={local.fullWidth || undefined}
       icon-only={local.iconOnly || undefined}
       disable-animation={local.disableAnimation || undefined}
+      disable-ripple={local.disableRipple || undefined}
       spinner-placement={local.spinnerPlacement}
       href={local.href}
       type={local.type}
@@ -110,6 +114,7 @@ export function Button(props: ButtonProps) {
       onClick={local.onClick}
       {...rest}
     >
+      {local.spinner != null && <span slot="spinner">{local.spinner}</span>}
       {local.children}
     </um-button>
   )

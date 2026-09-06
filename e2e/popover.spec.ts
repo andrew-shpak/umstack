@@ -10,12 +10,12 @@ test.describe('Popover', () => {
   })
 
   test('renders popover elements', async () => {
-    const popovers = popover.preview.locator('um-popover')
-    await expect(popovers).toHaveCount(2)
+    const popovers = popover.section('Placements').locator('um-popover')
+    await expect(popovers).toHaveCount(4)
   })
 
   test('popover has placement attribute', async () => {
-    const first = popover.preview.locator('um-popover').first()
-    await expect(first).toHaveAttribute('placement', 'bottom')
+    const first = popover.section('Placements').locator('um-popover').first()
+    await expect(first).toHaveAttribute('placement', 'top')
   })
 })

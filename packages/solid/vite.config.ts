@@ -11,6 +11,10 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'toast': resolve(import.meta.dirname, 'src/toast.tsx'),
+        'menu': resolve(import.meta.dirname, 'src/menu.tsx'),
+        'listbox': resolve(import.meta.dirname, 'src/listbox.tsx'),
+        'form': resolve(import.meta.dirname, 'src/form.tsx'),
         index: resolve(import.meta.dirname, 'src/index.ts'),
         button: resolve(import.meta.dirname, 'src/button.tsx'),
         input: resolve(import.meta.dirname, 'src/input.tsx'),

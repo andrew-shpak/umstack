@@ -1,7 +1,7 @@
 {
   "name": "@umstack/angular",
   "version": "0.1.0",
-  "description": "Angular 19 components for @umstack/core — native HTML with CSS classes and data attributes",
+  "description": "Angular 22 components for @umstack/core \u2014 native HTML with CSS classes and data attributes",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -9,176 +9,192 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
     "./button": {
-      "import": "./dist/button.js",
-      "types": "./dist/button.d.ts"
+      "types": "./dist/button.component.d.ts",
+      "import": "./dist/button.js"
     },
     "./input": {
-      "import": "./dist/input.js",
-      "types": "./dist/input.d.ts"
+      "types": "./dist/input.component.d.ts",
+      "import": "./dist/input.js"
     },
     "./modal": {
-      "import": "./dist/modal.js",
-      "types": "./dist/modal.d.ts"
+      "types": "./dist/modal.component.d.ts",
+      "import": "./dist/modal.js"
     },
     "./divider": {
-      "import": "./dist/divider.js",
-      "types": "./dist/divider.d.ts"
+      "types": "./dist/divider.component.d.ts",
+      "import": "./dist/divider.js"
     },
     "./spacer": {
-      "import": "./dist/spacer.js",
-      "types": "./dist/spacer.d.ts"
+      "types": "./dist/spacer.component.d.ts",
+      "import": "./dist/spacer.js"
     },
     "./skeleton": {
-      "import": "./dist/skeleton.js",
-      "types": "./dist/skeleton.d.ts"
+      "types": "./dist/skeleton.component.d.ts",
+      "import": "./dist/skeleton.js"
     },
     "./code": {
-      "import": "./dist/code.js",
-      "types": "./dist/code.d.ts"
+      "types": "./dist/code.component.d.ts",
+      "import": "./dist/code.js"
     },
     "./kbd": {
-      "import": "./dist/kbd.js",
-      "types": "./dist/kbd.d.ts"
+      "types": "./dist/kbd.component.d.ts",
+      "import": "./dist/kbd.js"
     },
     "./spinner": {
-      "import": "./dist/spinner.js",
-      "types": "./dist/spinner.d.ts"
+      "types": "./dist/spinner.component.d.ts",
+      "import": "./dist/spinner.js"
     },
     "./progress": {
-      "import": "./dist/progress.js",
-      "types": "./dist/progress.d.ts"
+      "types": "./dist/progress.component.d.ts",
+      "import": "./dist/progress.js"
     },
     "./progress-circle": {
-      "import": "./dist/progress-circle.js",
-      "types": "./dist/progress-circle.d.ts"
+      "types": "./dist/progress-circle.component.d.ts",
+      "import": "./dist/progress-circle.js"
     },
     "./link": {
-      "import": "./dist/link.js",
-      "types": "./dist/link.d.ts"
+      "types": "./dist/link.component.d.ts",
+      "import": "./dist/link.js"
     },
     "./checkbox": {
-      "import": "./dist/checkbox.js",
-      "types": "./dist/checkbox.d.ts"
+      "types": "./dist/checkbox.component.d.ts",
+      "import": "./dist/checkbox.js"
     },
     "./radio": {
-      "import": "./dist/radio.js",
-      "types": "./dist/radio.d.ts"
+      "types": "./dist/radio.component.d.ts",
+      "import": "./dist/radio.js"
     },
     "./radio-group": {
-      "import": "./dist/radio-group.js",
-      "types": "./dist/radio-group.d.ts"
+      "types": "./dist/radio-group.component.d.ts",
+      "import": "./dist/radio-group.js"
     },
     "./switch": {
-      "import": "./dist/switch.js",
-      "types": "./dist/switch.d.ts"
+      "types": "./dist/switch.component.d.ts",
+      "import": "./dist/switch.js"
     },
     "./slider": {
-      "import": "./dist/slider.js",
-      "types": "./dist/slider.d.ts"
+      "types": "./dist/slider.component.d.ts",
+      "import": "./dist/slider.js"
     },
     "./toggle-button": {
-      "import": "./dist/toggle-button.js",
-      "types": "./dist/toggle-button.d.ts"
+      "types": "./dist/toggle-button.component.d.ts",
+      "import": "./dist/toggle-button.js"
     },
     "./textarea": {
-      "import": "./dist/textarea.js",
-      "types": "./dist/textarea.d.ts"
+      "types": "./dist/textarea.component.d.ts",
+      "import": "./dist/textarea.js"
     },
     "./card": {
-      "import": "./dist/card.js",
-      "types": "./dist/card.d.ts"
+      "types": "./dist/card.component.d.ts",
+      "import": "./dist/card.js"
     },
     "./alert": {
-      "import": "./dist/alert.js",
-      "types": "./dist/alert.d.ts"
+      "types": "./dist/alert.component.d.ts",
+      "import": "./dist/alert.js"
     },
     "./avatar": {
-      "import": "./dist/avatar.js",
-      "types": "./dist/avatar.d.ts"
+      "types": "./dist/avatar.component.d.ts",
+      "import": "./dist/avatar.js"
     },
     "./badge": {
-      "import": "./dist/badge.js",
-      "types": "./dist/badge.d.ts"
+      "types": "./dist/badge.component.d.ts",
+      "import": "./dist/badge.js"
     },
     "./chip": {
-      "import": "./dist/chip.js",
-      "types": "./dist/chip.d.ts"
+      "types": "./dist/chip.component.d.ts",
+      "import": "./dist/chip.js"
     },
     "./image": {
-      "import": "./dist/image.js",
-      "types": "./dist/image.d.ts"
+      "types": "./dist/image.component.d.ts",
+      "import": "./dist/image.js"
     },
     "./scroll-shadow": {
-      "import": "./dist/scroll-shadow.js",
-      "types": "./dist/scroll-shadow.d.ts"
+      "types": "./dist/scroll-shadow.component.d.ts",
+      "import": "./dist/scroll-shadow.js"
     },
     "./snippet": {
-      "import": "./dist/snippet.js",
-      "types": "./dist/snippet.d.ts"
+      "types": "./dist/snippet.component.d.ts",
+      "import": "./dist/snippet.js"
     },
     "./user": {
-      "import": "./dist/user.js",
-      "types": "./dist/user.d.ts"
+      "types": "./dist/user.component.d.ts",
+      "import": "./dist/user.js"
     },
     "./breadcrumbs": {
-      "import": "./dist/breadcrumbs.js",
-      "types": "./dist/breadcrumbs.d.ts"
+      "types": "./dist/breadcrumbs.component.d.ts",
+      "import": "./dist/breadcrumbs.js"
     },
     "./number-input": {
-      "import": "./dist/number-input.js",
-      "types": "./dist/number-input.d.ts"
+      "types": "./dist/number-input.component.d.ts",
+      "import": "./dist/number-input.js"
     },
     "./accordion": {
-      "import": "./dist/accordion.js",
-      "types": "./dist/accordion.d.ts"
+      "types": "./dist/accordion.component.d.ts",
+      "import": "./dist/accordion.js"
     },
     "./tabs": {
-      "import": "./dist/tabs.js",
-      "types": "./dist/tabs.d.ts"
+      "types": "./dist/tabs.component.d.ts",
+      "import": "./dist/tabs.js"
     },
     "./upload": {
-      "import": "./dist/upload.js",
-      "types": "./dist/upload.d.ts"
+      "types": "./dist/upload.component.d.ts",
+      "import": "./dist/upload.js"
     },
     "./input-otp": {
-      "import": "./dist/input-otp.js",
-      "types": "./dist/input-otp.d.ts"
+      "types": "./dist/input-otp.component.d.ts",
+      "import": "./dist/input-otp.js"
     },
     "./table": {
-      "import": "./dist/table.js",
-      "types": "./dist/table.d.ts"
+      "types": "./dist/table.component.d.ts",
+      "import": "./dist/table.js"
     },
     "./navbar": {
-      "import": "./dist/navbar.js",
-      "types": "./dist/navbar.d.ts"
+      "types": "./dist/navbar.component.d.ts",
+      "import": "./dist/navbar.js"
     },
     "./popover": {
-      "import": "./dist/popover.js",
-      "types": "./dist/popover.d.ts"
+      "types": "./dist/popover.component.d.ts",
+      "import": "./dist/popover.js"
     },
     "./tooltip": {
-      "import": "./dist/tooltip.js",
-      "types": "./dist/tooltip.d.ts"
+      "types": "./dist/tooltip.component.d.ts",
+      "import": "./dist/tooltip.js"
     },
     "./dropdown": {
-      "import": "./dist/dropdown.js",
-      "types": "./dist/dropdown.d.ts"
+      "types": "./dist/dropdown.component.d.ts",
+      "import": "./dist/dropdown.js"
     },
     "./select": {
-      "import": "./dist/select.js",
-      "types": "./dist/select.d.ts"
+      "types": "./dist/select.component.d.ts",
+      "import": "./dist/select.js"
     },
     "./drawer": {
-      "import": "./dist/drawer.js",
-      "types": "./dist/drawer.d.ts"
+      "types": "./dist/drawer.component.d.ts",
+      "import": "./dist/drawer.js"
     },
     "./alert-dialog": {
-      "import": "./dist/alert-dialog.js",
-      "types": "./dist/alert-dialog.d.ts"
+      "types": "./dist/alert-dialog.component.d.ts",
+      "import": "./dist/alert-dialog.js"
+    },
+    "./form": {
+      "types": "./dist/form.component.d.ts",
+      "import": "./dist/form.js"
+    },
+    "./listbox": {
+      "types": "./dist/listbox.component.d.ts",
+      "import": "./dist/listbox.js"
+    },
+    "./menu": {
+      "types": "./dist/menu.component.d.ts",
+      "import": "./dist/menu.js"
+    },
+    "./toast": {
+      "types": "./dist/toast.component.d.ts",
+      "import": "./dist/toast.js"
     }
   },
   "files": [
@@ -186,19 +202,20 @@
   ],
   "scripts": {
     "build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
     "@umstack/core": "workspace:*"
   },
   "peerDependencies": {
-    "@angular/core": ">=19"
+    "@angular/core": "^22.1.5"
   },
   "devDependencies": {
-    "@angular/compiler": "^19.0.0",
-    "@angular/core": "^19.0.0",
-    "typescript": "~5.6.0",
-    "vite": "^8.0.8",
-    "vite-plugin-dts": "^4.5.4"
+    "@angular/compiler": "^22.1.5",
+    "@angular/core": "^22.1.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.2.2",
+    "vite-plugin-dts": "^5.1.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2"
   }
 }

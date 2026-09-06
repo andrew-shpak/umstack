@@ -1,7 +1,9 @@
+import { ref } from '@remix-run/component'
 import type { Handle, MixValue, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
+import { cls, triggerRipple } from '@umstack/core'
 import type { ButtonVariant, Radius, SemanticColor, Size } from '@umstack/core'
 import '@umstack/core/css/button'
+import '@umstack/core/css/ripple'
 
 export interface ButtonSetup {
   type?: 'button' | 'submit' | 'reset'
@@ -13,6 +15,7 @@ export interface ButtonSetup {
   iconOnly?: boolean
   spinnerPlacement?: 'start' | 'end'
   disableAnimation?: boolean
+  disableRipple?: boolean
 }
 
 export interface ButtonProps {
@@ -25,9 +28,19 @@ export interface ButtonProps {
   loading?: boolean
   startContent?: RemixNode
   endContent?: RemixNode
+  spinner?: RemixNode
   class?: string
   children?: RemixNode
   mix?: MixValue<HTMLElement>
+}
+
+function combineMix<T extends HTMLElement>(
+  userMix: MixValue<HTMLElement> | undefined,
+  rippleRef: MixValue<T>,
+): MixValue<T> {
+  if (!userMix) return rippleRef
+  const base = Array.isArray(userMix) ? userMix : [userMix]
+  return [...base, rippleRef] as MixValue<T>
 }
 
 export function Button(handle: Handle, setup: ButtonSetup = {}) {
@@ -41,7 +54,20 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
     iconOnly,
     spinnerPlacement = 'start',
     disableAnimation,
+    disableRipple,
   } = setup
+
+  function attachRippleHandler(node: HTMLElement, signal: AbortSignal) {
+    if (disableRipple || disableAnimation) return
+    node.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return
+      if (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true') return
+      triggerRipple(node, e)
+    }, { signal })
+  }
+
+  let rippleAnchor = ref((node: HTMLAnchorElement, signal: AbortSignal) => attachRippleHandler(node, signal))
+  let rippleButton = ref((node: HTMLButtonElement, signal: AbortSignal) => attachRippleHandler(node, signal))
 
   return ({
     href,
@@ -53,15 +79,16 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
     loading,
     startContent,
     endContent,
+    spinner: customSpinner,
     class: className,
     children,
     mix,
   }: ButtonProps) => {
     let isDisabled = disabled || loading
 
-    let spinner = loading ? (
-      <span class="btn-spinner" aria-hidden="true" />
-    ) : null
+    let spinner = loading
+      ? (customSpinner ?? <span class="btn-spinner" aria-hidden="true" />)
+      : null
 
     let content = (
       <>
@@ -92,7 +119,7 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
           title={title}
           role="button"
           {...dataAttrs}
-          mix={mix}
+          mix={combineMix<HTMLAnchorElement>(mix, rippleAnchor)}
         >
           {content}
         </a>
@@ -108,8 +135,9 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
         form={form}
         title={title}
         disabled={isDisabled || undefined}
+        aria-busy={loading || undefined}
         {...dataAttrs}
-        mix={mix}
+        mix={combineMix<HTMLButtonElement>(mix, rippleButton)}
       >
         {content}
       </button>

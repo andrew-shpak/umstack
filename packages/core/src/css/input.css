@@ -132,8 +132,41 @@
   }
 
   .input-wrapper:has([aria-invalid="true"]) .input-label,
-  .input-wrapper[data-invalid="true"] .input-label {
+  .input-wrapper[data-invalid="true"] .input-label,
+  .input-wrapper[data-validation-state="invalid"] .input-label {
     color: var(--um-danger);
+  }
+
+  /* ── Validation state: warning ──────────── */
+
+  .input-wrapper[data-validation-state="warning"] .input-label {
+    color: var(--um-warning);
+  }
+
+  .input-wrapper[data-validation-state="warning"][data-variant="bordered"] .input-field-wrapper,
+  .input-wrapper[data-validation-state="warning"][data-variant="faded"] .input-field-wrapper {
+    border-color: var(--um-warning);
+  }
+  .input-wrapper[data-validation-state="warning"][data-variant="underlined"] .input-field-wrapper {
+    border-bottom-color: var(--um-warning);
+  }
+  .input-wrapper[data-validation-state="warning"]:not([data-variant]) .input-field-wrapper,
+  .input-wrapper[data-validation-state="warning"][data-variant="flat"] .input-field-wrapper {
+    box-shadow: inset 0 0 0 2px var(--um-warning);
+  }
+
+  /* ── Validation state: valid ────────────── */
+
+  .input-wrapper[data-validation-state="valid"] .input-label {
+    color: var(--um-success);
+  }
+
+  .input-wrapper[data-validation-state="valid"][data-variant="bordered"] .input-field-wrapper,
+  .input-wrapper[data-validation-state="valid"][data-variant="faded"] .input-field-wrapper {
+    border-color: var(--um-success);
+  }
+  .input-wrapper[data-validation-state="valid"][data-variant="underlined"] .input-field-wrapper {
+    border-bottom-color: var(--um-success);
   }
 
   /* ── Inside label: column stack ──────────── */

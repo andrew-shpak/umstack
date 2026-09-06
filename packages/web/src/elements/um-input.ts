@@ -3,7 +3,7 @@ import { createXIcon } from '../icons.js'
 
 export class UmInput extends HTMLElement {
   static observedAttributes = [
-    'variant', 'color', 'size', 'radius', 'label-placement',
+    'variant', 'color', 'size', 'radius', 'label-placement', 'validation-state',
     'type', 'name', 'value', 'placeholder', 'label', 'description',
     'error-message', 'disabled', 'readonly', 'required', 'clearable',
     'autocomplete', 'minlength', 'maxlength', 'min', 'max', 'step', 'pattern',
@@ -28,14 +28,18 @@ export class UmInput extends HTMLElement {
   }
 
   private _render() {
+    const focused = this._input === document.activeElement
+    const selectionStart = this._input?.selectionStart
+    const selectionEnd = this._input?.selectionEnd
     const variant = this.getAttribute('variant')
     const color = this.getAttribute('color')
     const size = this.getAttribute('size')
     const radius = this.getAttribute('radius')
     const labelPlacement = this.getAttribute('label-placement') || 'outside'
+    const validationState = this.getAttribute('error-message') ? 'invalid' : this.getAttribute('validation-state')
     const type = this.getAttribute('type') || 'text'
     const name = this.getAttribute('name')
-    const value = this.getAttribute('value') || ''
+    const value = this._input?.value ?? this.getAttribute('value') ?? ''
     const placeholder = this.getAttribute('placeholder') || ' '
     const label = this.getAttribute('label')
     const description = this.getAttribute('description')
@@ -53,7 +57,7 @@ export class UmInput extends HTMLElement {
     const step = this.getAttribute('step')
     const pattern = this.getAttribute('pattern')
 
-    const isInvalid = errorMessage != null && errorMessage !== ''
+    const isInvalid = validationState === 'invalid'
 
     // Generate unique IDs
     const baseId = this.id || `um-input-${UmInput._counter++}`
@@ -69,6 +73,7 @@ export class UmInput extends HTMLElement {
     if (size) wrapper.dataset.size = size
     if (radius) wrapper.dataset.radius = radius
     wrapper.dataset.labelPlacement = labelPlacement
+    if (validationState) wrapper.dataset.validationState = validationState
     if (isDisabled) wrapper.dataset.disabled = 'true'
     if (isRequired) wrapper.dataset.required = 'true'
     if (isInvalid) wrapper.dataset.invalid = 'true'
@@ -195,6 +200,10 @@ export class UmInput extends HTMLElement {
     }
 
     this.replaceChildren(wrapper)
+    if (focused && !input.disabled) {
+      input.focus()
+      if (selectionStart != null && selectionEnd != null) input.setSelectionRange(selectionStart, selectionEnd)
+    }
   }
 
   private static _counter = 0

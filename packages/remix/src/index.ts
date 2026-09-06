@@ -1,5 +1,10 @@
+export { Pagination } from './pagination.js'
+export type { PaginationProps } from './pagination.js'
 export { Button, ButtonGroup } from './button'
 export type { ButtonSetup, ButtonProps, ButtonGroupSetup, ButtonGroupProps } from './button'
+
+export { Form } from './form'
+export type { FormSetup, FormProps } from './form'
 
 export { Input } from './input'
 export type { InputSetup, InputProps } from './input'

@@ -1783,7 +1783,35 @@ function toastPreview(c: HTMLElement) {
 
 /* ── Preview registry ─────────────────────────── */
 
+function formPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Native validation', `<um-form>
+      <label>Email <input name="email" type="email" required></label>
+      <um-button type="submit" name="action" value="save" color="primary">Save</um-button>
+      <um-button type="reset">Reset</um-button>
+    </um-form><output aria-live="polite"></output>`),
+  )
+  c.querySelector('um-form')!.addEventListener('um-submit', (event) => {
+    event.preventDefault()
+    const data = (event as CustomEvent<{ data: FormData }>).detail.data
+    c.querySelector('output')!.textContent = `Saved ${data.get('email')}`
+  })
+}
+
+function paginationPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Pages', '<um-pagination total="20" show-controls label="Results pages"></um-pagination><output aria-live="polite">Page 1</output>'),
+    section('Compact', '<um-pagination total="5" compact loop label="Compact pages"></um-pagination>'),
+    section('Disabled', '<um-pagination total="10" page="5" disabled show-controls label="Disabled pages"></um-pagination>'),
+  )
+  c.querySelector('um-pagination')!.addEventListener('um-change', (event) => {
+    c.querySelector('output')!.textContent = `Page ${(event as CustomEvent<{ page: number }>).detail.page}`
+  })
+}
+
 const previews: Record<string, (container: HTMLElement) => void> = {
+  pagination: paginationPreview,
+  form: formPreview,
   button: buttonPreview,
   input: inputPreview,
   textarea: textareaPreview,

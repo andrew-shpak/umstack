@@ -1,6 +1,9 @@
 export { Button, ButtonGroup } from './button.js'
 export type { ButtonProps, ButtonGroupProps } from './button.js'
 
+export { Form } from './form.js'
+export type { FormProps } from './form.js'
+
 export { Input } from './input.js'
 export type { InputProps } from './input.js'
 
@@ -206,4 +209,6 @@ export type {
   AlertDialogSize,
   ToastVariant,
   ToastPlacement,
+  ValidationBehavior,
+  ValidationState,
 } from '@umstack/core'

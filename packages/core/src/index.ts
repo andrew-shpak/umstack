@@ -1,3 +1,6 @@
+export { clampPage, pageCount, paginationItems } from './pagination.js'
+export type { PaginationItem } from './pagination.js'
+import './css/pagination.css'
 // @umstack/core — shared utilities, types + CSS
 import './css/button.css'
 import './css/input.css'
@@ -45,12 +48,16 @@ import './css/alert-dialog.css'
 import './css/listbox.css'
 import './css/menu.css'
 import './css/toast.css'
+import './css/ripple.css'
+import './css/form.css'
 
 export function cls(...parts: (string | false | null | undefined)[]): string {
   return parts.filter(Boolean).join(' ')
 }
 
 export { xIcon } from './icons.js'
+export { triggerRipple, attachRipple } from './ripple.js'
+export type { RippleOptions } from './ripple.js'
 
 export type {
   ButtonVariant,
@@ -94,4 +101,6 @@ export type {
   AlertDialogSize,
   ToastVariant,
   ToastPlacement,
+  ValidationBehavior,
+  ValidationState,
 } from './types.js'

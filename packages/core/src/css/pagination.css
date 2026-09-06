@@ -1,0 +1,15 @@
+@layer components {
+  .pagination { display: flex; align-items: center; gap: .25rem; }
+  .pagination-item {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; border: 0;
+    border-radius: var(--um-radius-md, .5rem); background: var(--um-default-100, #f4f4f5);
+    color: inherit; font: inherit; cursor: pointer;
+  }
+  .pagination-item[aria-current="page"] { background: var(--um-primary, #006fee); color: white; }
+  .pagination-item:focus-visible { outline: 2px solid var(--um-primary, #006fee); outline-offset: 2px; }
+  .pagination-item:disabled { opacity: .45; cursor: not-allowed; }
+  .pagination[data-size="sm"] .pagination-item { min-width: 2rem; height: 2rem; }
+  .pagination[data-size="lg"] .pagination-item { min-width: 3rem; height: 3rem; }
+  .pagination-summary { padding: 0 .5rem; font-variant-numeric: tabular-nums; }
+}

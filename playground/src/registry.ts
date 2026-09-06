@@ -94,6 +94,15 @@ export const registry: ComponentEntry[] = [
     status: 'planned',
   },
 
+  {
+    name: 'Form', slug: 'form', category: 'Forms', status: 'stable',
+    description: 'Native form submission, reset, and constraint validation.',
+    props: [
+      { name: 'validation-behavior', type: "'native' | 'aria'", default: "'native'", description: 'Use native validation or application-managed ARIA validation.' },
+      { name: 'inline', type: 'boolean', default: 'false', description: 'Arrange the fields horizontally.' },
+      { name: 'um-submit', type: 'CustomEvent<{ event: SubmitEvent; data: FormData }>', description: 'Cancel this event to prevent native navigation. Includes the submit button value.' },
+    ],
+  },
   // ── Forms ────────────────────────────────────────────────
   {
     name: 'Input',
@@ -480,8 +489,19 @@ export const registry: ComponentEntry[] = [
     name: 'Pagination',
     slug: 'pagination',
     category: 'Navigation',
-    description: 'Page navigation with customizable page sizes.',
-    status: 'planned',
+    description: 'Page navigation with keyboard controls, ellipsis jumps, and compact mode.',
+    status: 'stable',
+    props: [
+      { name: 'total', type: 'number', default: '1', description: 'Total pages (at least one).' },
+      { name: 'page', type: 'number', default: '1', description: 'Current page, clamped to the available pages.' },
+      { name: 'siblings', type: 'number', default: '1', description: 'Pages shown beside the current page.' },
+      { name: 'boundaries', type: 'number', default: '1', description: 'Pages always shown at each boundary.' },
+      { name: 'show-controls', type: 'boolean', default: 'false', description: 'Show previous and next buttons.' },
+      { name: 'compact', type: 'boolean', default: 'false', description: 'Show only controls and the page count.' },
+      { name: 'loop', type: 'boolean', default: 'false', description: 'Wrap at the first and last page.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable page changes.' },
+      { name: 'um-change', type: 'CustomEvent<{ page: number }>', description: 'Emitted once for each user page change.' },
+    ],
   },
   {
     name: 'Stepper',

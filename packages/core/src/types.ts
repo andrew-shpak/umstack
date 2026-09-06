@@ -80,6 +80,10 @@ export type AlertDialogSize = 'xs' | 'sm' | 'md' | 'lg'
 
 // Phase 5 types
 export type ToastVariant = 'solid' | 'bordered' | 'flat' | 'faded'
+
+// Form / validation
+export type ValidationBehavior = 'native' | 'aria'
+export type ValidationState = 'valid' | 'invalid' | 'warning'
 export type ToastPlacement =
   | 'top-right'
   | 'top-left'

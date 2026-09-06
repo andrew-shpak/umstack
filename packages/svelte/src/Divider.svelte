@@ -15,7 +15,6 @@
 
 <hr
   class="divider"
-  role="separator"
   aria-orientation={orientation ?? 'horizontal'}
   data-orientation={orientation}
   data-color={color}

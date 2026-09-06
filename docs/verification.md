@@ -1,0 +1,34 @@
+# Development and verification
+
+Use Node 24 and native pnpm 12.3.4. pnpm 12 is a native executable; older Corepack launchers that assume `bin/pnpm.cjs` cannot invoke it. Install the native release using the [pnpm installation instructions](https://pnpm.io/installation); CI uses `pnpm/action-setup@v6`.
+
+```sh
+pnpm install --frozen-lockfile --strict-peer-dependencies
+pnpm build
+pnpm typecheck
+pnpm test
+pnpm exec playwright install chromium
+pnpm test:e2e --workers=4
+pnpm -r outdated --format json
+pnpm audit
+```
+
+`pnpm build` verifies every exported runtime/declaration path after building all packages. The core CSS aggregate includes all component styles; preflight stays available separately. Declarations use `tsgo` for TypeScript packages; the Svelte packager and Vue declaration tooling handle their framework source files. Their current compiler-API dependency is the maintained `@typescript/typescript6` package, not TypeScript 7's incompatible JavaScript API.
+
+`pnpm typecheck` builds core first so fresh checkouts do not depend on stale declarations, and includes the playground. Svelte runs its native TypeScript mode against `src`, with warnings treated as failures. Generated `.svelte-check`, `.svelte-kit`, and `dist` output are not source inputs.
+
+Unit tests cover core helpers, actual Remix rendering through `@remix-run/component`, and Web Components in jsdom. The Remix setup supplies jsdom's missing `adoptedStyleSheets` array; it does not mock rendering or event handling. These tests do not prove browser layout. Playwright exercises the built Web Components in the real Chromium playground.
+
+The HeroUI parity audit is intentionally unfinished. See [heroui-parity.md](heroui-parity.md) for the remaining component, adapter, and behavioral work.
+
+## Verified checkpoint: 2026-09-06
+
+- Frozen strict-peer installation: passed.
+- Full build: passed; all 742 manifest runtime/declaration paths exist.
+- Workspace typecheck: passed; Svelte reports zero errors and zero warnings.
+- Unit tests: 453 passed (9 core, 9 Remix, 435 Web Component tests).
+- Chromium E2E: 97 passed across the existing demos plus Form and Pagination.
+- Direct dependency update check: empty outdated report.
+- Dependency audit: zero known vulnerabilities.
+
+These checks cover this checkpoint. They do not establish the unfinished HeroUI parity or runtime coverage of every framework adapter.

@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "svelte"
+    ],
+    "paths": {
+      "@umstack/core": [
+        "./../core/src/index.ts"
+      ],
+      "@umstack/core/types": [
+        "./../core/src/types.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.svelte"
+  ],
+  "exclude": [
+    "dist",
+    ".svelte-check",
+    ".svelte-kit",
+    "node_modules"
+  ]
+}

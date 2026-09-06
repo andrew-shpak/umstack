@@ -10,7 +10,8 @@ test.describe('Tooltip', () => {
   })
 
   test('renders tooltip elements', async () => {
-    await expect(tooltip.triggers).toHaveCount(5)
+    await expect(tooltip.section('Placements').locator('um-tooltip')).toHaveCount(4)
+    await expect(tooltip.section('Default').locator('um-tooltip')).toHaveCount(1)
   })
 
   test('tooltips have content attribute', async () => {

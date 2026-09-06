@@ -1,3 +1,4 @@
+import { UmPagination } from './elements/um-pagination.js'
 import { UmButton } from './elements/um-button.js'
 import { UmButtonGroup } from './elements/um-button-group.js'
 import { UmInput } from './elements/um-input.js'
@@ -50,6 +51,7 @@ import { UmAlertDialog, UmAlertDialogHeader, UmAlertDialogHeading, UmAlertDialog
 import { UmListbox, UmListboxItem, UmListboxSection } from './elements/um-listbox.js'
 import { UmMenu, UmMenuItem, UmMenuSection, UmMenuDivider } from './elements/um-menu.js'
 import { UmToastRegion, UmToast } from './elements/um-toast.js'
+import { UmForm } from './elements/um-form.js'
 
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
@@ -138,3 +140,6 @@ customElements.define('um-menu-section', UmMenuSection)
 customElements.define('um-menu-divider', UmMenuDivider)
 customElements.define('um-toast-region', UmToastRegion)
 customElements.define('um-toast', UmToast)
+customElements.define('um-form', UmForm)
+
+if (!customElements.get('um-pagination')) customElements.define('um-pagination', UmPagination)

@@ -4,6 +4,8 @@
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
   import type { Snippet } from 'svelte'
 
+  const fieldId = $props.id()
+
   interface Props {
     variant?: InputVariant
     color?: SemanticColor
@@ -76,15 +78,16 @@
   data-invalid={isInvalid || undefined}
 >
   {#if label && !isInside}
-    <label class="textarea-label">{label}</label>
+    <label for={fieldId} class="textarea-label">{label}</label>
   {/if}
   <div class="textarea-field-wrapper">
     {#if label && isInside}
-      <label class="textarea-label">{label}</label>
+      <label for={fieldId} class="textarea-label">{label}</label>
     {/if}
     <div class="textarea-inner-wrapper">
       {#if start}{@render start()}{/if}
       <textarea
+        id={fieldId}
         bind:this={textareaRef}
         class="textarea"
         {name}

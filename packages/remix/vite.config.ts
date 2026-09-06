@@ -4,11 +4,16 @@ import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   plugins: [
-    dts({ include: ['src'] }),
+    dts({ include: ['src'], exclude: ['src/**/__tests__/**'] }),
   ],
   build: {
     lib: {
       entry: {
+        'toast': resolve(import.meta.dirname, 'src/toast.tsx'),
+        'menu': resolve(import.meta.dirname, 'src/menu.tsx'),
+        'listbox': resolve(import.meta.dirname, 'src/listbox.tsx'),
+        'form': resolve(import.meta.dirname, 'src/form.tsx'),
+        'pagination': resolve(import.meta.dirname, 'src/pagination.tsx'),
         index: resolve(import.meta.dirname, 'src/index.ts'),
         button: resolve(import.meta.dirname, 'src/button.tsx'),
         input: resolve(import.meta.dirname, 'src/input.tsx'),

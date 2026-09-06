@@ -9,6 +9,10 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'toast': resolve(import.meta.dirname, 'src/toast.component.ts'),
+        'menu': resolve(import.meta.dirname, 'src/menu.component.ts'),
+        'listbox': resolve(import.meta.dirname, 'src/listbox.component.ts'),
+        'form': resolve(import.meta.dirname, 'src/form.component.ts'),
         index: resolve(import.meta.dirname, 'src/index.ts'),
         button: resolve(import.meta.dirname, 'src/button.component.ts'),
         input: resolve(import.meta.dirname, 'src/input.component.ts'),

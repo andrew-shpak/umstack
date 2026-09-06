@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   resolve: {
     alias: {
+      '@umstack/core/css/pagination': resolve(import.meta.dirname, '../core/src/css/pagination.css'),
       '@umstack/core/css/button': resolve(import.meta.dirname, '../core/src/css/button.css'),
       '@umstack/core/css/input': resolve(import.meta.dirname, '../core/src/css/input.css'),
       '@umstack/core/css/modal': resolve(import.meta.dirname, '../core/src/css/modal.css'),
@@ -50,7 +51,10 @@ export default defineConfig({
       '@umstack/core/css/listbox': resolve(import.meta.dirname, '../core/src/css/listbox.css'),
       '@umstack/core/css/menu': resolve(import.meta.dirname, '../core/src/css/menu.css'),
       '@umstack/core/css/toast': resolve(import.meta.dirname, '../core/src/css/toast.css'),
+      '@umstack/core/css/ripple': resolve(import.meta.dirname, '../core/src/css/ripple.css'),
+      '@umstack/core/css/form': resolve(import.meta.dirname, '../core/src/css/form.css'),
       '@umstack/core/css': resolve(import.meta.dirname, '../core/src/css'),
+      '@umstack/core': resolve(import.meta.dirname, '../core/src/index.ts'),
     },
   },
   test: {

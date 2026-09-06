@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte'
   import '@umstack/core/css/select'
   import { xIcon } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
@@ -54,9 +55,9 @@
   const anchorName = `--select-anchor-${id}`
 
   // Initialize from defaultValue
-  if (defaultValue && !value) {
-    value = defaultValue
-  }
+  untrack(() => {
+    if (defaultValue && !value) value = defaultValue
+  })
 
   let resolvedLabel = $derived(options.find((o) => o.value === value)?.label ?? '')
   let isInvalid = $derived(errorMessage != null && errorMessage !== '')
@@ -174,7 +175,7 @@
   onfocusout={handleFocusOut}
 >
   {#if label && !isInside}
-    <label class="select-label">{label}</label>
+    <span id="{id}-label" class="select-label">{label}</span>
   {/if}
   <div class="select-main-wrapper">
     <input type="hidden" {name} {value} />
@@ -183,6 +184,7 @@
       class="select-field-wrapper"
       style="anchor-name: {anchorName}"
       role="combobox"
+      aria-labelledby={label ? `${id}-label` : undefined}
       tabindex={disabled ? -1 : 0}
       data-open={isOpen ? 'true' : undefined}
       aria-expanded={isOpen}
@@ -194,19 +196,18 @@
       onkeydown={handleKeyDown}
     >
       {#if label && isInside}
-        <label class="select-label">{label}</label>
+        <span id="{id}-label" class="select-label">{label}</span>
       {/if}
       <div class="select-control-row">
         <span class={resolvedLabel ? 'select-value' : 'select-value select-placeholder'}>
           {resolvedLabel || placeholder || ''}
         </span>
         {#if clearable && !disabled}
-          <span
-            class="select-clear"
-            onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
-            onclick={(e) => { e.stopPropagation(); clearSelection() }}
-          >
-            <button type="button" class="select-clear-btn" aria-label="Clear selection" tabindex="-1">
+          <span class="select-clear">
+            <button type="button" class="select-clear-btn" aria-label="Clear selection"
+              onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
+              onclick={(e) => { e.stopPropagation(); clearSelection() }}
+            >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d={xIcon} />
               </svg>
@@ -232,6 +233,7 @@
         <div
           class="select-option"
           role="option"
+          tabindex="-1"
           id="{listboxId}-option-{index}"
           data-value={option.value}
           data-disabled={option.disabled ? 'true' : undefined}

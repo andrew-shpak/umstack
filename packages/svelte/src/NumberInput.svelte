@@ -3,6 +3,8 @@
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
   import type { Snippet as SvelteSnippet } from 'svelte'
 
+  const fieldId = $props.id()
+
   interface Props {
     variant?: InputVariant
     color?: SemanticColor
@@ -98,17 +100,18 @@
   data-full-width={fullWidth ? 'true' : undefined}
 >
   {#if label && labelPlacement !== 'inside'}
-    <label class="number-input-label">{label}</label>
+    <label for={fieldId} class="number-input-label">{label}</label>
   {/if}
   <div class="number-input-field-wrapper">
     {#if label && labelPlacement === 'inside'}
-      <label class="number-input-label">{label}</label>
+      <label for={fieldId} class="number-input-label">{label}</label>
     {/if}
     <div class="number-input-inner-wrapper">
       {#if startContent}
         {@render startContent()}
       {/if}
       <input
+        id={fieldId}
         bind:this={inputEl}
         class="number-input"
         type="text"
