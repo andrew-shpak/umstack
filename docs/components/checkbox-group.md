@@ -1,6 +1,6 @@
 # CheckboxGroup
 
-Available from `@umstack/remix/checkbox-group`, `@umstack/web/checkbox-group`, `@umstack/vue/checkbox-group`, and `@umstack/svelte/checkbox-group`, and from each package's main export. Import `@umstack/web` to register the custom elements. The shared styles are available at `@umstack/core/css/checkbox-group`. Vue/Svelte also export `CheckboxGroupProps` and `CheckboxProps` from their component subpaths and main exports.
+Available from `@umstack/remix/checkbox-group`, `@umstack/web/checkbox-group`, `@umstack/vue/checkbox-group`, `@umstack/svelte/checkbox-group`, and `@umstack/solid/checkbox-group`, and from each package's main export. Import `@umstack/web` to register the custom elements. The shared styles are available at `@umstack/core/css/checkbox-group`. Vue/Svelte/Solid also export `CheckboxGroupProps` and `CheckboxProps` from their component subpaths and main exports.
 
 ## Remix
 
@@ -39,7 +39,7 @@ Use `defaultValue` for uncontrolled selection. Controlled `value` only changes w
 
 ## Validation and forms
 
-Selected checkboxes submit repeated values under `name`, accessible through `new FormData(form).getAll(name)`. Native form reset restores the initial `defaultValue` and hides validation errors; a cancelled reset leaves selection intact. Controlled Remix/Vue/Svelte groups restore their current controlled value without emitting user-change callbacks.
+Selected checkboxes submit repeated values under `name`, accessible through `new FormData(form).getAll(name)`. Native form reset restores the initial `defaultValue` and hides validation errors; a cancelled reset leaves selection intact. Controlled Remix/Vue/Svelte/Solid groups restore their current controlled value without emitting user-change callbacks.
 
 `required` means at least one selection. A child with its own `required` remains independently required. `validate(values)` can return an error string; `errorMessage` (`error-message`) customizes the displayed message. `validationState="invalid"` (`validation-state="invalid"`) displays an externally supplied error immediately.
 
@@ -93,7 +93,29 @@ Omit `value` and use `:default-value` for uncontrolled selection. To accept or r
 
 Omit `value` and optionally supply `defaultValue` for uncontrolled selection. Controlled groups use `value` and `onValueChange` so the parent can decline a request. Callbacks and child snippets use current props.
 
-## Vue/Svelte composition and individual checkboxes
+## Solid
+
+```tsx
+import { createSignal } from 'solid-js'
+import { Checkbox } from '@umstack/solid/checkbox'
+import { CheckboxGroup } from '@umstack/solid/checkbox-group'
+
+export function Destinations() {
+  const [value, setValue] = createSignal(['kyiv'])
+  return <CheckboxGroup name="cities" label="Destinations" value={value()} onValueChange={setValue}
+    required description="Choose a destination" color="success" radius="full">
+    <Checkbox value="kyiv">Kyiv</Checkbox>
+    <Checkbox value="lviv" radius="none">Lviv</Checkbox>
+    <Checkbox value="kharkiv" disabled>Kharkiv</Checkbox>
+  </CheckboxGroup>
+}
+```
+
+Omit `value` and use `defaultValue` for an uncontrolled group. Wrapped and dynamic children use the nearest group context. The group accepts native fieldset attributes and `ref`; an individual Checkbox's `ref` receives its native input.
+
+Standalone Solid Checkbox supports controlled `checked`/`onValueChange` or uncontrolled `defaultChecked`. Rejected controlled toggles and native resets restore the accepted prop value. Its existing native `onChange` receives the requested checked state before the component restores or commits selection; `onValueChange(checked)` receives the requested boolean after native synchronization. `onClick` can cancel activation, and handlers support Solid's [function and bound-data forms](https://docs.solidjs.com/concepts/components/event-handlers). `icon` accepts custom JSX content. Native input attributes, including external helper associations, pass through.
+
+## Vue/Svelte/Solid composition and individual checkboxes
 
 - Group selection, name, disabled/readonly state, validation, and helper associations flow through framework context, including wrapped and dynamically inserted children. Nested groups own their own inputs and helper IDs.
 - `color`, `size`, `radius`, `lineThrough`, and `disableAnimation` inherit from the group. Child props override appearance; explicit `false` disables inherited boolean appearance options. Individually disabled/readonly children stay protected when group settings change.
@@ -104,4 +126,4 @@ Omit `value` and optionally supply `defaultValue` for uncontrolled selection. Co
 - Standalone Svelte Checkbox supports `bind:checked`, `defaultChecked`, and `onValueChange`. An undefined binding initializes from the default. Native reset restores the initial default in both the input and its binding, following [Svelte's native checkbox binding semantics](https://svelte.dev/docs/svelte/bind#input-bind:checked).
 - Standalone uncontrolled defaults are read once. Readonly activation is cancelled rather than relying on the native checkbox `readonly` attribute. `indeterminate` remains reactive and is restored after a user toggle. Vue's `icon` slot and Svelte's `icon` snippet remain available.
 
-Angular, Solid, and React CheckboxGroup adapters remain parity work.
+Angular and React CheckboxGroup adapters remain parity work.

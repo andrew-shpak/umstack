@@ -4,6 +4,9 @@ export type { ButtonProps, ButtonGroupProps } from './button.js'
 export { Form } from './form.js'
 export type { FormProps } from './form.js'
 
+export { Pagination } from './pagination.js'
+export type { PaginationProps, PaginationControl, PaginationControlValue } from './pagination.js'
+
 export { Input } from './input.js'
 export type { InputProps } from './input.js'
 
@@ -39,6 +42,9 @@ export type { LinkProps } from './link.js'
 
 export { Checkbox } from './checkbox.js'
 export type { CheckboxProps } from './checkbox.js'
+
+export { CheckboxGroup } from './checkbox-group.js'
+export type { CheckboxGroupProps } from './checkbox-group.js'
 
 export { RadioGroup, Radio } from './radio.js'
 export type { RadioGroupProps, RadioProps } from './radio.js'

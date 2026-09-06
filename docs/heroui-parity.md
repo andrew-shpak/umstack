@@ -35,7 +35,7 @@ Shared surface already present in Umstack and HeroUI:
 - `card`
 - `calendar` (Remix and Web Components)
 - `checkbox`
-- `checkbox-group` (Remix, Web Components, Vue, and Svelte)
+- `checkbox-group` (Remix, Web Components, Vue, Svelte, and Solid)
 - `chip`
 - `code`
 - `date-input` (Remix and Web Components)
@@ -172,8 +172,8 @@ Completed and verified in this checkpoint:
 
 Remaining work required by the active objective:
 - Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
-- Complete CheckboxGroup in Angular, Solid, and React; core, Remix, Web, Vue, and Svelte now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
-- Complete Pagination in Angular, Solid, and React. Vue/Svelte now have runtime coverage, content customization, semantic colors/radii, labels, and configurable jumps; propagate those options to Web/Remix and finish variants/cursor animation.
+- Complete CheckboxGroup in Angular and React; core, Remix, Web, Vue, Svelte, and Solid now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
+- Complete Pagination in Angular and React. Vue/Svelte/Solid now have runtime coverage, content customization, semantic colors/radii, labels, and configurable jumps; propagate those options to Web/Remix and finish variants/cursor animation.
 - Deepen interaction assertions in the existing smoke-heavy specs; the formerly missing User and AlertDialog families now have dedicated Web workflows. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
@@ -201,7 +201,15 @@ Read the local HeroUI CheckboxGroup component, state/context implementation, and
 
 Added common runtime contract tests for selection, repeated FormData, immediate validation, readonly/disabled behavior, form inheritance, custom/server validation, cancelled resets, dynamic children, nested groups, and explicit child style overrides. Added standalone checkbox tests for Vue models, Svelte bindings/defaults, readonly guards, indeterminate properties, reset, and custom icons. The playground now has actual Vue/Svelte forms with browser workflows for these behaviors and layout.
 
-Angular, Solid, and React group adapters, broader field/collection contracts, and the rest of the parity backlog remain open.
+Angular and React group adapters, broader field/collection contracts, and the rest of the parity backlog remain open.
+
+### Solid Pagination and CheckboxGroup follow-up
+
+Reviewed local HeroUI Pagination controls/custom rendering and CheckboxGroup state/context behavior. Added Solid Pagination and CheckboxGroup using the shared core models, typed props, package subpaths, and real Solid rendering. Pagination retains keyed buttons, current callbacks, controlled ownership, compact summaries, custom content/labels/jumps, and keyboard/focus behavior. CheckboxGroup supplies reactive context to wrapped/dynamic children, synchronizes native values and validation before callbacks, handles reset/cancellation, and inherits form validation and group appearance.
+
+Repaired Solid Checkbox's ignored `defaultChecked`, readonly activation, controlled native restoration, mixed-state updates, and form reset. It now supports group context, custom icon content, `onValueChange`, native input attributes/ref, and current function/bound-data event handlers. A failing resource-lifecycle regression exposed custom label components mounting twice; resolving label content once also fixes that defect. Added the Solid runtime test runner and reused both shared framework contract suites, with separate Solid content/event/standalone tests. Added actual Solid playground demos and included them in the existing framework browser workflows.
+
+The Solid package built Autocomplete and DatePicker but omitted their public subpaths; both now have runtime and declaration exports. This repairs package access without claiming migration of their older behavior. Angular/React Pagination and CheckboxGroup, remaining date/collection adapters, and the other documented gaps remain open.
 
 ### Menu/Listbox follow-up
 

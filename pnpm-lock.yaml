@@ -246,6 +246,9 @@ importers:
       '@typescript/native-preview':
         specifier: 7.0.0-dev.20260707.2
         version: 7.0.0-dev.20260707.2
+      jsdom:
+        specifier: ^30.0.1
+        version: 30.0.1
       solid-js:
         specifier: ^1.9.15
         version: 1.9.15
@@ -363,6 +366,9 @@ importers:
       '@umstack/remix':
         specifier: workspace:*
         version: link:../packages/remix
+      '@umstack/solid':
+        specifier: workspace:*
+        version: link:../packages/solid
       '@umstack/svelte':
         specifier: workspace:*
         version: link:../packages/svelte
@@ -372,6 +378,9 @@ importers:
       '@umstack/web':
         specifier: workspace:*
         version: link:../packages/web
+      solid-js:
+        specifier: ^1.9.15
+        version: 1.9.15
       svelte:
         specifier: ^5.57.0
         version: 5.57.0
@@ -394,6 +403,9 @@ importers:
       vite:
         specifier: ^8.2.2
         version: 8.2.2(@types/node@26.4.1)
+      vite-plugin-solid:
+        specifier: ^2.11.14
+        version: 2.11.14(solid-js@1.9.15)(supports-color@8.1.1)(vite@8.2.2(@types/node@26.4.1))
 
 packages:
 

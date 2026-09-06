@@ -2046,6 +2046,7 @@ function paginationPreview(c: HTMLElement) {
     section('Disabled', '<um-pagination total="10" page="5" disabled show-controls label="Disabled pages"></um-pagination>'),
     section('Vue', '<div id="vue-pagination-demo"></div>'),
     section('Svelte', '<div id="svelte-pagination-demo"></div>'),
+    section('Solid', '<div id="solid-pagination-demo"></div>'),
   )
   c.querySelector('um-pagination')!.addEventListener('um-change', (event) => {
     c.querySelector('output')!.textContent = `Page ${(event as CustomEvent<{ page: number }>).detail.page}`
@@ -2058,7 +2059,11 @@ function paginationPreview(c: HTMLElement) {
     const disposeSvelte = mountSveltePagination(c.querySelector('#svelte-pagination-demo')!)
     disposeFrameworks = () => { disposeVue(); disposeSvelte() }
   })
-  return () => { disposed = true; disposeFrameworks?.() }
+  let disposeSolid: (() => void) | undefined
+  void import('./solid-examples').then(({ mountSolidPagination }) => {
+    if (!disposed) disposeSolid = mountSolidPagination(c.querySelector('#solid-pagination-demo')!)
+  })
+  return () => { disposed = true; disposeFrameworks?.(); disposeSolid?.() }
 }
 
 function checkboxGroupPreview(c: HTMLElement) {
@@ -2077,6 +2082,7 @@ function checkboxGroupPreview(c: HTMLElement) {
       <um-checkbox-group label="Readonly cities" readonly default-value='["lviv"]'>${cities}</um-checkbox-group>`),
     section('Vue', '<div id="vue-checkbox-group-demo"></div>'),
     section('Svelte', '<div id="svelte-checkbox-group-demo"></div>'),
+    section('Solid', '<div id="solid-checkbox-group-demo"></div>'),
   )
   c.querySelector('um-checkbox-group')!.addEventListener('um-change', event => {
     const { value } = (event as CustomEvent<{ value: string[] }>).detail
@@ -2095,7 +2101,11 @@ function checkboxGroupPreview(c: HTMLElement) {
     const disposeSvelte = mountSvelteCheckboxGroup(c.querySelector('#svelte-checkbox-group-demo')!)
     disposeFrameworks = () => { disposeVue(); disposeSvelte() }
   })
-  return () => { disposed = true; disposeFrameworks?.() }
+  let disposeSolid: (() => void) | undefined
+  void import('./solid-examples').then(({ mountSolidCheckboxGroup }) => {
+    if (!disposed) disposeSolid = mountSolidCheckboxGroup(c.querySelector('#solid-checkbox-group-demo')!)
+  })
+  return () => { disposed = true; disposeFrameworks?.(); disposeSolid?.() }
 }
 
 const previews: Record<string, (container: HTMLElement) => void | (() => void)> = {

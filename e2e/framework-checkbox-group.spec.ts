@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-for (const framework of ['Vue', 'Svelte']) {
+for (const framework of ['Vue', 'Svelte', 'Solid']) {
   test.describe(`${framework} CheckboxGroup`, () => {
     test.beforeEach(async ({ page }) => { await page.goto('/#checkbox-group') })
 
