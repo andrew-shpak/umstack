@@ -2050,6 +2050,8 @@ function checkboxGroupPreview(c: HTMLElement) {
     </um-form><output aria-live="polite"></output>`),
     section('Disabled and readonly', `<um-checkbox-group label="Disabled cities" disabled default-value='["kyiv"]'>${cities}</um-checkbox-group>
       <um-checkbox-group label="Readonly cities" readonly default-value='["lviv"]'>${cities}</um-checkbox-group>`),
+    section('Vue', '<div id="vue-checkbox-group-demo"></div>'),
+    section('Svelte', '<div id="svelte-checkbox-group-demo"></div>'),
   )
   c.querySelector('um-checkbox-group')!.addEventListener('um-change', event => {
     const { value } = (event as CustomEvent<{ value: string[] }>).detail
@@ -2060,6 +2062,15 @@ function checkboxGroupPreview(c: HTMLElement) {
     const { data } = (event as CustomEvent<{ data: FormData }>).detail
     c.querySelectorAll('output')[1]!.textContent = `Saved: ${data.getAll('destinations').join(', ')}`
   })
+  let disposed = false
+  let disposeFrameworks: (() => void) | undefined
+  void import('./framework-checkbox-group').then(({ mountVueCheckboxGroup, mountSvelteCheckboxGroup }) => {
+    if (disposed) return
+    const disposeVue = mountVueCheckboxGroup(c.querySelector('#vue-checkbox-group-demo')!)
+    const disposeSvelte = mountSvelteCheckboxGroup(c.querySelector('#svelte-checkbox-group-demo')!)
+    disposeFrameworks = () => { disposeVue(); disposeSvelte() }
+  })
+  return () => { disposed = true; disposeFrameworks?.() }
 }
 
 const previews: Record<string, (container: HTMLElement) => void | (() => void)> = {

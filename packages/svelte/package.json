@@ -201,6 +201,11 @@
       "types": "./dist/pagination.d.ts",
       "svelte": "./dist/pagination.js",
       "import": "./dist/pagination.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/checkbox-group.d.ts",
+      "svelte": "./dist/checkbox-group.js",
+      "import": "./dist/checkbox-group.js"
     }
   },
   "files": [

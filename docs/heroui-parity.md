@@ -35,7 +35,7 @@ Shared surface already present in Umstack and HeroUI:
 - `card`
 - `calendar` (Remix and Web Components)
 - `checkbox`
-- `checkbox-group` (Remix and Web Components)
+- `checkbox-group` (Remix, Web Components, Vue, and Svelte)
 - `chip`
 - `code`
 - `date-input` (Remix and Web Components)
@@ -172,11 +172,12 @@ Completed and verified in this checkpoint:
 
 Remaining work required by the active objective:
 - Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
-- Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
+- Complete CheckboxGroup in Angular, Solid, and React; core, Remix, Web, Vue, and Svelte now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination in Angular, Solid, and React. Vue/Svelte now have runtime coverage, content customization, semantic colors/radii, labels, and configurable jumps; propagate those options to Web/Remix and finish variants/cursor animation.
 - Deepen interaction assertions in the existing smoke-heavy specs; the formerly missing User and AlertDialog families now have dedicated Web workflows. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
+- Investigate the intermittent MultiAutocomplete form failure observed during the Vue/Svelte CheckboxGroup checkpoint: the Lviv tag was visible before submit, but the output contained only Kyiv. Eight targeted repeats and the full traced rerun passed; the cause remains unconfirmed. Evidence and commands are in `docs/verification.md`.
 
 Verification commands and environment notes are recorded in `docs/verification.md`.
 
@@ -193,6 +194,14 @@ The API is documented in `docs/components/pagination.md`. Remaining Pagination a
 Compared the local HeroUI checkbox group source, usage/controlled/invalid demos, and group tests. Added the missing family to core, Remix, and Web Components, with accessible legends/helper text, native and ARIA validation, custom validators, shared appearance, controlled/uncontrolled selection, repeated FormData values, reset, and one change notification per interaction. Added the API reference and four live demo sections.
 
 Fixed standalone checkbox selection loss on attribute changes/reconnects, preserved custom label markup, prevented readonly changes, and made Remix indeterminate and controlled values update correctly. Regression coverage includes dynamic children, cancelled and controlled resets, readonly keyboard interaction, disabled children, and group layout.
+
+### Vue/Svelte CheckboxGroup follow-up
+
+Read the local HeroUI CheckboxGroup component, state/context implementation, and required/custom validation/controlled tests. Added CheckboxGroup exports and public props in Vue/Svelte, backed by `CheckboxGroupState` and typed framework contexts. Native validity updates synchronously across children before uncontrolled callbacks; reactive snapshots supply current group selection, appearance, helper associations, and validation. Controlled groups wait for owner props, and native resets preserve controlled ownership or restore initial uncontrolled defaults without user-change events.
+
+Added common runtime contract tests for selection, repeated FormData, immediate validation, readonly/disabled behavior, form inheritance, custom/server validation, cancelled resets, dynamic children, nested groups, and explicit child style overrides. Added standalone checkbox tests for Vue models, Svelte bindings/defaults, readonly guards, indeterminate properties, reset, and custom icons. The playground now has actual Vue/Svelte forms with browser workflows for these behaviors and layout.
+
+Angular, Solid, and React group adapters, broader field/collection contracts, and the rest of the parity backlog remain open.
 
 ### Menu/Listbox follow-up
 

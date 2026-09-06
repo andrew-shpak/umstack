@@ -1,4 +1,4 @@
-import type { ValidationBehavior, ValidationState } from './types.js'
+import type { Orientation, Radius, SemanticColor, Size, ValidationBehavior, ValidationState } from './types.js'
 
 export interface CheckboxGroupOptions {
   value?: readonly string[]
@@ -10,6 +10,36 @@ export interface CheckboxGroupOptions {
   validationState?: ValidationState
   errorMessage?: string
   validate?: (value: readonly string[]) => string | undefined | null
+}
+
+export interface CheckboxGroupConfiguration extends CheckboxGroupOptions {
+  name?: string
+  label?: string
+  description?: string
+  orientation?: Orientation
+  color?: SemanticColor
+  size?: Size
+  radius?: Radius
+  lineThrough?: boolean
+  disableAnimation?: boolean
+}
+
+export interface CheckboxGroupSnapshot {
+  value: readonly string[]
+  defaultValue: readonly string[]
+  invalid: boolean
+  nativeError: string
+  helper?: string
+  helperId?: string
+  options: CheckboxGroupConfiguration
+}
+
+/** Framework contexts expose reactive getters while native inputs register a synchronous update. */
+export interface CheckboxGroupBinding {
+  readonly snapshot: CheckboxGroupSnapshot
+  select: (value: string, checked: boolean) => void
+  reportInvalid: () => void
+  register: (sync: () => void) => () => void
 }
 
 /** Selection and validation shared by adapters; native inputs own focus and form serialization. */

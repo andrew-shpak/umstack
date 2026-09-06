@@ -5,7 +5,7 @@ export type { UploadOptions, RejectedFile, UploadControllerOptions } from './upl
 export { CollectionState, CollectionTypeahead, CollectionController } from './collection.js'
 export type { CollectionItem, CollectionOptions } from './collection.js'
 export { CheckboxGroupState } from './checkbox-group.js'
-export type { CheckboxGroupOptions } from './checkbox-group.js'
+export type { CheckboxGroupOptions, CheckboxGroupConfiguration, CheckboxGroupSnapshot, CheckboxGroupBinding } from './checkbox-group.js'
 import './css/checkbox-group.css'
 export { clampPage, pageCount, paginationItems, paginationTarget, paginationKeyTarget, paginationControls } from './pagination.js'
 export type { PaginationItem, PaginationControlValue, PaginationOptions, PaginationControl } from './pagination.js'

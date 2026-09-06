@@ -7,6 +7,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'checkbox-group': resolve(import.meta.dirname, 'src/checkbox-group.ts'),
         pagination: resolve(import.meta.dirname, 'src/pagination.ts'),
         'toast': resolve(import.meta.dirname, 'src/toast.ts'),
         'menu': resolve(import.meta.dirname, 'src/menu.ts'),

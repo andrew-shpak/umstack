@@ -1,58 +1,91 @@
 <script setup lang="ts">
 import '@umstack/core/css/checkbox'
-import type { SemanticColor, Size, Radius } from '@umstack/core/types'
-import { ref, watchEffect } from 'vue'
+import { computed, inject, onMounted, onUnmounted, ref, watchEffect } from 'vue'
+import type { CheckboxProps } from './checkbox-types.js'
+import { checkboxGroupKey } from './checkbox-group-context.js'
 
-const model = defineModel<boolean>()
-
-const props = withDefaults(defineProps<{
-  color?: SemanticColor
-  size?: Size
-  radius?: Radius
-  lineThrough?: boolean
-  disableAnimation?: boolean
-  name?: string
-  value?: string
-  indeterminate?: boolean
-  disabled?: boolean
-  readOnly?: boolean
-  required?: boolean
-}>(), {})
+const props = withDefaults(defineProps<CheckboxProps>(), { modelValue: undefined, lineThrough: undefined, disableAnimation: undefined })
+const emit = defineEmits<{ 'update:modelValue': [checked: boolean]; valueChange: [checked: boolean] }>()
+const initial = props.defaultChecked ?? false
+const value = ref(initial)
+const group = inject(checkboxGroupKey, undefined)
+const groupState = computed(() => group?.snapshot)
+const options = computed(() => groupState.value?.options)
+const resolvedDisabled = computed(() => Boolean(props.disabled || options.value?.disabled))
+const resolvedReadOnly = computed(() => Boolean(props.readOnly || options.value?.readOnly))
+const checked = computed(() => groupState.value ? groupState.value.value.includes(props.value ?? 'on') : props.modelValue ?? value.value)
+const required = computed(() => !resolvedReadOnly.value && (props.required || (options.value?.required
+  && options.value.validationBehavior === 'native' && !groupState.value?.value.length)))
 
 const inputRef = ref<HTMLInputElement | null>(null)
 
-watchEffect(() => {
-  if (inputRef.value) {
-    inputRef.value.indeterminate = Boolean(props.indeterminate)
-  }
+function sync() {
+  const input = inputRef.value
+  if (!input) return
+  input.defaultChecked = groupState.value ? groupState.value.defaultValue.includes(props.value ?? 'on') : initial
+  input.checked = checked.value
+  input.indeterminate = Boolean(props.indeterminate)
+  input.disabled = resolvedDisabled.value
+  input.required = Boolean(required.value)
+  input.setCustomValidity(resolvedReadOnly.value ? '' : groupState.value?.nativeError ?? '')
+}
+watchEffect(sync, { flush: 'post' })
+let cleanup = () => {}
+onMounted(() => {
+  if (group) { cleanup = group.register(sync); return }
+  const form = inputRef.value?.form
+  if (!form) return
+  let active = true
+  const reset = (event: Event) => queueMicrotask(() => {
+    if (!active || event.defaultPrevented) return
+    value.value = initial; sync()
+  })
+  form.addEventListener('reset', reset)
+  cleanup = () => { active = false; form.removeEventListener('reset', reset) }
 })
+onUnmounted(() => cleanup())
 
 function onChange(event: Event) {
-  model.value = (event.target as HTMLInputElement).checked
+  const input = event.target as HTMLInputElement
+  if (resolvedDisabled.value || resolvedReadOnly.value) { sync(); return }
+  const next = input.checked
+  if (group) group.select(input.value, next)
+  else {
+    if (props.modelValue === undefined) value.value = next
+    emit('update:modelValue', next)
+  }
+  emit('valueChange', next)
+  sync()
 }
 </script>
 
 <template>
   <label
     class="checkbox"
-    :data-color="color"
-    :data-size="size"
-    :data-radius="radius"
-    :data-line-through="lineThrough || undefined"
-    :data-disable-animation="disableAnimation || undefined"
+    :data-color="color ?? options?.color"
+    :data-size="size ?? options?.size"
+    :data-radius="radius ?? options?.radius"
+    :data-line-through="(lineThrough ?? options?.lineThrough) || undefined"
+    :data-disable-animation="(disableAnimation ?? options?.disableAnimation) || undefined"
   >
     <span class="checkbox-icon-wrapper">
       <input
         ref="inputRef"
         class="checkbox-input"
         type="checkbox"
-        :name="name"
-        :value="value"
-        :checked="model"
-        :disabled="disabled || undefined"
-        :readonly="readOnly || undefined"
+        :name="options?.name ?? name"
+        :value="props.value"
+        :checked="checked"
+        :disabled="resolvedDisabled || undefined"
+        :readonly="resolvedReadOnly || undefined"
         :required="required || undefined"
         :aria-checked="indeterminate ? 'mixed' : undefined"
+        :aria-readonly="resolvedReadOnly || undefined"
+        :aria-required="options?.required && options.validationBehavior === 'aria' || undefined"
+        :aria-invalid="groupState?.invalid || undefined"
+        :aria-describedby="groupState?.helperId"
+        @click="event => { if (resolvedReadOnly) event.preventDefault() }"
+        @invalid="group?.reportInvalid()"
         @change="onChange"
       />
       <span class="checkbox-icon" aria-hidden="true">

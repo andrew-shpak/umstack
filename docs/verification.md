@@ -138,3 +138,15 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - Vue/Svelte demos load on demand, keeping the main production chunk below Vite's warning threshold. Explicit [Vue compile-time flags](https://vuejs.org/api/compile-time-flags.html) remove the runtime configuration warning.
 - `pnpm outdated -r`: no outdated direct dependencies reported. `pnpm audit --audit-level=low`: no known vulnerabilities found.
 - This adds two Pagination adapters and strengthens their behavior; Angular/Solid/React Pagination, the remaining CheckboxGroup/date/collection adapters, and broader HeroUI parity remain open in `docs/heroui-parity.md`.
+
+## Vue/Svelte CheckboxGroup checkpoint: 2026-09-06
+
+- Frozen strict-peer installation: passed. No dependency versions changed; `pnpm outdated -r` reported no outdated direct dependencies, and `pnpm audit --audit-level=low` found no known vulnerabilities.
+- Full workspace build: passed; all 775 runtime/declaration entry points exist, including Vue/Svelte CheckboxGroup subpaths and exported props. Both demos load their real package entry points on demand.
+- Workspace typecheck: passed with `pnpm -r run typecheck`. Vue checks include the new contract/standalone tests; Svelte and the playground report zero errors and warnings with `svelte-check --tsgo`.
+- Unit tests: 734 passed (75 core, 84 Remix, 508 Web Components, 34 Vue, 33 Svelte). The 39 new tests cover grouped and standalone selection, model/binding ownership, synchronous native validation, repeated FormData, controlled and cancelled resets, readonly guards, mixed state, custom content, current callbacks, nested contexts, dynamic children, and appearance inheritance.
+- Focused Chromium CheckboxGroup tests: 15 passed (12 new Vue/Svelte workflows plus 3 existing Web workflows). They use actual native form submission, validation focus, keyboard activation, reset cancellation, dynamically mounted checkboxes, and computed layout/radii. Required legends expose their visible asterisk in the accessible name; selectors match that name explicitly.
+- Full Chromium E2E rerun: 172 passed with `pnpm test:e2e --workers=4 --reporter=line --trace=retain-on-failure`.
+- The first full run passed 171 tests and failed the existing MultiAutocomplete form workflow at `e2e/autocomplete.spec.ts:95`: Lviv's selected tag was visible, but the saved output was `Saved: kyiv` instead of `Saved: kyiv, lviv`. Eight targeted repeats and the full traced rerun passed without changing Autocomplete or its test. The cause remains unconfirmed and the issue remains open; no source fix is claimed. Initial log: `/tmp/umstack-checkbox-group-e2e.log`; repeats: `/tmp/umstack-checkbox-group-autocomplete-repro.log`; final run: `/tmp/umstack-checkbox-group-e2e-final.log`.
+- The Svelte standalone reset fixture now checks the bound state directly and keeps its status output outside the form. Native form reset replaces an output element's contents, which otherwise obscured the correctly updated binding in that fixture.
+- Angular/Solid/React CheckboxGroup adapters, remaining date/collection work, and broader parity gaps remain open.
