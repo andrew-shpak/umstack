@@ -33,6 +33,7 @@ Shared surface already present in Umstack and HeroUI:
 - `button`
 - `card`
 - `checkbox`
+- `checkbox-group` (Remix and Web Components)
 - `chip`
 - `code`
 - `date-picker`
@@ -76,7 +77,6 @@ Only in Umstack today:
 
 Present in HeroUI but missing in Umstack:
 - `calendar`
-- `checkbox-group`
 - `date-input`
 - `multi-autocomplete`
 
@@ -88,7 +88,6 @@ These are the largest parity holes because HeroUI documents them as first-class 
 
 | Component | Why it matters | Recommended order |
 | --- | --- | --- |
-| `checkbox-group` | HeroUI treats grouped checkbox validation/orientation as a separate surface | 1 |
 | `calendar` | Required to properly split date primitives from `date-picker` | 3 |
 | `date-input` | Needed for structured date entry parity and to support richer `date-picker` behavior | 4 |
 | `multi-autocomplete` | Depends on collection primitives already needed for `select` and `autocomplete` parity | 5 |
@@ -188,10 +187,19 @@ Completed and verified in this checkpoint:
 - Updated CI actions and Node 24; corrected publishing to target the actual workspace packages instead of the private root package.
 
 Remaining work required by the active objective:
-- Implement CheckboxGroup, Calendar, DateInput, and MultiAutocomplete, with exports, docs, demos, and behavior tests.
+- Implement Calendar, DateInput, and MultiAutocomplete, with exports, docs, demos, and behavior tests.
+- Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
 - Backfill all missing E2E families (Autocomplete, DatePicker, Listbox, Menu, ScrollShadow, Toast, Upload, User, AlertDialog, Spacer) and deepen interaction assertions in the existing smoke-heavy specs.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
 Verification commands and environment notes are recorded in `docs/verification.md`.
+
+### CheckboxGroup follow-up
+
+Compared the local HeroUI checkbox group source, usage/controlled/invalid demos, and group tests. Added the missing family to core, Remix, and Web Components, with accessible legends/helper text, native and ARIA validation, custom validators, shared appearance, controlled/uncontrolled selection, repeated FormData values, reset, and one change notification per interaction. Added the API reference and four live demo sections.
+
+Fixed standalone checkbox selection loss on attribute changes/reconnects, preserved custom label markup, prevented readonly changes, and made Remix indeterminate and controlled values update correctly. Regression coverage includes dynamic children, cancelled and controlled resets, readonly keyboard interaction, disabled children, and group layout.
+
+The current Menu/Listbox implementations still lack activation/selection behavior and lose child content on reconnect or section-title updates. These concrete findings remain part of the collection and E2E backlog.

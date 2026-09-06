@@ -1,3 +1,4 @@
+export { UmCheckboxGroup } from './elements/um-checkbox-group.js'
 export { UmPagination } from './elements/um-pagination.js'
 import '@umstack/core/css'
 import './register.js'

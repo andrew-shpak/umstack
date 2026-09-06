@@ -1,3 +1,5 @@
+export { CheckboxGroup } from './checkbox-group.js'
+export type { CheckboxGroupProps } from './checkbox-group.js'
 export { Pagination } from './pagination.js'
 export type { PaginationProps } from './pagination.js'
 export { Button, ButtonGroup } from './button'

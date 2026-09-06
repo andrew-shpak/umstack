@@ -13,6 +13,7 @@ declare module '@umstack/core/css/progress' {}
 declare module '@umstack/core/css/progress-circle' {}
 declare module '@umstack/core/css/link' {}
 declare module '@umstack/core/css/checkbox' {}
+declare module '@umstack/core/css/checkbox-group' {}
 declare module '@umstack/core/css/radio' {}
 declare module '@umstack/core/css/switch' {}
 declare module '@umstack/core/css/slider' {}

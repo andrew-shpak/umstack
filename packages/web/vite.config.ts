@@ -9,6 +9,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'elements/um-checkbox-group': resolve(import.meta.dirname, 'src/elements/um-checkbox-group.ts'),
         'elements/um-toast': resolve(import.meta.dirname, 'src/elements/um-toast.ts'),
         'elements/um-menu': resolve(import.meta.dirname, 'src/elements/um-menu.ts'),
         'elements/um-listbox': resolve(import.meta.dirname, 'src/elements/um-listbox.ts'),

@@ -137,6 +137,35 @@ export const registry: ComponentEntry[] = [
     status: 'stable',
   },
   {
+    name: 'CheckboxGroup',
+    slug: 'checkbox-group',
+    category: 'Forms',
+    description: 'Multiple checkbox selection with shared labels, validation, and native form support.',
+    status: 'stable',
+    props: [
+      { name: 'label', type: 'string', description: 'Accessible group legend. Use aria-label when the visible label is omitted.' },
+      { name: 'name', type: 'string', description: 'Form name shared by the selected checkboxes.' },
+      { name: 'value', type: 'string[]', description: 'Current selection. Web attributes use a JSON array; the property accepts an array.' },
+      { name: 'default-value', type: 'string[]', default: '[]', description: 'Initial selection restored by form reset. Remix: defaultValue.' },
+      { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Layout of the options.' },
+      { name: 'required', type: 'boolean', default: 'false', description: 'Require at least one selection; individually required children stay required.' },
+      { name: 'disabled / readonly', type: 'boolean', default: 'false', description: 'Prevent edits. Readonly inputs remain focusable and are submitted.' },
+      { name: 'description / error-message', type: 'string', description: 'Associated helper text and validation message. Remix: errorMessage.' },
+      { name: 'validation-behavior', type: "'native' | 'aria'", default: "'native'", description: 'Native blocks invalid submission; ARIA displays validation immediately. Inherits from the enclosing Form.' },
+      { name: 'validation-state', type: "'valid' | 'warning' | 'invalid'", description: 'Explicit validation state. Remix: validationState.' },
+      { name: 'validate', type: '(values: readonly string[]) => string | undefined', description: 'Custom validation callback; assign as a property in Web Components.' },
+      { name: 'color / size / radius', type: 'SemanticColor / Size / Radius', description: 'Shared checkbox appearance; individual checkbox styles override it.' },
+      { name: 'line-through / disable-animation', type: 'boolean', description: 'Shared line-through and animation options. Remix: lineThrough / disableAnimation.' },
+      { name: 'um-change', type: 'CustomEvent<{ value: string[] }>', description: 'One event per user change. Remix: onValueChange(values).' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-checkbox-group name="cities" label="Cities" default-value='["kyiv"]' required>
+//   <um-checkbox value="kyiv">Kyiv</um-checkbox>
+//   <um-checkbox value="lviv">Lviv</um-checkbox>
+// </um-checkbox-group>`,
+  },
+  {
     name: 'Checkbox',
     slug: 'checkbox',
     category: 'Forms',

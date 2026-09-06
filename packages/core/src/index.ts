@@ -1,3 +1,6 @@
+export { CheckboxGroupState } from './checkbox-group.js'
+export type { CheckboxGroupOptions } from './checkbox-group.js'
+import './css/checkbox-group.css'
 export { clampPage, pageCount, paginationItems } from './pagination.js'
 export type { PaginationItem } from './pagination.js'
 import './css/pagination.css'

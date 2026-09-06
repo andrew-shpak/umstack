@@ -1,3 +1,4 @@
+import { UmCheckboxGroup } from './elements/um-checkbox-group.js'
 import { UmPagination } from './elements/um-pagination.js'
 import { UmButton } from './elements/um-button.js'
 import { UmButtonGroup } from './elements/um-button-group.js'
@@ -143,3 +144,5 @@ customElements.define('um-toast', UmToast)
 customElements.define('um-form', UmForm)
 
 if (!customElements.get('um-pagination')) customElements.define('um-pagination', UmPagination)
+
+if (!customElements.get('um-checkbox-group')) customElements.define('um-checkbox-group', UmCheckboxGroup)

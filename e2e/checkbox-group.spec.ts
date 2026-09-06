@@ -1,0 +1,60 @@
+import { expect, test } from '@playwright/test'
+import { ComponentPreview } from './pages/component-preview.js'
+
+test('selects multiple options with mouse and keyboard and keeps focus', async ({ page }) => {
+  const preview = new ComponentPreview(page, 'checkbox-group')
+  await preview.goto()
+  const selection = preview.section('Selection')
+  const group = selection.getByRole('group', { name: 'Cities', exact: true })
+  await expect(group.getByRole('checkbox', { name: 'Kyiv', exact: true })).toBeChecked()
+  const lviv = group.getByRole('checkbox', { name: 'Lviv', exact: true })
+  await lviv.check()
+  await expect(selection.getByRole('status')).toHaveText('Selected: kyiv, lviv')
+  await lviv.focus()
+  await page.keyboard.press('Space')
+  await expect(lviv).not.toBeChecked()
+  await expect(lviv).toBeFocused()
+  await expect(selection.getByRole('status')).toHaveText('Selected: kyiv')
+  await expect(group.getByRole('checkbox', { name: 'Kharkiv (unavailable)' })).toBeDisabled()
+})
+
+test('validates at least one choice, submits repeated values, and resets the group', async ({ page }) => {
+  const preview = new ComponentPreview(page, 'checkbox-group')
+  await preview.goto()
+  const section = preview.section('Validation and reset')
+  const group = section.getByRole('group', { name: 'Required destinations' })
+  const kyiv = group.getByRole('checkbox', { name: 'Kyiv', exact: true })
+  await section.getByRole('button', { name: 'Save destinations' }).click()
+  await expect(kyiv).toBeFocused()
+  await expect(kyiv).toHaveAttribute('aria-invalid', 'true')
+  await expect(group.locator('.checkbox-group-helper')).toHaveText('Select at least one option.')
+  await expect(section.getByRole('status')).toBeEmpty()
+  await kyiv.check()
+  await group.getByRole('checkbox', { name: 'Lviv', exact: true }).check()
+  await section.getByRole('button', { name: 'Save destinations' }).click()
+  await expect(section.getByRole('status')).toHaveText('Saved: kyiv, lviv')
+  await section.getByRole('button', { name: 'Reset destinations' }).click()
+  await expect(kyiv).not.toBeChecked()
+  await expect(group.getByRole('checkbox', { name: 'Lviv', exact: true })).not.toBeChecked()
+  await expect(group.locator('.checkbox-group-helper')).toHaveText('Choose at least one destination')
+})
+
+test('keeps disabled and readonly groups immutable and lays horizontal options in a row', async ({ page }) => {
+  const preview = new ComponentPreview(page, 'checkbox-group')
+  await preview.goto()
+  const disabled = preview.preview.getByRole('group', { name: 'Disabled cities' })
+  for (const checkbox of await disabled.getByRole('checkbox').all()) await expect(checkbox).toBeDisabled()
+  const readonly = preview.preview.getByRole('group', { name: 'Readonly cities' })
+  const lviv = readonly.getByRole('checkbox', { name: 'Lviv', exact: true })
+  await lviv.focus()
+  await page.keyboard.press('Space')
+  await expect(lviv).toBeChecked()
+  await expect(lviv).toBeFocused()
+  const horizontal = preview.preview.getByRole('group', { name: 'Weekend cities' })
+  const [kyivBox, lvivBox] = await Promise.all([
+    horizontal.getByRole('checkbox', { name: 'Kyiv', exact: true }).boundingBox(),
+    horizontal.getByRole('checkbox', { name: 'Lviv', exact: true }).boundingBox(),
+  ])
+  expect(kyivBox!.y).toBeCloseTo(lvivBox!.y, 0)
+  expect(lvivBox!.x).toBeGreaterThan(kyivBox!.x)
+})

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest'
 import { UmCheckbox } from '../elements/um-checkbox.js'
 
 beforeAll(() => {
@@ -6,8 +6,41 @@ beforeAll(() => {
     customElements.define('um-checkbox', UmCheckbox)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmCheckbox', () => {
+  it('keeps native selection, focus, and custom label markup when attributes change or it reconnects', () => {
+    document.body.innerHTML = '<form><um-checkbox checked><strong>Accept</strong> terms</um-checkbox></form>'
+    const checkbox = document.querySelector<UmCheckbox>('um-checkbox')!
+    const input = checkbox.querySelector('input')!
+    input.click()
+    input.focus()
+    checkbox.setAttribute('color', 'success')
+    expect(input.checked).toBe(false)
+    expect(document.activeElement).toBe(input)
+    checkbox.remove()
+    document.querySelector('form')!.append(checkbox)
+    expect(checkbox.querySelector('input')).toBe(input)
+    expect(checkbox.querySelector('strong')!.textContent).toBe('Accept')
+    expect(input.checked).toBe(false)
+    document.querySelector('form')!.reset()
+    expect(input.checked).toBe(true)
+  })
+
+  it('prevents readonly changes and exposes current/default checked properties separately', () => {
+    document.body.innerHTML = '<form><um-checkbox readonly>Accept</um-checkbox></form>'
+    const checkbox = document.querySelector<UmCheckbox>('um-checkbox')!
+    const change = vi.fn()
+    checkbox.addEventListener('um-change', change)
+    checkbox.querySelector('input')!.click()
+    expect(checkbox.checked).toBe(false)
+    expect(change).not.toHaveBeenCalled()
+    checkbox.checked = true
+    expect(checkbox.checked).toBe(true)
+    expect(checkbox.defaultChecked).toBe(false)
+    document.querySelector('form')!.reset()
+    expect(checkbox.checked).toBe(false)
+  })
   it('renders a label with checkbox class wrapping an input', () => {
     const el = document.createElement('um-checkbox') as UmCheckbox
     document.body.appendChild(el)
@@ -73,6 +106,14 @@ describe('UmCheckbox', () => {
     const input = el.querySelector('input') as HTMLInputElement
     expect(input.indeterminate).toBe(true)
     expect(input.getAttribute('aria-checked')).toBe('mixed')
+
+    input.click()
+    expect(input.checked).toBe(true)
+    expect(input.indeterminate).toBe(true)
+    expect(input.getAttribute('aria-checked')).toBe('mixed')
+    el.removeAttribute('indeterminate')
+    expect(input.indeterminate).toBe(false)
+    expect(input.getAttribute('aria-checked')).toBeNull()
 
     el.remove()
   })

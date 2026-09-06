@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest'
+import { CheckboxGroupState } from '../checkbox-group.js'
+
+describe('CheckboxGroupState', () => {
+  it('deduplicates selection, keeps insertion order, and protects state from external mutation', () => {
+    const state = new CheckboxGroupState()
+    state.update({ defaultValue: ['a', 'a'] })
+    expect(state.select('b', true)).toEqual(['a', 'b'])
+    expect(state.select('b', true)).toBeUndefined()
+    const value = state.value
+    value.push('c')
+    expect(state.value).toEqual(['a', 'b'])
+    expect(state.select('a', false)).toEqual(['b'])
+  })
+  it('proposes controlled changes without accepting them until the parent updates', () => {
+    const state = new CheckboxGroupState()
+    state.update({ value: ['a'] })
+    expect(state.select('b', true)).toEqual(['a', 'b'])
+    expect(state.value).toEqual(['a'])
+    state.update({ value: ['b'] })
+    expect(state.value).toEqual(['b'])
+    state.reset()
+    expect(state.value).toEqual(['b'])
+  })
+  it('restores initial defaults on reset even after new default props or assignments', () => {
+    const state = new CheckboxGroupState()
+    state.update({ defaultValue: ['a'] })
+    state.setValue(['b'])
+    state.update({ defaultValue: ['c'] })
+    state.reset()
+    expect(state.value).toEqual(['a'])
+  })
+  it('defers native errors until validation, clears on correction, and resets visibility', () => {
+    const state = new CheckboxGroupState()
+    state.update({ required: true })
+    expect(state.nativeError).toBe('Select at least one option.')
+    expect(state.invalid).toBe(false)
+    state.reportInvalid()
+    expect(state.invalid).toBe(true)
+    state.select('a', true)
+    expect(state.invalid).toBe(false)
+    expect(state.nativeError).toBe('')
+    state.reset()
+    expect(state.invalid).toBe(false)
+  })
+  it('shows ARIA and explicit validation without blocking readonly/disabled controls', () => {
+    const state = new CheckboxGroupState()
+    const validate = (values: readonly string[]) => values.length < 2 ? 'Select two.' : undefined
+    state.update({ validate, validationBehavior: 'aria' })
+    expect(state.invalid).toBe(true)
+    expect(state.nativeError).toBe('')
+    state.update({ validate, readOnly: true })
+    expect(state.select('a', true)).toBeUndefined()
+    expect(state.nativeError).toBe('')
+    state.update({ validate, disabled: true })
+    expect(state.error).toBe('')
+    expect(state.select('a', true)).toBeUndefined()
+    state.update({ validationState: 'invalid', errorMessage: 'Choose another city.' })
+    expect(state.invalid).toBe(true)
+    expect(state.error).toBe('Choose another city.')
+  })
+})

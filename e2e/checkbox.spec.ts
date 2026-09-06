@@ -10,13 +10,7 @@ test.describe('Checkbox', () => {
   })
 
   test('renders unchecked by default', async () => {
-    // The Colors section has checkboxes that start checked; verify the
-    // first color checkbox renders as a checkbox input
-    const firstColorCheckbox = checkbox.preview
-      .locator('.showcase__section', { hasText: 'Colors' })
-      .locator('.checkbox-input')
-      .first()
-    await expect(firstColorCheckbox).toBeVisible()
+    await expect(checkbox.section('States').getByRole('checkbox', { name: 'Unchecked', exact: true })).not.toBeChecked()
   })
 
   test('clicking toggles checked state', async () => {
@@ -25,7 +19,11 @@ test.describe('Checkbox', () => {
     await expect(checkbox.defaultCheckbox).not.toBeChecked()
   })
 
-  test('indeterminate checkbox has visual indicator', async () => {
+  test('indeterminate checkbox keeps visual and accessible state consistent after a click', async () => {
+    await expect(checkbox.indeterminateCheckbox).toHaveAttribute('aria-checked', 'mixed')
+    await checkbox.indeterminateCheckbox.click()
+    await expect(checkbox.indeterminateCheckbox).toHaveJSProperty('checked', true)
+    await expect(checkbox.indeterminateCheckbox).toHaveJSProperty('indeterminate', true)
     await expect(checkbox.indeterminateCheckbox).toHaveAttribute('aria-checked', 'mixed')
   })
 

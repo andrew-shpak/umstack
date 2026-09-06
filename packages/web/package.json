@@ -210,6 +210,10 @@
     "./toast": {
       "types": "./dist/elements/um-toast.d.ts",
       "import": "./dist/elements/um-toast.js"
+    },
+    "./checkbox-group": {
+      "types": "./dist/elements/um-checkbox-group.d.ts",
+      "import": "./dist/elements/um-checkbox-group.js"
     }
   },
   "sideEffects": [

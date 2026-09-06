@@ -9,6 +9,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'checkbox-group': resolve(import.meta.dirname, 'src/checkbox-group.tsx'),
         'toast': resolve(import.meta.dirname, 'src/toast.tsx'),
         'menu': resolve(import.meta.dirname, 'src/menu.tsx'),
         'listbox': resolve(import.meta.dirname, 'src/listbox.tsx'),

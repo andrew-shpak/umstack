@@ -68,7 +68,8 @@
     "./ripple": {
       "types": "./dist/ripple.d.ts",
       "import": "./dist/ripple.js"
-    }
+    },
+    "./css/checkbox-group": "./dist/checkbox-group.css"
   },
   "sideEffects": [
     "*.css"

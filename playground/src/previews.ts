@@ -187,6 +187,7 @@ function checkboxPreview(c: HTMLElement) {
       item('lg', '<um-checkbox size="lg" checked color="primary">Large</um-checkbox>'),
     ].join('')),
     section('States', [
+      item('unchecked', '<um-checkbox color="primary">Unchecked</um-checkbox>'),
       item('checked', '<um-checkbox checked color="primary">Checked</um-checkbox>'),
       item('indeterminate', '<um-checkbox indeterminate color="primary">Indeterminate</um-checkbox>'),
       item('disabled', '<um-checkbox disabled checked color="primary">Disabled</um-checkbox>'),
@@ -1809,7 +1810,34 @@ function paginationPreview(c: HTMLElement) {
   })
 }
 
+function checkboxGroupPreview(c: HTMLElement) {
+  const cities = `<um-checkbox value="kyiv">Kyiv</um-checkbox>
+    <um-checkbox value="lviv">Lviv</um-checkbox>
+    <um-checkbox value="odesa">Odesa</um-checkbox>
+    <um-checkbox value="kharkiv" disabled>Kharkiv (unavailable)</um-checkbox>`
+  c.innerHTML = showcase(
+    section('Selection', `<um-checkbox-group label="Cities" name="cities" default-value='["kyiv"]' description="Choose your destinations">${cities}</um-checkbox-group><output aria-live="polite">Selected: kyiv</output>`),
+    section('Horizontal', `<um-checkbox-group label="Weekend cities" orientation="horizontal" color="success" size="lg" radius="full" default-value='["lviv"]'>${cities}</um-checkbox-group>`),
+    section('Validation and reset', `<um-form>
+      <um-checkbox-group label="Required destinations" name="destinations" required description="Choose at least one destination">${cities}</um-checkbox-group>
+      <div><um-button type="submit" color="primary">Save destinations</um-button><um-button type="reset">Reset destinations</um-button></div>
+    </um-form><output aria-live="polite"></output>`),
+    section('Disabled and readonly', `<um-checkbox-group label="Disabled cities" disabled default-value='["kyiv"]'>${cities}</um-checkbox-group>
+      <um-checkbox-group label="Readonly cities" readonly default-value='["lviv"]'>${cities}</um-checkbox-group>`),
+  )
+  c.querySelector('um-checkbox-group')!.addEventListener('um-change', event => {
+    const { value } = (event as CustomEvent<{ value: string[] }>).detail
+    c.querySelector('output')!.textContent = `Selected: ${value.join(', ') || 'none'}`
+  })
+  c.querySelector('um-form')!.addEventListener('um-submit', event => {
+    event.preventDefault()
+    const { data } = (event as CustomEvent<{ data: FormData }>).detail
+    c.querySelectorAll('output')[1]!.textContent = `Saved: ${data.getAll('destinations').join(', ')}`
+  })
+}
+
 const previews: Record<string, (container: HTMLElement) => void> = {
+  'checkbox-group': checkboxGroupPreview,
   pagination: paginationPreview,
   form: formPreview,
   button: buttonPreview,

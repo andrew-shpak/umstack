@@ -32,3 +32,13 @@ The HeroUI parity audit is intentionally unfinished. See [heroui-parity.md](hero
 - Dependency audit: zero known vulnerabilities.
 
 These checks cover this checkpoint. They do not establish the unfinished HeroUI parity or runtime coverage of every framework adapter.
+
+## CheckboxGroup checkpoint: 2026-09-06
+
+- Full workspace build and typecheck: passed; all 747 runtime/declaration paths exist, with zero Svelte diagnostics.
+- Unit tests: 476 passed (14 core, 18 Remix, 444 Web Components), including 23 additional selection/validation/form/lifecycle regressions.
+- Chromium E2E: 100 passed, including three CheckboxGroup interaction workflows. The seven Checkbox/CheckboxGroup tests also pass against the final checkbox state fixes.
+- Added an actual unchecked demo assertion and verified that an indeterminate checkbox keeps its visual and accessible state consistent after a click.
+- Remaining framework adapters and the broader component/interaction backlog are recorded in the parity audit.
+
+The dependency/install audit above belongs to the preceding checkpoint; this follow-up adds no dependencies.
