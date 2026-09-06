@@ -1748,17 +1748,17 @@ function scrollAreaPreview(c: HTMLElement) {
 
   c.innerHTML = showcase(
     section('Vertical',
-      `<um-scroll-shadow style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+      `<um-scroll-shadow label="Scrollable rows" style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
         ${tallContent}
       </um-scroll-shadow>`
     ),
     section('Horizontal',
-      `<um-scroll-shadow orientation="horizontal" style="height:60px;width:360px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+      `<um-scroll-shadow label="Scrollable columns" orientation="horizontal" style="height:60px;width:360px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
         <div style="display:flex">${wideContent}</div>
       </um-scroll-shadow>`
     ),
     section('Custom shadow size',
-      `<um-scroll-shadow size="60" style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+      `<um-scroll-shadow label="Custom shadow rows" size="60" style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
         ${tallContent}
       </um-scroll-shadow>`
     ),

@@ -8,6 +8,24 @@ beforeAll(() => {
 })
 
 describe('UmSpacer', () => {
+  it('normalizes numeric sizes and applies detached changes without replacing the spacer', () => {
+    const el = document.createElement('um-spacer') as UmSpacer
+    el.setAttribute('x', '40')
+    el.setAttribute('y', '0')
+    document.body.append(el)
+    const div = el.querySelector<HTMLElement>('.spacer')!
+    expect(div.style.getPropertyValue('--spacer-x')).toBe('40px')
+    expect(div.style.getPropertyValue('--spacer-y')).toBe('0px')
+    el.remove()
+    el.removeAttribute('x')
+    el.setAttribute('y', '24')
+    document.body.append(el)
+    expect(el.querySelector('.spacer')).toBe(div)
+    expect(div.style.getPropertyValue('--spacer-x')).toBe('')
+    expect(div.style.getPropertyValue('--spacer-y')).toBe('24px')
+    el.remove()
+  })
+
   it('renders a div with default attributes', () => {
     const el = document.createElement('um-spacer') as UmSpacer
     document.body.appendChild(el)

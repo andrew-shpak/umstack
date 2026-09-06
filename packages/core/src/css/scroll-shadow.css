@@ -1,4 +1,10 @@
 @layer components {
+  um-scroll-shadow { display: block; min-inline-size: 0; }
+  um-scroll-shadow > .scroll-shadow { inline-size: 100%; block-size: 100%; }
+  .scroll-shadow:focus-visible { outline: 2px solid var(--um-focus); outline-offset: 2px; }
+  .scroll-shadow[data-orientation="horizontal"]:dir(rtl)[data-scroll="start"] { mask-image: linear-gradient(to left, transparent, black var(--scroll-shadow-size)); }
+  .scroll-shadow[data-orientation="horizontal"]:dir(rtl)[data-scroll="end"] { mask-image: linear-gradient(to right, transparent, black var(--scroll-shadow-size)); }
+
 	.scroll-shadow {
 		--scroll-shadow-size: 2.5rem;
 		position: relative;
@@ -15,8 +21,7 @@
 			--scroll-shadow-size: 5rem;
 		}
 
-		&[data-orientation="horizontal"],
-		&:not([data-orientation]) {
+		&[data-orientation="horizontal"] {
 			&[data-scroll="start"] {
 				mask-image: linear-gradient(to right, transparent, black var(--scroll-shadow-size));
 			}
@@ -34,7 +39,8 @@
 			}
 		}
 
-		&[data-orientation="vertical"] {
+		&[data-orientation="vertical"],
+		&:not([data-orientation]) {
 			&[data-scroll="start"] {
 				mask-image: linear-gradient(to bottom, transparent, black var(--scroll-shadow-size));
 			}

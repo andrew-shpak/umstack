@@ -1,4 +1,5 @@
 import '@umstack/core/css/spacer'
+import { cssLength } from '@umstack/core'
 
 export class UmSpacer extends HTMLElement {
   static observedAttributes = ['x', 'y', 'inline']
@@ -6,7 +7,8 @@ export class UmSpacer extends HTMLElement {
   private _el: HTMLDivElement | null = null
 
   connectedCallback() {
-    this._buildDom()
+    if (!this._el) this._buildDom()
+    else this._patch()
   }
 
   attributeChangedCallback() {
@@ -27,14 +29,14 @@ export class UmSpacer extends HTMLElement {
 
     const x = this.getAttribute('x')
     if (x) {
-      el.style.setProperty('--spacer-x', x)
+      el.style.setProperty('--spacer-x', cssLength(x)!)
     } else {
       el.style.removeProperty('--spacer-x')
     }
 
     const y = this.getAttribute('y')
     if (y) {
-      el.style.setProperty('--spacer-y', y)
+      el.style.setProperty('--spacer-y', cssLength(y)!)
     } else {
       el.style.removeProperty('--spacer-y')
     }

@@ -51,3 +51,11 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - Browser checks caught a decorative checkmark leaking into accessible item names; the final indicator is drawn with CSS borders and keeps the name stable.
 - Native components retain state and content across reconnects; focus survives in-place updates and recovers after item removal or asynchronous population. Unit tests cover these lifecycle contracts; E2E covers the interactive demos.
 - These changes add no dependencies. Collection behavior in the remaining adapters and Select/Autocomplete/Table is still part of the active parity backlog.
+
+## Layout and shared helper checkpoint: 2026-09-06
+
+- Full workspace build and typecheck: passed; all 747 runtime/declaration paths exist, with zero Svelte errors or warnings.
+- Unit tests: 539 passed (38 core, 33 Remix, 468 Web Components), including 23 new helper, layout, lifecycle, and mixin regressions.
+- Chromium E2E: 109 passed using `pnpm test:e2e --workers=4 --reporter=line`. Three new workflows check actual 24px/40px spacer gaps, bounded vertical scrolling with keyboard navigation and content updates, numeric shadow sizes, and horizontal LTR/RTL masks.
+- jsdom tests supply ResizeObserver stubs for observation and cleanup contracts. Actual dimensions and CSS masks are verified in Chromium.
+- Upload filtering and toast countdown helpers have unit coverage; component integration and their browser workflows remain in the parity backlog. This checkpoint adds no dependencies.

@@ -1,4 +1,5 @@
 @layer components {
+  um-spacer { display: contents; }
   .spacer {
     display: block;
     inline-size: var(--spacer-x, 1px);

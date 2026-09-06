@@ -188,7 +188,7 @@ Remaining work required by the active objective:
 - Implement Calendar, DateInput, and MultiAutocomplete, with exports, docs, demos, and behavior tests.
 - Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
-- Backfill the remaining missing E2E families (Autocomplete, DatePicker, ScrollShadow, Toast, Upload, User, AlertDialog, Spacer) and deepen interaction assertions in the existing smoke-heavy specs. Listbox and Menu now have complete interaction workflows for their current collection features.
+- Backfill the remaining missing E2E families (Autocomplete, DatePicker, Toast, Upload, User, AlertDialog) and deepen interaction assertions in the existing smoke-heavy specs. Listbox and Menu now have interaction workflows for their current collection features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
@@ -213,3 +213,9 @@ Delivered:
 - Five Listbox demos, four Menu demos, API docs, and unit/browser interaction regressions. Decorative selection indicators preserve accessible item names.
 
 Remaining collection work includes other framework adapters, Select/Autocomplete/Table migration, virtualization, loading/empty states, richer styling, and overlay integration. These additions do not establish full collection parity.
+
+### Layout and shared helper follow-up
+
+ScrollShadow now observes viewport and content size, defaults to vertical, respects Web Component host dimensions, and masks the correct horizontal edges in RTL. Web instances preserve their content and scroll position across reconnects, adopt appended children, and support named keyboard-focusable regions. Remix forwards caller mixins and cleans up observers. Spacer accepts numeric pixel dimensions and explicit CSS lengths in Remix and Web Components and preserves its node across reconnects.
+
+Added standalone core helpers for upload acceptance/size/count filtering and a toast countdown with independent pause reasons. Their unit tests cover replacement, rejection, cancellation, and deadline behavior. Wiring these helpers into the Upload and Toast components, plus the corresponding browser workflows, remains unfinished.
