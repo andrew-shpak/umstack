@@ -1,0 +1,17 @@
+@import './date-picker.css';
+
+@layer components {
+  um-date-input, um-date-picker { display: block; }
+  .date-input { position: relative; }
+  .date-input-segments { display: flex; align-items: center; min-inline-size: 0; flex: 1; white-space: pre; gap: 1px; }
+  .date-input-segment { appearance: none; border: 0; background: transparent; color: inherit; padding: 0.125rem; font: inherit; min-inline-size: 1.75ch; inline-size: auto; text-align: center; border-radius: 2px; box-sizing: content-box; }
+  .date-input-segment[data-segment="year"] { min-inline-size: 4ch; }
+  .date-input-segment:focus { outline: 2px solid var(--um-focus); outline-offset: 1px; background: var(--um-default-100); }
+  .date-input-segment::placeholder { color: var(--um-default-400); opacity: 1; }
+  .date-input-start, .date-input-end { display: inline-flex; align-items: center; }
+  .date-input-proxy { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; padding: 0; border: 0; pointer-events: none; }
+  .date-input .date-picker-clear-btn[hidden] { display: none; }
+  .date-input [hidden] { display: none; }
+  .date-picker-popover:has(um-calendar), .date-picker-popover:has(> .calendar) { inline-size: max-content; max-inline-size: calc(100vw - 2rem); border-radius: var(--um-radius-large); background: var(--um-content1); color: var(--um-foreground); box-shadow: var(--um-shadow-medium); }
+  .date-picker-close-calendar { display: block; margin: 0.25rem auto 0.5rem; padding: 0.25rem 0.75rem; background: transparent; color: inherit; border: 1px solid var(--um-default-300); border-radius: var(--um-radius-small); cursor: pointer; font: inherit; }
+}

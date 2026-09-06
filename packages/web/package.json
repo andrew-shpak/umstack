@@ -214,6 +214,14 @@
     "./checkbox-group": {
       "types": "./dist/elements/um-checkbox-group.d.ts",
       "import": "./dist/elements/um-checkbox-group.js"
+    },
+    "./calendar": {
+      "types": "./dist/elements/um-calendar.d.ts",
+      "import": "./dist/elements/um-calendar.js"
+    },
+    "./date-input": {
+      "types": "./dist/elements/um-date-input.d.ts",
+      "import": "./dist/elements/um-date-input.js"
     }
   },
   "sideEffects": [

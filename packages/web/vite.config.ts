@@ -9,6 +9,8 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'elements/um-calendar': resolve(import.meta.dirname, 'src/elements/um-calendar.ts'),
+        'elements/um-date-input': resolve(import.meta.dirname, 'src/elements/um-date-input.ts'),
         'elements/um-checkbox-group': resolve(import.meta.dirname, 'src/elements/um-checkbox-group.ts'),
         'elements/um-toast': resolve(import.meta.dirname, 'src/elements/um-toast.ts'),
         'elements/um-menu': resolve(import.meta.dirname, 'src/elements/um-menu.ts'),

@@ -32,10 +32,12 @@ Shared surface already present in Umstack and HeroUI:
 - `breadcrumbs`
 - `button`
 - `card`
+- `calendar` (Remix and Web Components)
 - `checkbox`
 - `checkbox-group` (Remix and Web Components)
 - `chip`
 - `code`
+- `date-input` (Remix and Web Components)
 - `date-picker`
 - `divider`
 - `drawer`
@@ -76,8 +78,6 @@ Only in Umstack today:
 - `upload`
 
 Present in HeroUI but missing in Umstack:
-- `calendar`
-- `date-input`
 - `multi-autocomplete`
 
 ## Highest-Priority Gaps
@@ -88,8 +88,6 @@ These are the largest parity holes because HeroUI documents them as first-class 
 
 | Component | Why it matters | Recommended order |
 | --- | --- | --- |
-| `calendar` | Required to properly split date primitives from `date-picker` | 3 |
-| `date-input` | Needed for structured date entry parity and to support richer `date-picker` behavior | 4 |
 | `multi-autocomplete` | Depends on collection primitives already needed for `select` and `autocomplete` parity | 5 |
 
 ### Existing components with major behavioral gaps
@@ -99,7 +97,7 @@ These are the largest parity holes because HeroUI documents them as first-class 
 | `select` | local preview has 5 sections vs HeroUI 35 examples | multiple selection, chips, sections, disabled keys, render value, async loading, virtualization, open-state control |
 | `autocomplete` | local preview has 5 sections vs HeroUI 31 examples | sections, disabled items, async loading, custom filtering, virtualization, selector customization, no-scroll-shadow |
 | `table` | local preview has 3 sections vs HeroUI 26 examples | sorting, controlled selection, row actions, async pagination, load-more, virtualization, wrapper/header variants |
-| `date-picker` | local preview has 5 sections vs HeroUI 23 examples | visible months, presets, unavailable dates, month/year pickers, time-zone and granularity support |
+| `date-picker` | Web/Remix now compose Calendar and DateInput; six preview sections | presets, range selection, custom calendar slots, controlled popup state, propagation to other adapters |
 | `slider` | local preview has 2 sections vs HeroUI 27 examples | range mode, vertical mode, marks, tooltips, formatting, visible steps, hide thumb/value |
 | `input` | local preview has 6 sections vs HeroUI 22 examples | start/end content, richer validation states, built-in and server validation flows, password affordances |
 | `number-input` | local preview has 8 sections vs HeroUI 24 examples | clear button, formatted values, wheel behavior, validation lifecycle, start/end content parity |
@@ -227,3 +225,11 @@ Read the local HeroUI Toast implementation and tests for timing, close behavior,
 Upload now uses a shared native-input controller for selection, MIME/extension acceptance, size/count limits, rejection reporting, removal, drag/drop, and form reset. Both adapters preserve the input and expose associated labels and validation messages. Web reconnects preserve selection, disabled fields cannot change or submit, and actual FormData retains accepted files. Remix adds a file list and current change/rejection callbacks. Added API docs and six browser workflows across the two families.
 
 Remaining work includes other adapters, richer Toast styling, stacking/loading/promise handling and transitions, plus the earlier date, collection, and component backlog. This checkpoint does not establish full HeroUI parity.
+
+### Calendar, DateInput, and DatePicker follow-up
+
+Read the local HeroUI Calendar and DateInput implementations and their shared date dependency. Added locale-aware core state backed by `@internationalized/date`, Calendar and DateInput exports in Web/Remix, and DatePicker composition using both primitives. Calendar supports multiple months, month/year navigation, locale week starts, keyboard focus, bounds, unavailable dates, and calendar systems. DateInput supports editable date/time segments, localized numerals, ISO form values, controlled/default values, partial drafts, native validation, reset, and zoned dates. Calendar selection preserves a DatePicker's time and zone.
+
+Added component API documentation, demos, core/Web/Remix regression tests, and six Chromium workflows. Browser checks caught premature leap-day clamping during incremental year entry and popup dismissal while pointer focus moved between calendar days. These are covered by the final interaction tests, along with native reset timing after the browser resets descendant inputs.
+
+Remaining date work includes range selection, presets, controlled popup visibility, additional customization, and migration of other framework adapters. MultiAutocomplete and the broader collection/component backlog remain open.

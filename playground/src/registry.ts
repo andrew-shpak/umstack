@@ -231,10 +231,41 @@ export const registry: ComponentEntry[] = [
     status: 'stable',
   },
   {
+    name: 'Calendar', slug: 'calendar', category: 'Forms', status: 'stable',
+    description: 'Locale-aware date grid with keyboard navigation, multiple months, and unavailable dates.',
+    props: [
+      { name: 'value / default-value', type: 'string', description: 'Selected ISO date. Remix value is controlled; defaultValue initializes local selection.' },
+      { name: 'locale / calendar', type: 'string', description: 'Locale and calendar system for display; values remain ISO dates.' },
+      { name: 'min / max / unavailable-dates', type: 'string / JSON string[]', description: 'Selection bounds and unavailable dates. Assign isDateUnavailable for a custom predicate.' },
+      { name: 'visible-months / fixed-weeks', type: 'number / boolean', description: 'Number of visible months and optional six-row grids.' },
+      { name: 'show-month-and-year-pickers', type: 'boolean', description: 'Show direct month and year navigation controls.' },
+      { name: 'um-value-change', type: 'CustomEvent<{ value: string }>', description: 'Selected date. Remix: onValueChange.' },
+    ],
+  },
+  {
+    name: 'DateInput', slug: 'date-input', category: 'Forms', status: 'stable',
+    description: 'Segmented date and time entry with native form validation and localized fields.',
+    props: [
+      { name: 'value / default-value', type: 'string', description: 'ISO date, local date-time, or zoned date-time. Remix: value / defaultValue.' },
+      { name: 'granularity', type: "'day' | 'hour' | 'minute' | 'second'", description: 'Smallest editable time unit; inferred from the initial value when omitted.' },
+      { name: 'locale / calendar / time-zone', type: 'string', description: 'Display locale, calendar system, and optional IANA time zone.' },
+      { name: 'name / required / disabled / readonly', type: 'string / boolean', description: 'Native form participation and editing rules.' },
+      { name: 'min / max / unavailable-dates', type: 'string / JSON string[]', description: 'Validation constraints; date-only bounds include the whole day.' },
+      { name: 'um-value-change', type: 'CustomEvent<{ value: string }>', description: 'Completed date edits and explicit clearing. Remix: onValueChange.' },
+    ],
+  },
+  {
     name: 'DatePicker',
     slug: 'date-picker',
     category: 'Forms',
-    description: 'Calendar-based date selection with range support.',
+    description: 'Editable date and time input with a keyboard-accessible calendar popup.',
+    props: [
+      { name: 'value / default-value / name', type: 'string', description: 'DateInput value and native form contracts also apply to DatePicker.' },
+      { name: 'visible-months / show-month-and-year-pickers', type: 'number / boolean', description: 'Calendar display and navigation controls.' },
+      { name: 'min / max / unavailable-dates', type: 'string / JSON string[]', description: 'Inclusive selection and validation constraints.' },
+      { name: 'granularity / hour-cycle / time-zone', type: 'string / number', description: 'Time entry; calendar selection preserves time and zone.' },
+      { name: 'um-value-change', type: 'CustomEvent<{ value: string }>', description: 'One completed edit or selection event. Remix: onValueChange.' },
+    ],
     status: 'stable',
   },
   {

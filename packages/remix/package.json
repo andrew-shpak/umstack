@@ -199,6 +199,18 @@
     "./checkbox-group": {
       "types": "./dist/checkbox-group.d.ts",
       "import": "./dist/checkbox-group.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "import": "./dist/calendar.js"
+    },
+    "./date-input": {
+      "types": "./dist/date-input.d.ts",
+      "import": "./dist/date-input.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker.d.ts",
+      "import": "./dist/date-picker.js"
     }
   },
   "files": [

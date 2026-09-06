@@ -9,6 +9,8 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'calendar': resolve(import.meta.dirname, 'src/calendar.tsx'),
+        'date-input': resolve(import.meta.dirname, 'src/date-input.tsx'),
         'checkbox-group': resolve(import.meta.dirname, 'src/checkbox-group.tsx'),
         'toast': resolve(import.meta.dirname, 'src/toast.tsx'),
         'menu': resolve(import.meta.dirname, 'src/menu.tsx'),

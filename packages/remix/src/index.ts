@@ -1,3 +1,7 @@
+export { Calendar } from './calendar.js'
+export type { CalendarProps } from './calendar.js'
+export { DateInput } from './date-input.js'
+export type { DateInputSetup, DateInputProps } from './date-input.js'
 export { CheckboxGroup } from './checkbox-group.js'
 export type { CheckboxGroupProps } from './checkbox-group.js'
 export { Pagination } from './pagination.js'

@@ -1,3 +1,5 @@
+import { UmCalendar } from './elements/um-calendar.js'
+import { UmDateInput } from './elements/um-date-input.js'
 import { UmCheckboxGroup } from './elements/um-checkbox-group.js'
 import { UmPagination } from './elements/um-pagination.js'
 import { UmButton } from './elements/um-button.js'
@@ -54,6 +56,8 @@ import { UmMenu, UmMenuItem, UmMenuSection, UmMenuDivider } from './elements/um-
 import { UmToastRegion, UmToast } from './elements/um-toast.js'
 import { UmForm } from './elements/um-form.js'
 
+customElements.define('um-calendar', UmCalendar)
+customElements.define('um-date-input', UmDateInput)
 customElements.define('um-button', UmButton)
 customElements.define('um-button-group', UmButtonGroup)
 customElements.define('um-input', UmInput)

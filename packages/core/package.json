@@ -69,7 +69,9 @@
       "types": "./dist/ripple.d.ts",
       "import": "./dist/ripple.js"
     },
-    "./css/checkbox-group": "./dist/checkbox-group.css"
+    "./css/checkbox-group": "./dist/checkbox-group.css",
+    "./css/calendar": "./dist/calendar.css",
+    "./css/date-input": "./dist/date-input.css"
   },
   "sideEffects": [
     "*.css"
@@ -84,10 +86,13 @@
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "jsdom": "^30.0.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.2.2",
     "vite-plugin-dts": "^5.1.0",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "jsdom": "^30.0.1",
     "vitest": "^5.0.0"
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4"
   }
 }

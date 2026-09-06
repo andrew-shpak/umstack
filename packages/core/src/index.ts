@@ -52,6 +52,8 @@ import './css/dropdown.css'
 import './css/select.css'
 import './css/autocomplete.css'
 import './css/date-picker.css'
+import './css/calendar.css'
+import './css/date-input.css'
 import './css/drawer.css'
 import './css/alert-dialog.css'
 import './css/listbox.css'
@@ -113,3 +115,9 @@ export type {
   ValidationBehavior,
   ValidationState,
 } from './types.js'
+export { parseDateValue, dateLocale, dateCalendar, calendarDate, currentDate, formatCalendarDate, dateValidation } from './date.js'
+export type { DateConstraints, CalendarIdentifier, DateValue, DayOfWeek } from './date.js'
+export { CalendarState } from './calendar.js'
+export type { CalendarOptions, CalendarCell, CalendarMonth } from './calendar.js'
+export { DateFieldState, dateSegmentKey } from './date-field.js'
+export type { DateFieldOptions, DateSegment, DateSegmentType, DateGranularity } from './date-field.js'

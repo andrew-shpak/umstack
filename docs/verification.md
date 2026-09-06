@@ -69,3 +69,15 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - The first browser run exposed the playground header intercepting toast pointer events. The final Web/Remix regions use the native popover top layer; the complete browser suite passes with real pointer interaction.
 - Unit file-transfer and top-layer stubs isolate jsdom's missing APIs; only Chromium establishes actual file serialization, layout, and pointer reachability.
 - Added component API docs. The shared behavior now reaches Web and Remix; other adapters and the broader parity backlog remain unfinished. No dependencies changed in this checkpoint.
+
+## Date primitives checkpoint: 2026-09-06
+
+- Frozen strict-peer installation: passed after adding `@internationalized/date` 3.12.4.
+- Full workspace build: passed; all 759 runtime/declaration entry points exist, including new Calendar/DateInput and Remix DatePicker subpaths.
+- Workspace typecheck: passed, including a final `pnpm -r run typecheck` against rebuilt core. Svelte reports zero errors and warnings.
+- Unit tests: 565 passed (53 core, 45 Remix, 467 Web Components). The date suite now has 35 focused state/rendering/form/lifecycle tests, replacing the previous DatePicker smoke tests with behavior assertions.
+- Chromium E2E: 121 passed with `pnpm test:e2e --workers=4 --reporter=line`, including six new workflows for Calendar, DateInput, and DatePicker.
+- Browser tests found and verified fixes for incremental leap-year entry, focus movement within a native popup, and native reset timing. Remix tests also caught selection reclaiming focus after popup dismissal.
+- Unit tests stub jsdom's missing popover APIs. Chromium verifies actual top-layer visibility, pointer selection, native form submission/reset, focus return, outside dismissal, and tabbing out.
+- Direct dependency update report: empty. Dependency audit: zero known vulnerabilities.
+- Added API docs and demos. The new shared date behavior reaches Web and Remix; remaining adapters, date customization, and broader HeroUI parity work remain in the parity audit.

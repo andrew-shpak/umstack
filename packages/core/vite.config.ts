@@ -20,6 +20,7 @@ export default defineConfig({
     },
     cssCodeSplit: true,
     rolldownOptions: {
+      external: [/^@internationalized\//],
       output: {
         preserveModules: false,
       },

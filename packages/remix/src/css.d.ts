@@ -49,3 +49,5 @@ declare module '@umstack/core/css/toast' {}
 declare module '@umstack/core/css/ripple' {}
 declare module '@umstack/core/css/form' {}
 declare module '@umstack/core/css/pagination' {}
+declare module '@umstack/core/css/calendar' {}
+declare module '@umstack/core/css/date-input' {}
