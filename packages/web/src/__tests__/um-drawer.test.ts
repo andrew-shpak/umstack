@@ -87,7 +87,7 @@ describe('UmDrawer', () => {
     document.body.appendChild(el)
 
     const closeBtn = el.querySelector('.drawer-close')
-    expect(closeBtn).toBeNull()
+    expect((closeBtn as HTMLButtonElement).hidden).toBe(true)
 
     el.remove()
   })
@@ -103,20 +103,20 @@ describe('UmDrawer', () => {
     el.remove()
   })
 
-  it('sets aria attributes', () => {
+  it('sets modal semantics without dangling label references', () => {
     const el = document.createElement('um-drawer') as UmDrawer
     document.body.appendChild(el)
 
     const dialog = el.querySelector('dialog') as HTMLDialogElement
     expect(dialog.getAttribute('role')).toBe('dialog')
     expect(dialog.getAttribute('aria-modal')).toBe('true')
-    expect(dialog.getAttribute('aria-labelledby')).toBeTruthy()
-    expect(dialog.getAttribute('aria-describedby')).toBeTruthy()
+    expect(dialog.getAttribute('aria-labelledby')).toBeNull()
+    expect(dialog.getAttribute('aria-describedby')).toBeNull()
 
     el.remove()
   })
 
-  it('dispatches um-open-change on close button click', () => {
+  it('ignores close button activation while closed', () => {
     const el = document.createElement('um-drawer') as UmDrawer
     document.body.appendChild(el)
 
@@ -129,7 +129,7 @@ describe('UmDrawer', () => {
     const closeBtn = el.querySelector('.drawer-close') as HTMLButtonElement
     closeBtn.click()
 
-    expect(emitted).toBe(true)
+    expect(emitted).toBe(false)
 
     el.remove()
   })

@@ -1,8 +1,10 @@
+import type { UmModal } from './um-modal.js'
+
 export class UmModalBody extends HTMLElement {
   connectedCallback() {
-    this.className = 'modal-body'
-    const modal = this.closest('um-modal') as any
-    if (modal?.bodyId) {
+    this.classList.add('modal-body')
+    const modal = this.closest('um-modal') as UmModal | null
+    if (!this.id && modal?.bodyId) {
       this.id = modal.bodyId
     }
   }

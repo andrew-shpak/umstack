@@ -272,3 +272,8 @@
     }
   }
 }
+
+@layer components {
+  .modal:not([open]) { display: none; }
+  .modal > button[hidden] { display: none; }
+}

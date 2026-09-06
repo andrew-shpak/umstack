@@ -92,3 +92,13 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - jsdom tests stub native popover visibility; Chromium establishes actual top-layer interaction, focus, scrolling, and native form reset timing.
 - Added docs, demos, and export entry points, and corrected the old standalone MultiAutocomplete claim against local HeroUI source and current documentation. Web and Remix share the new behavior; remaining adapters and documented parity work remain open.
 - No dependencies changed in this checkpoint. The preceding dependency audit remains the latest recorded dependency check.
+
+## Web dialog checkpoint: 2026-09-06
+
+- Full workspace build: passed; all 765 runtime/declaration entry points exist.
+- Workspace typecheck: passed, including a final `pnpm -r run typecheck` against the rebuilt packages. Svelte reports zero errors and warnings.
+- Unit tests: 612 passed (62 core, 51 Remix, 499 Web Components), including 24 new parameterized dialog lifecycle regressions.
+- Chromium E2E: 133 passed with `pnpm test:e2e --workers=4 --reporter=line`. Six new Web workflows cover Modal, Drawer, and AlertDialog with actual pointer clicks, native validation/submission, initial focus, content preservation, inert page controls, dismissal policies, and focus restoration.
+- The first browser run exposed an incorrect test assumption about immediate Tab wrapping. A plain native Chromium dialog reproduced the same browser-chrome focus stop; the final tests permit native traversal and verify that outside page controls remain inert until closing.
+- jsdom dialog methods are stubbed only for lifecycle/event contracts. Chromium establishes native top-layer, focus, pointer, validation, and layout behavior using the shipped Web components and CSS.
+- Added Web dialog API docs, including automatic accepted-request closing, cancelable requests, return values, and AlertDialog's explicit-action defaults. The shared controller is integrated with Web; other adapters and the broader parity backlog remain open. No dependencies changed.

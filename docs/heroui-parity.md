@@ -146,7 +146,7 @@ Needed shared capabilities:
 
 ### Demo and test coverage
 
-User and AlertDialog still lack dedicated E2E workflows. Many older specs remain smoke-heavy and need interaction assertions. Calendar/DateInput/DatePicker, Autocomplete/MultiAutocomplete, Listbox/Menu, ScrollShadow/Spacer, and Toast/Upload now have focused interaction or layout workflows; the follow-up checkpoints below describe their scope. Runtime coverage outside Web and Remix remains thin.
+User still lacks dedicated E2E workflows. Web AlertDialog now has native dialog workflows alongside Modal and Drawer. Many older specs remain smoke-heavy and need interaction assertions. Calendar/DateInput/DatePicker, Autocomplete/MultiAutocomplete, Listbox/Menu, ScrollShadow/Spacer, and Toast/Upload now have focused interaction or layout workflows; the follow-up checkpoints below describe their scope. Runtime coverage outside Web and Remix remains thin.
 
 ## Recommended Execution Order
 
@@ -174,7 +174,7 @@ Remaining work required by the active objective:
 - Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
 - Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
-- Backfill the remaining missing E2E families (User, AlertDialog) and deepen interaction assertions in the existing smoke-heavy specs. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
+- Backfill the remaining missing E2E family (User) and deepen interaction assertions in the existing smoke-heavy specs. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
@@ -227,3 +227,10 @@ Remaining date work includes range selection, presets, controlled popup visibili
 Read the local HeroUI Autocomplete implementation and checked current HeroUI documentation to correct the earlier standalone MultiAutocomplete inventory claim. Added a shared collection-backed autocomplete state and browser controller, refactored Web/Remix Autocomplete, and added a multiple-selection entry point with removable tags. The new behavior covers named sections, disabled keys, controlled values/query/open state, custom filtering/content, async result updates, selected-label retention, loading/empty announcements, fixed-height virtualization, and native form validation/reset.
 
 Autocomplete now submits selected keys rather than display labels. Input nodes and queries survive attribute updates and reconnects, keyboard navigation skips disabled options, IME Enter does not select, and chip removal preserves focus. Added exports, API docs, playground demos, and core/Web/Remix/browser regressions. Other adapters still need these behaviors. Scroll-indicator customization and richer popup placement remain pending, alongside Select/Table migration and the other documented component gaps.
+
+## Web dialog checkpoint: 2026-09-06
+
+- Web Modal, Drawer, and AlertDialog now share a native dialog controller. Styling updates and reconnects preserve children, values, caller IDs/classes, and event listeners. Dynamic headings and bodies update accessible associations.
+- Close requests are cancelable and close accepted requests automatically. Dialog form validation, action/programmatic return values, native close synchronization, current dismissal flags, and close-callback reopening have focused regressions. AlertDialog now uses the existing Remix explicit-action dismissal defaults.
+- Chromium workflows cover real interior/backdrop clicks, initial and restored focus, inert page controls, native Tab behavior, required dialog forms, and content preservation. These use isolated fixtures with the shipped Web components and CSS.
+- The new controller is integrated with Web only; Remix and the other adapters still need lifecycle convergence. User/Avatar behavior and broader adapter/parity work remain open. See [Web dialog API](components/dialogs.md).

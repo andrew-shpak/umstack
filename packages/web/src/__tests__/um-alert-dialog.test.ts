@@ -103,14 +103,14 @@ describe('UmAlertDialog', () => {
     el.remove()
   })
 
-  it('sets aria attributes', () => {
+  it('sets modal semantics without dangling label references', () => {
     const el = document.createElement('um-alert-dialog') as UmAlertDialog
     document.body.appendChild(el)
 
     const dialog = el.querySelector('dialog') as HTMLDialogElement
     expect(dialog.getAttribute('aria-modal')).toBe('true')
-    expect(dialog.getAttribute('aria-labelledby')).toBeTruthy()
-    expect(dialog.getAttribute('aria-describedby')).toBeTruthy()
+    expect(dialog.getAttribute('aria-labelledby')).toBeNull()
+    expect(dialog.getAttribute('aria-describedby')).toBeNull()
 
     el.remove()
   })

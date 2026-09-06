@@ -209,3 +209,8 @@
     overflow: hidden;
   }
 }
+
+@layer components {
+  .drawer:not([open]) { display: none; }
+  .drawer > button[hidden] { display: none; }
+}

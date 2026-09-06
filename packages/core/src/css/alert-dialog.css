@@ -240,3 +240,8 @@
     overflow: hidden;
   }
 }
+
+@layer components {
+  .alert-dialog:not([open]) { display: none; }
+  .alert-dialog > button[hidden] { display: none; }
+}
