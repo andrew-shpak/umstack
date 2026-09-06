@@ -3,6 +3,11 @@
 		width: 100%;
 		padding: 0.25rem;
 		outline: none;
+
+		&[aria-orientation="horizontal"] {
+			display: flex;
+			flex-direction: row;
+		}
 	}
 
 	.menu-item {
@@ -28,6 +33,16 @@
 		&[data-selected="true"] {
 			background-color: var(--um-primary);
 			color: var(--um-primary-foreground);
+		}
+		&[data-selected="true"]::after {
+			content: '';
+			width: 0.35em;
+			height: 0.65em;
+			border: solid currentColor;
+			border-width: 0 2px 2px 0;
+			rotate: 45deg;
+			flex-shrink: 0;
+			margin-inline-start: auto;
 		}
 		&[data-disabled="true"] {
 			opacity: var(--um-opacity-disabled);

@@ -1,3 +1,5 @@
+export { CollectionState, CollectionTypeahead, CollectionController } from './collection.js'
+export type { CollectionItem, CollectionOptions } from './collection.js'
 export { CheckboxGroupState } from './checkbox-group.js'
 export type { CheckboxGroupOptions } from './checkbox-group.js'
 import './css/checkbox-group.css'

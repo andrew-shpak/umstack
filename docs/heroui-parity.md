@@ -115,7 +115,7 @@ These are the largest parity holes because HeroUI documents them as first-class 
 These already cover core use cases but still miss notable HeroUI options:
 - `textarea`: autosize toggles, controlled patterns, clear button parity
 - `input-otp`: allowed keys, password mode, richer form/validation coverage
-- `dropdown` and `menu`: sections, shortcuts, selection modes, backdrop/style hooks
+- `dropdown`: sections, shortcuts, selection modes, backdrop/style hooks; Menu now has sections, selection, and keyboard behavior in Remix/Web, with styling and overlay integration still pending
 - `popover` and `tooltip`: controlled state, offset, custom motion, richer content hooks
 - `tabs`: dynamic tabs, vertical placement, radius coverage, icon and form scenarios
 - `avatar`, `badge`, `chip`, `card`, `image`, `snippet`, `spinner`, `switch`, `link`, `user`: mostly parity backlog in variants, slot content, and composition demos
@@ -155,8 +155,6 @@ Needed shared capabilities:
 Local preview and test coverage trail current implementation, especially for:
 - `autocomplete`
 - `date-picker`
-- `listbox`
-- `menu`
 - `scroll-shadow`
 - `toast`
 - `upload`
@@ -190,7 +188,7 @@ Remaining work required by the active objective:
 - Implement Calendar, DateInput, and MultiAutocomplete, with exports, docs, demos, and behavior tests.
 - Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
-- Backfill all missing E2E families (Autocomplete, DatePicker, Listbox, Menu, ScrollShadow, Toast, Upload, User, AlertDialog, Spacer) and deepen interaction assertions in the existing smoke-heavy specs.
+- Backfill the remaining missing E2E families (Autocomplete, DatePicker, ScrollShadow, Toast, Upload, User, AlertDialog, Spacer) and deepen interaction assertions in the existing smoke-heavy specs. Listbox and Menu now have complete interaction workflows for their current collection features.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
@@ -202,4 +200,16 @@ Compared the local HeroUI checkbox group source, usage/controlled/invalid demos,
 
 Fixed standalone checkbox selection loss on attribute changes/reconnects, preserved custom label markup, prevented readonly changes, and made Remix indeterminate and controlled values update correctly. Regression coverage includes dynamic children, cancelled and controlled resets, readonly keyboard interaction, disabled children, and group layout.
 
-The current Menu/Listbox implementations still lack activation/selection behavior and lose child content on reconnect or section-title updates. These concrete findings remain part of the collection and E2E backlog.
+### Menu/Listbox follow-up
+
+Read the local HeroUI Menu/Listbox implementations and tests, plus the action, controlled selection, disabled-keys, and section examples. Added shared keyed selection and DOM keyboard behavior, then connected both Web Components and Remix to it.
+
+Delivered:
+- Action-only, single, and multiple selection; controlled Remix values; current/default/disabled keys; explicit child selection updates; and empty-selection constraints.
+- One tab stop, arrows/Home/End, horizontal RTL navigation, buffered typeahead, shrinking range selection, and select-all that preserves disabled values.
+- Accessible named sections and menu radio/checkbox roles. Disabled menu items remain focusable without activation; disabled listbox options are skipped.
+- Menu close requests, item/group action callbacks, and single selection-change notifications. The overlay owner retains responsibility for dismissal and focus restoration.
+- Persistent Web DOM and listener cleanup across reconnects, title changes, dynamic content, and empty collections populated after focus. Focus survives keyed updates and recovers after removing an item.
+- Five Listbox demos, four Menu demos, API docs, and unit/browser interaction regressions. Decorative selection indicators preserve accessible item names.
+
+Remaining collection work includes other framework adapters, Select/Autocomplete/Table migration, virtualization, loading/empty states, richer styling, and overlay integration. These additions do not establish full collection parity.

@@ -25,6 +25,22 @@ export const categories = [
   'Overlay',
 ] as const
 
+const collectionProps: PropEntry[] = [
+  { name: 'label / aria-label', type: 'string', description: 'Accessible collection name.' },
+  { name: 'selection-mode', type: "'none' | 'single' | 'multiple'", default: "'none'", description: 'Action-only, single selection, or multiple selection. Remix: selectionMode.' },
+  { name: 'selected-keys', type: 'string[]', description: 'Current selection; Web attributes use JSON arrays and properties accept iterables. Remix selectedKeys is controlled.' },
+  { name: 'default-selected-keys', type: 'string[]', description: 'Initial uncontrolled selection. Remix: defaultSelectedKeys.' },
+  { name: 'disabled-keys', type: 'string[]', description: 'Prevent actions and selection for these item values. Remix: disabledKeys.' },
+  { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the whole collection.' },
+  { name: 'disallow-empty-selection', type: 'boolean', default: 'false', description: 'Prevent clearing the final selected value. Remix: disallowEmptySelection.' },
+  { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Layout and keyboard axis, including RTL horizontal navigation.' },
+  { name: 'loop', type: 'boolean', default: 'true', description: 'Wrap keyboard navigation at the ends. Web: loop="false" disables wrapping.' },
+  { name: 'item: value / text-value', type: 'string', description: 'Stable item identity and optional typeahead label. Remix: value / textValue.' },
+  { name: 'section: title', type: 'string', description: 'Visible and accessible section title.' },
+  { name: 'um-selection-change', type: 'CustomEvent<{ selectedKeys: string[] }>', description: 'One notification per changed user selection. Remix: onSelectionChange(keys).' },
+  { name: 'um-action', type: 'CustomEvent<{ key: string }>', description: 'Activation via click, Enter, or Space. Remix: onAction(key).' },
+]
+
 export const registry: ComponentEntry[] = [
   // ── Actions ──────────────────────────────────────────────
   {
@@ -381,6 +397,13 @@ export const registry: ComponentEntry[] = [
     category: 'Data Display',
     description: 'Structured list with dividers, selection, and sections.',
     status: 'stable',
+    props: collectionProps,
+    example: `import '@umstack/web'
+
+// <um-listbox label="Fruit" selection-mode="multiple">
+//   <um-listbox-item value="apple">Apple</um-listbox-item>
+//   <um-listbox-item value="banana">Banana</um-listbox-item>
+// </um-listbox>`,
   },
   {
     name: 'Table',
@@ -513,6 +536,23 @@ export const registry: ComponentEntry[] = [
     category: 'Navigation',
     description: 'Styled anchor link with color, underline, and external support.',
     status: 'stable',
+  },
+  {
+    name: 'Menu',
+    slug: 'menu',
+    category: 'Navigation',
+    description: 'Keyboard-accessible actions, radio choices, and checkbox choices with named sections.',
+    status: 'stable',
+    props: [...collectionProps,
+      { name: 'close-on-select', type: 'boolean', default: 'true', description: 'Request close after activation. Web: close-on-select="false" keeps selection menus open. Remix: closeOnSelect.' },
+      { name: 'um-close', type: "CustomEvent<{ reason: 'select' | 'escape' | 'tab' }>", description: 'The overlay owner handles dismissal and restoring focus. Remix: onClose(reason).' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-menu label="File actions">
+//   <um-menu-item value="new">New file</um-menu-item>
+//   <um-menu-item value="delete" danger>Delete</um-menu-item>
+// </um-menu>`,
   },
   {
     name: 'Pagination',

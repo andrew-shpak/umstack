@@ -1,32 +1,47 @@
-import { ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
+import type { CollectionOptions } from '@umstack/core'
 import '@umstack/core/css/listbox'
+import { collectionAction, createCollectionBinding } from './collection.js'
 
 export interface ListboxSetup {
-  selectionMode?: 'single' | 'multiple'
+  selectionMode?: 'none' | 'single' | 'multiple'
 }
 
-export interface ListboxProps {
+export interface ListboxProps extends CollectionOptions {
+  label?: string
+  'aria-label'?: string
+  'aria-labelledby'?: string
   class?: string
   children?: RemixNode
 }
 
 export function Listbox(handle: Handle, setup: ListboxSetup = {}) {
-  let { selectionMode } = setup
+  let current: ListboxProps = {}
+  const binding = createCollectionBinding(handle, 'listbox', () => ({ selectionMode: setup.selectionMode, ...current }))
 
-  return ({ class: className, children }: ListboxProps) => (
-    <div
-      class={cls('listbox', className)}
-      role="listbox"
-      aria-multiselectable={selectionMode === 'multiple' || undefined}
-    >
-      {children}
-    </div>
-  )
+  return (props: ListboxProps) => {
+    current = props
+    handle.queueTask(binding.sync)
+    return (
+      <div
+        class={cls('listbox', props.class)}
+        role="listbox"
+        data-collection="listbox"
+        aria-label={props['aria-label'] ?? props.label}
+        aria-labelledby={props['aria-labelledby']}
+        mix={binding.mix}
+      >
+        {props.children}
+      </div>
+    )
+  }
 }
 
 export interface ListboxItemProps {
+  value?: string
+  textValue?: string
+  onAction?: (key: string) => void
   description?: RemixNode
   startContent?: RemixNode
   endContent?: RemixNode
@@ -39,6 +54,9 @@ export interface ListboxItemProps {
 
 export function ListboxItem(handle: Handle, _setup: {} = {}) {
   return ({
+    value,
+    textValue,
+    onAction,
     description,
     startContent,
     endContent,
@@ -51,11 +69,18 @@ export function ListboxItem(handle: Handle, _setup: {} = {}) {
     <div
       class={cls('listbox-item', className)}
       role="option"
-      aria-selected={selected || undefined}
+      data-collection-item=""
+      data-key={value ?? handle.id}
+      data-text-value={textValue}
+      data-item-disabled={disabled || undefined}
+      data-selected-prop={String(Boolean(selected))}
+      aria-selected={Boolean(selected)}
+      aria-disabled={disabled || undefined}
       data-selected={selected ? 'true' : undefined}
       data-active={active ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}
       tabIndex={disabled ? -1 : 0}
+      mix={[collectionAction(onAction)]}
     >
       {startContent && <span class="listbox-item-start">{startContent}</span>}
       <span class="listbox-item-content">
@@ -69,13 +94,14 @@ export function ListboxItem(handle: Handle, _setup: {} = {}) {
 
 export interface ListboxSectionProps {
   title?: string
+  'aria-label'?: string
   class?: string
   children?: RemixNode
 }
 
 export function ListboxSection(handle: Handle, _setup: {} = {}) {
-  return ({ title, class: className, children }: ListboxSectionProps) => (
-    <div class={cls('listbox-section', className)} role="group">
+  return ({ title, 'aria-label': label, class: className, children }: ListboxSectionProps) => (
+    <div class={cls('listbox-section', className)} role="group" aria-label={label ?? title}>
       {title && <div class="listbox-section-title">{title}</div>}
       {children}
     </div>

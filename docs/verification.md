@@ -42,3 +42,12 @@ These checks cover this checkpoint. They do not establish the unfinished HeroUI 
 - Remaining framework adapters and the broader component/interaction backlog are recorded in the parity audit.
 
 The dependency/install audit above belongs to the preceding checkpoint; this follow-up adds no dependencies.
+
+## Menu/Listbox checkpoint: 2026-09-06
+
+- Full workspace build and typecheck: passed; all 747 runtime/declaration paths exist, with zero Svelte errors or warnings.
+- Unit tests: 516 passed (20 core, 31 Remix, 465 Web Components), including 40 additional collection state, keyboard, lifecycle, and controlled-rendering regressions.
+- Chromium E2E: 106 passed, including six new Listbox/Menu workflows for activation, selection, keyboard navigation, disabled options, ranges, typeahead, and close requests.
+- Browser checks caught a decorative checkmark leaking into accessible item names; the final indicator is drawn with CSS borders and keeps the name stable.
+- Native components retain state and content across reconnects; focus survives in-place updates and recovers after item removal or asynchronous population. Unit tests cover these lifecycle contracts; E2E covers the interactive demos.
+- These changes add no dependencies. Collection behavior in the remaining adapters and Select/Autocomplete/Table is still part of the active parity backlog.
