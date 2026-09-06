@@ -61,6 +61,9 @@ export class AutocompleteState {
   private lastSelection = ''
   private cache = new Map<string, AutocompleteItem>()
   private currentItems: AutocompleteItem[] = []
+  private listeners = new Set<() => void>()
+  private notifications: (() => void)[] | undefined
+  private inputting = false
   activeKey: string | undefined
 
   constructor(options: AutocompleteOptions = {}) {
@@ -71,6 +74,20 @@ export class AutocompleteState {
     this.sync(options)
     if (options.defaultInputValue !== undefined) { this.text = options.defaultInputValue; this.editing = true }
   }
+  /** Synchronize native controls before consumers observe a completed user change. */
+  subscribe(listener: () => void) {
+    this.listeners.add(listener)
+    return () => { this.listeners.delete(listener) }
+  }
+  private change(update: () => void) {
+    if (this.notifications) { update(); return }
+    const notifications: (() => void)[] = []
+    this.notifications = notifications
+    try { update(); this.sync(this.options) } finally { this.notifications = undefined }
+    for (const listener of this.listeners) listener()
+    for (const notify of notifications) notify()
+  }
+  private notify(callback: () => void) { this.notifications!.push(callback) }
   get multiple() { return this.options.selectionMode === 'multiple' }
   get editable() { return !this.options.disabled && !this.options.readOnly }
   get selectedKeys() { return [...new Set(this.options.selectedKeys ?? this.keys)].slice(0, this.multiple ? undefined : 1) }
@@ -129,14 +146,18 @@ export class AutocompleteState {
     this.updateCollection()
     const signature = JSON.stringify(this.selectedItems.map(item => [item.value, item.label]))
     if (!this.multiple && (signature !== this.lastSelection || this.pendingSelection)) {
-      this.text = this.selectedItems[0]?.label ?? ''
-      this.editing = false
+      // Accepting a controlled clear while typing must retain the user's draft.
+      if (!(this.inputting && this.editing && !this.selectedKeys.length)) {
+        this.text = this.selectedItems[0]?.label ?? ''
+        this.editing = false
+      }
     }
     this.lastSelection = signature
     this.pendingSelection = false
     if (this.activeKey !== undefined && !this.filteredItems.some(item => item.value === this.activeKey && !this.isDisabled(item.value))) {
       this.activeKey = this.filteredItems.find(item => !this.isDisabled(item.value))?.value
     }
+    if (!this.notifications) for (const listener of this.listeners) listener()
   }
   private updateCollection() {
     this.collection.update({ selectionMode: this.multiple ? 'multiple' : 'single', selectedKeys: this.selectedKeys,
@@ -152,51 +173,61 @@ export class AutocompleteState {
   setOpen(value: boolean) { this.opened = value; if (!value) this.activeKey = undefined }
   requestOpen(value: boolean) {
     if (value && !this.editable || value === this.isOpen) return
-    this.setOpen(value)
-    this.options.onOpenChange?.(value)
+    this.change(() => {
+      this.setOpen(value)
+      this.notify(() => this.options.onOpenChange?.(value))
+    })
   }
   private selection(keys: string[]) {
     const changed = JSON.stringify(keys) !== JSON.stringify(this.selectedKeys)
     if (this.options.selectedKeys === undefined) this.keys = keys
     this.updateCollection()
-    if (changed) this.options.onSelectionChange?.([...keys])
+    if (changed) this.notify(() => this.options.onSelectionChange?.([...keys]))
   }
   private query(value: string) {
     const changed = value !== this.inputValue
     this.text = value
-    if (changed) this.options.onInputChange?.(value)
+    if (changed) this.notify(() => this.options.onInputChange?.(value))
   }
   input(value: string) {
     if (!this.editable) return
-    this.editing = true
-    this.activeKey = undefined
-    if (!this.multiple && this.selectedKeys.length) this.selection([])
-    this.query(value)
-    this.editing = true
-    this.lastSelection = JSON.stringify(this.selectedItems.map(item => [item.value, item.label]))
-    if (this.options.menuTrigger !== 'manual') this.requestOpen(true)
+    this.inputting = true
+    try {
+      this.change(() => {
+        this.editing = true
+        this.activeKey = undefined
+        if (!this.multiple && this.selectedKeys.length) this.selection([])
+        this.query(value)
+        this.lastSelection = JSON.stringify(this.selectedItems.map(item => [item.value, item.label]))
+        if (this.options.menuTrigger !== 'manual') this.requestOpen(true)
+      })
+    } finally { this.inputting = false }
   }
   select(key: string) {
     if (!this.editable || this.isDisabled(key) || !this.currentItems.some(item => item.value === key)) return
-    const next = this.multiple ? this.collection.toggle(key) : [key]
-    if (next) this.selection(next)
-    this.editing = false
-    this.pendingSelection = !this.multiple
-    this.query(this.multiple ? '' : this.cache.get(key)!.label)
-    if (!this.multiple) this.requestOpen(false)
-    this.activeKey = undefined
+    this.change(() => {
+      const next = this.multiple ? this.collection.toggle(key) : [key]
+      if (next) this.selection(next)
+      this.editing = false
+      this.pendingSelection = !this.multiple
+      this.query(this.multiple ? '' : this.cache.get(key)!.label)
+      if (!this.multiple) this.requestOpen(false)
+      this.activeKey = undefined
+    })
   }
   remove(key: string) {
     if (!this.editable || this.isDisabled(key) || !this.selectedKeys.includes(key)) return
-    this.selection(this.selectedKeys.filter(value => value !== key))
+    this.change(() => this.selection(this.selectedKeys.filter(value => value !== key)))
   }
   clear() {
     if (!this.editable) return
-    this.selection(this.selectedKeys.filter(key => this.isDisabled(key)))
-    this.query('')
-    this.editing = false
-    this.activeKey = undefined
-    this.pendingSelection = !this.multiple
+    this.change(() => {
+      this.selection(this.selectedKeys.filter(key => this.isDisabled(key)))
+      this.query('')
+      this.editing = false
+      this.activeKey = undefined
+      this.pendingSelection = !this.multiple
+    })
   }
   navigate(direction: -1 | 1 | 'first' | 'last') {
     if (!this.editable) return

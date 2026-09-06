@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { ComponentPreview } from './pages/component-preview.js'
+import { captureAutocompleteEvents } from './pages/autocomplete-diagnostics.js'
 
 test('Autocomplete filters accents, selects a key, validates native forms, and resets', async ({ page }) => {
   const preview = new ComponentPreview(page, 'autocomplete'); await preview.goto()
@@ -80,31 +81,37 @@ test('Autocomplete virtualizes a thousand items and selects the last option by k
   await expect(input).toHaveValue('Item 999')
 })
 
-test('MultiAutocomplete selects multiple destinations, submits repeated keys, removes tags, and resets', async ({ page }) => {
+test('MultiAutocomplete selects multiple destinations, submits repeated keys, removes tags, and resets', async ({ page }, testInfo) => {
   const preview = new ComponentPreview(page, 'multi-autocomplete'); await preview.goto()
   const section = preview.section('Selection and form')
-  const input = section.getByRole('combobox', { name: 'Destinations', exact: true })
-  await input.fill('lv')
-  await section.getByRole('option', { name: 'Lviv', exact: true }).click()
-  await expect(input).toBeFocused()
-  await expect(input).toHaveValue('')
-  await expect(section.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true')
-  await expect(section.getByRole('button', { name: 'Remove Kyiv' })).toBeVisible()
-  await expect(section.getByRole('button', { name: 'Remove Lviv' })).toBeVisible()
-  await section.getByRole('button', { name: 'Save destinations' }).click()
-  await expect(section.locator('output')).toHaveText('Saved: kyiv, lviv')
-  await input.focus(); await input.press('ArrowLeft')
-  await expect(section.getByRole('button', { name: 'Remove Lviv' })).toBeFocused()
-  await page.keyboard.press('Delete')
-  await expect(section.getByRole('button', { name: 'Remove Lviv' })).toHaveCount(0)
-  await expect(input).toBeFocused()
-  await section.getByRole('button', { name: 'Clear selection' }).click()
-  await section.getByRole('button', { name: 'Save destinations' }).click()
-  await expect(input).toBeFocused()
-  await expect(section.locator('.autocomplete-error')).toHaveText('Select at least one option.')
-  await section.getByRole('button', { name: 'Reset destinations' }).click()
-  await expect(section.getByRole('button', { name: 'Remove Kyiv' })).toBeVisible()
-  await expect(input).toHaveAttribute('aria-invalid', 'false')
+  const events = await captureAutocompleteEvents(section)
+  try {
+    const input = section.getByRole('combobox', { name: 'Destinations', exact: true })
+    await input.fill('lv')
+    await section.getByRole('option', { name: 'Lviv', exact: true }).click()
+    await expect(input).toBeFocused()
+    await expect(input).toHaveValue('')
+    await expect(section.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true')
+    await expect(section.getByRole('button', { name: 'Remove Kyiv' })).toBeVisible()
+    await expect(section.getByRole('button', { name: 'Remove Lviv' })).toBeVisible()
+    await section.getByRole('button', { name: 'Save destinations' }).click()
+    await expect(section.locator('output')).toHaveText('Saved: kyiv, lviv')
+    await input.focus(); await input.press('ArrowLeft')
+    await expect(section.getByRole('button', { name: 'Remove Lviv' })).toBeFocused()
+    await page.keyboard.press('Delete')
+    await expect(section.getByRole('button', { name: 'Remove Lviv' })).toHaveCount(0)
+    await expect(input).toBeFocused()
+    await section.getByRole('button', { name: 'Clear selection' }).click()
+    await section.getByRole('button', { name: 'Save destinations' }).click()
+    await expect(input).toBeFocused()
+    await expect(section.locator('.autocomplete-error')).toHaveText('Select at least one option.')
+    await section.getByRole('button', { name: 'Reset destinations' }).click()
+    await expect(section.getByRole('button', { name: 'Remove Kyiv' })).toBeVisible()
+    await expect(input).toHaveAttribute('aria-invalid', 'false')
+  } catch (error) {
+    try { await testInfo.attach('autocomplete-events', { body: JSON.stringify(await events(), null, 2), contentType: 'application/json' }) }
+    finally { throw error }
+  }
 })
 
 test('MultiAutocomplete preserves selected labels across async searches and exposes disabled selections', async ({ page }) => {
@@ -127,3 +134,47 @@ test('MultiAutocomplete preserves selected labels across async searches and expo
   await expect(readonly).toHaveAttribute('aria-expanded', 'false')
   await expect(preview.section('Readonly and disabled').getByRole('combobox', { name: 'Disabled destinations' })).toBeDisabled()
 })
+
+for (const framework of ['Web', 'Remix']) {
+  test(`${framework} Autocomplete submits current values directly from selection callbacks`, async ({ page }) => {
+    const preview = new ComponentPreview(page, 'autocomplete'); await preview.goto()
+    const section = preview.section(`${framework} auto-save`)
+    const input = section.getByRole('combobox', { name: 'Auto-save city', exact: true })
+    await input.fill('lv')
+    await section.getByRole('option', { name: 'Lviv', exact: true }).click()
+    await expect(section.locator('output')).toHaveText('Saved (1): lviv')
+    await expect(input).toHaveValue('Lviv')
+    await expect(input).toBeFocused()
+    await section.getByRole('button', { name: 'Clear input' }).click()
+    await expect(input).toHaveAttribute('aria-invalid', 'true')
+    await expect(section.locator('output')).toHaveText('Saved (1): lviv')
+    await input.fill('ky')
+    await input.press('ArrowDown'); await input.press('Enter')
+    await expect(section.locator('output')).toHaveText('Saved (2): kyiv')
+    await section.getByRole('button', { name: 'Reset auto-save' }).click()
+    await expect(input).toHaveValue('')
+    await expect(input).toHaveAttribute('aria-invalid', 'false')
+    await expect(section.locator('output')).toHaveText('Saved (2): kyiv')
+  })
+
+  test(`${framework} MultiAutocomplete submits repeated values and validates removals inside callbacks`, async ({ page }) => {
+    const preview = new ComponentPreview(page, 'multi-autocomplete'); await preview.goto()
+    const section = preview.section(`${framework} auto-save`)
+    const input = section.getByRole('combobox', { name: 'Auto-save destinations', exact: true })
+    await input.fill('lv')
+    await section.getByRole('option', { name: 'Lviv', exact: true }).click()
+    await expect(section.locator('output')).toHaveText('Saved (1): kyiv, lviv')
+    await expect(input).toHaveValue('')
+    await expect(input).toBeFocused()
+    await section.getByRole('button', { name: 'Remove Kyiv' }).click()
+    await expect(section.locator('output')).toHaveText('Saved (2): lviv')
+    await section.getByRole('button', { name: 'Clear selection' }).click()
+    await expect(input).toHaveAttribute('aria-invalid', 'true')
+    await expect(input).toBeFocused()
+    await expect(section.locator('output')).toHaveText('Saved (2): lviv')
+    await section.getByRole('button', { name: 'Reset auto-save' }).click()
+    await expect(section.getByRole('button', { name: 'Remove Kyiv' })).toBeVisible()
+    await expect(input).toHaveAttribute('aria-invalid', 'false')
+    await expect(section.locator('output')).toHaveText('Saved (2): lviv')
+  })
+}

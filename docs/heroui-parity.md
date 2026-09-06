@@ -91,7 +91,7 @@ The originally identified missing families are implemented in Web and Remix. Fin
 | Component | Current local signal | Main missing HeroUI behaviors |
 | --- | --- | --- |
 | `select` | local preview has 5 sections vs HeroUI 35 examples | multiple selection, chips, sections, disabled keys, render value, async loading, virtualization, open-state control |
-| `autocomplete` | shared Web/Remix state, five demos, and four MultiAutocomplete demos | remaining adapters, scroll-indicator customization, richer overlay placement |
+| `autocomplete` | shared Web/Remix state, seven demos, and six MultiAutocomplete demos, including native auto-save | remaining adapters, scroll-indicator customization, richer overlay placement |
 | `table` | local preview has 3 sections vs HeroUI 26 examples | sorting, controlled selection, row actions, async pagination, load-more, virtualization, wrapper/header variants |
 | `date-picker` | Web/Remix now compose Calendar and DateInput; six preview sections | presets, range selection, custom calendar slots, controlled popup state, propagation to other adapters |
 | `slider` | local preview has 2 sections vs HeroUI 27 examples | range mode, vertical mode, marks, tooltips, formatting, visible steps, hide thumb/value |
@@ -177,7 +177,7 @@ Remaining work required by the active objective:
 - Deepen interaction assertions in the existing smoke-heavy specs; the formerly missing User and AlertDialog families now have dedicated Web workflows. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
-- Investigate the intermittent MultiAutocomplete form failure observed during the Vue/Svelte CheckboxGroup checkpoint: the Lviv tag was visible before submit, but the output contained only Kyiv. Eight targeted repeats and the full traced rerun passed; the cause remains unconfirmed. Evidence and commands are in `docs/verification.md`.
+- Investigate the intermittent MultiAutocomplete form failure observed during the Vue/Svelte CheckboxGroup checkpoint: the Lviv tag was visible before submit, but the output contained only Kyiv. Additional diagnostic repeats have not reproduced it; the test now attaches its pointer, focus, selection, and form event sequence on failure. A separately reproduced callback-time serialization defect is fixed, but it does not explain this later-submit failure. Evidence and commands are in `docs/verification.md`.
 
 Verification commands and environment notes are recorded in `docs/verification.md`.
 
@@ -244,6 +244,12 @@ Remaining date work includes range selection, presets, controlled popup visibili
 Read the local HeroUI Autocomplete implementation and checked current HeroUI documentation to correct the earlier standalone MultiAutocomplete inventory claim. Added a shared collection-backed autocomplete state and browser controller, refactored Web/Remix Autocomplete, and added a multiple-selection entry point with removable tags. The new behavior covers named sections, disabled keys, controlled values/query/open state, custom filtering/content, async result updates, selected-label retention, loading/empty announcements, fixed-height virtualization, and native form validation/reset.
 
 Autocomplete now submits selected keys rather than display labels. Input nodes and queries survive attribute updates and reconnects, keyboard navigation skips disabled options, IME Enter does not select, and chip removal preserves focus. Added exports, API docs, playground demos, and core/Web/Remix/browser regressions. Other adapters still need these behaviors. Scroll-indicator customization and richer popup placement remain pending, alongside Select/Table migration and the other documented component gaps.
+
+### Autocomplete callback submission follow-up
+
+Reviewed the local HeroUI selection/clear callbacks and native validation/reset tests. A new Web regression demonstrated that reading FormData inside a selection callback returned the previous keys; native validity was also stale. Shared state changes now finish before consumer callbacks, and the browser controller synchronizes input values, hidden keys, and native validity first. Synchronous owner updates retain their accepted controlled values and typed drafts; controller subscriptions are removed on disconnect.
+
+Added core, Web, and Remix regressions for callback-time form values, required validation, custom text, controlled rejection/acceptance, synchronous result replacement, and disposal. Actual Web/Remix auto-save demos and browser workflows submit directly from selection callbacks, exercise tag removal and clearing, and verify reset without extra submissions. The earlier intermittent later-submit failure remains open; diagnostic repetitions did not reproduce it.
 
 ## Web dialog checkpoint: 2026-09-06
 

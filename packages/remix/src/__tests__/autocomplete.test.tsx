@@ -98,3 +98,51 @@ it('honors controlled open state and recovers the active descendant after option
   expect(active.dataset.optionKey).toBe('a')
   expect(container.querySelectorAll('[role="option"]')).toHaveLength(1)
 })
+
+it('updates native values and validation before selection callbacks without a render flush', () => {
+  const values: unknown[] = []
+  const record = () => values.push([new FormData(form).getAll('food'), input.value, input.validity.valid])
+  const { container, input } = mount(<form><MultiAutocomplete items={items} name="food" defaultValue={['a']} required setup={{ clearable: true }} onSelectionChange={record} /></form>)
+  const form = container.querySelector('form')!
+  container.querySelector<HTMLElement>('[data-option-key="c"]')!.click()
+  expect(values).toEqual([[['a', 'c'], '', true]])
+  root.flush()
+  container.querySelector<HTMLButtonElement>('[data-remove-key="a"]')!.click()
+  root.flush()
+  container.querySelector<HTMLButtonElement>('[data-autocomplete-action="clear"]')!.click()
+  expect(values).toEqual([[['a', 'c'], '', true], [['c'], '', true], [[], '', false]])
+})
+
+it('allows immediate submission of a newly selected required option', () => {
+  const submitted: FormDataEntryValue[][] = []
+  const { container, input } = mount(<form><Autocomplete items={items} name="food" required setup={{ clearable: true }} onSelectionChange={() => form.requestSubmit()} /></form>)
+  const form = container.querySelector('form')!
+  form.addEventListener('submit', event => { event.preventDefault(); submitted.push(new FormData(form).getAll('food')) })
+  container.querySelector<HTMLElement>('[data-option-key="c"]')!.click()
+  expect(submitted).toEqual([['c']])
+  expect(input.value).toBe('Café')
+  root.flush()
+  container.querySelector<HTMLButtonElement>('[data-autocomplete-action="clear"]')!.click()
+  expect(submitted).toEqual([['c']])
+  root.flush()
+  expect(input.getAttribute('aria-invalid')).toBe('true')
+})
+
+it('retains controlled native values when an owner rejects a selection request', () => {
+  const values: unknown[] = []
+  const { container, input } = mount(<form><Autocomplete items={items} name="food" value="a" inputValue="Apple" onSelectionChange={() => values.push([new FormData(form).getAll('food'), input.value])} /></form>)
+  const form = container.querySelector('form')!
+  container.querySelector<HTMLElement>('[data-option-key="c"]')!.click()
+  expect(values).toEqual([[['a'], 'Apple']])
+  root.flush()
+  expect(new FormData(form).getAll('food')).toEqual(['a'])
+})
+
+it('exposes the current custom draft to input callbacks', () => {
+  const values: unknown[] = []
+  const { container, input } = mount(<form><Autocomplete items={items} name="food" allowsCustomValue required onInputChange={() => values.push([new FormData(form).getAll('food'), input.validity.valid])} /></form>)
+  const form = container.querySelector('form')!
+  type(input, 'Custom food')
+  type(input, '')
+  expect(values).toEqual([[['Custom food'], true], [[], false]])
+})

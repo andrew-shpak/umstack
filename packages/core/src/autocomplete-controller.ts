@@ -20,7 +20,10 @@ export class AutocompleteController {
   get validationBehavior() { return this.state.options.validationBehavior ?? (this.elements.input.form?.noValidate ? 'aria' : 'native') }
   get error() { return this.state.options.errorMessage || (this.touched || this.validationBehavior === 'aria' ? this.state.validationMessage : '') }
   connect(signal: AbortSignal) {
+    if (signal.aborted) return
     const { root, input, popup } = this.elements
+    const unsubscribe = this.state.subscribe(() => this.syncForm())
+    signal.addEventListener('abort', unsubscribe, { once: true })
     const refresh = () => { if (!signal.aborted) this.render() }
     input.addEventListener('focus', () => {
       if (!this.restoringFocus && (this.state.options.menuTrigger ?? 'focus') === 'focus') { this.state.requestOpen(true); refresh() }
@@ -134,12 +137,9 @@ export class AutocompleteController {
     this.render()
   }
   paint() {
-    const { input, popup, listbox, values, root } = this.elements
+    const { input, popup, listbox, root } = this.elements
     const options = this.state.options
-    input.disabled = !!options.disabled
-    input.readOnly = !!options.readOnly
-    input.required = !!options.required && !this.state.formValues.length && this.validationBehavior === 'native'
-    input.setCustomValidity(this.validationBehavior === 'native' ? this.state.validationMessage : '')
+    this.syncForm()
     input.setAttribute('aria-expanded', String(this.state.isOpen))
     input.setAttribute('aria-required', String(!!options.required))
     input.setAttribute('aria-invalid', String(!!this.error))
@@ -150,18 +150,6 @@ export class AutocompleteController {
     if (this.state.isOpen && active) input.setAttribute('aria-activedescendant', active.id)
     else input.removeAttribute('aria-activedescendant')
     if (active && this.state.isOpen && !this.state.virtualized) active.scrollIntoView?.({ block: 'nearest' })
-    const keys = new Set(this.state.formValues)
-    for (const [key, node] of this.hidden) if (!keys.has(key)) { node.remove(); this.hidden.delete(key) }
-    let index = 0
-    for (const key of keys) {
-      let node = this.hidden.get(key)
-      if (!node) { node = document.createElement('input'); node.type = 'hidden'; this.hidden.set(key, node); values.append(node) }
-      node.name = options.name ?? ''
-      node.value = key
-      node.disabled = !!options.disabled
-      if (values.children[index] !== node) values.insertBefore(node, values.children[index] ?? null)
-      index++
-    }
     if (root.isConnected && this.open !== this.state.isOpen) {
       this.open = this.state.isOpen
       if (this.open) popup.showPopover()
@@ -176,6 +164,27 @@ export class AutocompleteController {
         this.restoringFocus = true
         try { target.focus() } finally { this.restoringFocus = false }
       }
+    }
+  }
+  private syncForm() {
+    const { input, values } = this.elements
+    const options = this.state.options
+    input.disabled = !!options.disabled
+    input.readOnly = !!options.readOnly
+    if (input.value !== this.state.inputValue) input.value = this.state.inputValue
+    input.required = !!options.required && !this.state.formValues.length && this.validationBehavior === 'native'
+    input.setCustomValidity(this.validationBehavior === 'native' ? this.state.validationMessage : '')
+    const keys = new Set(this.state.formValues)
+    for (const [key, node] of this.hidden) if (!keys.has(key)) { node.remove(); this.hidden.delete(key) }
+    let index = 0
+    for (const key of keys) {
+      let node = this.hidden.get(key)
+      if (!node) { node = document.createElement('input'); node.type = 'hidden'; this.hidden.set(key, node); values.append(node) }
+      node.name = options.name ?? ''
+      node.value = key
+      node.disabled = !!options.disabled
+      if (values.children[index] !== node) values.insertBefore(node, values.children[index] ?? null)
+      index++
     }
   }
 }

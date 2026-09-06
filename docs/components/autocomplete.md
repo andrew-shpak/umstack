@@ -70,6 +70,8 @@ Default filtering ignores case and accents, with locale-aware casing through `lo
 
 Autocomplete submits the selected **key**, rather than its display label. MultiAutocomplete submits repeated keys under `name`, accessible through `FormData.getAll(name)`. Search text has no form name. `allowsCustomValue` (`allows-custom-value`) allows free text for single selection and submits that text instead. Multiple-selection search text remains uncommitted until an option is chosen.
 
+Uncontrolled fields synchronize native values and validity before selection and input callbacks. A callback can read `FormData` or call `form.requestSubmit()` immediately; choosing a required option submits the new key, and clearing the last required selection blocks submission. Controlled fields continue to serialize the accepted owner value until updated props arrive. The Web and Remix auto-save playground examples demonstrate submission directly from a selection callback.
+
 `required` requires a selection. An unmatched single-selection query is invalid unless custom values are allowed. `errorMessage` participates in native validation. Native validation blocks submission, shows the associated error, and focuses the input. `validationBehavior="aria"` displays errors without blocking; Web fields inherit from `um-form` and Remix fields from a native form with `noValidate`. Reset restores defaults without change notifications and respects canceled resets. Readonly fields serialize their values and prevent edits; disabled fields are omitted from FormData.
 
 ## Keyboard and accessibility

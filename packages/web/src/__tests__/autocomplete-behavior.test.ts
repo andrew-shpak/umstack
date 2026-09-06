@@ -169,3 +169,63 @@ it('keeps imperative selection order in FormData and renders custom content with
   expect(option(node, 'cafe').querySelector('strong')!.textContent).toBe('Café details')
   expect(node.querySelector('.autocomplete-tag em')!.textContent).toBe('Cake')
 })
+
+it('exposes the current native form values and validity inside selection callbacks', () => {
+  const { node, form, input } = mount(true, { 'default-value': '["cafe"]', required: '', clearable: '' })
+  const values: FormDataEntryValue[][] = []
+  const valid: boolean[] = []
+  node.addEventListener('um-selection-change', () => {
+    values.push(new FormData(form).getAll('food'))
+    valid.push(input.validity.valid)
+  })
+  option(node, 'cake').click()
+  node.querySelector<HTMLButtonElement>('[data-remove-key="cafe"]')!.click()
+  node.querySelector<HTMLButtonElement>('[data-autocomplete-action="clear"]')!.click()
+  expect(values).toEqual([['cafe', 'cake'], ['cake'], []])
+  expect(valid).toEqual([true, true, false])
+})
+
+it('synchronizes single selection, cleared drafts, and custom text before change events', () => {
+  const { node, form, input } = mount(false, { required: '', clearable: '' })
+  const values: unknown[] = []
+  const record = () => values.push([new FormData(form).getAll('food'), input.value, input.validity.valid])
+  node.addEventListener('um-selection-change', record)
+  node.addEventListener('um-input-change', record)
+  option(node, 'cafe').click()
+  expect(values).toEqual([[['cafe'], 'Café', true], [['cafe'], 'Café', true]])
+  values.length = 0
+  type(input, 'unfinished')
+  expect(values).toEqual([[[], 'unfinished', false], [[], 'unfinished', false]])
+  node.setAttribute('allows-custom-value', '')
+  values.length = 0
+  type(input, 'Custom food')
+  expect(values).toEqual([[['Custom food'], 'Custom food', true]])
+})
+
+it('can request native submission immediately after choosing a required option', () => {
+  const { node, form, input } = mount(false, { required: '', clearable: '' })
+  const submitted: FormDataEntryValue[][] = []
+  form.addEventListener('submit', event => { event.preventDefault(); submitted.push(new FormData(form).getAll('food')) })
+  node.addEventListener('um-selection-change', () => form.requestSubmit())
+  option(node, 'cafe').click()
+  expect(submitted).toEqual([['cafe']])
+  node.querySelector<HTMLButtonElement>('[data-autocomplete-action="clear"]')!.click()
+  expect(submitted).toEqual([['cafe']])
+  expect(input.getAttribute('aria-invalid')).toBe('true')
+})
+
+it('uses owner changes made inside a callback and reconnects without duplicate subscriptions', () => {
+  const { node, form } = mount(true)
+  node.remove(); form.append(node)
+  const values: FormDataEntryValue[][] = []
+  node.addEventListener('um-selection-change', () => {
+    values.push(new FormData(form).getAll('food'))
+    node.selectedKeys = ['cake']
+    values.push(new FormData(form).getAll('food'))
+    node.items = []
+  })
+  option(node, 'cafe').click()
+  expect(values).toEqual([['cafe'], ['cake']])
+  expect(new FormData(form).getAll('food')).toEqual(['cake'])
+  expect(node.querySelector('[data-remove-key="cake"]')?.getAttribute('aria-label')).toBe('Remove Cake')
+})

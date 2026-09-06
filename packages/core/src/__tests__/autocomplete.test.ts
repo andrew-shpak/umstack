@@ -135,3 +135,49 @@ it('retains a query when a controlled owner synchronously accepts clearing the s
   expect(state.inputValue).toBe('cake')
   expect(state.filteredItems.map(item => item.value)).toEqual(['cake'])
 })
+
+it('finishes selection, input, and popup state before notifying consumers', () => {
+  const observations: unknown[] = []
+  const record = () => observations.push([state.selectedKeys, state.inputValue, state.isOpen, state.activeKey, state.formValues, state.validationMessage])
+  const state = new AutocompleteState({ items, required: true, defaultOpen: true, onSelectionChange: record, onInputChange: record, onOpenChange: record })
+  state.navigate('last')
+  state.select('cake')
+  expect(observations).toEqual(Array.from({ length: 3 }, () => [['cake'], 'Cake', false, undefined, ['cake'], '']))
+  observations.length = 0
+  state.clear()
+  expect(observations).toEqual(Array.from({ length: 2 }, () => [[], '', false, undefined, [], 'Select an option.']))
+})
+
+it('synchronizes subscribers before callbacks and removes subscriptions on disposal', () => {
+  const calls: string[] = []
+  const state = new AutocompleteState({ items, onSelectionChange: () => calls.push('selection'), onInputChange: () => calls.push('input') })
+  const unsubscribe = state.subscribe(() => calls.push(`sync:${state.formValues.join(',')}`))
+  state.select('cafe')
+  expect(calls).toEqual(['sync:cafe', 'selection', 'input'])
+  calls.length = 0
+  state.sync({ ...state.options, selectedKeys: ['cake'] })
+  expect(calls).toEqual(['sync:cake'])
+  unsubscribe()
+  state.sync(state.options)
+  expect(calls).toEqual(['sync:cake'])
+})
+
+it('allows a selection callback to replace results without discarding the committed label', () => {
+  const state = new AutocompleteState({ items, onSelectionChange: () => state.sync({ ...state.options, items: [] }) })
+  state.select('cake')
+  expect(state.inputValue).toBe('Cake')
+  expect(state.formValues).toEqual(['cake'])
+  expect(state.selectedItems).toEqual([items[2]])
+})
+
+it('keeps controlled form state until selection and input owners accept the request', () => {
+  const seen: string[][] = []
+  const options = { items, selectedKeys: ['cafe'], inputValue: 'Café', onSelectionChange: (keys: string[]) => {
+    seen.push(state.formValues)
+    state.sync({ ...options, selectedKeys: keys, inputValue: 'Cake' })
+    seen.push(state.formValues)
+  } }
+  const state = new AutocompleteState(options)
+  state.select('cake')
+  expect(seen).toEqual([['cafe'], ['cake']])
+})

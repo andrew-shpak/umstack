@@ -1680,6 +1680,8 @@ function autocompletePreview(c: HTMLElement) {
     section('Custom content', '<um-autocomplete label="Custom food" clearable><span slot="selector-icon" aria-hidden="true">↓</span></um-autocomplete>'),
     section('Large collection', '<um-autocomplete label="Numbered items" virtualized item-height="40" max-listbox-height="200"></um-autocomplete><output aria-live="polite">No selection</output>'),
     section('States', '<um-autocomplete label="Readonly food" default-value="apple" read-only clearable></um-autocomplete><um-autocomplete label="Disabled food" disabled default-value="cafe"></um-autocomplete>'),
+    section('Web auto-save', '<div id="autocomplete-auto-save"><um-form><um-autocomplete label="Auto-save city" name="city" required clearable></um-autocomplete><um-button type="reset">Reset auto-save</um-button></um-form><output aria-live="polite">No submission</output></div>'),
+    section('Remix auto-save', '<div id="remix-autocomplete-demo"></div>'),
   )
   const fields = [...c.querySelectorAll<HTMLElement & { items: typeof autocompleteFoods; renderItem?: (item: typeof autocompleteFoods[number]) => Node }>('um-autocomplete')]
   for (const field of fields) field.items = autocompleteFoods
@@ -1694,6 +1696,7 @@ function autocompletePreview(c: HTMLElement) {
     event.preventDefault()
     c.querySelector('output')!.textContent = `Saved: ${(event as CustomEvent<{ data: FormData }>).detail.data.get('food')}`
   })
+  return bindAutocompleteAutoSave(c, false)
 }
 
 function multiAutocompletePreview(c: HTMLElement) {
@@ -1703,6 +1706,8 @@ function multiAutocompletePreview(c: HTMLElement) {
     section('Async filtering', `<um-multi-autocomplete label="Search destinations" default-value='["kyiv"]' filter="false" clearable></um-multi-autocomplete>`),
     section('Locked selections', `<um-multi-autocomplete label="Fixed destinations" default-value='["kharkiv","lviv"]' clearable></um-multi-autocomplete>`),
     section('Readonly and disabled', `<um-multi-autocomplete label="Readonly destinations" default-value='["kyiv","lviv"]' read-only clearable></um-multi-autocomplete><um-multi-autocomplete label="Disabled destinations" default-value='["paris"]' disabled></um-multi-autocomplete>`),
+    section('Web auto-save', `<div id="autocomplete-auto-save"><um-form><um-multi-autocomplete label="Auto-save destinations" name="destinations" default-value='["kyiv"]' required clearable></um-multi-autocomplete><um-button type="reset">Reset auto-save</um-button></um-form><output aria-live="polite">No submission</output></div>`),
+    section('Remix auto-save', '<div id="remix-autocomplete-demo"></div>'),
   )
   const fields = [...c.querySelectorAll<HTMLElement & { items: typeof autocompleteCities }>('um-multi-autocomplete')]
   for (const field of fields) field.items = autocompleteCities
@@ -1712,6 +1717,26 @@ function multiAutocompletePreview(c: HTMLElement) {
     const data = (event as CustomEvent<{ data: FormData }>).detail.data
     c.querySelector('output')!.textContent = `Saved: ${data.getAll('destinations').join(', ')}`
   })
+  return bindAutocompleteAutoSave(c, true)
+}
+
+function bindAutocompleteAutoSave(c: HTMLElement, multiple: boolean) {
+  const demo = c.querySelector('#autocomplete-auto-save')!
+  const field = demo.querySelector<HTMLElement & { items: typeof autocompleteCities }>('um-autocomplete, um-multi-autocomplete')!
+  field.items = autocompleteCities
+  let submissions = 0
+  demo.addEventListener('um-selection-change', () => demo.querySelector('form')!.requestSubmit())
+  demo.addEventListener('um-submit', event => {
+    event.preventDefault()
+    const data = (event as CustomEvent<{ data: FormData }>).detail.data
+    demo.querySelector('output')!.textContent = `Saved (${++submissions}): ${data.getAll(multiple ? 'destinations' : 'city').join(', ')}`
+  })
+  let disposed = false
+  let dispose: (() => void) | undefined
+  void import('./remix-autocomplete').then(({ mountRemixAutocomplete }) => {
+    if (!disposed) dispose = mountRemixAutocomplete(c.querySelector('#remix-autocomplete-demo')!, multiple, autocompleteCities)
+  })
+  return () => { disposed = true; dispose?.() }
 }
 
 /* ── DatePicker ───────────────────────────────── */
