@@ -1,4 +1,72 @@
+import type { Radius, SemanticColor, Size } from './types.js'
+
 export type PaginationItem = number | 'start-ellipsis' | 'end-ellipsis'
+export type PaginationControlValue = PaginationItem | 'previous' | 'next'
+
+export interface PaginationOptions {
+  total: number
+  page?: number
+  defaultPage?: number
+  siblings?: number
+  boundaries?: number
+  dotsJump?: number
+  disabled?: boolean
+  showControls?: boolean
+  loop?: boolean
+  compact?: boolean
+  size?: Size
+  color?: SemanticColor
+  radius?: Radius
+  label?: string
+  getItemAriaLabel?: (value: PaginationControlValue, page: number) => string
+  classNames?: Partial<Record<'base' | 'item' | 'previous' | 'next' | 'summary', string>>
+}
+
+/** Content renderers receive this model; the adapter owns the native button. */
+export interface PaginationControl {
+  value: PaginationControlValue
+  page: number
+  text: string
+  label: string
+  selected: boolean
+  disabled: boolean
+}
+
+export function paginationTarget(page: number, total: number, loop = false): number {
+  total = pageCount(total)
+  if (!Number.isFinite(page)) return 1
+  page = Math.floor(page)
+  return loop ? ((page - 1) % total + total) % total + 1 : clampPage(page, total)
+}
+
+export function paginationKeyTarget(key: string, page: number, total: number, rtl = false): number | undefined {
+  const step = rtl ? -1 : 1
+  return key === 'Home' ? 1 : key === 'End' ? pageCount(total)
+    : key === 'ArrowRight' ? page + step : key === 'ArrowLeft' ? page - step : undefined
+}
+
+/** Shared render model keeps labels, jumps, and disabled boundaries consistent. */
+export function paginationControls(options: PaginationOptions): PaginationControl[] {
+  const total = pageCount(options.total)
+  const page = clampPage(options.page ?? options.defaultPage ?? 1, total)
+  const jump = options.dotsJump === undefined || !Number.isFinite(options.dotsJump)
+    ? 5 : Math.max(1, Math.floor(options.dotsJump))
+  const control = (value: PaginationControlValue, target: number, text: string, label: string, blocked = false): PaginationControl => {
+    target = paginationTarget(target, total, options.loop)
+    return { value, page: target, text, label: options.getItemAriaLabel?.(value, target) ?? label,
+      selected: value === page, disabled: Boolean(options.disabled || blocked) }
+  }
+  const result: PaginationControl[] = []
+  if (options.showControls || options.compact) result.push(control('previous', page - 1, '‹', 'Previous page', !options.loop && page === 1))
+  if (!options.compact) {
+    for (const value of paginationItems(total, page, options.siblings, options.boundaries)) {
+      result.push(typeof value === 'number' ? control(value, value, String(value), `Page ${value}`)
+        : control(value, clampPage(page + (value === 'start-ellipsis' ? -jump : jump), total), '…', value === 'start-ellipsis' ? 'Jump backward' : 'Jump forward'))
+    }
+  }
+  if (options.showControls || options.compact) result.push(control('next', page + 1, '›', 'Next page', !options.loop && page === total))
+  return result
+}
 
 export function pageCount(total: number): number {
   return Number.isFinite(total) ? Math.max(1, Math.floor(total)) : 1

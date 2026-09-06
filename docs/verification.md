@@ -125,3 +125,16 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - jsdom stubs native dialog methods for state/event tests. Chromium establishes actual modal focus, top-layer behavior, form validation, pointer interaction, and route teardown.
 - `pnpm outdated -r`: no outdated direct dependencies reported. `pnpm audit --audit-level=low`: no known vulnerabilities found.
 - The controller now covers Web and Remix dialogs. Other adapter integrations and the wider component/parity backlog remain open.
+
+## Vue/Svelte Pagination checkpoint: 2026-09-06
+
+- Frozen strict-peer installation: passed. The playground declares Vue/Svelte runtimes and the Svelte compiler/checker; both adapters declare their runtime-test dependencies. All use the current versions already adopted in this workspace.
+- Full workspace build: passed; all 770 runtime/declaration entry points exist. Vue and Svelte Pagination subpath imports also run in the browser demos.
+- Workspace typecheck: passed with `pnpm -r run typecheck` against rebuilt packages. Vue/Svelte checks now include their runtime-test fixtures and the common contract tests. The playground also checks its Svelte example using `svelte-check --tsgo`; both Svelte checks report zero errors and warnings.
+- CI now builds before typechecking because playground imports resolve to the adapters' emitted package entry points. Build, typecheck, unit, and browser gates remain enabled.
+- Unit tests: 695 passed (75 core, 84 Remix, 508 Web Components, 14 Vue, 14 Svelte). The final Vue/Svelte suites were rerun after fixture/typecheck setup corrections. These are real framework mounts in jsdom, including controlled rejection, model events, snippets/slots, changing page windows, focus, form safety, callbacks, and keyboard cancellation.
+- Chromium E2E: 160 passed with `pnpm test:e2e --workers=4 --reporter=line`. Eight new Vue/Svelte workflows verify pointer interactions, controlled acceptance/rejection, custom jumps/content, compact live summaries, disabled controls, RTL physical order/chevrons/keys, shared colors/radii, and route teardown. The three existing Web Pagination workflows also pass.
+- The first focused browser run exposed an unlayered playground rule overriding component button colors and radii. Scoping it to demo controls fixed the actual rendering; the full suite passed afterward.
+- Vue/Svelte demos load on demand, keeping the main production chunk below Vite's warning threshold. Explicit [Vue compile-time flags](https://vuejs.org/api/compile-time-flags.html) remove the runtime configuration warning.
+- `pnpm outdated -r`: no outdated direct dependencies reported. `pnpm audit --audit-level=low`: no known vulnerabilities found.
+- This adds two Pagination adapters and strengthens their behavior; Angular/Solid/React Pagination, the remaining CheckboxGroup/date/collection adapters, and broader HeroUI parity remain open in `docs/heroui-parity.md`.

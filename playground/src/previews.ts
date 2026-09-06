@@ -2019,10 +2019,21 @@ function paginationPreview(c: HTMLElement) {
     section('Pages', '<um-pagination total="20" show-controls label="Results pages"></um-pagination><output aria-live="polite">Page 1</output>'),
     section('Compact', '<um-pagination total="5" compact loop label="Compact pages"></um-pagination>'),
     section('Disabled', '<um-pagination total="10" page="5" disabled show-controls label="Disabled pages"></um-pagination>'),
+    section('Vue', '<div id="vue-pagination-demo"></div>'),
+    section('Svelte', '<div id="svelte-pagination-demo"></div>'),
   )
   c.querySelector('um-pagination')!.addEventListener('um-change', (event) => {
     c.querySelector('output')!.textContent = `Page ${(event as CustomEvent<{ page: number }>).detail.page}`
   })
+  let disposed = false
+  let disposeFrameworks: (() => void) | undefined
+  void import('./framework-pagination').then(({ mountVuePagination, mountSveltePagination }) => {
+    if (disposed) return
+    const disposeVue = mountVuePagination(c.querySelector('#vue-pagination-demo')!)
+    const disposeSvelte = mountSveltePagination(c.querySelector('#svelte-pagination-demo')!)
+    disposeFrameworks = () => { disposeVue(); disposeSvelte() }
+  })
+  return () => { disposed = true; disposeFrameworks?.() }
 }
 
 function checkboxGroupPreview(c: HTMLElement) {

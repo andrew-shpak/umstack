@@ -48,3 +48,4 @@ declare module '@umstack/core/css/menu' {}
 declare module '@umstack/core/css/toast' {}
 declare module '@umstack/core/css/ripple' {}
 declare module '@umstack/core/css/form' {}
+declare module '@umstack/core/css/pagination' {}

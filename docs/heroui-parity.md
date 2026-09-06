@@ -173,12 +173,20 @@ Completed and verified in this checkpoint:
 Remaining work required by the active objective:
 - Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
 - Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
-- Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
+- Complete Pagination in Angular, Solid, and React. Vue/Svelte now have runtime coverage, content customization, semantic colors/radii, labels, and configurable jumps; propagate those options to Web/Remix and finish variants/cursor animation.
 - Deepen interaction assertions in the existing smoke-heavy specs; the formerly missing User and AlertDialog families now have dedicated Web workflows. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
 Verification commands and environment notes are recorded in `docs/verification.md`.
+
+### Vue/Svelte Pagination follow-up
+
+Read the local HeroUI Pagination implementation, control model, tests, and controlled/custom-content examples. Added Vue and Svelte Pagination exports, public types, and the first runtime unit runners for both adapters. A shared contract suite mounts the actual framework components and verifies controlled acceptance/rejection, current callbacks, initial values, dynamic totals/windows, ellipsis jumps, RTL keyboard navigation, disabled behavior, compact focus recovery, native form safety, and localization. Adapter-specific tests cover Vue model events and scoped slots, Svelte snippets, and consumer keyboard cancellation; type checks include the fixtures and tests.
+
+Both adapters use shared core control descriptors, support size/color/radius and class customization, and retain native buttons around custom content. Added real Vue/Svelte demos and browser workflows for pointer/keyboard interactions, live summaries, layout, styles, and route cleanup. The demos load on demand. Browser verification found a generic playground button rule overriding component appearance; it now styles only demo controls.
+
+The API is documented in `docs/components/pagination.md`. Remaining Pagination adapters and broader CheckboxGroup/date/collection gaps are still open.
 
 ### CheckboxGroup follow-up
 

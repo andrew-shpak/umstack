@@ -529,7 +529,7 @@
         display: flex;
         flex-direction: column;
       }
-      .preview__mount button:not(.btn):not(.modal-close-btn):not(.input-clear-btn) {
+      .preview__mount button:not([class]), .preview__mount .showcase__trigger {
         background: var(--bg-raised);
         border: 1px solid var(--border);
         border-radius: 6px;
@@ -542,7 +542,7 @@
           background 0.12s,
           border-color 0.12s;
       }
-      .preview__mount button:not(.btn):not(.modal-close-btn):not(.input-clear-btn):hover {
+      .preview__mount button:not([class]):hover, .preview__mount .showcase__trigger:hover {
         background: var(--bg-hover);
         border-color: var(--accent);
       }

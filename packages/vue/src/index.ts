@@ -1,6 +1,8 @@
 export { Button, ButtonGroup } from './button'
 export { Input } from './input'
 export { Form } from './form'
+export { Pagination } from './pagination'
+export type { PaginationProps, PaginationControl, PaginationControlValue } from './pagination'
 export { Modal, ModalHeader, ModalBody, ModalFooter } from './modal'
 export { Divider } from './divider'
 export { Spacer } from './spacer'

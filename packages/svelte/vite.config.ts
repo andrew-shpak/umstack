@@ -3,10 +3,11 @@ import { defineConfig } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 
 export default defineConfig({
-  plugins: [svelte()],
+  plugins: [svelte({ configFile: false })],
   build: {
     lib: {
       entry: {
+        pagination: resolve(import.meta.dirname, 'src/pagination.ts'),
         'toast': resolve(import.meta.dirname, 'src/toast.ts'),
         'menu': resolve(import.meta.dirname, 'src/menu.ts'),
         'listbox': resolve(import.meta.dirname, 'src/listbox.ts'),

@@ -6,9 +6,9 @@ test('selects pages and announces the result', async ({ page }) => {
   await expect(nav.getByRole('button', { name: 'Previous page', exact: true })).toBeDisabled()
   await nav.getByRole('button', { name: 'Next page', exact: true }).click()
   await expect(nav.getByRole('button', { name: 'Page 2', exact: true })).toHaveAttribute('aria-current', 'page')
-  await expect(page.locator('.preview__mount output')).toHaveText('Page 2')
+  await expect(page.locator('um-pagination').first().locator('..').locator('output')).toHaveText('Page 2')
   await nav.getByRole('button', { name: 'Jump forward' }).click()
-  await expect(page.locator('.preview__mount output')).toHaveText('Page 7')
+  await expect(page.locator('um-pagination').first().locator('..').locator('output')).toHaveText('Page 7')
 })
 test('supports keyboard navigation and retains focus', async ({ page }) => {
   const nav = page.getByRole('navigation', { name: 'Results pages' })

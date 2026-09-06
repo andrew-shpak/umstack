@@ -643,7 +643,7 @@ export const registry: ComponentEntry[] = [
     name: 'Pagination',
     slug: 'pagination',
     category: 'Navigation',
-    description: 'Page navigation with keyboard controls, ellipsis jumps, and compact mode.',
+    description: 'Page navigation with keyboard controls, ellipsis jumps, and compact mode. Web, Remix, Vue, and Svelte adapters.',
     status: 'stable',
     props: [
       { name: 'total', type: 'number', default: '1', description: 'Total pages (at least one).' },
@@ -655,6 +655,13 @@ export const registry: ComponentEntry[] = [
       { name: 'loop', type: 'boolean', default: 'false', description: 'Wrap at the first and last page.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable page changes.' },
       { name: 'um-change', type: 'CustomEvent<{ page: number }>', description: 'Emitted once for each user page change.' },
+      { name: 'defaultPage', type: 'number', default: '1', description: 'Remix/Vue/Svelte: initial uncontrolled page, read once.' },
+      { name: 'onPageChange / @page-change', type: '(page: number) => void', description: 'Remix/Svelte callback or Vue event. Controlled owners decide whether to accept the request. Vue also supports v-model:page.' },
+      { name: 'dotsJump', type: 'number', default: '5', description: 'Vue/Svelte: page count for ellipsis jumps, clamped at the boundaries.' },
+      { name: 'size / color / radius', type: 'Size / SemanticColor / Radius', description: 'Size in all adapters; semantic color and radius in Vue/Svelte.' },
+      { name: 'getItemAriaLabel', type: '(value, destination) => string', description: 'Vue/Svelte: localize every page, control, and ellipsis label.' },
+      { name: 'classNames', type: '{ base?, item?, previous?, next?, summary? }', description: 'Vue/Svelte: classes for navigation, native buttons, and compact summary.' },
+      { name: 'item / summary', type: 'Vue scoped slots / Svelte snippets', description: 'Customize button content or the compact live summary. Native button behavior remains in the adapter.' },
     ],
   },
   {

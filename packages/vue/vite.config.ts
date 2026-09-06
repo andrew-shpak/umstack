@@ -11,6 +11,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        pagination: resolve(import.meta.dirname, 'src/pagination.ts'),
         'toast': resolve(import.meta.dirname, 'src/toast.ts'),
         'menu': resolve(import.meta.dirname, 'src/menu.ts'),
         'listbox': resolve(import.meta.dirname, 'src/listbox.ts'),
