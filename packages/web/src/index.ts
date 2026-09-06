@@ -55,6 +55,7 @@ export { UmAlertDialog, UmAlertDialogHeader, UmAlertDialogHeading, UmAlertDialog
 export { UmListbox, UmListboxItem, UmListboxSection } from './elements/um-listbox.js'
 export { UmMenu, UmMenuItem, UmMenuSection, UmMenuDivider } from './elements/um-menu.js'
 export { UmToastRegion, UmToast } from './elements/um-toast.js'
+export type { UmToastOptions } from './elements/um-toast.js'
 export { UmForm } from './elements/um-form.js'
 
 export type {

@@ -1,6 +1,6 @@
-import { on } from '@remix-run/component'
+import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
+import { cls, ToastTimer, bindToastTimer } from '@umstack/core'
 import '@umstack/core/css/toast'
 
 export interface ToastRegionSetup {
@@ -8,17 +8,28 @@ export interface ToastRegionSetup {
 }
 
 export interface ToastRegionProps {
+  label?: string
   class?: string
   children?: RemixNode
 }
 
 export function ToastRegion(handle: Handle, setup: ToastRegionSetup = {}) {
   let { placement } = setup
+  const bind = ref((node: HTMLDivElement, signal) => {
+    node.showPopover()
+    signal.addEventListener('abort', () => {
+      if (node.matches(':popover-open')) node.hidePopover()
+    }, { once: true })
+  })
 
-  return ({ class: className, children }: ToastRegionProps) => (
+  return ({ class: className, children, label = 'Notifications' }: ToastRegionProps) => (
     <div
       class={cls('toast-region', className)}
+      popover="manual"
+      mix={bind}
       data-placement={placement}
+      role="region"
+      aria-label={label}
       aria-live="polite"
     >
       {children}
@@ -33,6 +44,8 @@ export interface ToastSetup {
 }
 
 export interface ToastProps {
+  /** Milliseconds; zero disables automatic dismissal. Defaults to 5000. */
+  duration?: number
   title?: RemixNode
   icon?: RemixNode
   onClose?: () => void
@@ -43,10 +56,33 @@ export interface ToastProps {
 export function Toast(handle: Handle, setup: ToastSetup = {}) {
   let { color, variant, closeable } = setup
 
-  return ({ title, icon, onClose, class: className, children }: ToastProps) => (
+  let props: ToastProps = {}
+  let node: HTMLDivElement | undefined
+  let lastDuration: number | undefined
+  const dismiss = () => { timer.stop(); props.onClose?.() }
+  const timer = new ToastTimer(dismiss)
+  const syncDuration = () => {
+    if (!node) return
+    const value = props.duration ?? 5000
+    const duration = Number.isFinite(value) && value > 0 ? value : 0
+    if (duration !== lastDuration) { lastDuration = duration; timer.start(duration) }
+  }
+  const bind = ref((element: HTMLDivElement, signal) => {
+    node = element
+    const cleanup = bindToastTimer(element, timer)
+    syncDuration()
+    signal.addEventListener('abort', () => { cleanup(); timer.stop(); node = undefined }, { once: true })
+  })
+
+  return (next: ToastProps) => {
+    props = next
+    const { title, icon, class: className, children, duration = 5000 } = props
+    handle.queueTask(syncDuration)
+    return (
     <div
       class={cls('toast', className)}
       role="alert"
+      mix={bind}
       data-variant={variant}
       data-color={color}
     >
@@ -57,9 +93,10 @@ export function Toast(handle: Handle, setup: ToastSetup = {}) {
       </div>
       {closeable && (
         <button
+          type="button"
           class="toast-close"
           aria-label="Dismiss"
-          mix={onClose ? [on('click', onClose)] : undefined}
+          mix={[on('click', dismiss)]}
         >
           <svg
             width="1em"
@@ -74,6 +111,8 @@ export function Toast(handle: Handle, setup: ToastSetup = {}) {
           </svg>
         </button>
       )}
+      {Number.isFinite(duration) && duration > 0 && <div key={duration} class="toast-progress" aria-hidden="true" style={{ '--toast-duration': `${duration}ms` }} />}
     </div>
-  )
+    )
+  }
 }

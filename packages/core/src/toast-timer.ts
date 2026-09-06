@@ -32,3 +32,23 @@ export class ToastTimer {
     this.timer = setTimeout(() => { this.timer = undefined; this.remaining = 0; this.active = false; this.expire() }, this.remaining)
   }
 }
+
+/** Pause while the user interacts, the page is hidden, or the owner is detached. */
+export function bindToastTimer(node: HTMLElement, timer: ToastTimer): () => void {
+  const events = new AbortController()
+  const pause = (reason: string, active: boolean) => {
+    if (active) timer.pause(reason)
+    else timer.resume(reason)
+    node.toggleAttribute('data-paused', timer.paused)
+  }
+  node.addEventListener('pointerenter', () => pause('pointer', true), { signal: events.signal })
+  node.addEventListener('pointerleave', () => pause('pointer', false), { signal: events.signal })
+  node.addEventListener('focusin', () => pause('focus', true), { signal: events.signal })
+  node.addEventListener('focusout', event => pause('focus', event.relatedTarget instanceof Node && node.contains(event.relatedTarget)), { signal: events.signal })
+  node.ownerDocument.addEventListener('visibilitychange', () => pause('hidden', node.ownerDocument.hidden), { signal: events.signal })
+  pause('pointer', node.matches(':hover'))
+  pause('focus', node.contains(node.ownerDocument.activeElement))
+  pause('hidden', node.ownerDocument.hidden)
+  pause('disconnected', false)
+  return () => { events.abort(); pause('disconnected', true) }
+}

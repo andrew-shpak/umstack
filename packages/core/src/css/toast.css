@@ -8,6 +8,8 @@
 }
 
 @layer components {
+	.toast-region[popover] { inset: auto; margin: 0; border: 0; background: transparent; color: inherit; overflow: visible; }
+	.toast[data-paused] .toast-progress { animation-play-state: paused; }
 	.toast-region {
 		position: fixed;
 		z-index: 9999;
@@ -151,5 +153,6 @@
 		left: 0.5rem;
 		right: 0.5rem;
 		animation: toast-progress-shrink var(--toast-duration) linear forwards;
+		animation-delay: var(--toast-delay, 0ms);
 	}
 }

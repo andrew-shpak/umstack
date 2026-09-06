@@ -8,6 +8,46 @@ beforeAll(() => {
 })
 
 describe('UmUpload', () => {
+  it('associates labels and validation text and preserves input identity and focus through updates', () => {
+    const el = document.createElement('um-upload') as UmUpload
+    el.setAttribute('label', 'Attachments')
+    el.setAttribute('description', 'Choose text files')
+    document.body.append(el)
+    const input = el.querySelector('input')!
+    expect(el.querySelector('label')!.htmlFor).toBe(input.id)
+    expect(input.getAttribute('aria-describedby')).toContain(el.querySelector('.upload-description')!.id)
+    input.focus()
+    el.setAttribute('error-message', 'Upload failed')
+    expect(document.activeElement).toBe(input)
+    expect(input.validationMessage).toBe('Upload failed')
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    el.removeAttribute('error-message')
+    expect(input.validationMessage).toBe('')
+    expect(input.getAttribute('aria-invalid')).toBe('false')
+    el.remove()
+    el.setAttribute('name', 'files')
+    document.body.append(el)
+    expect(el.querySelector('input')).toBe(input)
+    expect(input.name).toBe('files')
+    el.remove()
+  })
+
+  it('exposes native required validation and clears the presentation on reset', async () => {
+    const form = document.createElement('form')
+    const el = document.createElement('um-upload') as UmUpload
+    el.setAttribute('required', '')
+    form.append(el)
+    document.body.append(form)
+    const input = el.querySelector('input')!
+    expect(input.checkValidity()).toBe(false)
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    expect(el.querySelector('.upload-error-message')!.textContent).toBe('Please select a file.')
+    form.reset()
+    await Promise.resolve()
+    expect(input.getAttribute('aria-invalid')).toBe('false')
+    expect(input.required).toBe(true)
+    form.remove()
+  })
   it('renders upload wrapper', () => {
     const el = document.createElement('um-upload') as UmUpload
     document.body.appendChild(el)

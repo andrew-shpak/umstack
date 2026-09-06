@@ -188,7 +188,7 @@ Remaining work required by the active objective:
 - Implement Calendar, DateInput, and MultiAutocomplete, with exports, docs, demos, and behavior tests.
 - Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
-- Backfill the remaining missing E2E families (Autocomplete, DatePicker, Toast, Upload, User, AlertDialog) and deepen interaction assertions in the existing smoke-heavy specs. Listbox and Menu now have interaction workflows for their current collection features; ScrollShadow and Spacer have browser layout regressions.
+- Backfill the remaining missing E2E families (Autocomplete, DatePicker, User, AlertDialog) and deepen interaction assertions in the existing smoke-heavy specs. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
@@ -218,4 +218,12 @@ Remaining collection work includes other framework adapters, Select/Autocomplete
 
 ScrollShadow now observes viewport and content size, defaults to vertical, respects Web Component host dimensions, and masks the correct horizontal edges in RTL. Web instances preserve their content and scroll position across reconnects, adopt appended children, and support named keyboard-focusable regions. Remix forwards caller mixins and cleans up observers. Spacer accepts numeric pixel dimensions and explicit CSS lengths in Remix and Web Components and preserves its node across reconnects.
 
-Added standalone core helpers for upload acceptance/size/count filtering and a toast countdown with independent pause reasons. Their unit tests cover replacement, rejection, cancellation, and deadline behavior. Wiring these helpers into the Upload and Toast components, plus the corresponding browser workflows, remains unfinished.
+Added core helpers for upload acceptance/size/count filtering and a toast countdown with independent pause reasons. Their unit tests cover replacement, rejection, cancellation, and deadline behavior. The helpers now back the Web and Remix components described below; the remaining framework adapters still need this behavior.
+
+### Upload and Toast follow-up
+
+Read the local HeroUI Toast implementation and tests for timing, close behavior, and region placement. Connected the shared timer to Web and Remix toasts, with current callbacks, duration updates, independent hover/focus/visibility pauses, cleanup, and Web reconnects. Web regions expose a typed `addToast` API and preserve children. Cancelable dismissal removes Web toasts by default and restores keyboard focus; Remix parents retain ownership of removal. Browser testing exposed header interception of toast pointer events, fixed by putting both adapters' regions in the native popover top layer.
+
+Upload now uses a shared native-input controller for selection, MIME/extension acceptance, size/count limits, rejection reporting, removal, drag/drop, and form reset. Both adapters preserve the input and expose associated labels and validation messages. Web reconnects preserve selection, disabled fields cannot change or submit, and actual FormData retains accepted files. Remix adds a file list and current change/rejection callbacks. Added API docs and six browser workflows across the two families.
+
+Remaining work includes other adapters, richer Toast styling, stacking/loading/promise handling and transitions, plus the earlier date, collection, and component backlog. This checkpoint does not establish full HeroUI parity.

@@ -59,3 +59,13 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - Chromium E2E: 109 passed using `pnpm test:e2e --workers=4 --reporter=line`. Three new workflows check actual 24px/40px spacer gaps, bounded vertical scrolling with keyboard navigation and content updates, numeric shadow sizes, and horizontal LTR/RTL masks.
 - jsdom tests supply ResizeObserver stubs for observation and cleanup contracts. Actual dimensions and CSS masks are verified in Chromium.
 - Upload filtering and toast countdown helpers have unit coverage; component integration and their browser workflows remain in the parity backlog. This checkpoint adds no dependencies.
+
+## Upload and Toast checkpoint: 2026-09-06
+
+- Full workspace build: passed; all 747 runtime/declaration entry points exist.
+- Workspace typecheck: passed, including a final `pnpm -r run typecheck` against the rebuilt core. Svelte reports zero errors and warnings.
+- Unit tests: 553 passed (41 core, 38 Remix, 474 Web Components), including 14 additional controller, timing, callback, validation, and lifecycle regressions.
+- Chromium E2E: 115 passed with `pnpm test:e2e --workers=4 --reporter=line`. Six new workflows cover upload FormData, required/reset behavior, rejected replacements, size/count limits, actual DataTransfer drops, disabled inputs, reconnects, toast timing/hover/focus, persistence, pointer dismissal, and focus return.
+- The first browser run exposed the playground header intercepting toast pointer events. The final Web/Remix regions use the native popover top layer; the complete browser suite passes with real pointer interaction.
+- Unit file-transfer and top-layer stubs isolate jsdom's missing APIs; only Chromium establishes actual file serialization, layout, and pointer reachability.
+- Added component API docs. The shared behavior now reaches Web and Remix; other adapters and the broader parity backlog remain unfinished. No dependencies changed in this checkpoint.

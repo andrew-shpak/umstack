@@ -1,4 +1,5 @@
 import '@umstack/web'
+import type { UmToastOptions, UmToastRegion } from '@umstack/web'
 
 /* ── Helpers ───────────────────────────────────── */
 
@@ -1616,10 +1617,12 @@ function fileUploadPreview(c: HTMLElement) {
       `<um-upload label="Profile photo" description="PNG or JPG up to 2MB" accept="image/png,image/jpeg" max-size="2097152"></um-upload>`
     ),
     section('Multiple files',
-      `<um-upload label="Attachments" description="Drop files here or click to browse" multiple max-files="5"></um-upload>`
+      `<um-form><um-upload name="attachments" label="Attachments" description="Text files, up to 5 files and 1KB each" accept=".txt" multiple max-files="5" max-size="1024" required></um-upload>
+        <um-button type="submit">Save attachments</um-button><um-button type="reset">Clear attachments</um-button>
+      </um-form><output aria-live="polite">No submission</output>`
     ),
     section('With hint',
-      `<um-upload label="Resume" description="PDF only" accept="application/pdf" hint="Maximum 10MB"></um-upload>`
+      `<um-upload label="Resume" description="PDF only" accept="application/pdf" max-size="10485760" hint="Maximum 10MB"></um-upload>`
     ),
     section('Required',
       `<um-upload label="ID document" description="Upload a scan of your ID" required></um-upload>`
@@ -1631,6 +1634,11 @@ function fileUploadPreview(c: HTMLElement) {
       `<um-upload label="Broken upload" description="Retry after fixing" error-message="File too large"></um-upload>`
     ),
   )
+  c.querySelector('um-form')!.addEventListener('um-submit', event => {
+    event.preventDefault()
+    const data = (event as CustomEvent<{ data: FormData }>).detail.data
+    c.querySelector('output')!.textContent = `Saved: ${data.getAll('attachments').map(file => file instanceof File ? `${file.name} (${file.size} B)` : file).join(', ')}`
+  })
 }
 
 /* ── Spacer ───────────────────────────────────── */
@@ -1804,21 +1812,15 @@ function toastPreview(c: HTMLElement) {
       `<button class="showcase__trigger" data-toast='{"title":"Heads up","description":"Something needs your attention.","color":"warning"}'>Warning</button>`,
       `<button class="showcase__trigger" data-toast='{"title":"Error","description":"Something went wrong.","color":"danger"}'>Error</button>`,
       `<button class="showcase__trigger" data-toast='{"title":"Info","description":"Just a heads up.","color":"primary"}'>Info</button>`,
+      `<button class="showcase__trigger" data-toast='{"title":"Keep this notification","description":"Dismiss when finished.","duration":0}'>Persistent</button>`,
     ].join('')),
     `<um-toast-region placement="top-right"></um-toast-region>`,
   )
 
-  const region = c.querySelector('um-toast-region') as HTMLElement & { addToast?: (opts: Record<string, unknown>) => void }
+  const region = c.querySelector('um-toast-region') as UmToastRegion
   c.querySelectorAll<HTMLButtonElement>('[data-toast]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const data = JSON.parse(btn.dataset.toast!)
-      if (region?.addToast) {
-        region.addToast(data)
-      } else {
-        const toast = document.createElement('um-toast')
-        for (const [k, v] of Object.entries(data)) toast.setAttribute(k, String(v))
-        region?.appendChild(toast)
-      }
+      region.addToast(JSON.parse(btn.dataset.toast!) as UmToastOptions)
     })
   })
 }
