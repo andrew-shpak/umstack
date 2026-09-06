@@ -1,8 +1,8 @@
-import { on, ref } from '@remix-run/component'
-import type { Handle, RemixNode } from '@remix-run/component'
-import { cls, xIcon } from '@umstack/core'
+import { ref } from '@remix-run/component'
+import type { Handle, MixValue, RemixNode } from '@remix-run/component'
+import { AutocompleteController, AutocompleteState, cls, xIcon } from '@umstack/core'
+import type { AutocompleteOptions, AutocompleteItem, AutocompleteRow, InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 import '@umstack/core/css/autocomplete'
-import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 
 export interface AutocompleteSetup {
   variant?: InputVariant
@@ -12,343 +12,132 @@ export interface AutocompleteSetup {
   labelPlacement?: LabelPlacement
   clearable?: boolean
 }
-
-export interface AutocompleteProps {
-  name?: string
-  label?: string
+export interface AutocompleteFieldProps extends Omit<AutocompleteOptions, 'selectionMode' | 'selectedKeys' | 'defaultSelectedKeys' | 'onSelectionChange'> {
+  'aria-label'?: string
   placeholder?: string
   description?: string
-  errorMessage?: string
-  value?: string
-  defaultValue?: string
-  items?: AutocompleteItem[]
-  disabled?: boolean
-  readOnly?: boolean
-  required?: boolean
   emptyContent?: string
+  loadingContent?: string
   startContent?: RemixNode
   endContent?: RemixNode
-  onSelectionChange?: (value: string, label: string) => void
-  onInputChange?: (value: string) => void
+  selectorIcon?: RemixNode
+  clearIcon?: RemixNode
+  renderItem?: (item: AutocompleteItem, selected: boolean) => RemixNode
+  renderTag?: (item: AutocompleteItem) => RemixNode
   class?: string
+  mix?: MixValue<HTMLDivElement>
+}
+export interface AutocompleteProps extends AutocompleteFieldProps {
+  value?: string
+  defaultValue?: string
+  onSelectionChange?: (value: string, label: string) => void
+}
+export interface AutocompleteViewProps extends AutocompleteFieldProps {
+  selectedKeys?: readonly string[]
+  defaultSelectedKeys?: readonly string[]
+  onSelectionChange?: (keys: string[]) => void
 }
 
 export function Autocomplete(handle: Handle, setup: AutocompleteSetup = {}) {
-  const { variant, color, size, radius, labelPlacement = 'outside', clearable = false } = setup
+  return (props: AutocompleteProps) => <AutocompleteView setup={setup} {...props}
+    selectedKeys={props.value === undefined ? undefined : props.value ? [props.value] : []}
+    defaultSelectedKeys={props.defaultValue ? [props.defaultValue] : []}
+    onSelectionChange={keys => props.onSelectionChange?.(keys[0] ?? '', props.items?.find(item => item.value === keys[0])?.label ?? '')} />
+}
 
-  let wrapperEl: HTMLElement | undefined
-  let inputEl: HTMLInputElement | undefined
-  let listboxEl: HTMLElement | undefined
-  let isOpen = false
-  let activeIndex = -1
-  let inputValue = ''
-  let selectedValue = ''
-  let hasInitialized = false
-  let lastInitialValue: string | undefined
-  let currentOnSelectionChange: AutocompleteProps['onSelectionChange']
-  let currentOnInputChange: AutocompleteProps['onInputChange']
+/** Shared renderer for the single and multiple selection components. */
+export function AutocompleteView(handle: Handle, setup: AutocompleteSetup & { multiple?: boolean } = {}) {
+  let props: AutocompleteViewProps = {}
+  let state: AutocompleteState | undefined
+  let controller: AutocompleteController | undefined
+  const id = `${handle.id}-autocomplete`
+  const bind = ref((node: HTMLDivElement, signal) => {
+    controller = new AutocompleteController(state!, {
+      root: node, input: node.querySelector<HTMLInputElement>('.autocomplete-input')!,
+      popup: node.querySelector<HTMLElement>('.autocomplete-listbox')!, listbox: node.querySelector<HTMLElement>('[role="listbox"]')!,
+      values: node.querySelector<HTMLElement>('.autocomplete-values')!,
+    }, () => { void handle.update() })
+    controller.connect(signal)
+    signal.addEventListener('abort', () => { controller = undefined }, { once: true })
+    if (props.validationBehavior === undefined && controller.validationBehavior === 'aria') void handle.update()
+  })
 
-  const listboxId = `${handle.id}-listbox`
-  const anchorName = `--autocomplete-anchor-${handle.id}`
-
-  function syncPopover(show: boolean) {
-    if (!listboxEl) return
-    try {
-      if (show && !listboxEl.matches(':popover-open')) listboxEl.showPopover()
-      else if (!show && listboxEl.matches(':popover-open')) listboxEl.hidePopover()
-    } catch {}
-  }
-
-  async function open() {
-    if (isOpen) return
-    isOpen = true
-    activeIndex = -1
-    await handle.update()
-    syncPopover(true)
-  }
-
-  async function close() {
-    if (!isOpen) return
-    isOpen = false
-    activeIndex = -1
-    syncPopover(false)
-    await handle.update()
-  }
-
-  async function selectItem(items: AutocompleteItem[], index: number) {
-    const item = items[index]
-    if (!item || item.disabled) return
-    inputValue = item.label
-    selectedValue = item.value
-    currentOnSelectionChange?.(item.value, item.label)
-    currentOnInputChange?.(item.label)
-    await close()
-  }
-
-  async function clearInput() {
-    inputValue = ''
-    selectedValue = ''
-    currentOnInputChange?.('')
-    inputEl?.focus()
-    if (isOpen) {
-      await close()
-      return
-    }
-    await handle.update()
-  }
-
-  return ({
-    name,
-    label,
-    placeholder,
-    description,
-    errorMessage,
-    value,
-    defaultValue,
-    items = [],
-    disabled,
-    readOnly,
-    required,
-    emptyContent = 'No results found',
-    startContent,
-    endContent,
-    onSelectionChange,
-    onInputChange,
-    class: className,
-  }: AutocompleteProps) => {
-    currentOnSelectionChange = onSelectionChange
-    currentOnInputChange = onInputChange
-
-    const nextInitialValue = defaultValue ?? value
-    if (!hasInitialized || lastInitialValue !== nextInitialValue) {
-      inputValue = nextInitialValue ?? ''
-      const match = items.find((i) => i.value === inputValue)
-      if (match) {
-        selectedValue = match.value
-        inputValue = match.label
-      }
-      hasInitialized = true
-      lastInitialValue = nextInitialValue
-    }
-
-    const resolvedInputValue = inputValue
-    const lowerQuery = resolvedInputValue.toLowerCase()
-    const filteredItems = items.filter(
-      (item) => !resolvedInputValue || item.label.toLowerCase().includes(lowerQuery),
-    )
-    const isInvalid = errorMessage != null && errorMessage !== ''
-    const isInside = labelPlacement === 'inside'
-    const labelEl = label ? <label class="autocomplete-label">{label}</label> : null
-
+  return (next: AutocompleteViewProps) => {
+    props = next
+    const options: AutocompleteOptions = { ...props, selectionMode: setup.multiple ? 'multiple' : 'single', label: props['aria-label'] || props.label || 'Suggestions' }
+    if (!state) state = new AutocompleteState(options)
+    else state.sync(options)
+    const current = state
+    const error = controller?.error ?? (props.errorMessage || (props.validationBehavior === 'aria' ? state.validationMessage : ''))
+    const described = [props.description && `${id}-description`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
+    const view = state.window(controller?.scrollTop ?? 0)
+    const groups = new Map<string | undefined, AutocompleteRow[]>()
+    for (const row of view.rows) { const rows = groups.get(row.section) ?? []; rows.push(row); groups.set(row.section, rows) }
+    const status = props.loading ? props.loadingContent || 'Loading suggestions…' : !view.total ? props.emptyContent || 'No results found' : `${view.total} suggestion${view.total === 1 ? '' : 's'} available.`
+    const label = props.label && <label class="autocomplete-label" for={`${id}-input`}>{props.label}</label>
+    handle.queueTask(() => controller?.paint())
     return (
-      <div
-        class={cls('autocomplete-wrapper', className)}
-        data-variant={variant}
-        data-color={color}
-        data-size={size}
-        data-radius={radius}
-        data-label-placement={labelPlacement}
-        data-disabled={disabled ? 'true' : undefined}
-        data-readonly={readOnly ? 'true' : undefined}
-        data-required={required ? 'true' : undefined}
-        data-invalid={isInvalid ? 'true' : undefined}
-        data-has-value={resolvedInputValue ? 'true' : undefined}
-        mix={[
-          ref((node: HTMLElement, signal: AbortSignal) => {
-            wrapperEl = node
-            signal.addEventListener('abort', () => { wrapperEl = undefined })
-          }),
-          on('focusout', () => {
-            requestAnimationFrame(() => {
-              if (wrapperEl && !wrapperEl.contains(document.activeElement)) {
-                void close()
-              }
-            })
-          }),
-        ]}
-      >
-        {!isInside && labelEl}
+      <div class={cls('autocomplete-wrapper', props.class)} data-variant={setup.variant} data-color={setup.color} data-size={setup.size} data-radius={setup.radius}
+        data-label-placement={setup.labelPlacement ?? 'outside'} data-disabled={props.disabled ? 'true' : undefined} data-readonly={props.readOnly ? 'true' : undefined}
+        data-required={props.required ? 'true' : undefined} data-invalid={error ? 'true' : undefined} data-multiple={state.multiple ? 'true' : undefined}
+        data-has-value={state.inputValue || state.selectedKeys.length ? 'true' : undefined}
+        mix={[bind, ...(Array.isArray(props.mix) ? props.mix : props.mix ? [props.mix] : [])]}>
+        {setup.labelPlacement !== 'inside' && label}
         <div class="autocomplete-main-wrapper">
-          <div
-            class="autocomplete-input-wrapper"
-            style={`anchor-name: ${anchorName}`}
-          >
-            {isInside && labelEl}
+          <div class="autocomplete-input-wrapper" style={{ 'anchor-name': `--${id}` }}>
+            {setup.labelPlacement === 'inside' && label}
             <div class="autocomplete-control-row">
               <div class="autocomplete-inner-wrapper">
-                {startContent}
-                <input
-                  class="autocomplete-input"
-                  type="text"
-                  name={name}
-                  value={resolvedInputValue}
-                  placeholder={placeholder}
-                  disabled={disabled}
-                  readOnly={readOnly}
-                  required={required}
-                  role="combobox"
-                  aria-autocomplete="list"
-                  aria-expanded={isOpen}
-                  aria-haspopup="listbox"
-                  aria-controls={listboxId}
-                  aria-invalid={isInvalid ? true : undefined}
-                  aria-activedescendant={
-                    activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined
-                  }
-                  autoComplete="off"
-                  mix={[
-                    ref((node: HTMLInputElement, signal: AbortSignal) => {
-                      inputEl = node
-                      node.addEventListener('focus', async () => {
-                        if (disabled || readOnly) return
-                        await open()
-                      }, { signal })
-                      node.addEventListener('input', async (e: Event) => {
-                        const query = (e.target as HTMLInputElement).value
-                        inputValue = query
-                        selectedValue = ''
-                        activeIndex = -1
-                        if (!isOpen) isOpen = true
-                        await handle.update()
-                        syncPopover(true)
-                        currentOnInputChange?.(query)
-                      }, { signal })
-                      node.addEventListener('keydown', async (e: KeyboardEvent) => {
-                        switch (e.key) {
-                          case 'ArrowDown':
-                            e.preventDefault()
-                            if (!isOpen) { await open(); return }
-                            if (filteredItems.length === 0) return
-                            activeIndex = Math.min(activeIndex + 1, filteredItems.length - 1)
-                            await handle.update()
-                            break
-                          case 'ArrowUp':
-                            e.preventDefault()
-                            if (!isOpen || filteredItems.length === 0) return
-                            activeIndex = Math.max(activeIndex - 1, 0)
-                            await handle.update()
-                            break
-                          case 'Enter':
-                            if (activeIndex >= 0 && filteredItems[activeIndex]) {
-                              e.preventDefault()
-                              await selectItem(filteredItems, activeIndex)
-                            }
-                            break
-                          case 'Escape':
-                            if (isOpen) { e.preventDefault(); await close() }
-                            break
-                        }
-                      }, { signal })
-                      signal.addEventListener('abort', () => { inputEl = undefined })
-                    }),
-                  ]}
-                />
-                {endContent}
+                <span class="autocomplete-start">{props.startContent}</span>
+                <div class="autocomplete-tags" role="group" aria-label={`${options.label} selected values`} hidden={!state.multiple || !state.selectedKeys.length}>
+                  {state.multiple && state.selectedItems.map(item => <span key={item.value} class="autocomplete-tag">
+                    <span>{props.renderTag?.(item) ?? item.label}</span>
+                    <button type="button" data-remove-key={item.value} aria-label={`Remove ${item.label}`} disabled={!state!.editable || state!.isDisabled(item.value)}>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={xIcon} /></svg>
+                    </button>
+                  </span>)}
+                </div>
+                <input id={`${id}-input`} class="autocomplete-input" type="text" value={state.inputValue} placeholder={props.placeholder}
+                  disabled={props.disabled} readOnly={props.readOnly} autoComplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+                  aria-label={options.label} aria-describedby={described} aria-controls={`${id}-listbox`} aria-expanded={state.isOpen} aria-invalid={!!error} />
+                <span class="autocomplete-end">{props.endContent}</span>
               </div>
-              {clearable && !disabled && !readOnly && (
-                <span
-                  class="autocomplete-clear"
-                  mix={[
-                    ref((node: HTMLElement, signal: AbortSignal) => {
-                      node.addEventListener('mousedown', (event: MouseEvent) => {
-                        event.preventDefault()
-                        event.stopPropagation()
-                      }, { signal })
-                      node.addEventListener('click', (event: MouseEvent) => {
-                        event.stopPropagation()
-                        void clearInput()
-                      }, { signal })
-                    }),
-                  ]}
-                >
-                  <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabIndex={-1}>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d={xIcon} />
-                    </svg>
-                  </button>
-                </span>
-              )}
-              {!readOnly && (
-                <span
-                  class="autocomplete-icon"
-                  aria-hidden="true"
-                  mix={[
-                    ref((node: HTMLElement, signal: AbortSignal) => {
-                      node.addEventListener('mousedown', async (e: MouseEvent) => {
-                        e.preventDefault()
-                        if (disabled || readOnly) return
-                        if (isOpen) await close()
-                        else await open()
-                        inputEl?.focus()
-                      }, { signal })
-                    }),
-                  ]}
-                >
-                  <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
-                    <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
-                  </svg>
-                </span>
-              )}
+              <span class="autocomplete-clear" hidden={!setup.clearable || !state.editable}>
+                <button type="button" class="autocomplete-clear-btn" data-autocomplete-action="clear" aria-label={state.multiple ? 'Clear selection' : 'Clear input'}>
+                  {props.clearIcon ?? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d={xIcon} /></svg>}
+                </button>
+              </span>
+              <button type="button" class="autocomplete-icon" data-autocomplete-action="toggle" aria-label="Show suggestions" aria-haspopup="listbox"
+                aria-controls={`${id}-listbox`} aria-expanded={state.isOpen} disabled={props.disabled} hidden={props.readOnly}>
+                {props.selectorIcon ?? <span aria-hidden="true">⌄</span>}
+              </button>
             </div>
           </div>
-          <div
-            id={listboxId}
-            class="autocomplete-listbox"
-            popover="manual"
-            role="listbox"
-            style={`position-anchor: ${anchorName}`}
-            mix={[
-              ref((node: HTMLElement, signal: AbortSignal) => {
-                listboxEl = node
-                signal.addEventListener('abort', () => { listboxEl = undefined })
-              }),
-            ]}
-          >
-            {filteredItems.length > 0 ? (
-              <div class="autocomplete-items">
-                {filteredItems.map((item, index) => (
-                  <div
-                    key={item.value}
-                    class="autocomplete-item"
-                    role="option"
-                    id={`${listboxId}-option-${index}`}
-                    data-value={item.value}
-                    data-disabled={item.disabled ? 'true' : undefined}
-                    data-selected={selectedValue === item.value ? 'true' : undefined}
-                    data-active={activeIndex === index ? 'true' : undefined}
-                    aria-selected={selectedValue === item.value || undefined}
-                    mix={[
-                      ref((node: HTMLElement, signal: AbortSignal) => {
-                        node.addEventListener('mousedown', async (e: MouseEvent) => {
-                          e.preventDefault()
-                          await selectItem(filteredItems, index)
-                        }, { signal })
-                      }),
-                    ]}
-                  >
-                    <span class="autocomplete-item-content">
-                      {item.label}
-                      {item.description && (
-                        <span class="autocomplete-item-description">{item.description}</span>
-                      )}
-                    </span>
+          <div class="autocomplete-listbox" popover="auto" style={{ 'position-anchor': `--${id}`, maxHeight: `${state.maxListboxHeight}px`, '--autocomplete-item-height': `${state.itemHeight}px` }}
+            data-virtualized={state.virtualized ? '' : undefined}>
+            <div id={`${id}-listbox`} class="autocomplete-items" role="listbox" aria-label={options.label} style={{ paddingBlockStart: `${view.before}px`, paddingBlockEnd: `${view.after}px` }}>
+              {[...groups].map(([section, rows]) => <div key={section ?? ''} role={section ? 'group' : undefined} aria-label={section}>
+                {rows.map(row => row.heading ? <div key={row.key} class="autocomplete-section-title" aria-hidden="true">{row.heading}</div> : (
+                  <div key={row.key} id={`${id}-option-${encodeURIComponent(row.item!.value)}`} class="autocomplete-item" role="option" data-option-key={row.item!.value}
+                    aria-label={row.item!.label} aria-selected={current.selectedKeys.includes(row.item!.value)} aria-disabled={current.isDisabled(row.item!.value)}
+                    aria-posinset={row.position} aria-setsize={view.total} data-active={current.activeKey === row.item!.value ? 'true' : undefined}
+                    data-selected={current.selectedKeys.includes(row.item!.value) ? 'true' : undefined} data-disabled={current.isDisabled(row.item!.value) ? 'true' : undefined}>
+                    {props.renderItem ? props.renderItem(row.item!, current.selectedKeys.includes(row.item!.value)) : <span class="autocomplete-item-content">{row.item!.label}
+                      {row.item!.description && <span class="autocomplete-item-description">{row.item!.description}</span>}
+                    </span>}
                   </div>
                 ))}
-              </div>
-            ) : (
-              <div class="autocomplete-empty">{emptyContent}</div>
-            )}
-          </div>
-          {(errorMessage || description) && (
-            <div class="autocomplete-helper">
-              {errorMessage ? (
-                <span class="autocomplete-error">{errorMessage}</span>
-              ) : description ? (
-                <span class="autocomplete-description">{description}</span>
-              ) : null}
+              </div>)}
             </div>
-          )}
+            <div class="autocomplete-empty" aria-hidden="true" hidden={!props.loading && !!view.total}>{status}</div>
+          </div>
+          <div class="autocomplete-helper">
+            {props.description && <span id={`${id}-description`} class="autocomplete-description">{props.description}</span>}
+            <span id={`${id}-error`} class="autocomplete-error" aria-live="polite" hidden={!error}>{error}</span>
+          </div>
         </div>
+        <span class="autocomplete-values" hidden />
+        <span class="autocomplete-announcement" role="status">{state.isOpen ? status : ''}</span>
       </div>
     )
   }

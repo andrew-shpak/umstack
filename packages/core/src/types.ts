@@ -71,6 +71,8 @@ export interface SelectOption {
 export interface AutocompleteItem {
   value: string
   label: string
+  textValue?: string
+  section?: string
   description?: string
   disabled?: boolean
 }

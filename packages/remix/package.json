@@ -211,6 +211,14 @@
     "./date-picker": {
       "types": "./dist/date-picker.d.ts",
       "import": "./dist/date-picker.js"
+    },
+    "./multi-autocomplete": {
+      "types": "./dist/multi-autocomplete.d.ts",
+      "import": "./dist/multi-autocomplete.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/autocomplete.d.ts",
+      "import": "./dist/autocomplete.js"
     }
   },
   "files": [

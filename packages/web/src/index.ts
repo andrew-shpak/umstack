@@ -1,3 +1,5 @@
+export { UmMultiAutocomplete } from './elements/um-multi-autocomplete.js'
+export type { AutocompleteItemRenderer, AutocompleteTagRenderer } from './elements/autocomplete.js'
 export { UmCalendar } from './elements/um-calendar.js'
 export { UmDateInput } from './elements/um-date-input.js'
 export { UmCheckboxGroup } from './elements/um-checkbox-group.js'

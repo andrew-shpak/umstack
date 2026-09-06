@@ -131,11 +131,13 @@ describe('UmAutocomplete', () => {
     el.remove()
   })
 
-  it('renders input with name attribute', () => {
-    const el = createAutocomplete({ name: 'fruit' })
+  it('names the selected value and leaves the search text out of form submission', () => {
+    const el = createAutocomplete({ name: 'fruit', value: 'apple' })
     const input = el.querySelector('.autocomplete-input') as HTMLInputElement
     expect(input).toBeTruthy()
-    expect(input.name).toBe('fruit')
+    expect(input.name).toBe('')
+    expect(el.querySelector<HTMLInputElement>('input[type=hidden]')!.name).toBe('fruit')
+    expect(el.querySelector<HTMLInputElement>('input[type=hidden]')!.value).toBe('apple')
     el.remove()
   })
 
@@ -147,11 +149,12 @@ describe('UmAutocomplete', () => {
     el.remove()
   })
 
-  it('renders chevron icon', () => {
+  it('renders an accessible selector button', () => {
     const el = createAutocomplete()
     const icon = el.querySelector('.autocomplete-icon') as HTMLElement
     expect(icon).toBeTruthy()
-    expect(icon.querySelector('svg')).toBeTruthy()
+    expect(icon.tagName).toBe('BUTTON')
+    expect(icon.getAttribute('aria-label')).toBe('Show suggestions')
     el.remove()
   })
 
@@ -191,7 +194,7 @@ describe('UmAutocomplete', () => {
   it('hides chevron icon when read-only', () => {
     const el = createAutocomplete({ 'read-only': '' })
     const icon = el.querySelector('.autocomplete-icon')
-    expect(icon).toBeNull()
+    expect((icon as HTMLButtonElement).hidden).toBe(true)
     el.remove()
   })
 })

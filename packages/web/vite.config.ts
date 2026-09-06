@@ -9,6 +9,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'elements/um-multi-autocomplete': resolve(import.meta.dirname, 'src/elements/um-multi-autocomplete.ts'),
         'elements/um-calendar': resolve(import.meta.dirname, 'src/elements/um-calendar.ts'),
         'elements/um-date-input': resolve(import.meta.dirname, 'src/elements/um-date-input.ts'),
         'elements/um-checkbox-group': resolve(import.meta.dirname, 'src/elements/um-checkbox-group.ts'),

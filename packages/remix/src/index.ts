@@ -1,3 +1,5 @@
+export { MultiAutocomplete } from './multi-autocomplete.js'
+export type { MultiAutocompleteProps, MultiAutocompleteSetup } from './multi-autocomplete.js'
 export { Calendar } from './calendar.js'
 export type { CalendarProps } from './calendar.js'
 export { DateInput } from './date-input.js'
@@ -153,7 +155,7 @@ export { Select } from './select'
 export type { SelectSetup, SelectProps } from './select'
 
 export { Autocomplete } from './autocomplete'
-export type { AutocompleteSetup, AutocompleteProps } from './autocomplete'
+export type { AutocompleteSetup, AutocompleteProps, AutocompleteFieldProps } from './autocomplete'
 
 export { DatePicker } from './date-picker'
 export type { DatePickerSetup, DatePickerProps } from './date-picker'

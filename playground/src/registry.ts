@@ -231,6 +231,28 @@ export const registry: ComponentEntry[] = [
     status: 'stable',
   },
   {
+    name: 'Autocomplete', slug: 'autocomplete', category: 'Forms', status: 'stable',
+    description: 'Searchable single selection with sections, async results, and virtualized suggestions.',
+    props: [
+      { name: 'items', type: 'AutocompleteItem[] / JSON', description: 'Keyed options with label, description, section, disabled, and optional textValue.' },
+      { name: 'value / default-value / name', type: 'string', description: 'Selected option key and native form name; display labels are not submitted.' },
+      { name: 'input-value / filter / loading', type: 'string / function | false / boolean', description: 'Search query, filtering, and asynchronous result state. Use properties for a custom filter.' },
+      { name: 'virtualized / item-height / max-listbox-height', type: 'boolean / number', description: 'Render a bounded window for large lists. Virtualization defaults on above 50 items.' },
+      { name: 'um-selection-change', type: 'CustomEvent<{ value, label }>', description: 'Selection changes, including clearing. Remix: onSelectionChange(value, label).' },
+      { name: 'um-input-change / um-open-change', type: 'CustomEvent', description: 'Query and popup changes. Remix also supports controlled inputValue and open.' },
+    ],
+  },
+  {
+    name: 'MultiAutocomplete', slug: 'multi-autocomplete', category: 'Forms', status: 'stable',
+    description: 'Search and select multiple values with removable tags and native form validation.',
+    props: [
+      { name: 'value / default-value', type: 'string[] / JSON', description: 'Selected keys. Web also exposes selectedKeys; Remix value is controlled.' },
+      { name: 'items / disabled-keys', type: 'AutocompleteItem[] / string[]', description: 'Options and locked keys, including selected tags retained across async results.' },
+      { name: 'required / name / clearable', type: 'boolean / string / boolean', description: 'Require a selection, submit repeated values, and enable clearing.' },
+      { name: 'um-selection-change', type: 'CustomEvent<{ selectedKeys: string[] }>', description: 'Multiple selection changes. Remix: onSelectionChange(keys).' },
+    ],
+  },
+  {
     name: 'Calendar', slug: 'calendar', category: 'Forms', status: 'stable',
     description: 'Locale-aware date grid with keyboard navigation, multiple months, and unavailable dates.',
     props: [

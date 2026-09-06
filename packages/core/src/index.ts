@@ -121,3 +121,8 @@ export { CalendarState } from './calendar.js'
 export type { CalendarOptions, CalendarCell, CalendarMonth } from './calendar.js'
 export { DateFieldState, dateSegmentKey } from './date-field.js'
 export type { DateFieldOptions, DateSegment, DateSegmentType, DateGranularity } from './date-field.js'
+
+export { AutocompleteState, autocompleteContains } from './autocomplete.js'
+export type { AutocompleteOptions, AutocompleteRow, AutocompleteWindow } from './autocomplete.js'
+export { AutocompleteController } from './autocomplete-controller.js'
+export type { AutocompleteElements } from './autocomplete-controller.js'

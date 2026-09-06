@@ -81,3 +81,14 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - Unit tests stub jsdom's missing popover APIs. Chromium verifies actual top-layer visibility, pointer selection, native form submission/reset, focus return, outside dismissal, and tabbing out.
 - Direct dependency update report: empty. Dependency audit: zero known vulnerabilities.
 - Added API docs and demos. The new shared date behavior reaches Web and Remix; remaining adapters, date customization, and broader HeroUI parity work remain in the parity audit.
+
+## Autocomplete checkpoint: 2026-09-06
+
+- Full workspace build: passed; all 765 runtime/declaration entry points exist. A final Web build verifies explicitly typed custom-renderer declarations.
+- Workspace typecheck: passed with zero Svelte errors and warnings.
+- Unit tests: 588 passed (62 core, 51 Remix, 475 Web Components), adding 23 state, rendering, callback, form, virtualization, and lifecycle regressions. Existing Autocomplete smoke assertions now check semantic form values and the accessible selector.
+- Chromium E2E: 127 passed with `pnpm test:e2e --workers=4 --reporter=line`, including six new Autocomplete/MultiAutocomplete workflows. A focused follow-up verifies the final virtualized option is fully within the viewport before pointer selection.
+- Browser coverage includes accent-insensitive filtering, disabled-option skipping, named sections, single/repeated FormData values, required/reset behavior, async response replacement, tag removal/focus, readonly states, popup dismissal, and a 1,000-item list rendered with fewer than 20 option nodes.
+- jsdom tests stub native popover visibility; Chromium establishes actual top-layer interaction, focus, scrolling, and native form reset timing.
+- Added docs, demos, and export entry points, and corrected the old standalone MultiAutocomplete claim against local HeroUI source and current documentation. Web and Remix share the new behavior; remaining adapters and documented parity work remain open.
+- No dependencies changed in this checkpoint. The preceding dependency audit remains the latest recorded dependency check.

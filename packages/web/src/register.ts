@@ -47,6 +47,7 @@ import { UmPopover } from './elements/um-popover.js'
 import { UmTooltip } from './elements/um-tooltip.js'
 import { UmDropdown, UmDropdownItem } from './elements/um-dropdown.js'
 import { UmSelect } from './elements/um-select.js'
+import { UmMultiAutocomplete } from './elements/um-multi-autocomplete.js'
 import { UmAutocomplete } from './elements/um-autocomplete.js'
 import { UmDatePicker } from './elements/um-date-picker.js'
 import { UmDrawer, UmDrawerHeader, UmDrawerBody, UmDrawerFooter } from './elements/um-drawer.js'
@@ -125,6 +126,7 @@ customElements.define('um-dropdown', UmDropdown)
 customElements.define('um-dropdown-item', UmDropdownItem)
 customElements.define('um-select', UmSelect)
 customElements.define('um-autocomplete', UmAutocomplete)
+customElements.define('um-multi-autocomplete', UmMultiAutocomplete)
 customElements.define('um-date-picker', UmDatePicker)
 customElements.define('um-drawer', UmDrawer)
 customElements.define('um-drawer-header', UmDrawerHeader)

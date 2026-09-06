@@ -60,4 +60,4 @@ Multiple selection supports Shift with arrows/Home/End, Shift-click/Space, and C
 
 Use a visible label or `aria-label` on the collection. Prefer noninteractive content inside options; the listbox pattern does not support nested interactive controls. Event delegation ignores embedded controls so it does not hijack their actions.
 
-Remaining work includes virtualization, loading/empty-state rendering, richer item styling, overlay integration, and migration of Select/Autocomplete/Table and the other framework adapters to the shared behavior.
+Remaining work includes virtualization, loading/empty-state rendering, richer item styling, overlay integration, and migration of Select/Table and the other framework adapters; Web/Remix Autocomplete now shares keyed selection with the separate combobox controller to the shared behavior.

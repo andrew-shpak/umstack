@@ -222,6 +222,10 @@
     "./date-input": {
       "types": "./dist/elements/um-date-input.d.ts",
       "import": "./dist/elements/um-date-input.js"
+    },
+    "./multi-autocomplete": {
+      "types": "./dist/elements/um-multi-autocomplete.d.ts",
+      "import": "./dist/elements/um-multi-autocomplete.js"
     }
   },
   "sideEffects": [

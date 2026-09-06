@@ -27,6 +27,7 @@ Shared surface already present in Umstack and HeroUI:
 - `accordion`
 - `alert`
 - `autocomplete`
+- `multi-autocomplete` (Remix and Web Components)
 - `avatar`
 - `badge`
 - `breadcrumbs`
@@ -77,25 +78,20 @@ Only in Umstack today:
 - `toggle-button`
 - `upload`
 
-Present in HeroUI but missing in Umstack:
-- `multi-autocomplete`
+The original missing component-family checkpoint (Calendar, DateInput, MultiAutocomplete) now has Web and Remix exports. Remaining adapters still require these additions. The local HeroUI checkout has no standalone MultiAutocomplete package; current HeroUI documents multiple selection within Autocomplete, which informs our shared implementation.
 
 ## Highest-Priority Gaps
 
 ### Missing component families
 
-These are the largest parity holes because HeroUI documents them as first-class components and Umstack has no equivalent export yet.
-
-| Component | Why it matters | Recommended order |
-| --- | --- | --- |
-| `multi-autocomplete` | Depends on collection primitives already needed for `select` and `autocomplete` parity | 5 |
+The originally identified missing families are implemented in Web and Remix. Finish the remaining framework adapters and their runtime tests; this is still required for the original cross-framework scope.
 
 ### Existing components with major behavioral gaps
 
 | Component | Current local signal | Main missing HeroUI behaviors |
 | --- | --- | --- |
 | `select` | local preview has 5 sections vs HeroUI 35 examples | multiple selection, chips, sections, disabled keys, render value, async loading, virtualization, open-state control |
-| `autocomplete` | local preview has 5 sections vs HeroUI 31 examples | sections, disabled items, async loading, custom filtering, virtualization, selector customization, no-scroll-shadow |
+| `autocomplete` | shared Web/Remix state, five demos, and four MultiAutocomplete demos | remaining adapters, scroll-indicator customization, richer overlay placement |
 | `table` | local preview has 3 sections vs HeroUI 26 examples | sorting, controlled selection, row actions, async pagination, load-more, virtualization, wrapper/header variants |
 | `date-picker` | Web/Remix now compose Calendar and DateInput; six preview sections | presets, range selection, custom calendar slots, controlled popup state, propagation to other adapters |
 | `slider` | local preview has 2 sections vs HeroUI 27 examples | range mode, vertical mode, marks, tooltips, formatting, visible steps, hide thumb/value |
@@ -150,15 +146,7 @@ Needed shared capabilities:
 
 ### Demo and test coverage
 
-Local preview and test coverage trail current implementation, especially for:
-- `autocomplete`
-- `date-picker`
-- `scroll-shadow`
-- `toast`
-- `upload`
-- `user`
-
-Missing or thin e2e coverage increases parity risk even where the base implementation exists.
+User and AlertDialog still lack dedicated E2E workflows. Many older specs remain smoke-heavy and need interaction assertions. Calendar/DateInput/DatePicker, Autocomplete/MultiAutocomplete, Listbox/Menu, ScrollShadow/Spacer, and Toast/Upload now have focused interaction or layout workflows; the follow-up checkpoints below describe their scope. Runtime coverage outside Web and Remix remains thin.
 
 ## Recommended Execution Order
 
@@ -183,10 +171,10 @@ Completed and verified in this checkpoint:
 - Updated CI actions and Node 24; corrected publishing to target the actual workspace packages instead of the private root package.
 
 Remaining work required by the active objective:
-- Implement Calendar, DateInput, and MultiAutocomplete, with exports, docs, demos, and behavior tests.
+- Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
 - Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
-- Backfill the remaining missing E2E families (Autocomplete, DatePicker, User, AlertDialog) and deepen interaction assertions in the existing smoke-heavy specs. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
+- Backfill the remaining missing E2E families (User, AlertDialog) and deepen interaction assertions in the existing smoke-heavy specs. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
@@ -232,4 +220,10 @@ Read the local HeroUI Calendar and DateInput implementations and their shared da
 
 Added component API documentation, demos, core/Web/Remix regression tests, and six Chromium workflows. Browser checks caught premature leap-day clamping during incremental year entry and popup dismissal while pointer focus moved between calendar days. These are covered by the final interaction tests, along with native reset timing after the browser resets descendant inputs.
 
-Remaining date work includes range selection, presets, controlled popup visibility, additional customization, and migration of other framework adapters. MultiAutocomplete and the broader collection/component backlog remain open.
+Remaining date work includes range selection, presets, controlled popup visibility, additional customization, and migration of other framework adapters. The remaining date adapters and the broader collection/component backlog remain open.
+
+### Autocomplete and MultiAutocomplete follow-up
+
+Read the local HeroUI Autocomplete implementation and checked current HeroUI documentation to correct the earlier standalone MultiAutocomplete inventory claim. Added a shared collection-backed autocomplete state and browser controller, refactored Web/Remix Autocomplete, and added a multiple-selection entry point with removable tags. The new behavior covers named sections, disabled keys, controlled values/query/open state, custom filtering/content, async result updates, selected-label retention, loading/empty announcements, fixed-height virtualization, and native form validation/reset.
+
+Autocomplete now submits selected keys rather than display labels. Input nodes and queries survive attribute updates and reconnects, keyboard navigation skips disabled options, IME Enter does not select, and chip removal preserves focus. Added exports, API docs, playground demos, and core/Web/Remix/browser regressions. Other adapters still need these behaviors. Scroll-indicator customization and richer popup placement remain pending, alongside Select/Table migration and the other documented component gaps.
