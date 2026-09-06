@@ -1,18 +1,9 @@
-import type { Handle, RemixNode } from '@remix-run/component'
+import type { Handle, RemixNode, MixValue } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
+import { Avatar } from './avatar.js'
+import type { AvatarProps } from './avatar.js'
 import '@umstack/core/css/user'
-import '@umstack/core/css/avatar'
-
-function getInitials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-}
 
 export interface UserSetup {
   avatarColor?: SemanticColor
@@ -21,36 +12,32 @@ export interface UserSetup {
 }
 
 export interface UserProps {
-  name: string
-  description?: string
+  name: RemixNode
+  description?: RemixNode
   avatarSrc?: string
   avatarName?: string
+  avatarAlt?: string
+  avatarProps?: AvatarProps
+  avatar?: RemixNode
+  focusable?: boolean
+  disabled?: boolean
   class?: string
   children?: RemixNode
+  mix?: MixValue<HTMLDivElement>
 }
 
 export function User(handle: Handle, setup: UserSetup = {}) {
   const { avatarColor, avatarSize = 'sm', avatarRadius } = setup
-
-  return ({ name, description, avatarSrc, avatarName, class: className, children }: UserProps) => (
-    <div class={cls('user', className)}>
-      <span
-        class="avatar"
-        data-size={avatarSize}
-        data-color={avatarColor}
-        data-radius={avatarRadius}
-      >
-        {avatarSrc ? (
-          <img class="avatar-img" src={avatarSrc} alt={name} data-loaded="true" />
-        ) : (
-          <span class="avatar-name">{getInitials(avatarName || name)}</span>
-        )}
-      </span>
+  return (props: UserProps) => (
+    <div class={cls('user', props.class)} tabIndex={props.focusable && !props.disabled ? 0 : undefined} aria-disabled={props.disabled ? 'true' : undefined} mix={props.mix}>
+      {props.avatar ?? <Avatar setup={{ color: avatarColor, size: avatarSize, radius: avatarRadius }}
+        src={props.avatarSrc} name={props.avatarName ?? (typeof props.name === 'string' ? props.name : '')} alt={props.avatarAlt}
+        decorative={props.avatarAlt === undefined && props.avatarProps?.alt === undefined} disabled={props.disabled} {...props.avatarProps} />}
       <div class="user-body">
-        <span class="user-name">{name}</span>
-        {description && <span class="user-description">{description}</span>}
+        <span class="user-name">{props.name}</span>
+        {props.description != null && <span class="user-description">{props.description}</span>}
       </div>
-      {children}
+      {props.children}
     </div>
   )
 }

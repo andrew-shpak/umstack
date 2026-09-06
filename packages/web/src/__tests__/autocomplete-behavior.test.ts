@@ -29,6 +29,22 @@ function key(node: HTMLElement, key: string, extra: KeyboardEventInit = {}) { no
 function type(input: HTMLInputElement, value: string) { input.value = value; input.dispatchEvent(new Event('input', { bubbles: true })) }
 function option(node: HTMLElement, value: string) { return [...node.querySelectorAll<HTMLElement>('[role="option"]')].find(item => item.dataset.optionKey === value)! }
 
+it('scrolls virtualized options inside the actual padded viewport', () => {
+  const { node, input } = mount(false, { virtualized: '', 'item-height': '40', 'max-listbox-height': '240' })
+  node.items = Array.from({ length: 60 }, (_, index) => ({ value: String(index), label: `Item ${index}` }))
+  const popup = node.querySelector<HTMLElement>('.autocomplete-listbox')!
+  popup.style.paddingTop = '6px'
+  popup.style.paddingBottom = '10px'
+  Object.defineProperty(popup, 'clientHeight', { configurable: true, value: 120 })
+  input.focus()
+  key(input, 'End')
+  expect(option(node, '59')).toBeTruthy()
+  expect(popup.scrollTop).toBe(2296)
+  key(input, 'Home')
+  expect(option(node, '0')).toBeTruthy()
+  expect(popup.scrollTop).toBe(0)
+})
+
 it('selects enabled suggestions by keyboard, names sections, and submits the key', () => {
   const { node, form, input } = mount(false, { description: 'Choose one' })
   const change = vi.fn(); node.addEventListener('um-selection-change', change)

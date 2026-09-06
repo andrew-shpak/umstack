@@ -28,3 +28,9 @@
 		color: var(--um-default-400);
 	}
 }
+
+@layer components {
+  .user-avatar { display: inline-flex; flex-shrink: 0; }
+  .user-extra { display: contents; }
+  .user-description[hidden] { display: none; }
+}

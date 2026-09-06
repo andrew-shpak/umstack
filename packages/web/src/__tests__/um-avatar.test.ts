@@ -45,14 +45,14 @@ describe('UmAvatar', () => {
     el.remove()
   })
 
-  it('hides initials when src is set', () => {
+  it('keeps initials while the image is loading', () => {
     const el = document.createElement('um-avatar') as UmAvatar
     el.setAttribute('name', 'John Doe')
     el.setAttribute('src', 'https://example.com/avatar.png')
     document.body.appendChild(el)
 
     const nameEl = el.querySelector('.avatar-name') as HTMLElement
-    expect(nameEl.style.display).toBe('none')
+    expect(nameEl.hidden).toBe(false)
 
     const img = el.querySelector('.avatar-img') as HTMLImageElement
     expect(img.src).toContain('avatar.png')

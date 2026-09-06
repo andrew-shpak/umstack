@@ -116,9 +116,13 @@ export class AutocompleteController {
       this.state.navigate(event.key === 'Home' ? 'first' : event.key === 'End' ? 'last' : event.key === 'ArrowDown' ? 1 : -1)
       if (this.state.virtualized) {
         const row = this.state.rows.findIndex(row => row.item?.value === this.state.activeKey)
-        const top = row * this.state.itemHeight
-        if (top < popup.scrollTop) popup.scrollTop = top
-        else if (top + this.state.itemHeight > popup.scrollTop + this.state.maxListboxHeight) popup.scrollTop = top + this.state.itemHeight - this.state.maxListboxHeight
+        const style = getComputedStyle(popup)
+        const paddingStart = parseFloat(style.paddingTop) || 0
+        const paddingEnd = parseFloat(style.paddingBottom) || 0
+        const height = popup.clientHeight || this.state.maxListboxHeight
+        const top = row * this.state.itemHeight + paddingStart
+        if (top < popup.scrollTop + paddingStart) popup.scrollTop = top - paddingStart
+        else if (top + this.state.itemHeight > popup.scrollTop + height - paddingEnd) popup.scrollTop = top + this.state.itemHeight + paddingEnd - height
       }
     } else if (event.key === 'Enter' && this.state.isOpen && this.state.activeKey !== undefined) {
       event.preventDefault()

@@ -491,7 +491,7 @@ function avatarPreview(c: HTMLElement) {
       item('full', '<um-avatar name="FL" color="primary" radius="full"></um-avatar>'),
     ].join('')),
     section('With image',
-      item('image', '<um-avatar src="https://i.pravatar.cc/150?u=a" alt="User avatar" size="lg"></um-avatar>')
+      item('image', '<um-avatar id="avatar-image" src="/avatar-demo.svg" name="Ada Lovelace" alt="User avatar" size="lg" disable-animation></um-avatar>')
     ),
     section('Bordered',
       item('bordered', '<um-avatar name="BD" color="primary" bordered size="lg"></um-avatar>')
@@ -500,15 +500,56 @@ function avatarPreview(c: HTMLElement) {
       item('disabled', '<um-avatar name="DS" color="primary" disabled></um-avatar>')
     ),
     section('Avatar group',
-      `<um-avatar-group max="3">
+      `<um-avatar-group id="avatar-team" max="3" label="Project team">
         <um-avatar name="Alice" color="primary"></um-avatar>
         <um-avatar name="Bob" color="secondary"></um-avatar>
         <um-avatar name="Charlie" color="success"></um-avatar>
         <um-avatar name="Diana" color="warning"></um-avatar>
         <um-avatar name="Eve" color="danger"></um-avatar>
-      </um-avatar-group>`
+      </um-avatar-group>
+      <button type="button" id="avatar-expand">Show everyone</button>
+      <button type="button" id="avatar-collapse">Show three</button>
+      <button type="button" id="avatar-add">Add member</button>`
     ),
+    section('Fallbacks', `<um-avatar id="avatar-fallback" src="data:image/png;base64,invalid" name="Élodie Smith" size="lg"></um-avatar>
+      <button type="button" id="avatar-recover">Load portrait</button>
+      <um-avatar name="Custom fallback"><strong slot="fallback">Guest</strong></um-avatar>
+      <um-avatar alt="Anonymous avatar"></um-avatar>`),
   )
+  const group = c.querySelector('#avatar-team')!
+  c.querySelector('#avatar-expand')!.addEventListener('click', () => group.removeAttribute('max'))
+  c.querySelector('#avatar-collapse')!.addEventListener('click', () => group.setAttribute('max', '3'))
+  c.querySelector('#avatar-add')!.addEventListener('click', () => {
+    const avatar = document.createElement('um-avatar')
+    avatar.setAttribute('name', 'New member')
+    group.append(avatar)
+  })
+  c.querySelector('#avatar-recover')!.addEventListener('click', () => c.querySelector('#avatar-fallback')!.setAttribute('src', '/avatar-demo.svg'))
+}
+
+function userPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Name and description', `<um-user name="Ada Lovelace" description="Mathematician" avatar-color="primary"></um-user>`),
+    section('Rich content', `<um-user id="user-profile" name="Ada Lovelace" avatar-src="/avatar-demo.svg" avatar-color="primary" focusable>
+      <a slot="description" href="#user" id="user-profile-link">View profile</a>
+      <span>Online</span>
+    </um-user>
+    <button type="button" id="user-update">Change user</button>
+    <output id="user-action" aria-live="polite"></output>`),
+    section('Image fallback', `<um-user id="user-fallback" name="Grace Hopper" description="Computer scientist" avatar-src="data:image/png;base64,invalid" avatar-color="secondary"></um-user>
+      <button type="button" id="user-recover">Load portrait</button>`),
+    section('Custom avatar and name', `<um-user><span slot="avatar" aria-label="Team emblem" role="img">★</span><strong slot="name">Platform team</strong><span slot="description">Engineering</span></um-user>`),
+  )
+  c.querySelector('#user-profile-link')!.addEventListener('click', event => {
+    event.preventDefault()
+    c.querySelector('#user-action')!.textContent = 'Profile opened'
+  })
+  c.querySelector('#user-update')!.addEventListener('click', () => {
+    const user = c.querySelector('#user-profile')!
+    user.setAttribute('name', 'Katherine Johnson')
+    user.setAttribute('avatar-color', 'success')
+  })
+  c.querySelector('#user-recover')!.addEventListener('click', () => c.querySelector('#user-fallback')!.setAttribute('avatar-src', '/avatar-demo.svg'))
 }
 
 /* ── Badge ────────────────────────────────────── */
@@ -2007,6 +2048,7 @@ const previews: Record<string, (container: HTMLElement) => void> = {
   'input-otp': inputOtpPreview,
   card: cardPreview,
   avatar: avatarPreview,
+  user: userPreview,
   badge: badgePreview,
   chip: chipPreview,
   table: tablePreview,

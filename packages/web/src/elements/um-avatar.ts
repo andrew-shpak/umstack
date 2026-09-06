@@ -1,167 +1,86 @@
 import '@umstack/core/css/avatar'
-
-function getInitials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-}
+import { AvatarGroupController } from '@umstack/core'
+import { AvatarView } from './avatar.js'
 
 export class UmAvatar extends HTMLElement {
-  static observedAttributes = [
-    'src', 'alt', 'name', 'color', 'size', 'radius',
-    'bordered', 'disabled',
-  ]
-
-  private _el: HTMLElement | null = null
-  private _img: HTMLImageElement | null = null
-  private _nameEl: HTMLElement | null = null
-
+  static observedAttributes = ['src', 'alt', 'name', 'color', 'size', 'radius', 'bordered', 'disabled', 'focusable', 'decorative', 'disable-animation', 'fallback']
+  private view: AvatarView | undefined
+  private events: AbortController | undefined
+  private slots = new Map<string, HTMLElement>()
+  private activeSlot: Node | null = null
   connectedCallback() {
-    this._buildDom()
+    if (!this.view) { this.view = new AvatarView(); this.append(this.view.root) }
+    this.events?.abort()
+    this.events = new AbortController()
+    this.view.connect(this.events.signal)
+    const observer = new MutationObserver(() => this.patch())
+    observer.observe(this, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['slot'] })
+    this.events.signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+    this.patch()
   }
-
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._el) return
-    this._patch()
-  }
-
-  private _buildDom() {
-    const el = document.createElement('span')
-    el.className = 'avatar'
-
-    const img = document.createElement('img')
-    img.className = 'avatar-img'
-    img.addEventListener('load', () => {
-      img.dataset.loaded = 'true'
-    })
-    img.addEventListener('error', () => {
-      img.dataset.loaded = 'false'
-    })
-    this._img = img
-    el.appendChild(img)
-
-    const nameEl = document.createElement('span')
-    nameEl.className = 'avatar-name'
-    this._nameEl = nameEl
-    el.appendChild(nameEl)
-
-    this._el = el
-    this.replaceChildren(el)
-    this._patch()
-  }
-
-  private _patch() {
-    const el = this._el!
-    const img = this._img!
-    const nameEl = this._nameEl!
-
-    const src = this.getAttribute('src')
-    const alt = this.getAttribute('alt') || ''
-    const name = this.getAttribute('name')
-    const color = this.getAttribute('color')
-    const size = this.getAttribute('size')
-    const radius = this.getAttribute('radius')
-    const isBordered = this.hasAttribute('bordered')
-    const isDisabled = this.hasAttribute('disabled')
-
-    if (color) { el.dataset.color = color } else { delete el.dataset.color }
-    if (size) { el.dataset.size = size } else { delete el.dataset.size }
-    if (radius) { el.dataset.radius = radius } else { delete el.dataset.radius }
-    if (isBordered) { el.dataset.bordered = '' } else { delete el.dataset.bordered }
-    if (isDisabled) { el.dataset.disabled = 'true' } else { delete el.dataset.disabled }
-
-    if (src) {
-      img.src = src
-      img.alt = alt || name || ''
-      img.style.display = ''
-    } else {
-      img.removeAttribute('src')
-      img.style.display = 'none'
-      delete img.dataset.loaded
+  disconnectedCallback() { this.events?.abort() }
+  attributeChangedCallback() { if (this.isConnected && this.view) this.patch() }
+  private patch() {
+    for (const [slot, node] of this.slots) {
+      if (node === this.activeSlot && !this.contains(node)) this.slots.delete(slot)
+      else if (node.slot !== slot) {
+        this.slots.delete(slot)
+        if (node.slot === 'fallback' || node.slot === 'icon') this.slots.set(node.slot, node)
+      }
     }
-
-    if (name && !src) {
-      nameEl.textContent = getInitials(name)
-      nameEl.style.display = ''
-    } else {
-      nameEl.textContent = ''
-      nameEl.style.display = 'none'
+    for (const child of [...this.children]) {
+      if (child === this.view!.root || !(child instanceof HTMLElement)) continue
+      const slot = child.getAttribute('slot')
+      if (slot === 'fallback' || slot === 'icon') { this.slots.set(slot, child); child.remove() }
     }
+    this.view!.update({
+      src: this.getAttribute('src') ?? undefined, alt: this.getAttribute('alt') ?? undefined, name: this.getAttribute('name') ?? undefined,
+      color: this.getAttribute('color') ?? undefined, size: this.getAttribute('size') ?? undefined, radius: this.getAttribute('radius') ?? undefined,
+      bordered: this.hasAttribute('bordered'), disabled: this.hasAttribute('disabled'), focusable: this.hasAttribute('focusable'),
+      decorative: this.hasAttribute('decorative'), disableAnimation: this.hasAttribute('disable-animation'),
+      fallback: this.slots.get('fallback') ?? this.getAttribute('fallback') ?? undefined, icon: this.slots.get('icon'),
+      onLoad: () => this.dispatchEvent(new CustomEvent('um-load', { bubbles: true, composed: true })),
+      onError: () => this.dispatchEvent(new CustomEvent('um-error', { bubbles: true, composed: true })),
+    })
+    this.activeSlot = this.view!.fallback.firstChild
   }
 }
 
 export class UmAvatarGroup extends HTMLElement {
-  static observedAttributes = ['max']
-
-  private _el: HTMLElement | null = null
-  private _countEl: HTMLElement | null = null
-
+  static observedAttributes = ['max', 'total', 'label', 'grid']
+  private root: HTMLDivElement | undefined
+  private count: HTMLSpanElement | undefined
+  private controller: AvatarGroupController | undefined
+  private events: AbortController | undefined
   connectedCallback() {
-    this._buildDom()
-  }
-
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._el) return
-    this._patch()
-  }
-
-  private _buildDom() {
-    const el = document.createElement('div')
-    el.className = 'avatar-group'
-
-    const childNodes = Array.from(this.childNodes)
-    for (const child of childNodes) {
-      el.appendChild(child)
+    if (!this.root) {
+      this.root = document.createElement('div')
+      this.root.className = 'avatar-group'
+      this.root.setAttribute('role', 'group')
+      this.count = document.createElement('span')
+      this.count.className = 'avatar avatar-count'
+      this.count.setAttribute('role', 'img')
+      this.root.append(this.count)
+      this.controller = new AvatarGroupController(this.root, this.count)
+      this.append(this.root)
     }
-
-    const countEl = document.createElement('span')
-    countEl.className = 'avatar'
-    this._countEl = countEl
-
-    this._el = el
-    this.replaceChildren(el)
-    this._patch()
-  }
-
-  private _patch() {
-    const el = this._el!
-    const countEl = this._countEl!
-    const maxAttr = this.getAttribute('max')
-
-    if (maxAttr) {
-      const max = parseInt(maxAttr, 10)
-      const avatars = Array.from(el.querySelectorAll(':scope > .avatar:not(.avatar-count)'))
-      let hiddenCount = 0
-
-      avatars.forEach((av, i) => {
-        if (i < max) {
-          (av as HTMLElement).style.display = ''
-        } else {
-          (av as HTMLElement).style.display = 'none'
-          hiddenCount++
-        }
-      })
-
-      if (hiddenCount > 0) {
-        countEl.textContent = `+${hiddenCount}`
-        countEl.classList.add('avatar-count')
-        if (!countEl.parentElement) {
-          el.appendChild(countEl)
-        }
-      } else {
-        countEl.remove()
-      }
-    } else {
-      // Show all avatars
-      const avatars = el.querySelectorAll(':scope > .avatar')
-      avatars.forEach((av) => {
-        (av as HTMLElement).style.display = ''
-      })
-      countEl.remove()
+    this.events?.abort()
+    this.events = new AbortController()
+    this.controller!.connect(this.events.signal)
+    const adopt = () => {
+      for (const node of [...this.childNodes]) if (node !== this.root) this.root!.insertBefore(node, this.count!)
+      this.patch()
     }
+    const observer = new MutationObserver(adopt)
+    observer.observe(this, { childList: true })
+    this.events.signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+    adopt()
+  }
+  disconnectedCallback() { this.events?.abort() }
+  attributeChangedCallback() { if (this.isConnected && this.root) this.patch() }
+  private patch() {
+    this.root!.setAttribute('aria-label', this.getAttribute('label') ?? 'Avatars')
+    this.root!.toggleAttribute('data-grid', this.hasAttribute('grid'))
+    this.controller!.update({ max: this.hasAttribute('max') ? Number(this.getAttribute('max')) : undefined, total: this.hasAttribute('total') ? Number(this.getAttribute('total')) : undefined })
   }
 }

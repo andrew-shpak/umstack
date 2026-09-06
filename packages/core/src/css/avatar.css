@@ -138,14 +138,22 @@
 		height: auto;
 		width: max-content;
 
-		& > .avatar:not(:first-child) {
+		&:not([data-grid]) > :is(.avatar, um-avatar):not(:nth-child(1 of :not([hidden], [data-avatar-overflow]))) {
 			margin-inline-start: -0.5rem;
 		}
-		& > .avatar {
+		& > :is(.avatar, um-avatar) {
 			transition: translate 200ms;
 			&:hover {
 				translate: -0.75rem 0;
 			}
 		}
 	}
+}
+
+@layer components {
+  .avatar { flex-shrink: 0; }
+  .avatar[hidden], .avatar [hidden], .avatar-group > [hidden], .avatar-group > [data-avatar-overflow] { display: none; }
+  .avatar-icon > svg { width: 70%; height: 70%; }
+  .avatar-group[data-grid] { display: grid; grid-template-columns: repeat(3, auto); gap: 0.5rem; }
+  .avatar-group[data-grid] > :is(.avatar, um-avatar) { margin-inline-start: 0; }
 }

@@ -102,3 +102,14 @@ The dependency/install audit above belongs to the preceding checkpoint; this fol
 - The first browser run exposed an incorrect test assumption about immediate Tab wrapping. A plain native Chromium dialog reproduced the same browser-chrome focus stop; the final tests permit native traversal and verify that outside page controls remain inert until closing.
 - jsdom dialog methods are stubbed only for lifecycle/event contracts. Chromium establishes native top-layer, focus, pointer, validation, and layout behavior using the shipped Web components and CSS.
 - Added Web dialog API docs, including automatic accepted-request closing, cancelable requests, return values, and AlertDialog's explicit-action defaults. The shared controller is integrated with Web; other adapters and the broader parity backlog remain open. No dependencies changed.
+
+## Avatar and User checkpoint: 2026-09-06
+
+- Full workspace build: passed; all 765 runtime/declaration entry points exist.
+- Workspace typecheck: passed against the final rebuilt packages using `pnpm -r run typecheck`. Svelte reports zero errors and warnings.
+- Unit tests: 636 passed (71 core, 57 Remix, 508 Web Components), including 24 new initials, image lifecycle, User composition, group overflow, and padded autocomplete viewport regressions.
+- Chromium E2E: 139 passed with `pnpm test:e2e --workers=4 --reporter=line`. Six new workflows verify actual loading/error/cached image behavior, source recovery, visible fallbacks, preserved links/focus, rich User slots, avatar group expansion, accessible counts, RTL overlap, and grid layout.
+- The first browser run exposed the playground's unlayered reset overriding component spacing. Moving it to the base layer restored the component margin/padding rules and exposed a virtualized Autocomplete viewport calculation that omitted popup padding. The shared controller now uses actual viewport dimensions, and the existing full-visibility/pointer-selection regression passes.
+- Image events and cached state are simulated in unit tests; Chromium establishes real loading and decoding against a checked-in SVG asset. No external portrait service is needed for these workflows.
+- `pnpm outdated -r`: no outdated direct dependencies reported. `pnpm audit --audit-level=low`: no known vulnerabilities found. No dependencies changed in this checkpoint.
+- Added API docs and User/Avatar demos. Other adapter integrations, group-wide appearance inheritance, custom count rendering, slot styling, and the broader parity backlog remain open.

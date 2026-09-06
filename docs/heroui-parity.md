@@ -146,7 +146,7 @@ Needed shared capabilities:
 
 ### Demo and test coverage
 
-User still lacks dedicated E2E workflows. Web AlertDialog now has native dialog workflows alongside Modal and Drawer. Many older specs remain smoke-heavy and need interaction assertions. Calendar/DateInput/DatePicker, Autocomplete/MultiAutocomplete, Listbox/Menu, ScrollShadow/Spacer, and Toast/Upload now have focused interaction or layout workflows; the follow-up checkpoints below describe their scope. Runtime coverage outside Web and Remix remains thin.
+The previously missing User and AlertDialog families now have dedicated Web E2E workflows. Avatar/User image recovery, rich content, and group layout are also covered. Web AlertDialog has native dialog workflows alongside Modal and Drawer. Many older specs remain smoke-heavy and need interaction assertions. Calendar/DateInput/DatePicker, Autocomplete/MultiAutocomplete, Listbox/Menu, ScrollShadow/Spacer, and Toast/Upload now have focused interaction or layout workflows; the follow-up checkpoints below describe their scope. Runtime coverage outside Web and Remix remains thin.
 
 ## Recommended Execution Order
 
@@ -174,7 +174,7 @@ Remaining work required by the active objective:
 - Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
 - Complete CheckboxGroup in the remaining framework adapters; core, Remix, and Web Components now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
 - Complete Pagination across the remaining framework adapters and extend its documented styling/custom-render surface.
-- Backfill the remaining missing E2E family (User) and deepen interaction assertions in the existing smoke-heavy specs. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
+- Deepen interaction assertions in the existing smoke-heavy specs; the formerly missing User and AlertDialog families now have dedicated Web workflows. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
 
@@ -234,3 +234,11 @@ Autocomplete now submits selected keys rather than display labels. Input nodes a
 - Close requests are cancelable and close accepted requests automatically. Dialog form validation, action/programmatic return values, native close synchronization, current dismissal flags, and close-callback reopening have focused regressions. AlertDialog now uses the existing Remix explicit-action dismissal defaults.
 - Chromium workflows cover real interior/backdrop clicks, initial and restored focus, inert page controls, native Tab behavior, required dialog forms, and content preservation. These use isolated fixtures with the shipped Web components and CSS.
 - The new controller is integrated with Web only; Remix and the other adapters still need lifecycle convergence. User/Avatar behavior and broader adapter/parity work remain open. See [Web dialog API](components/dialogs.md).
+
+## Avatar and User checkpoint: 2026-09-06
+
+Read local HeroUI User/Avatar/AvatarGroup implementations, composition tests, and initials utilities. Web and Remix now share image request tracking, loaded/error recovery, grapheme-safe initials, and AvatarGroup overflow. User composes the shared avatar behavior and supports rich names, descriptions, custom avatars, and optional focus. Web updates and reconnects preserve slotted nodes and listeners; Remix forwards current image callbacks and root mixins.
+
+Avatar groups now limit actual Web custom-element children and Remix avatars, retain hidden members for expansion, expose an accessible remaining count, support dynamic members and explicit counts, and provide RTL overlap or grid layout. The browser layout check also exposed the playground's unlayered global reset overriding component margins and padding; the reset now runs in the base layer. Restored padding then exposed virtualized Autocomplete scrolling past its content viewport; its shared controller now accounts for actual popup height and both padding edges.
+
+Added a User playground page, interactive AvatarGroup and recovery examples, a local image fixture, API docs, and focused core/Web/Remix/browser tests. All previously named missing E2E families now have Web workflows, but older smoke tests and other adapters remain incomplete. Avatar/User still need the other adapter integrations, group appearance inheritance, custom count rendering, and expanded slot styling before claiming full parity. See [Avatar and User API](components/avatar-user.md).

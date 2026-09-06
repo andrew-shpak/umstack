@@ -1,18 +1,8 @@
 import { ref } from '@remix-run/component'
-import type { Handle, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
-import type { SemanticColor, Size, Radius } from '@umstack/core'
+import type { Handle, RemixNode, MixValue } from '@remix-run/component'
+import { AvatarGroupController, AvatarImageController, avatarInitials, cls } from '@umstack/core'
+import type { AvatarImageStatus, SemanticColor, Size, Radius } from '@umstack/core'
 import '@umstack/core/css/avatar'
-
-function getInitials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-}
 
 export interface AvatarSetup {
   color?: SemanticColor
@@ -22,49 +12,56 @@ export interface AvatarSetup {
   disabled?: boolean
 }
 
-export interface AvatarProps {
+export interface AvatarProps extends AvatarSetup {
   src?: string
   alt?: string
   name?: string
   icon?: RemixNode
   fallback?: RemixNode
+  focusable?: boolean
+  decorative?: boolean
+  disableAnimation?: boolean
+  onLoad?: () => void
+  onError?: () => void
   class?: string
+  mix?: MixValue<HTMLSpanElement>
 }
 
 export function Avatar(handle: Handle, setup: AvatarSetup = {}) {
-  const { color, size, radius, bordered, disabled } = setup
-
-  return ({ src, alt, name, icon, fallback, class: className }: AvatarProps) => (
-    <span
-      class={cls('avatar', className)}
-      data-color={color}
-      data-size={size}
-      data-radius={radius}
-      {...(bordered ? { 'data-bordered': '' } : {})}
-      data-disabled={disabled ? 'true' : undefined}
-    >
-      {src && (
-        <img
-          class="avatar-img"
-          src={src}
-          alt={alt || name || ''}
-          mix={[
-            ref((node: HTMLImageElement, signal: AbortSignal) => {
-              node.addEventListener('load', () => {
-                node.dataset.loaded = 'true'
-              }, { signal })
-              node.addEventListener('error', () => {
-                node.style.display = 'none'
-              }, { signal })
-            }),
-          ]}
-        />
-      )}
-      {name && !src && <span class="avatar-name">{getInitials(name)}</span>}
-      {!name && !src && icon && <span class="avatar-icon">{icon}</span>}
-      {!name && !src && !icon && fallback && <span class="avatar-fallback">{fallback}</span>}
-    </span>
-  )
+  let current: AvatarProps = {}
+  let controller: AvatarImageController | undefined
+  let status: AvatarImageStatus = 'empty'
+  const update = () => controller?.update({ src: current.src,
+    onStatusChange: next => { if (status !== next) { status = next; handle.update() } },
+    onLoad: () => current.onLoad?.(), onError: () => current.onError?.(),
+  })
+  const imageBinding = ref((node: HTMLImageElement, signal: AbortSignal) => {
+    controller = new AvatarImageController(node)
+    controller.connect(signal)
+    signal.addEventListener('abort', () => { controller = undefined }, { once: true })
+    update()
+  })
+  return (props: AvatarProps) => {
+    current = props
+    const { color, size, radius, bordered, disabled } = { ...setup, ...props }
+    const initials = avatarInitials(props.name ?? '')
+    const decorative = props.decorative || props.alt === ''
+    const fallback = props.fallback ?? (initials || props.icon || (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 8a8 6 0 0 1 16 0Z" /></svg>
+    ))
+    handle.queueTask(update)
+    return (
+      <span class={cls('avatar', props.class)} data-color={color} data-size={size} data-radius={radius}
+        {...(bordered ? { 'data-bordered': '' } : {})} data-disabled={disabled ? 'true' : undefined}
+        {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
+        data-image-state={status} role={decorative ? undefined : 'img'} aria-hidden={decorative ? 'true' : undefined}
+        aria-label={decorative ? undefined : props.alt ?? (props.name?.trim() || 'Avatar')}
+        tabIndex={props.focusable && !disabled && !decorative ? 0 : undefined} mix={props.mix}>
+        <img class="avatar-img" src={props.src || undefined} alt="" aria-hidden="true" hidden={status !== 'loaded'} data-loaded={String(status === 'loaded')} mix={[imageBinding]} />
+        <span class={props.fallback != null ? 'avatar-fallback' : initials ? 'avatar-name' : 'avatar-icon'} aria-hidden="true" hidden={status === 'loaded'}>{fallback}</span>
+      </span>
+    )
+  }
 }
 
 export interface AvatarGroupSetup {
@@ -72,14 +69,35 @@ export interface AvatarGroupSetup {
 }
 
 export interface AvatarGroupProps {
+  max?: number
+  total?: number
+  grid?: boolean
+  label?: string
+  countLabel?: (count: number) => string
   class?: string
   children?: RemixNode
+  mix?: MixValue<HTMLDivElement>
 }
 
 export function AvatarGroup(handle: Handle, setup: AvatarGroupSetup = {}) {
-  return ({ class: className, children }: AvatarGroupProps) => (
-    <div class={cls('avatar-group', className)}>
-      {children}
-    </div>
-  )
+  let current: AvatarGroupProps = {}
+  let controller: AvatarGroupController | undefined
+  const update = () => controller?.update({ max: current.max ?? setup.max, total: current.total, countLabel: current.countLabel })
+  const binding = ref((node: HTMLDivElement, signal: AbortSignal) => {
+    controller = new AvatarGroupController(node, node.querySelector<HTMLElement>(':scope > .avatar-count')!)
+    controller.connect(signal)
+    signal.addEventListener('abort', () => { controller = undefined }, { once: true })
+    update()
+  })
+  return (props: AvatarGroupProps) => {
+    current = props
+    handle.queueTask(update)
+    return (
+      <div class={cls('avatar-group', props.class)} role="group" aria-label={props.label ?? 'Avatars'} {...(props.grid ? { 'data-grid': '' } : {})}
+        mix={[binding, ...(Array.isArray(props.mix) ? props.mix : props.mix ? [props.mix] : [])]}>
+        {props.children}
+        <span class="avatar avatar-count" role="img" hidden />
+      </div>
+    )
+  }
 }
