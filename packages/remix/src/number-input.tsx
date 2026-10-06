@@ -25,6 +25,7 @@ export interface NumberInputSetup {
 export interface NumberInputProps {
   name?: string
   value?: string
+  defaultValue?: string
   min?: number
   max?: number
   step?: number
@@ -42,8 +43,9 @@ export interface NumberInputProps {
 }
 
 function getStepPrecision(step: number): number {
-  const [, decimal = ''] = String(step).split('.')
-  return decimal.length
+  const [coefficient, exponent = '0'] = String(step).toLowerCase().split('e')
+  const [, decimal = ''] = coefficient!.split('.')
+  return Math.max(0, decimal.length - Number(exponent))
 }
 
 function renderStepperIcon(direction: 'up' | 'down') {
@@ -77,7 +79,11 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
   } = setup
 
   let inputEl: HTMLInputElement | undefined
-  let currentOnValueChange: NumberInputProps['onValueChange']
+  let controlledValue: string | undefined
+
+  function syncControlledValue() {
+    if (inputEl && controlledValue !== undefined) inputEl.value = controlledValue
+  }
 
   function dispatchUpdateEvents() {
     if (!inputEl) return
@@ -89,11 +95,13 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
     if (!inputEl || inputEl.disabled || inputEl.readOnly) return
 
     const stepAttr = inputEl.getAttribute('step')
-    const stepValue = stepAttr && stepAttr !== 'any' ? parseFloat(stepAttr) || 1 : 1
+    const parsedStep = stepAttr ? Number(stepAttr) : 1
+    const stepValue = Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : 1
     const minValue = inputEl.getAttribute('min') ? parseFloat(inputEl.getAttribute('min')!) : undefined
     const maxValue = inputEl.getAttribute('max') ? parseFloat(inputEl.getAttribute('max')!) : undefined
-    const currentValue = parseFloat(inputEl.value) || minValue || 0
-    const precision = getStepPrecision(stepValue)
+    const parsedValue = parseFloat(inputEl.value)
+    const currentValue = Number.isFinite(parsedValue) ? parsedValue : minValue ?? 0
+    const precision = Math.min(15, Math.max(getStepPrecision(stepValue), getStepPrecision(currentValue)))
     let nextValue = Number((currentValue + direction * stepValue).toFixed(precision))
 
     if (minValue !== undefined) nextValue = Math.max(nextValue, minValue)
@@ -107,6 +115,7 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
   return ({
     name,
     value,
+    defaultValue,
     min,
     max,
     step = 1,
@@ -122,13 +131,14 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
     onValueChange,
     class: className,
   }: NumberInputProps) => {
-    currentOnValueChange = onValueChange
+    controlledValue = value
+    handle.queueTask(syncControlledValue)
     const isInvalid = !!errorMessage
     const resolvedLabelPlacement = label ? labelPlacement : 'outside'
     const isInside = resolvedLabelPlacement === 'inside'
 
     const labelEl = label ? (
-      <label class="number-input-label">{label}</label>
+      <label for={`${handle.id}-input`} class="number-input-label">{label}</label>
     ) : null
 
     return (
@@ -151,10 +161,13 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
             {startContent}
             <input
               class="number-input"
-              type="text"
+              id={`${handle.id}-input`}
+              aria-describedby={description || errorMessage ? `${handle.id}-helper` : undefined}
+              type="number"
               inputMode="decimal"
               name={name}
-              value={value}
+              {...(value !== undefined ? { value } : {})}
+              {...(defaultValue !== undefined ? { defaultValue } : {})}
               placeholder={placeholder}
               disabled={disabled}
               readOnly={readOnly}
@@ -167,12 +180,20 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
               mix={[
                 ref((node: HTMLInputElement, signal: AbortSignal) => {
                   inputEl = node
-                  node.addEventListener('input', (event) => {
-                    currentOnValueChange?.((event.target as HTMLInputElement).value)
+                  node.form?.addEventListener('reset', event => {
+                    queueMicrotask(() => {
+                      if (!signal.aborted && !event.defaultPrevented) syncControlledValue()
+                    })
                   }, { signal })
                   signal.addEventListener('abort', () => {
                     inputEl = undefined
-                  })
+                  }, { once: true })
+                }),
+                on('input', event => {
+                  const input = event.currentTarget as HTMLInputElement
+                  if (input.disabled || input.readOnly) return
+                  onValueChange?.(input.value)
+                  syncControlledValue()
                 }),
               ]}
             />
@@ -202,7 +223,7 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
           </div>
         </div>
         {(errorMessage || description) && (
-          <div class="input-helper">
+          <div class="input-helper" id={`${handle.id}-helper`}>
             {errorMessage ? (
               <p class="input-error">{errorMessage}</p>
             ) : description ? (

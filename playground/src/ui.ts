@@ -28,7 +28,7 @@ export function clear(container: HTMLElement) {
 }
 
 export function statusBadge(status: 'stable' | 'beta' | 'planned'): HTMLElement {
-  return el('span', { className: `badge badge--${status}` }, status)
+  return el('span', { className: `status-badge status-badge--${status}` }, status)
 }
 
 export function categoryTag(category: string): HTMLElement {

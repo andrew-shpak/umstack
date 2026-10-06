@@ -1,5 +1,6 @@
 import '@umstack/web'
 import { mountRemixDialog } from './remix-dialogs'
+import { copyButtonPreview, emptyStatePreview, navLinkPreview, searchInputPreview, statPreview, stepperPreview } from './umsystem-examples'
 import type { UmToastOptions, UmToastRegion } from '@umstack/web'
 
 /* ── Helpers ───────────────────────────────────── */
@@ -2109,6 +2110,12 @@ function checkboxGroupPreview(c: HTMLElement) {
 }
 
 const previews: Record<string, (container: HTMLElement) => void | (() => void)> = {
+  'copy-button': copyButtonPreview,
+  'empty-state': emptyStatePreview,
+  'search-input': searchInputPreview,
+  stat: statPreview,
+  stepper: stepperPreview,
+  'nav-link': navLinkPreview,
   autocomplete: autocompletePreview,
   "multi-autocomplete": multiAutocompletePreview,
   calendar: calendarPreview,

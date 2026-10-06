@@ -1,0 +1,411 @@
+/*!
+ * Adapted from UMSystem UI's attributed HeroUI v2 presentation tokens.
+ * Copyright (c) 2020 Next UI Inc. MIT License.
+ * The full permission notice is included below and in docs/umsystem-style-provenance.md.
+ *
+ * MIT License
+ *
+ * Copyright (c) 2020 Next UI Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+@layer base {
+  :where(:root, [data-theme], .light, .dark) {
+    --um-animation-shimmer: um-shimmer 2s infinite;
+    --um-animation-drip-expand: um-drip-expand 420ms linear;
+    --um-animation-spinner-ease: um-spinner-spin 0.8s ease infinite;
+    --um-animation-spinner-linear: um-spinner-spin 0.8s linear infinite;
+    --um-animation-sway: um-sway 750ms ease infinite;
+    --um-animation-blink: um-blink 1.4s infinite both;
+    --um-animation-fade-out: um-fade-out 1.2s linear 0s infinite normal none running;
+    --um-animation-appearance-in: um-appearance-in 250ms ease-out normal both;
+    --um-animation-appearance-out: um-appearance-out 60ms ease-in normal both;
+    --um-animation-indeterminate-bar: um-indeterminate-bar 1.5s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite normal none running;
+    --um-animation-popover-enter: um-popover-enter 300ms linear;
+    --um-animation-popover-exit: um-popover-exit 150ms ease-out;
+  }
+}
+
+@keyframes um-shimmer {
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes um-spinner-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes um-drip-expand {
+  0% {
+    opacity: 0.2;
+    transform: scale(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes um-appearance-in {
+  0% {
+    opacity: 0;
+    transform: translateZ(0) scale(0.95);
+  }
+
+  60% {
+    opacity: 0.75;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    transform: translateZ(0) scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+  }
+}
+
+@keyframes um-appearance-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes um-indeterminate-bar {
+  0% {
+    transform: translateX(-50%) scaleX(0.2);
+  }
+
+  100% {
+    transform: translateX(100%) scaleX(1);
+  }
+}
+
+@keyframes um-sway {
+  0% {
+    transform: translate(0px, 0px);
+  }
+
+  50% {
+    transform: translate(0px, -150%);
+  }
+
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes um-blink {
+  0% {
+    opacity: 0.2;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes um-fade-out {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes um-popover-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  3.3333333333333335% {
+    opacity: 0.038681;
+    transform: scale(0.807736);
+  }
+  6.666666666666667% {
+    opacity: 0.127051;
+    transform: scale(0.82541);
+  }
+  10% {
+    opacity: 0.236069;
+    transform: scale(0.847214);
+  }
+  13.333333333333334% {
+    opacity: 0.348591;
+    transform: scale(0.869718);
+  }
+  16.666666666666668% {
+    opacity: 0.45511;
+    transform: scale(0.891022);
+  }
+  20% {
+    opacity: 0.550908;
+    transform: scale(0.910182);
+  }
+  23.333333333333332% {
+    opacity: 0.634191;
+    transform: scale(0.926838);
+  }
+  26.666666666666668% {
+    opacity: 0.704866;
+    transform: scale(0.940973);
+  }
+  30% {
+    opacity: 0.763768;
+    transform: scale(0.952754);
+  }
+  33.333333333333336% {
+    opacity: 0.812175;
+    transform: scale(0.962435);
+  }
+  36.666666666666664% {
+    opacity: 0.851514;
+    transform: scale(0.970303);
+  }
+  40% {
+    opacity: 0.883191;
+    transform: scale(0.976638);
+  }
+  43.333333333333336% {
+    opacity: 0.908506;
+    transform: scale(0.981701);
+  }
+  46.666666666666664% {
+    opacity: 0.928606;
+    transform: scale(0.985721);
+  }
+  50% {
+    opacity: 0.944477;
+    transform: scale(0.988895);
+  }
+  53.333333333333336% {
+    opacity: 0.95695;
+    transform: scale(0.99139);
+  }
+  56.666666666666664% {
+    opacity: 0.966711;
+    transform: scale(0.993342);
+  }
+  60% {
+    opacity: 0.974322;
+    transform: scale(0.994864);
+  }
+  63.333333333333336% {
+    opacity: 0.980236;
+    transform: scale(0.996047);
+  }
+  66.66666666666667% {
+    opacity: 0.984819;
+    transform: scale(0.996964);
+  }
+  70% {
+    opacity: 0.988361;
+    transform: scale(0.997672);
+  }
+  73.33333333333333% {
+    opacity: 0.991091;
+    transform: scale(0.998218);
+  }
+  76.66666666666667% {
+    opacity: 0.993192;
+    transform: scale(0.998638);
+  }
+  80% {
+    opacity: 0.994805;
+    transform: scale(0.998961);
+  }
+  83.33333333333333% {
+    opacity: 0.996041;
+    transform: scale(0.999208);
+  }
+  86.66666666666667% {
+    opacity: 0.996987;
+    transform: scale(0.999397);
+  }
+  90% {
+    opacity: 0.997709;
+    transform: scale(0.999542);
+  }
+  93.33333333333333% {
+    opacity: 0.998261;
+    transform: scale(0.999652);
+  }
+  96.66666666666667% {
+    opacity: 0.998681;
+    transform: scale(0.999736);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes um-popover-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.um-popover-motion {
+  transform-origin: var(--trigger-anchor-point);
+}
+.um-popover-motion[data-entering] {
+  animation: um-popover-enter 300ms linear;
+}
+.um-popover-motion[data-exiting] {
+  animation: um-popover-exit 150ms ease-out;
+  pointer-events: none;
+}
+@keyframes um-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.um-toast-progress {
+  transform-origin: left;
+  animation: um-toast-progress linear forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .um-popover-motion {
+    animation: none;
+  }
+}
+
+@layer components {
+  /* Animation opt-outs include descendants and generated loading indicators. */
+  [data-disable-animation]:not([data-disable-animation="false"]) {
+    &,
+    & *,
+    &::before,
+    &::after,
+    &::backdrop,
+    & *::before,
+    & *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Component CSS also works when consumers deliberately omit the reset. */
+  @media (prefers-reduced-motion: reduce) {
+    :is(
+      .accordion,
+      .alert,
+      .alert-dialog,
+      .autocomplete-wrapper,
+      .avatar,
+      .avatar-group,
+      .badge,
+      .breadcrumbs,
+      .btn,
+      .btn-group,
+      .calendar,
+      .card,
+      .checkbox,
+      .checkbox-group,
+      .chip,
+      .copy-button,
+      .date-input,
+      .date-picker,
+      .date-picker-wrapper,
+      .date-picker-popover,
+      .drawer,
+      .dropdown,
+      .empty-state,
+      .img,
+      .img-frame,
+      .img-zoomed-wrapper,
+      .input-otp,
+      .input-wrapper,
+      .link,
+      .listbox,
+      .menu,
+      .modal,
+      .navbar,
+      .nav-link,
+      .number-input-wrapper,
+      .pagination,
+      .popover,
+      .progress,
+      .progress-circle,
+      .radio,
+      .radio-group,
+      .ripple,
+      .search-input,
+      .search-input-wrapper,
+      .select-wrapper,
+      .skeleton,
+      .slider,
+      .snippet,
+      .spinner,
+      .stat,
+      .stepper,
+      .switch,
+      .table,
+      .table-root,
+      .tabs,
+      .textarea-wrapper,
+      .toast,
+      .toggle-btn,
+      .tooltip,
+      .um-popover-motion,
+      .um-toast-progress,
+      .upload-wrapper
+    ) {
+      &,
+      & *,
+      &::before,
+      &::after,
+      &::backdrop,
+      & *::before,
+      & *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  }
+}

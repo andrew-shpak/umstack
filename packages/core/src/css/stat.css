@@ -1,0 +1,106 @@
+@layer components {
+  /* UMSystem StatTile surfaces and StatisticsHeader fade/slide entrance. */
+  .stat {
+    --stat-tone: var(--um-default-700);
+    --stat-icon-background: var(--um-default-100);
+    --stat-icon-hover: var(--um-default-200);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--um-default-200);
+    border-radius: var(--um-radius-small);
+    background: color-mix(in oklch, var(--um-content1) 80%, transparent);
+    color: var(--um-foreground);
+    box-shadow: var(--um-shadow-medium);
+    animation: um-stat-enter var(--um-duration-enter, 500ms) var(--um-ease-out, ease-out) both;
+
+    &[data-tone="primary"], &[data-tone="blue"] {
+      --stat-tone: var(--um-primary-700);
+      --stat-icon-background: var(--um-primary-100);
+      --stat-icon-hover: var(--um-primary-200);
+    }
+    &[data-tone="secondary"], &[data-tone="purple"] {
+      --stat-tone: var(--um-secondary-700);
+      --stat-icon-background: var(--um-secondary-100);
+      --stat-icon-hover: var(--um-secondary-200);
+    }
+    &[data-tone="success"], &[data-tone="green"] {
+      --stat-tone: var(--um-success-700);
+      --stat-icon-background: var(--um-success-100);
+      --stat-icon-hover: var(--um-success-200);
+    }
+    &[data-tone="warning"] {
+      --stat-tone: var(--um-warning-700);
+      --stat-icon-background: var(--um-warning-100);
+      --stat-icon-hover: var(--um-warning-200);
+    }
+    &[data-tone="danger"] {
+      --stat-tone: var(--um-danger-700);
+      --stat-icon-background: var(--um-danger-100);
+      --stat-icon-hover: var(--um-danger-200);
+    }
+
+    &[data-variant="panel"] {
+      gap: 0.75rem;
+      padding: 1rem;
+      border-radius: var(--um-radius-large);
+      background: var(--um-content1);
+      box-shadow: var(--um-shadow-small);
+      & .stat-value { font-size: 1.5rem; font-weight: 600; }
+      & .stat-icon { padding: 0.5rem; }
+    }
+    &[data-variant="metric"] {
+      flex-direction: column;
+      align-items: center;
+      padding: 0.5rem;
+      border: 0;
+      background: var(--um-default-100);
+      box-shadow: none;
+      text-align: center;
+      & .stat-label { order: 1; font-size: 0.75rem; }
+      & .stat-value { font-size: 1.125rem; color: var(--stat-tone); }
+      & .stat-trend { justify-content: center; }
+    }
+    &[data-accent-value] .stat-value { color: var(--stat-tone); }
+    &:not([data-variant="panel"]):hover .stat-icon { background: var(--stat-icon-hover); }
+    &[data-disable-animation], &[data-disable-animation] * { animation: none; transition: none; }
+    & [hidden] { display: none; }
+  }
+
+  .stat-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0.375rem;
+    border-radius: var(--um-radius-small);
+    color: var(--stat-tone);
+    background: var(--stat-icon-background);
+    transition: background-color var(--um-transition-duration) var(--um-transition-easing);
+    & :is(svg, img) { width: 1rem; height: 1rem; }
+  }
+  .stat-body { flex: 1; min-width: 0; }
+  .stat-metric { display: flex; flex-direction: column; margin: 0; }
+  .stat-label { color: var(--um-default-600); font-size: 0.75rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .stat-value { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .stat-description { margin: 0.25rem 0 0; color: var(--um-default-500); font-size: 0.75rem; line-height: 1.5; }
+  .stat-trend { display: flex; align-items: center; gap: 0.25rem; margin: 0.25rem 0 0; color: var(--stat-tone); font-size: 0.75rem; line-height: 1.5; }
+  .stat-trend-direction { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stat-extra { margin-top: 0.5rem; }
+
+  @media (min-width: 640px) {
+    .stat:not([data-variant="metric"]) { gap: 0.75rem; padding: 1rem; }
+    .stat:not([data-variant="metric"]) .stat-label { font-size: 0.875rem; }
+    .stat:not([data-variant="metric"]):not([data-variant="panel"]) .stat-value { font-size: 1.25rem; }
+    .stat-icon { padding: 0.5rem; & :is(svg, img) { width: 1.25rem; height: 1.25rem; } }
+  }
+  @keyframes um-stat-enter {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stat, .stat * { animation: none; transition: none; }
+  }
+}

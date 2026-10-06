@@ -9,6 +9,12 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'elements/um-empty-state': resolve(import.meta.dirname, 'src/elements/um-empty-state.ts'),
+        'elements/um-stat': resolve(import.meta.dirname, 'src/elements/um-stat.ts'),
+        'elements/um-copy-button': resolve(import.meta.dirname, 'src/elements/um-copy-button.ts'),
+        'elements/um-search-input': resolve(import.meta.dirname, 'src/elements/um-search-input.ts'),
+        'elements/um-stepper': resolve(import.meta.dirname, 'src/elements/um-stepper.ts'),
+        'elements/um-nav-link': resolve(import.meta.dirname, 'src/elements/um-nav-link.ts'),
         'elements/um-multi-autocomplete': resolve(import.meta.dirname, 'src/elements/um-multi-autocomplete.ts'),
         'elements/um-calendar': resolve(import.meta.dirname, 'src/elements/um-calendar.ts'),
         'elements/um-date-input': resolve(import.meta.dirname, 'src/elements/um-date-input.ts'),

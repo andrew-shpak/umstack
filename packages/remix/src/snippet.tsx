@@ -32,6 +32,34 @@ export function Snippet(handle: Handle, setup: SnippetSetup = {}) {
   } = setup
 
   let copyBtn: HTMLButtonElement | undefined
+  let resetTimer: ReturnType<typeof setTimeout> | undefined
+
+  const bindCopyButton = ref((node: HTMLButtonElement, signal: AbortSignal) => {
+    copyBtn = node
+    signal.addEventListener('abort', () => {
+      clearTimeout(resetTimer)
+      resetTimer = undefined
+      copyBtn = undefined
+    }, { once: true })
+  })
+
+  async function copy() {
+    const button = copyBtn
+    const content = button?.closest('.snippet')?.querySelector('.snippet-content')
+    if (!button || !content || !navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(content.textContent ?? '')
+      if (copyBtn !== button) return
+      clearTimeout(resetTimer)
+      button.setAttribute('data-copied', 'true')
+      resetTimer = setTimeout(() => {
+        button.removeAttribute('data-copied')
+        resetTimer = undefined
+      }, 2000)
+    } catch {
+      // Clipboard access can be denied by the browser. Keep the copy control usable.
+    }
+  }
 
   return ({ class: className, children, mix }: SnippetProps) => (
     <div
@@ -52,17 +80,8 @@ export function Snippet(handle: Handle, setup: SnippetSetup = {}) {
           class="snippet-copy"
           aria-label="Copy to clipboard"
           mix={[
-            ref((node: HTMLButtonElement) => {
-              copyBtn = node
-            }),
-            on('click', async () => {
-              const el = copyBtn?.closest('.snippet')?.querySelector('.snippet-content')
-              if (el) {
-                await navigator.clipboard.writeText(el.textContent ?? '')
-                copyBtn?.setAttribute('data-copied', 'true')
-                setTimeout(() => copyBtn?.removeAttribute('data-copied'), 2000)
-              }
-            }),
+            bindCopyButton,
+            on('click', copy),
           ]}
         >
           <span class="snippet-copy-icon">

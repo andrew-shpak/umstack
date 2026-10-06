@@ -27,6 +27,7 @@ export function Chip(handle: Handle, setup: ChipSetup = {}) {
   let currentOnClose: ChipProps['onClose']
 
   function handleClose() {
+    if (disabled) return
     currentOnClose?.()
   }
 
@@ -59,7 +60,9 @@ export function Chip(handle: Handle, setup: ChipSetup = {}) {
         {endContent}
         {isCloseable && (
           <button
+            type="button"
             class="chip-close"
+            disabled={disabled || undefined}
             aria-label="Close"
             mix={[on('click', handleClose)]}
           >

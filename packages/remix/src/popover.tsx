@@ -1,5 +1,5 @@
 import { ref } from '@remix-run/component'
-import type { Handle, MixValue, RemixNode } from '@remix-run/component'
+import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { PopoverPlacement } from '@umstack/core'
 import '@umstack/core/css/popover'
@@ -26,8 +26,9 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
 
   let popoverEl: HTMLElement | undefined
   let triggerEl: HTMLButtonElement | undefined
-  let prevOpen: boolean | undefined
-  let hasAppliedDefaultOpen = false
+  let current: PopoverProps = {}
+  let initialized = false
+  let internalOpen = false
   let defaultId = `popover-${handle.id}`
 
   function syncTrigger(isOpen: boolean) {
@@ -40,34 +41,58 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
     }
   }
 
-  return ({
-    id: propsId,
-    open,
-    defaultOpen,
-    onOpenChange,
-    trigger,
-    class: className,
-    children,
-  }: PopoverProps) => {
+  function commitOpenState() {
+    if (!popoverEl) return
+    const isOpen = current.open ?? internalOpen
+    if (isOpen && !popoverEl.matches(':popover-open')) popoverEl.showPopover()
+    if (!isOpen && popoverEl.matches(':popover-open')) popoverEl.hidePopover()
+    syncTrigger(isOpen)
+  }
+
+  const triggerRef = ref((node: HTMLButtonElement, signal: AbortSignal) => {
+    triggerEl = node
+    node.addEventListener('click', (event: Event) => {
+      if (current.open === undefined) return
+      event.preventDefault()
+      current.onOpenChange?.(!current.open)
+    }, { signal })
+    signal.addEventListener('abort', () => {
+      syncTrigger(false)
+      triggerEl = undefined
+    }, { once: true })
+    handle.queueTask(commitOpenState)
+  })
+
+  const popoverRef = ref((node: HTMLElement, signal: AbortSignal) => {
+    popoverEl = node
+    node.addEventListener('toggle', (event: Event) => {
+      let nextState =
+        'newState' in event
+          ? (event as Event & { newState?: string }).newState
+          : node.matches(':popover-open') ? 'open' : 'closed'
+      internalOpen = nextState === 'open'
+      syncTrigger(internalOpen)
+      current.onOpenChange?.(internalOpen)
+    }, { signal })
+    signal.addEventListener('abort', () => {
+      if (node.matches(':popover-open')) node.hidePopover()
+      syncTrigger(false)
+      popoverEl = undefined
+    }, { once: true })
+    handle.queueTask(commitOpenState)
+  })
+
+  return (props: PopoverProps) => {
+    current = props
+    const { id: propsId, open, trigger, class: className, children } = props
+    if (!initialized) {
+      internalOpen = props.defaultOpen ?? false
+      initialized = true
+    }
+    if (open !== undefined) internalOpen = open
     const resolvedId = propsId ?? defaultId
     const controlled = open !== undefined
-
-    if (controlled && open !== prevOpen) {
-      prevOpen = open
-      handle.queueTask(() => {
-        if (!popoverEl) return
-        if (open && !popoverEl.matches(':popover-open')) popoverEl.showPopover()
-        if (!open && popoverEl.matches(':popover-open')) popoverEl.hidePopover()
-        syncTrigger(Boolean(open))
-      })
-    } else if (!controlled && defaultOpen && !hasAppliedDefaultOpen) {
-      hasAppliedDefaultOpen = true
-      handle.queueTask(() => {
-        if (!popoverEl || popoverEl.matches(':popover-open')) return
-        popoverEl.showPopover()
-        syncTrigger(true)
-      })
-    }
+    handle.queueTask(commitOpenState)
 
     return (
       <>
@@ -78,18 +103,8 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
             popovertarget={!controlled ? resolvedId : undefined}
             aria-controls={resolvedId}
             aria-haspopup={role as 'dialog' | 'menu' | 'listbox' | 'tree' | 'true'}
-            aria-expanded={controlled ? Boolean(open) : undefined}
-            mix={[
-              ref((node: HTMLButtonElement, signal: AbortSignal) => {
-                triggerEl = node
-                node.addEventListener('click', (event: Event) => {
-                  if (!controlled) return
-                  event.preventDefault()
-                  onOpenChange?.(!open)
-                }, { signal })
-                signal.addEventListener('abort', () => { triggerEl = undefined })
-              }),
-            ]}
+            aria-expanded={open ?? internalOpen}
+            mix={[triggerRef]}
           >
             {trigger}
           </button>
@@ -101,24 +116,7 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
           role={role}
           data-placement={placement}
           {...(disableAnimation && { 'data-disable-animation': '' })}
-          mix={[
-            ref((node: HTMLElement, signal: AbortSignal) => {
-              popoverEl = node
-              node.addEventListener('toggle', (event: Event) => {
-                let nextState =
-                  'newState' in event
-                    ? (event as Event & { newState?: string }).newState
-                    : popoverEl?.matches(':popover-open')
-                      ? 'open'
-                      : 'closed'
-                let nextOpen = nextState === 'open'
-                prevOpen = nextOpen
-                syncTrigger(nextOpen)
-                onOpenChange?.(nextOpen)
-              }, { signal })
-              signal.addEventListener('abort', () => { popoverEl = undefined })
-            }),
-          ]}
+          mix={[popoverRef]}
         >
           {showArrow && <span class="popover-arrow" aria-hidden="true" />}
           {children}

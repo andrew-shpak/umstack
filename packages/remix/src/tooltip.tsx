@@ -48,7 +48,9 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
   let tooltipEl: HTMLElement | undefined
   let showTimeout: ReturnType<typeof setTimeout> | undefined
   let hideTimeout: ReturnType<typeof setTimeout> | undefined
+  let focusFrame: number | undefined
   let disabled = false
+  let hovered = false
 
   function syncOpenState(isOpen: boolean) {
     if (tooltipEl) {
@@ -66,34 +68,51 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
     clearHideTimeout()
     clearShowTimeout()
     showTimeout = setTimeout(() => {
-      if (!tooltipEl || tooltipEl.matches(':popover-open')) return
+      showTimeout = undefined
+      if (disabled || !tooltipEl || tooltipEl.matches(':popover-open')) return
       tooltipEl.showPopover()
       syncOpenState(true)
-      showTimeout = undefined
     }, delayMs)
   }
 
   function clearShowTimeout() {
-    if (!showTimeout) return
+    if (showTimeout === undefined) return
     clearTimeout(showTimeout)
     showTimeout = undefined
   }
 
   function clearHideTimeout() {
-    if (!hideTimeout) return
+    if (hideTimeout === undefined) return
     clearTimeout(hideTimeout)
     hideTimeout = undefined
   }
 
   function hideTooltipFn(delayMs = 0) {
+    if (disabled) return
     clearShowTimeout()
     clearHideTimeout()
     hideTimeout = setTimeout(() => {
-      if (!tooltipEl) return
-      if (tooltipEl.matches(':popover-open')) tooltipEl.hidePopover()
-      syncOpenState(false)
       hideTimeout = undefined
+      closeTooltip()
     }, delayMs)
+  }
+
+  function clearFocusFrame() {
+    if (focusFrame === undefined) return
+    cancelAnimationFrame(focusFrame)
+    focusFrame = undefined
+  }
+
+  function closeTooltip() {
+    if (tooltipEl?.matches(':popover-open')) tooltipEl.hidePopover()
+    syncOpenState(false)
+  }
+
+  function cleanup() {
+    clearShowTimeout()
+    clearHideTimeout()
+    clearFocusFrame()
+    closeTooltip()
   }
 
   return ({
@@ -103,6 +122,13 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
     children,
   }: TooltipProps) => {
     disabled = isDisabled
+    if (disabled) {
+      hovered = false
+      clearShowTimeout()
+      clearHideTimeout()
+      clearFocusFrame()
+      handle.queueTask(() => { if (disabled) closeTooltip() })
+    }
 
     return (
       <>
@@ -115,18 +141,22 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
             ref((node: HTMLElement, signal: AbortSignal) => {
               triggerEl = node
               signal.addEventListener('abort', () => {
-                clearShowTimeout()
-                clearHideTimeout()
-                syncOpenState(false)
+                cleanup()
                 triggerEl = undefined
               })
             }),
-            on('pointerenter', () => showTooltipFn(delay)),
-            on('pointerleave', () => hideTooltipFn(closeDelay)),
-            on('focusin', () => showTooltipFn(delay)),
+            on('pointerenter', () => { hovered = !disabled; showTooltipFn(delay) }),
+            on('pointerleave', () => {
+              hovered = false
+              if (!triggerEl?.contains(document.activeElement)) hideTooltipFn(closeDelay)
+            }),
+            on('focusin', () => { clearFocusFrame(); showTooltipFn(delay) }),
             on('focusout', () => {
-              requestAnimationFrame(() => {
-                if (!triggerEl?.contains(document.activeElement)) {
+              if (disabled) return
+              clearFocusFrame()
+              focusFrame = requestAnimationFrame(() => {
+                focusFrame = undefined
+                if (!hovered && !triggerEl?.contains(document.activeElement)) {
                   hideTooltipFn(closeDelay)
                 }
               })
@@ -155,9 +185,7 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
             ref((node: HTMLElement, signal: AbortSignal) => {
               tooltipEl = node
               signal.addEventListener('abort', () => {
-                clearShowTimeout()
-                clearHideTimeout()
-                syncOpenState(false)
+                cleanup()
                 tooltipEl = undefined
               })
             }),

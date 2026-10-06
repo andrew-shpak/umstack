@@ -44,10 +44,14 @@ export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
   } = setup
 
   let textareaEl: HTMLTextAreaElement | undefined
-  let currentOnValueChange: TextareaProps['onValueChange']
+  let controlledValue: string | undefined
+
+  function syncControlledValue() {
+    if (textareaEl && controlledValue !== undefined) textareaEl.value = controlledValue
+  }
 
   function clear() {
-    if (!textareaEl) return
+    if (!textareaEl || textareaEl.disabled || textareaEl.readOnly) return
     textareaEl.value = ''
     textareaEl.focus()
     textareaEl.dispatchEvent(new Event('input', { bubbles: true }))
@@ -72,9 +76,10 @@ export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
     onValueChange,
     class: className,
   }: TextareaProps) => {
-    currentOnValueChange = onValueChange
+    controlledValue = value
+    handle.queueTask(syncControlledValue)
     let isInside = labelPlacement === 'inside'
-    let labelEl = label ? <label class="textarea-label">{label}</label> : null
+    let labelEl = label ? <label for={`${handle.id}-input`} class="textarea-label">{label}</label> : null
 
     return (
       <div
@@ -95,9 +100,11 @@ export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
             {startContent}
             <textarea
               class="textarea"
+              id={`${handle.id}-input`}
+              aria-describedby={description || errorMessage ? `${handle.id}-helper` : undefined}
               name={name}
-              value={value}
-              defaultValue={defaultValue}
+              {...(value !== undefined ? { value } : {})}
+              {...(defaultValue !== undefined ? { defaultValue } : {})}
               placeholder={placeholder ?? (clearable ? ' ' : undefined)}
               rows={rows}
               disabled={disabled}
@@ -109,16 +116,20 @@ export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
               mix={[
                 ref((node: HTMLTextAreaElement, signal: AbortSignal) => {
                   textareaEl = node
-                  node.addEventListener(
-                    'input',
-                    (e) => {
-                      currentOnValueChange?.((e.target as HTMLTextAreaElement).value)
-                    },
-                    { signal },
-                  )
+                  node.form?.addEventListener('reset', event => {
+                    queueMicrotask(() => {
+                      if (!signal.aborted && !event.defaultPrevented) syncControlledValue()
+                    })
+                  }, { signal })
                   signal.addEventListener('abort', () => {
                     textareaEl = undefined
-                  })
+                  }, { once: true })
+                }),
+                on('input', event => {
+                  const textarea = event.currentTarget as HTMLTextAreaElement
+                  if (textarea.disabled || textarea.readOnly) return
+                  onValueChange?.(textarea.value)
+                  syncControlledValue()
                 }),
               ]}
             />
@@ -139,7 +150,7 @@ export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
           </div>
         </div>
         {(description || errorMessage) && (
-          <div class="input-helper">
+          <div class="input-helper" id={`${handle.id}-helper`}>
             {errorMessage
               ? <span class="input-error">{errorMessage}</span>
               : <span class="input-description">{description}</span>}

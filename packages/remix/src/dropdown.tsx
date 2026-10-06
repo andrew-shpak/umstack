@@ -23,6 +23,7 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
   let triggerEl: HTMLButtonElement | undefined
   let prevOpen: boolean | undefined
   let hasAppliedDefaultOpen = false
+  let current: DropdownProps = {}
   let id = `dropdown-${handle.id}`
   let triggerId = `${id}-trigger`
 
@@ -36,14 +37,15 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
     }
   }
 
-  return ({
-    trigger,
-    open,
-    defaultOpen,
-    onOpenChange,
-    class: className,
-    children,
-  }: DropdownProps) => {
+  return (props: DropdownProps) => {
+    current = props
+    const {
+      trigger,
+      open,
+      defaultOpen,
+      class: className,
+      children,
+    } = props
     let controlled = open !== undefined
 
     if (controlled && open !== prevOpen) {
@@ -73,14 +75,15 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
             class="dropdown-trigger"
             aria-controls={id}
             aria-haspopup="menu"
-            aria-expanded={controlled ? Boolean(open) : undefined}
+            aria-expanded={controlled ? Boolean(open) : Boolean(prevOpen)}
             mix={[
               ref((node: HTMLButtonElement, signal: AbortSignal) => {
                 triggerEl = node
+                syncTrigger(current.open !== undefined ? current.open : Boolean(prevOpen))
                 node.addEventListener('click', (event: Event) => {
-                  if (!controlled) return
+                  if (current.open === undefined) return
                   event.preventDefault()
-                  onOpenChange?.(!open)
+                  current.onOpenChange?.(!current.open)
                 }, { signal })
                 signal.addEventListener('abort', () => { triggerEl = undefined })
               }),
@@ -108,7 +111,7 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
                 let nextOpen = nextState === 'open'
                 prevOpen = nextOpen
                 syncTrigger(nextOpen)
-                onOpenChange?.(nextOpen)
+                current.onOpenChange?.(nextOpen)
               }, { signal })
               signal.addEventListener('abort', () => { menuEl = undefined })
             }),
@@ -135,6 +138,7 @@ export function DropdownItem(handle: Handle, _setup: {} = {}) {
     <div
       class={cls('dropdown-item', className)}
       role="menuitem"
+      aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : 0}
       data-active={active ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}

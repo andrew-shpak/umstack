@@ -226,6 +226,30 @@
     "./multi-autocomplete": {
       "types": "./dist/elements/um-multi-autocomplete.d.ts",
       "import": "./dist/elements/um-multi-autocomplete.js"
+    },
+    "./empty-state": {
+      "types": "./dist/elements/um-empty-state.d.ts",
+      "import": "./dist/elements/um-empty-state.js"
+    },
+    "./stat": {
+      "types": "./dist/elements/um-stat.d.ts",
+      "import": "./dist/elements/um-stat.js"
+    },
+    "./copy-button": {
+      "types": "./dist/elements/um-copy-button.d.ts",
+      "import": "./dist/elements/um-copy-button.js"
+    },
+    "./search-input": {
+      "types": "./dist/elements/um-search-input.d.ts",
+      "import": "./dist/elements/um-search-input.js"
+    },
+    "./stepper": {
+      "types": "./dist/elements/um-stepper.d.ts",
+      "import": "./dist/elements/um-stepper.js"
+    },
+    "./nav-link": {
+      "types": "./dist/elements/um-nav-link.d.ts",
+      "import": "./dist/elements/um-nav-link.js"
     }
   },
   "sideEffects": [

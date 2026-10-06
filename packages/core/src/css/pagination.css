@@ -12,7 +12,7 @@
   .pagination-item {
     display: inline-flex; align-items: center; justify-content: center;
     min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; border: 0;
-    border-radius: var(--um-radius-md, .5rem); background: var(--um-default-100, #f4f4f5);
+    border-radius: var(--um-radius-medium, .5rem); background: var(--um-default-100, #f4f4f5);
     color: inherit; font: inherit; cursor: pointer;
   }
   .pagination-item[aria-current="page"] { background: var(--pagination-color); color: var(--pagination-foreground); }

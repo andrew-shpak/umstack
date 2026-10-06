@@ -1,16 +1,22 @@
+import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size, Orientation } from '@umstack/core'
 import '@umstack/core/css/radio'
 
-interface RadioGroupContext {
-  name?: string
-  value?: string
-  defaultValue?: string
-  color?: SemanticColor
-  size?: Size
-  disabled?: boolean
-  required?: boolean
+class RadioGroupContext extends EventTarget {
+  props: RadioGroupProps = {}
+  color: SemanticColor | undefined
+  size: Size | undefined
+  value: string | undefined
+  inputs = new Set<HTMLInputElement>()
+  select: (value: string) => void = () => {}
+
+  sync() {
+    // Clear the previous native selection before restoring the group value.
+    for (const input of this.inputs) input.checked = false
+    for (const input of this.inputs) input.checked = input.value === this.value
+  }
 }
 
 export interface RadioGroupSetup {
@@ -25,12 +31,28 @@ export interface RadioGroupProps {
   defaultValue?: string
   disabled?: boolean
   required?: boolean
+  onValueChange?: (value: string) => void
   class?: string
   children?: RemixNode
 }
 
 export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupSetup = {}) {
   let { color, size, orientation } = setup
+  const context = new RadioGroupContext()
+  let initialized = false
+  let selectedValue: string | undefined
+  let initialValue: string | undefined
+  handle.context.set(context)
+  context.color = color
+  context.size = size
+  context.select = value => {
+    if (context.props.disabled) return
+    if (context.props.value === undefined) selectedValue = value
+    context.props.onValueChange?.(value)
+    context.value = context.props.value ?? selectedValue
+    context.sync()
+    handle.update()
+  }
 
   return ({
     name,
@@ -38,18 +60,28 @@ export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupS
     defaultValue,
     disabled,
     required,
+    onValueChange,
     class: className,
     children,
   }: RadioGroupProps) => {
-    handle.context.set({
+    context.props = {
       name,
       value,
       defaultValue,
-      color,
-      size,
       disabled,
       required,
-    } satisfies RadioGroupContext)
+      onValueChange,
+    }
+    if (!initialized) {
+      selectedValue = defaultValue
+      initialValue = defaultValue
+      initialized = true
+    }
+    context.value = value ?? selectedValue
+    handle.queueTask(() => {
+      context.dispatchEvent(new Event('change'))
+      context.sync()
+    })
 
     return (
       <div
@@ -57,6 +89,17 @@ export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupS
         role="radiogroup"
         data-orientation={orientation}
         data-disabled={disabled ? 'true' : undefined}
+        mix={[ref((node: HTMLDivElement, signal) => {
+          node.closest('form')?.addEventListener('reset', event => {
+            queueMicrotask(() => {
+              if (signal.aborted || event.defaultPrevented) return
+              selectedValue = initialValue
+              context.value = context.props.value ?? selectedValue
+              context.sync()
+              handle.update()
+            })
+          }, { signal })
+        })]}
       >
         {children}
       </div>
@@ -80,6 +123,7 @@ export interface RadioProps {
 export function Radio(handle: Handle, setup: RadioSetup = {}) {
   let group = handle.context.get(RadioGroup)
   let { color, size } = setup
+  group?.addEventListener('change', () => handle.update(), { signal: handle.signal })
 
   return ({
     value,
@@ -88,16 +132,16 @@ export function Radio(handle: Handle, setup: RadioSetup = {}) {
     class: className,
     children,
   }: RadioProps) => {
-    let resolvedName = group?.name
+    let resolvedName = group?.props.name
     let resolvedColor = color ?? group?.color
     let resolvedSize = size ?? group?.size
-    let resolvedDisabled = Boolean(group?.disabled || disabled)
-    let resolvedRequired = Boolean(group?.required)
+    let resolvedDisabled = Boolean(group?.props.disabled || disabled)
+    let resolvedRequired = Boolean(group?.props.required)
     let resolvedChecked =
       group?.value !== undefined && value !== undefined ? group.value === value : undefined
     let resolvedDefaultChecked =
-      resolvedChecked === undefined && group?.defaultValue !== undefined && value !== undefined
-        ? group.defaultValue === value
+      group?.props.defaultValue !== undefined && value !== undefined
+        ? group.props.defaultValue === value
         : undefined
 
     return (
@@ -115,6 +159,18 @@ export function Radio(handle: Handle, setup: RadioSetup = {}) {
           defaultChecked={resolvedDefaultChecked}
           disabled={resolvedDisabled}
           required={resolvedRequired}
+          mix={[
+            ref((node: HTMLInputElement, signal) => {
+              group?.inputs.add(node)
+              group?.sync()
+              signal.addEventListener('abort', () => group?.inputs.delete(node), { once: true })
+            }),
+            on('change', event => {
+              if (resolvedDisabled) return
+              const input = event.currentTarget as HTMLInputElement
+              if (input.checked) group?.select(input.value)
+            }),
+          ]}
         />
         <span class="radio-label-wrapper">
           <span class="radio-label">{children}</span>

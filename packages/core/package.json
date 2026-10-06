@@ -71,7 +71,15 @@
     },
     "./css/checkbox-group": "./dist/checkbox-group.css",
     "./css/calendar": "./dist/calendar.css",
-    "./css/date-input": "./dist/date-input.css"
+    "./css/date-input": "./dist/date-input.css",
+    "./css/theme": "./dist/theme.css",
+    "./css/animations": "./dist/animations.css",
+    "./css/empty-state": "./dist/empty-state.css",
+    "./css/stat": "./dist/stat.css",
+    "./css/copy-button": "./dist/copy-button.css",
+    "./css/search-input": "./dist/search-input.css",
+    "./css/stepper": "./dist/stepper.css",
+    "./css/nav-link": "./dist/nav-link.css"
   },
   "sideEffects": [
     "*.css"

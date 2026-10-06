@@ -108,8 +108,22 @@ export const registry: ComponentEntry[] = [
     name: 'CopyButton',
     slug: 'copy-button',
     category: 'Actions',
-    description: 'Copies text to clipboard with visual confirmation.',
-    status: 'planned',
+    description: 'Copies text with pending, success, and error feedback using the UMSystem button styles.',
+    status: 'stable',
+    props: [
+      { name: 'text', type: 'string', description: 'Text copied on activation.' },
+      { name: 'label / pending-label / copied-label / error-label', type: 'string', description: 'Visible and accessible labels for each clipboard state. Remix: label / pendingLabel / copiedLabel / errorLabel.' },
+      { name: 'reset-delay', type: 'number', default: '2000', description: 'Milliseconds before success or error feedback returns to the idle label. Remix: resetDelay.' },
+      { name: 'color / variant / size / radius', type: 'SemanticColor / ButtonVariant / Size / Radius', description: 'UMSystem button appearance.' },
+      { name: 'disabled / disable-animation', type: 'boolean', default: 'false', description: 'Prevent activation or turn off visual transitions. Remix: disabled / disableAnimation.' },
+      { name: 'icon-only', type: 'boolean', default: 'false', description: 'Show only the state icon while retaining the accessible label. Remix: iconOnly.' },
+      { name: 'um-copy', type: 'CustomEvent<{ text: string }>', description: 'Clipboard success notification. Remix: onCopy(text).' },
+      { name: 'um-copy-error', type: 'CustomEvent<{ text: string; error: unknown }>', description: 'Clipboard failure notification. Remix: onCopyError(error, text).' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-copy-button text="https://umsystem.example/courses" label="Copy link"
+//   copied-label="Link copied" color="primary" variant="flat"></um-copy-button>`,
   },
   {
     name: 'FloatingAction',
@@ -204,6 +218,11 @@ export const registry: ComponentEntry[] = [
     category: 'Forms',
     description: 'Radio button group for single-option selection.',
     status: 'stable',
+    props: [
+      { name: 'RadioGroup.value / defaultValue', type: 'string', description: 'Remix controlled selection or initial uncontrolled selection restored by native form reset.' },
+      { name: 'RadioGroup.onValueChange', type: '(value: string) => void', description: 'Remix user selection request. Controlled owners accept changes by updating value.' },
+      { name: 'RadioGroup.name / required / disabled', type: 'string / boolean', description: 'Shared native form name and selection constraints. Disabled options cannot request changes.' },
+    ],
   },
   {
     name: 'Switch',
@@ -211,6 +230,11 @@ export const registry: ComponentEntry[] = [
     category: 'Forms',
     description: 'Toggle switch for binary settings.',
     status: 'stable',
+    props: [
+      { name: 'checked / defaultChecked', type: 'boolean', description: 'Remix controlled selection or initial uncontrolled selection restored by native form reset.' },
+      { name: 'onValueChange', type: '(checked: boolean) => void', description: 'Remix user selection request. Controlled owners accept changes by updating checked.' },
+      { name: 'disabled / readOnly', type: 'boolean', default: 'false', description: 'Prevent user changes. Readonly selected switches retain their submitted value.' },
+    ],
   },
   {
     name: 'Slider',
@@ -218,6 +242,12 @@ export const registry: ComponentEntry[] = [
     category: 'Forms',
     description: 'Range input with customizable track and thumb.',
     status: 'stable',
+    props: [
+      { name: 'value / defaultValue', type: 'number', description: 'Remix controlled value or initial uncontrolled value restored by native form reset.' },
+      { name: 'onValueChange', type: '(value: number) => void', description: 'Remix user range changes. Controlled owners accept changes by updating value.' },
+      { name: 'min / max / step', type: 'number', default: '0 / 100 / 1', description: 'Native range bounds and increment.' },
+      { name: 'name / label / disabled', type: 'string / JSX / boolean', description: 'Native form name, accessible label, and interaction state.' },
+    ],
   },
   {
     name: 'NumberInput',
@@ -225,6 +255,12 @@ export const registry: ComponentEntry[] = [
     category: 'Forms',
     description: 'Numeric input with stepper buttons, min/max, and step control.',
     status: 'stable',
+    props: [
+      { name: 'value / defaultValue', type: 'string', description: 'Remix controlled value or initial native value restored by form reset. Strings retain empty and partial edits.' },
+      { name: 'onValueChange', type: '(value: string) => void', description: 'Remix typed and stepper changes. Controlled owners accept changes by updating value.' },
+      { name: 'min / max / step', type: 'number', description: 'Numeric bounds and decimal step size.' },
+      { name: 'disabled / readOnly', type: 'boolean', default: 'false', description: 'Prevent editing and stepper activation.' },
+    ],
   },
   {
     name: 'ToggleButton',
@@ -239,6 +275,12 @@ export const registry: ComponentEntry[] = [
     category: 'Forms',
     description: 'One-time password input with individual digit cells.',
     status: 'stable',
+    props: [
+      { name: 'value / defaultValue', type: 'string', description: 'Remix controlled digits or the initial uncontrolled digits.' },
+      { name: 'onValueChange', type: '(value: string) => void', description: 'Remix digit changes from typing, paste, or deletion. Controlled owners accept changes by updating value.' },
+      { name: 'length', type: 'number', default: '6', description: 'Number of digit cells.' },
+      { name: 'disabled / readOnly', type: 'boolean', default: 'false', description: 'Prevent typing, pasting, and deleting digits.' },
+    ],
   },
   {
     name: 'Autocomplete', slug: 'autocomplete', category: 'Forms', status: 'stable',
@@ -311,8 +353,26 @@ export const registry: ComponentEntry[] = [
     name: 'SearchInput',
     slug: 'search-input',
     category: 'Forms',
-    description: 'Search field with debounced input and clear button.',
-    status: 'planned',
+    description: 'UMSystem search field with immediate edits, debounced search, and a clear button.',
+    status: 'stable',
+    props: [
+      { name: 'value / default-value', type: 'string', description: 'Current query or the initial query restored by form reset. Remix: value / defaultValue.' },
+      { name: 'debounce-ms', type: 'number', default: '300', description: 'Delay before emitting a search. Zero searches immediately. Remix: debounceMs.' },
+      { name: 'label / placeholder / description / error-message', type: 'string', description: 'Accessible field label, hint, and validation message. Remix: errorMessage.' },
+      { name: 'name / required / disabled / readonly', type: 'string / boolean', description: 'Native form participation and editing constraints. Remix: readOnly.' },
+      { name: 'color / variant / size / radius', type: 'SemanticColor / InputVariant / Size / Radius', description: 'Shared UMSystem input appearance.' },
+      { name: 'label-placement', type: 'LabelPlacement', default: "'outside'", description: 'Visible label position. Remix: labelPlacement.' },
+      { name: 'clearable / clear-label', type: 'boolean / string', default: 'true', description: 'Set clearable="false" to hide clearing. Override the clear button accessible name. Remix: clearable / clearLabel.' },
+      { name: 'disable-animation', type: 'boolean', default: 'false', description: 'Disable focus and clear button transitions. Remix: disableAnimation.' },
+      { name: 'um-value-change', type: 'CustomEvent<{ value: string }>', description: 'Immediate user query changes. Remix: onValueChange(value).' },
+      { name: 'um-search', type: 'CustomEvent<{ value: string }>', description: 'Debounced search requests; Enter searches immediately. Remix: onSearch(value).' },
+      { name: 'um-clear', type: 'CustomEvent', description: 'Explicit clear action. Remix: onClear().' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-search-input label="Search courses" placeholder="Course name"
+//   variant="bordered" debounce-ms="300"></um-search-input>
+// Listen for um-search to filter your results.`,
   },
 
   // ── Layout ───────────────────────────────────────────────
@@ -502,8 +562,20 @@ export const registry: ComponentEntry[] = [
     name: 'Stat',
     slug: 'stat',
     category: 'Data Display',
-    description: 'Metric display with label, value, and trend indicator.',
-    status: 'planned',
+    description: 'UMSystem metric tile with semantic tones, rich content, and optional trend text.',
+    status: 'stable',
+    props: [
+      { name: 'label / value / description / trend', type: 'string', description: 'Metric content; named slots take precedence over text attributes.' },
+      { name: 'tone', type: "SemanticColor | 'blue' | 'green' | 'purple'", default: "'default'", description: 'Icon well and accent colors from UMSystem StatTile.' },
+      { name: 'variant', type: "'card' | 'metric' | 'panel'", default: "'card'", description: 'Card, compact metric, or panel layout.' },
+      { name: 'direction', type: "'up' | 'down' | 'neutral'", description: 'Optional trend direction indicator.' },
+      { name: 'accent-value / disable-animation', type: 'boolean', default: 'false', description: 'Apply the tone to the value or disable entry and hover animations. Remix: accentValue / disableAnimation.' },
+      { name: 'slot="icon" / "label" / "value" / "description" / "trend"', type: 'content', description: 'Custom decorative icon and rich metric content. Remix accepts corresponding JSX props.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-stat label="Registered students" value="128" tone="success" variant="panel"
+//   description="Current semester" trend="8 this week" direction="up" accent-value></um-stat>`,
   },
   {
     name: 'Timeline',
@@ -579,8 +651,22 @@ export const registry: ComponentEntry[] = [
     name: 'EmptyState',
     slug: 'empty-state',
     category: 'Feedback',
-    description: 'Placeholder for empty content areas with action prompts.',
-    status: 'planned',
+    description: 'UMSystem empty collection message with framed and unframed layouts and optional actions.',
+    status: 'stable',
+    props: [
+      { name: 'title / description', type: 'string', description: 'Heading and associated supporting text. Remix title also accepts JSX.' },
+      { name: 'size', type: "'default' | 'compact'", default: "'default'", description: 'Icon, text, and spacing scale.' },
+      { name: 'variant', type: "'framed' | 'unframed'", default: "'framed'", description: 'Dashed card frame or an open empty content area.' },
+      { name: 'heading-level', type: '1 | 2 | 3 | 4 | 5 | 6', default: '3', description: 'Semantic heading level. Remix: headingLevel.' },
+      { name: 'shadow', type: 'Shadow', description: 'Frame shadow.' },
+      { name: 'disable-animation', type: 'boolean', default: 'false', description: 'Disable the entry animation. Reduced motion preferences are also respected. Remix: disableAnimation.' },
+      { name: 'slot="icon" / "title" / "description" / "action"', type: 'content', description: 'Decorative icon, rich text, and interactive next action. Text slots override attributes. Remix: icon / title / description / action.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-empty-state title="No courses yet" description="Create your first course.">
+//   <um-button slot="action" color="primary" variant="flat">Create course</um-button>
+// </um-empty-state>`,
   },
 
   // ── Navigation ───────────────────────────────────────────
@@ -601,6 +687,12 @@ export const registry: ComponentEntry[] = [
     category: 'Navigation',
     description: 'Expandable/collapsible content sections.',
     status: 'stable',
+    props: [
+      { name: 'selectionMode', type: "'none' | 'single' | 'multiple'", description: 'Remix expansion policy; single closes another uncontrolled open item.' },
+      { name: 'AccordionItem.open / defaultOpen', type: 'boolean', description: 'Remix controlled expansion or initial uncontrolled expansion.' },
+      { name: 'AccordionItem.onOpenChange', type: '(open: boolean) => void', description: 'Remix expansion request from pointer or keyboard activation. Controlled owners accept changes by updating open.' },
+      { name: 'AccordionItem.disabled', type: 'boolean', default: 'false', description: 'Prevent expansion requests and exclude the trigger from arrow-key navigation.' },
+    ],
   },
   {
     name: 'Breadcrumb',
@@ -669,15 +761,50 @@ export const registry: ComponentEntry[] = [
     name: 'Stepper',
     slug: 'stepper',
     category: 'Navigation',
-    description: 'Multi-step process indicator and navigator.',
-    status: 'planned',
+    description: 'UMSystem wizard navigation with current, completed, and error states and progress animations.',
+    status: 'stable',
+    props: [
+      { name: 'active-step / default-active-step', type: 'string', description: 'Current step value or initial uncontrolled selection. Remix: activeStep / defaultActiveStep.' },
+      { name: 'label', type: 'string', description: 'Accessible name for the step navigation.' },
+      { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Step and connector layout.' },
+      { name: 'disabled / error / disable-animation', type: 'boolean', default: 'false', description: 'Prevent step changes, mark the current step invalid, or disable progress animations. Remix: disableAnimation.' },
+      { name: 'item: value / title / description', type: 'string', description: 'Stable step identity and visible text. Remix StepperItem title and description also accept JSX.' },
+      { name: 'item: completed / error / error-message / disabled', type: 'boolean / string', description: 'Override completion, show validation feedback, or prevent selecting the step. Remix: errorMessage.' },
+      { name: 'item: panel-id', type: 'string', description: 'Associate the step button with its content panel through aria-controls. Remix: panelId.' },
+      { name: 'item: aria-label', type: 'string', description: 'Override the generated accessible step name. Remix: ariaLabel.' },
+      { name: 'item: slot="icon" / "title" / "description" / "error-message"', type: 'content', description: 'Decorative icon and rich step text. Text slots override attributes. Remix: icon / title / description / errorMessage.' },
+      { name: 'um-change', type: 'CustomEvent<{ activeStep: string }>', description: 'User step selection request. Remix: onActiveStepChange(value). Controlled owners decide whether to accept it.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-stepper label="Course setup" default-active-step="details">
+//   <um-stepper-item value="details" title="Course details"></um-stepper-item>
+//   <um-stepper-item value="students" title="Students"></um-stepper-item>
+//   <um-stepper-item value="review" title="Review"></um-stepper-item>
+// </um-stepper>`,
   },
   {
     name: 'NavLink',
     slug: 'nav-link',
     category: 'Navigation',
-    description: 'Navigation link with active state detection (see Link).',
-    status: 'planned',
+    description: 'UMSystem sidebar link with an explicit active state, primary indicator, and hover animations.',
+    status: 'stable',
+    props: [
+      { name: 'href', type: 'string', description: 'Native anchor destination. Routing and active matching remain with the application.' },
+      { name: 'active', type: 'boolean', default: 'false', description: 'Apply the primary active surface and aria-current="page".' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevent navigation and remove the link from keyboard tab order.' },
+      { name: 'size', type: 'Size', default: "'md'", description: 'Navigation link spacing and type scale.' },
+      { name: 'aria-label / title', type: 'string', description: 'Override the accessible name or provide a native title. Remix: ariaLabel / title.' },
+      { name: 'disable-animation', type: 'boolean', default: 'false', description: 'Disable hover and press transforms. Reduced motion preferences are also respected. Remix: disableAnimation.' },
+      { name: 'slot="icon" / "start" / "end" / default', type: 'content', description: 'Decorative icon, supplementary content, and rich link label. Remix: icon / startContent / endContent / children.' },
+      { name: 'click / onClick', type: 'MouseEvent / (event: MouseEvent) => void', description: 'Native click event for application navigation or explicitly accepting an active page change.' },
+    ],
+    example: `import '@umstack/web'
+
+// <nav aria-label="Course sections">
+//   <um-nav-link href="/courses" active>Courses</um-nav-link>
+//   <um-nav-link href="/students">Students</um-nav-link>
+// </nav>`,
   },
   {
     name: 'SidebarNav',

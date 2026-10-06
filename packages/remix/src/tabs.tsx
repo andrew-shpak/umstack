@@ -1,3 +1,4 @@
+import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { TabsVariant, SemanticColor, Size, Radius } from '@umstack/core'
@@ -11,7 +12,7 @@ export interface TabsSetup {
   fullWidth?: boolean
 }
 
-export interface TabsProps {
+export interface TabsProps extends TabsSetup {
   selectedKey?: string
   defaultSelectedKey?: string
   onSelectionChange?: (key: string) => void
@@ -20,42 +21,137 @@ export interface TabsProps {
 }
 
 export function Tabs(handle: Handle, setup: TabsSetup = {}) {
-  const { variant, color, size, radius, fullWidth } = setup
+  let current: TabsProps = {}
+  let element: HTMLElement | undefined
+  let selectedKey: string | undefined
+  let initialized = false
+  const tabs = () => Array.from(element?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [])
+    .filter(tab => tab.closest('.tabs') === element)
+  const sync = () => {
+    if (!element) return
+    const items = tabs()
+    const enabled = items.filter(tab => !tab.disabled)
+    if (!initialized) {
+      initialized = true
+      selectedKey = current.defaultSelectedKey ?? items.find(tab => tab.dataset.selectedProp === 'true')?.dataset.key
+    }
+    if (current.selectedKey === undefined && !enabled.some(tab => tab.dataset.key === selectedKey)) {
+      selectedKey = enabled[0]?.dataset.key
+    }
+    const key = current.selectedKey ?? selectedKey
+    const selected = enabled.find(tab => tab.dataset.key === key)
+    for (const tab of items) {
+      const active = tab === selected
+      tab.setAttribute('aria-selected', String(active))
+      if (active) tab.dataset.selected = 'true'
+      else delete tab.dataset.selected
+      tab.tabIndex = active || !selected && tab === enabled[0] ? 0 : -1
+    }
+    for (const panel of element.querySelectorAll<HTMLElement>('[role="tabpanel"]')) {
+      if (panel.closest('.tabs') !== element) continue
+      panel.hidden = !selected || panel.dataset.key !== key
+      if (panel.hidden) panel.dataset.hidden = 'true'
+      else delete panel.dataset.hidden
+    }
+    for (const cursor of element.querySelectorAll<HTMLElement>('.tab-cursor')) {
+      if (cursor.closest('.tabs') !== element) continue
+      const visible = selected?.closest('[role="tablist"]') === cursor.parentElement
+        && current.variant !== 'underlined' && current.variant !== 'light'
+      cursor.hidden = !visible
+      if (!visible || !selected) continue
+      cursor.style.left = `${selected.offsetLeft}px`
+      cursor.style.top = `${selected.offsetTop}px`
+      cursor.style.width = `${selected.offsetWidth}px`
+      cursor.style.height = `${selected.offsetHeight}px`
+      cursor.dataset.animated = 'true'
+    }
+  }
+  const select = (tab: HTMLButtonElement) => {
+    const key = tab.dataset.key
+    if (tab.disabled || key === undefined || key === (current.selectedKey ?? selectedKey)) return
+    if (current.selectedKey === undefined) selectedKey = key
+    current.onSelectionChange?.(key)
+    sync()
+    handle.update()
+  }
+  const targetTab = (event: Event) => {
+    const tab = (event.target as Element).closest<HTMLButtonElement>('[role="tab"]')
+    return tab?.closest('.tabs') === element ? tab : undefined
+  }
+  const mix = [
+    ref((node: HTMLElement, signal) => {
+      element = node
+      sync()
+      const observer = new MutationObserver(sync)
+      observer.observe(node, { childList: true, subtree: true, attributes: true,
+        attributeFilter: ['data-key', 'disabled', 'data-selected-prop'] })
+      const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(sync)
+      resize?.observe(node)
+      signal.addEventListener('abort', () => { observer.disconnect(); resize?.disconnect(); element = undefined }, { once: true })
+    }),
+    on<HTMLElement, 'click'>('click', event => {
+      const tab = targetTab(event)
+      if (tab) select(tab)
+    }),
+    on<HTMLElement, 'keydown'>('keydown', event => {
+      const tab = targetTab(event)
+      if (!tab || tab.disabled) return
+      const list = tab.closest<HTMLElement>('[role="tablist"]')
+      const items = tabs().filter(item => !item.disabled && item.closest('[role="tablist"]') === list)
+      const index = items.indexOf(tab)
+      const vertical = list?.getAttribute('aria-orientation') === 'vertical'
+      let next: number | undefined
+      if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % items.length
+      else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = (index + items.length - 1) % items.length
+      else if (event.key === 'Home') next = 0
+      else if (event.key === 'End') next = items.length - 1
+      if (next === undefined || !items[next]) return
+      event.preventDefault()
+      items[next].focus()
+      select(items[next])
+    }),
+  ]
 
-  return ({ class: className, children }: TabsProps) => (
-    <div
-      class={cls('tabs', className)}
-      data-variant={variant}
-      data-color={color}
-      data-size={size}
-      data-radius={radius}
-      {...(fullWidth ? { 'data-full-width': '' } : {})}
-    >
-      {children}
-    </div>
-  )
+  return (props: TabsProps) => {
+    current = { ...setup, ...props }
+    const { variant, color, size, radius, fullWidth, class: className, children } = current
+    handle.queueTask(sync)
+    return (
+      <div
+        class={cls('tabs', className)}
+        data-variant={variant}
+        data-color={color}
+        data-size={size}
+        data-radius={radius}
+        {...(fullWidth ? { 'data-full-width': '' } : {})}
+        mix={mix}
+      >
+        {children}
+      </div>
+    )
+  }
 }
 
 export interface TabListSetup {
   vertical?: boolean
 }
 
-export interface TabListProps {
+export interface TabListProps extends TabListSetup {
   ariaLabel?: string
   class?: string
   children?: RemixNode
 }
 
 export function TabList(handle: Handle, setup: TabListSetup = {}) {
-  const { vertical } = setup
-
-  return ({ ariaLabel, class: className, children }: TabListProps) => (
+  return ({ vertical = setup.vertical, ariaLabel, class: className, children }: TabListProps) => (
     <div
       class={cls('tabs-list', className)}
       role="tablist"
       aria-label={ariaLabel}
+      aria-orientation={vertical ? 'vertical' : 'horizontal'}
       {...(vertical ? { 'data-vertical': '' } : {})}
     >
+      <span class="tab-cursor" aria-hidden="true" />
       {children}
     </div>
   )
@@ -74,12 +170,14 @@ export interface TabProps {
 export function Tab(handle: Handle, _setup: TabSetup = {}) {
   return ({ id, selected, disabled, class: className, children }: TabProps) => (
     <button
+      type="button"
       class={cls('tab', className)}
       role="tab"
       id={`tab-${id}`}
-      aria-selected={selected || undefined}
+      aria-selected={Boolean(selected)}
       aria-controls={`panel-${id}`}
       data-key={id}
+      data-selected-prop={String(Boolean(selected))}
       data-selected={selected ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}
       disabled={disabled}
@@ -108,6 +206,7 @@ export function TabPanel(handle: Handle, _setup: TabPanelSetup = {}) {
       aria-labelledby={`tab-${id}`}
       data-key={id}
       data-hidden={hidden ? 'true' : undefined}
+      hidden={hidden}
     >
       {children}
     </div>

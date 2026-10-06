@@ -35,3 +35,6 @@ yarn-error.log*
 # Generated Svelte checker and package metadata
 .svelte-check/
 .svelte-kit/
+
+# UI demonstration artifacts
+/ui-demos/

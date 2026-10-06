@@ -52,3 +52,11 @@ declare module '@umstack/core/css/form' {}
 declare module '@umstack/core/css/pagination' {}
 declare module '@umstack/core/css/calendar' {}
 declare module '@umstack/core/css/date-input' {}
+declare module '@umstack/core/css/theme' {}
+declare module '@umstack/core/css/animations' {}
+declare module '@umstack/core/css/empty-state' {}
+declare module '@umstack/core/css/stat' {}
+declare module '@umstack/core/css/copy-button' {}
+declare module '@umstack/core/css/search-input' {}
+declare module '@umstack/core/css/stepper' {}
+declare module '@umstack/core/css/nav-link' {}

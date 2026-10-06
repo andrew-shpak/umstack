@@ -17,6 +17,7 @@
 
     /* Appearance */
     appearance: none;
+    border: 0 solid;
     outline: 2px solid transparent;
     user-select: none;
     cursor: pointer;

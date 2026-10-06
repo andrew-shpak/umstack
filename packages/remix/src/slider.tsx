@@ -1,8 +1,8 @@
+import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
 import '@umstack/core/css/slider'
-import { ref } from '@remix-run/component'
 
 export interface SliderSetup {
   color?: SemanticColor
@@ -19,6 +19,7 @@ export interface SliderProps {
   step?: number
   label?: RemixNode
   disabled?: boolean
+  onValueChange?: (value: number) => void
   class?: string
 }
 
@@ -26,7 +27,9 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
   let { color = 'default', size = 'md', showValue } = setup
 
   let currentValue: number | undefined
-  let currentOnChange: ((value: number) => void) | undefined
+  let initialValue: number | undefined
+  let controlledValue: number | undefined
+  let inputElement: HTMLInputElement | undefined
 
   return ({
     name,
@@ -37,8 +40,11 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
     step = 1,
     label,
     disabled,
+    onValueChange,
     class: className,
   }: SliderProps) => {
+    controlledValue = value
+    if (initialValue === undefined) initialValue = defaultValue ?? min
     if (value !== undefined) {
       currentValue = value
     } else if (currentValue === undefined) {
@@ -48,6 +54,13 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
     let resolvedValue = Math.min(max, Math.max(min, currentValue ?? min))
     let range = Math.max(max - min, 1)
     let pct = ((resolvedValue - min) / range) * 100
+    const sync = () => {
+      // Updating constraints can sanitize value against the previous min/max;
+      // restore the final value after all native attributes have reconciled.
+      if (inputElement) inputElement.value = String(resolvedValue)
+    }
+    handle.queueTask(sync)
+    const inputId = `${handle.id}-input`
 
     return (
       <div
@@ -58,13 +71,14 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
       >
         {(label || showValue) && (
           <div class="slider-label-wrapper">
-            {label && <label class="slider-label">{label}</label>}
+            {label && <label class="slider-label" htmlFor={inputId}>{label}</label>}
             {showValue && <span class="slider-value">{resolvedValue}</span>}
           </div>
         )}
         <input
           class="slider-input"
           type="range"
+          id={inputId}
           name={name}
           value={resolvedValue}
           min={min}
@@ -74,15 +88,24 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
           style={`--slider-percent: ${pct}%`}
           mix={[
             ref((node: HTMLInputElement, signal: AbortSignal) => {
-              node.addEventListener(
-                'input',
-                async (event) => {
-                  let nextValue = Number((event.currentTarget as HTMLInputElement).value)
-                  currentValue = nextValue
-                  await handle.update()
-                },
-                { signal },
-              )
+              inputElement = node
+              sync()
+              node.form?.addEventListener('reset', event => {
+                queueMicrotask(() => {
+                  if (signal.aborted || event.defaultPrevented) return
+                  currentValue = controlledValue ?? initialValue
+                  handle.update()
+                })
+              }, { signal })
+              signal.addEventListener('abort', () => { inputElement = undefined }, { once: true })
+            }),
+            on('input', event => {
+              if (disabled) { sync(); return }
+              const nextValue = Number((event.currentTarget as HTMLInputElement).value)
+              if (value === undefined) currentValue = nextValue
+              onValueChange?.(nextValue)
+              if (value !== undefined) sync()
+              handle.update()
             }),
           ]}
         />

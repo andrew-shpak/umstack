@@ -1,5 +1,5 @@
 import { on, ref } from '@remix-run/component'
-import type { Handle, RemixNode } from '@remix-run/component'
+import type { Handle } from '@remix-run/component'
 import { cls, xIcon } from '@umstack/core'
 import '@umstack/core/css/select'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
@@ -34,16 +34,31 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
   let wrapperEl: HTMLElement | undefined
   let fieldEl: HTMLElement | undefined
   let listboxEl: HTMLElement | undefined
+  let nativeSelectEl: HTMLSelectElement | undefined
   let isOpen = false
-  let activeIndex = -1
+  let activeValue: string | undefined
   let selectedValue = ''
-  let selectedLabel = ''
   let hasInitializedValue = false
-  let lastInitialValue: string | undefined
-  let currentOnSelectionChange: SelectProps['onSelectionChange']
+  let nativeInvalid = false
+  let current: SelectProps = {}
 
   const listboxId = `${handle.id}-listbox`
   const anchorName = `--select-anchor-${handle.id}`
+
+  function value() { return current.value ?? selectedValue }
+
+  function syncNativeValue() {
+    if (nativeSelectEl) nativeSelectEl.value = value()
+  }
+
+  function enabledOption(direction: 'first' | 'last') {
+    const options = current.options ?? []
+    if (direction === 'first') return options.find(option => !option.disabled)
+    for (let index = options.length - 1; index >= 0; index--) {
+      if (!options[index]!.disabled) return options[index]
+    }
+    return undefined
+  }
 
   function syncPopover(show: boolean) {
     if (!listboxEl) return
@@ -53,35 +68,40 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
     } catch {}
   }
 
-  async function open(options: SelectOption[]) {
-    if (isOpen) return
+  async function open(direction: 'first' | 'last' = 'first') {
+    if (isOpen || current.disabled) return
     isOpen = true
-    activeIndex = options.findIndex((o) => o.value === selectedValue)
+    const selected = current.options?.find(option => option.value === value() && !option.disabled)
+    activeValue = (selected ?? enabledOption(direction))?.value
     await handle.update()
-    syncPopover(true)
+    syncPopover(isOpen)
   }
 
   async function close() {
     if (!isOpen) return
     isOpen = false
-    activeIndex = -1
+    activeValue = undefined
     syncPopover(false)
     await handle.update()
   }
 
-  async function selectOption(options: SelectOption[], index: number) {
-    const option = options[index]
-    if (!option || option.disabled) return
-    selectedValue = option.value
-    selectedLabel = option.label
-    currentOnSelectionChange?.(option.value, option.label)
+  async function selectOption(optionValue: string) {
+    const option = current.options?.find(option => option.value === optionValue)
+    if (!option || option.disabled || current.disabled) return
+    if (current.value === undefined) selectedValue = option.value
+    nativeInvalid = false
+    syncNativeValue()
+    current.onSelectionChange?.(option.value, option.label)
     await close()
+    await handle.update()
   }
 
   async function clearSelection() {
-    selectedValue = ''
-    selectedLabel = ''
-    currentOnSelectionChange?.('', '')
+    if (current.disabled) return
+    if (current.value === undefined) selectedValue = ''
+    nativeInvalid = false
+    syncNativeValue()
+    current.onSelectionChange?.('', '')
     fieldEl?.focus()
     if (isOpen) {
       await close()
@@ -90,36 +110,41 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
     await handle.update()
   }
 
-  return ({
-    name,
-    label,
-    placeholder,
-    description,
-    errorMessage,
-    value,
-    defaultValue,
-    options = [],
-    disabled,
-    required,
-    onSelectionChange,
-    class: className,
-  }: SelectProps) => {
-    currentOnSelectionChange = onSelectionChange
+  return (props: SelectProps) => {
+    current = props
+    const {
+      name,
+      label,
+      placeholder,
+      description,
+      errorMessage,
+      value,
+      defaultValue,
+      options = [],
+      disabled,
+      required,
+      class: className,
+    } = props
 
-    const nextInitialValue = defaultValue ?? value
-    if (!hasInitializedValue || lastInitialValue !== nextInitialValue) {
-      selectedValue = nextInitialValue ?? ''
-      const match = options.find((o) => o.value === selectedValue)
-      selectedLabel = match?.label ?? ''
+    if (!hasInitializedValue) {
+      selectedValue = defaultValue ?? ''
       hasInitializedValue = true
-      lastInitialValue = nextInitialValue
     }
 
-    const resolvedValue = selectedValue
-    const resolvedLabel = selectedLabel || options.find((o) => o.value === resolvedValue)?.label || ''
-    const isInvalid = errorMessage != null && errorMessage !== ''
+    if (disabled && isOpen) {
+      isOpen = false
+      activeValue = undefined
+      syncPopover(false)
+    }
+    if (isOpen && !options.some(option => option.value === activeValue && !option.disabled)) {
+      activeValue = enabledOption('first')?.value
+    }
+    const activeIndex = isOpen ? options.findIndex(option => option.value === activeValue && !option.disabled) : -1
+    const resolvedValue = value ?? selectedValue
+    const resolvedLabel = options.find(option => option.value === resolvedValue)?.label ?? ''
+    const isInvalid = Boolean(errorMessage) || Boolean(nativeInvalid && required && !disabled && !resolvedValue)
     const isInside = labelPlacement === 'inside'
-    const labelEl = label ? <label class="select-label">{label}</label> : null
+    const labelEl = label ? <label id={`${handle.id}-label`} class="select-label">{label}</label> : null
 
     return (
       <div
@@ -149,7 +174,42 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
       >
         {!isInside && labelEl}
         <div class="select-main-wrapper">
-          <input type="hidden" name={name} value={resolvedValue} />
+          <select
+            name={name}
+            value={resolvedValue}
+            disabled={disabled}
+            required={required}
+            tabIndex={-1}
+            aria-hidden="true"
+            style="position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap"
+            mix={[ref((node: HTMLSelectElement, signal: AbortSignal) => {
+              nativeSelectEl = node
+              syncNativeValue()
+              node.addEventListener('invalid', event => {
+                event.preventDefault()
+                nativeInvalid = true
+                fieldEl?.focus()
+                handle.update()
+              }, { signal })
+              node.form?.addEventListener('reset', event => {
+                queueMicrotask(() => {
+                  if (signal.aborted || event.defaultPrevented) return
+                  if (current.value === undefined) selectedValue = current.defaultValue ?? ''
+                  nativeInvalid = false
+                  isOpen = false
+                  activeValue = undefined
+                  syncPopover(false)
+                  syncNativeValue()
+                  handle.update()
+                })
+              }, { signal })
+              signal.addEventListener('abort', () => { nativeSelectEl = undefined })
+            })]}
+          >
+            <option value="" />
+            {resolvedValue && !options.some(option => option.value === resolvedValue) && <option value={resolvedValue} />}
+            {options.map(option => <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>)}
+          </select>
           <div
             class="select-field-wrapper"
             style={`anchor-name: ${anchorName}`}
@@ -159,35 +219,41 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
             aria-expanded={isOpen}
             aria-haspopup="listbox"
             aria-controls={listboxId}
+            aria-labelledby={label ? `${handle.id}-label` : undefined}
+            aria-describedby={description || errorMessage ? `${handle.id}-helper` : undefined}
+            aria-activedescendant={activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined}
+            aria-required={required || undefined}
             aria-invalid={isInvalid ? true : undefined}
             aria-disabled={disabled || undefined}
             mix={[
               ref((node: HTMLElement, signal: AbortSignal) => {
                 fieldEl = node
                 node.addEventListener('click', async () => {
-                  if (disabled) return
+                  if (current.disabled) return
                   if (isOpen) await close()
-                  else await open(options)
+                  else await open()
                 }, { signal })
                 node.addEventListener('keydown', async (e: KeyboardEvent) => {
-                  if (disabled) return
+                  if (current.disabled) return
+                  const options = current.options ?? []
+                  const activeIndex = options.findIndex(option => option.value === activeValue)
                   switch (e.key) {
                     case 'Enter':
                     case ' ':
                       e.preventDefault()
                       if (isOpen && activeIndex >= 0) {
-                        await selectOption(options, activeIndex)
+                        await selectOption(options[activeIndex]!.value)
                       } else {
                         if (isOpen) await close()
-                        else await open(options)
+                        else await open()
                       }
                       break
                     case 'ArrowDown':
                       e.preventDefault()
-                      if (!isOpen) { await open(options); return }
+                      if (!isOpen) { await open(); return }
                       for (let i = activeIndex + 1; i < options.length; i++) {
                         if (!options[i].disabled) {
-                          activeIndex = i
+                          activeValue = options[i]!.value
                           await handle.update()
                           return
                         }
@@ -195,10 +261,10 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
                       break
                     case 'ArrowUp':
                       e.preventDefault()
-                      if (!isOpen) { await open(options); return }
+                      if (!isOpen) { await open('last'); return }
                       for (let i = activeIndex - 1; i >= 0; i--) {
                         if (!options[i].disabled) {
-                          activeIndex = i
+                          activeValue = options[i]!.value
                           await handle.update()
                           return
                         }
@@ -212,7 +278,7 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
                         e.preventDefault()
                         for (let i = 0; i < options.length; i++) {
                           if (!options[i].disabled) {
-                            activeIndex = i
+                            activeValue = options[i]!.value
                             await handle.update()
                             return
                           }
@@ -224,7 +290,7 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
                         e.preventDefault()
                         for (let i = options.length - 1; i >= 0; i--) {
                           if (!options[i].disabled) {
-                            activeIndex = i
+                            activeValue = options[i]!.value
                             await handle.update()
                             return
                           }
@@ -296,11 +362,12 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
                 data-selected={resolvedValue === option.value ? 'true' : undefined}
                 data-active={activeIndex === index ? 'true' : undefined}
                 aria-selected={resolvedValue === option.value || undefined}
+                aria-disabled={option.disabled || undefined}
                 mix={[
                   ref((node: HTMLElement, signal: AbortSignal) => {
                     node.addEventListener('mousedown', async (e: MouseEvent) => {
                       e.preventDefault()
-                      await selectOption(options, index)
+                      await selectOption(option.value)
                     }, { signal })
                   }),
                 ]}
@@ -310,7 +377,7 @@ export function Select(handle: Handle, setup: SelectSetup = {}) {
             ))}
           </div>
           {(errorMessage || description) && (
-            <div class="select-helper">
+            <div class="select-helper" id={`${handle.id}-helper`}>
               {errorMessage ? (
                 <span class="select-error">{errorMessage}</span>
               ) : description ? (

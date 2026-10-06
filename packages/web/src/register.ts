@@ -152,3 +152,18 @@ customElements.define('um-form', UmForm)
 if (!customElements.get('um-pagination')) customElements.define('um-pagination', UmPagination)
 
 if (!customElements.get('um-checkbox-group')) customElements.define('um-checkbox-group', UmCheckboxGroup)
+
+import { UmEmptyState } from './elements/um-empty-state.js'
+import { UmStat } from './elements/um-stat.js'
+import { UmCopyButton } from './elements/um-copy-button.js'
+import { UmSearchInput } from './elements/um-search-input.js'
+import { UmStepper, UmStepperItem } from './elements/um-stepper.js'
+import { UmNavLink } from './elements/um-nav-link.js'
+
+customElements.define('um-empty-state', UmEmptyState)
+customElements.define('um-stat', UmStat)
+customElements.define('um-copy-button', UmCopyButton)
+customElements.define('um-search-input', UmSearchInput)
+customElements.define('um-stepper', UmStepper)
+customElements.define('um-stepper-item', UmStepperItem)
+customElements.define('um-nav-link', UmNavLink)

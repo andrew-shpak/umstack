@@ -1,0 +1,297 @@
+/*!
+ * Adapted from UMSystem UI's attributed HeroUI v2 presentation tokens.
+ * Copyright (c) 2020 Next UI Inc. MIT License.
+ * The full permission notice is included below and in docs/umsystem-style-provenance.md.
+ *
+ * MIT License
+ *
+ * Copyright (c) 2020 Next UI Inc.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+@layer base {
+  /* Full colors keep color-mix() usable without a Tailwind compiler. */
+  :where(:root, [data-theme="light"], .light) {
+    color-scheme: light;
+    --um-background: hsl(0 0% 100%);
+    --um-foreground-50: hsl(0 0% 98.04%);
+    --um-foreground-100: hsl(240 4.76% 95.88%);
+    --um-foreground-200: hsl(240 5.88% 90%);
+    --um-foreground-300: hsl(240 4.88% 83.92%);
+    --um-foreground-400: hsl(240 5.03% 64.9%);
+    --um-foreground-500: hsl(240 3.83% 46.08%);
+    --um-foreground-600: hsl(240 5.2% 33.92%);
+    --um-foreground-700: hsl(240 5.26% 26.08%);
+    --um-foreground-800: hsl(240 3.7% 15.88%);
+    --um-foreground-900: hsl(240 5.88% 10%);
+    --um-foreground: hsl(201.81999999999994 24.44% 8.82%);
+    --um-divider: hsl(0 0% 6.67% / 0.15);
+    --um-focus: hsl(212.01999999999998 100% 46.67%);
+    --um-overlay: hsl(0 0% 0%);
+    --um-content1: hsl(0 0% 100%);
+    --um-content1-foreground: hsl(201.81999999999994 24.44% 8.82%);
+    --um-content2: hsl(240 4.76% 95.88%);
+    --um-content2-foreground: hsl(240 3.7% 15.88%);
+    --um-content3: hsl(240 5.88% 90%);
+    --um-content3-foreground: hsl(240 5.26% 26.08%);
+    --um-content4: hsl(240 4.88% 83.92%);
+    --um-content4-foreground: hsl(240 5.2% 33.92%);
+    --um-default-50: hsl(0 0% 98.04%);
+    --um-default-100: hsl(240 4.76% 95.88%);
+    --um-default-200: hsl(240 5.88% 90%);
+    --um-default-300: hsl(240 4.88% 83.92%);
+    --um-default-400: hsl(240 5.03% 64.9%);
+    --um-default-500: hsl(240 3.83% 46.08%);
+    --um-default-600: hsl(240 5.2% 33.92%);
+    --um-default-700: hsl(240 5.26% 26.08%);
+    --um-default-800: hsl(240 3.7% 15.88%);
+    --um-default-900: hsl(240 5.88% 10%);
+    --um-default-foreground: hsl(0 0% 0%);
+    --um-default: hsl(240 4.88% 83.92%);
+    --um-primary-50: hsl(212.5 92.31% 94.9%);
+    --um-primary-100: hsl(211.84000000000003 92.45% 89.61%);
+    --um-primary-200: hsl(211.84000000000003 92.45% 79.22%);
+    --um-primary-300: hsl(212.24 92.45% 68.82%);
+    --um-primary-400: hsl(212.14 92.45% 58.43%);
+    --um-primary-500: hsl(212.01999999999998 100% 46.67%);
+    --um-primary-600: hsl(212.14 100% 38.43%);
+    --um-primary-700: hsl(212.24 100% 28.82%);
+    --um-primary-800: hsl(211.84000000000003 100% 19.22%);
+    --um-primary-900: hsl(211.84000000000003 100% 9.61%);
+    --um-primary-foreground: hsl(0 0% 100%);
+    --um-primary: hsl(212.01999999999998 100% 46.67%);
+    --um-secondary-50: hsl(270 61.54% 94.9%);
+    --um-secondary-100: hsl(270 59.26% 89.41%);
+    --um-secondary-200: hsl(270 59.26% 78.82%);
+    --um-secondary-300: hsl(270 59.26% 68.24%);
+    --um-secondary-400: hsl(270 59.26% 57.65%);
+    --um-secondary-500: hsl(270 66.67% 47.06%);
+    --um-secondary-600: hsl(270 66.67% 37.65%);
+    --um-secondary-700: hsl(270 66.67% 28.24%);
+    --um-secondary-800: hsl(270 66.67% 18.82%);
+    --um-secondary-900: hsl(270 66.67% 9.41%);
+    --um-secondary-foreground: hsl(0 0% 100%);
+    --um-secondary: hsl(270 66.67% 47.06%);
+    --um-success-50: hsl(146.66999999999996 64.29% 94.51%);
+    --um-success-100: hsl(145.71000000000004 61.4% 88.82%);
+    --um-success-200: hsl(146.2 61.74% 77.45%);
+    --um-success-300: hsl(145.78999999999996 62.57% 66.47%);
+    --um-success-400: hsl(146.01 62.45% 55.1%);
+    --um-success-500: hsl(145.96000000000004 79.46% 43.92%);
+    --um-success-600: hsl(146.01 79.89% 35.1%);
+    --um-success-700: hsl(145.78999999999996 79.26% 26.47%);
+    --um-success-800: hsl(146.2 79.78% 17.45%);
+    --um-success-900: hsl(145.71000000000004 77.78% 8.82%);
+    --um-success-foreground: hsl(0 0% 0%);
+    --um-success: hsl(145.96000000000004 79.46% 43.92%);
+    --um-warning-50: hsl(54.55000000000001 91.67% 95.29%);
+    --um-warning-100: hsl(37.139999999999986 91.3% 90.98%);
+    --um-warning-200: hsl(37.139999999999986 91.3% 81.96%);
+    --um-warning-300: hsl(36.95999999999998 91.24% 73.14%);
+    --um-warning-400: hsl(37.00999999999999 91.26% 64.12%);
+    --um-warning-500: hsl(37.02999999999997 91.27% 55.1%);
+    --um-warning-600: hsl(37.00999999999999 74.22% 44.12%);
+    --um-warning-700: hsl(36.95999999999998 73.96% 33.14%);
+    --um-warning-800: hsl(37.139999999999986 75% 21.96%);
+    --um-warning-900: hsl(37.139999999999986 75% 10.98%);
+    --um-warning-foreground: hsl(0 0% 0%);
+    --um-warning: hsl(37.02999999999997 91.27% 55.1%);
+    --um-danger-50: hsl(339.13 92% 95.1%);
+    --um-danger-100: hsl(340 91.84% 90.39%);
+    --um-danger-200: hsl(339.3299999999999 90% 80.39%);
+    --um-danger-300: hsl(339.11 90.6% 70.78%);
+    --um-danger-400: hsl(339 90% 60.78%);
+    --um-danger-500: hsl(339.20000000000005 90.36% 51.18%);
+    --um-danger-600: hsl(339 86.54% 40.78%);
+    --um-danger-700: hsl(339.11 85.99% 30.78%);
+    --um-danger-800: hsl(339.3299999999999 86.54% 20.39%);
+    --um-danger-900: hsl(340 84.91% 10.39%);
+    --um-danger-foreground: hsl(0 0% 100%);
+    --um-danger: hsl(339.20000000000005 90.36% 51.18%);
+    --um-divider-weight: 1px;
+    --um-opacity-disabled: .5;
+    --um-font-size-tiny: 0.75rem;
+    --um-font-size-small: 0.875rem;
+    --um-font-size-medium: 1rem;
+    --um-font-size-large: 1.125rem;
+    --um-line-height-tiny: 1rem;
+    --um-line-height-small: 1.25rem;
+    --um-line-height-medium: 1.5rem;
+    --um-line-height-large: 1.75rem;
+    --um-radius-small: 8px;
+    --um-radius-medium: 12px;
+    --um-radius-large: 14px;
+    --um-border-width-small: 1px;
+    --um-border-width-medium: 2px;
+    --um-border-width-large: 3px;
+    --um-shadow-small: 0px 0px 5px 0px rgb(0 0 0 / 0.02), 0px 2px 10px 0px rgb(0 0 0 / 0.06), 0px 0px 1px 0px rgb(0 0 0 / 0.3);
+    --um-shadow-medium: 0px 0px 15px 0px rgb(0 0 0 / 0.03), 0px 2px 30px 0px rgb(0 0 0 / 0.08), 0px 0px 1px 0px rgb(0 0 0 / 0.3);
+    --um-shadow-large: 0px 0px 30px 0px rgb(0 0 0 / 0.04), 0px 30px 60px 0px rgb(0 0 0 / 0.12), 0px 0px 1px 0px rgb(0 0 0 / 0.3);
+    --um-opacity-hover: .8;
+    --um-white: #fff;
+    --um-black: #000;
+    --um-radius-none: 0;
+    --um-radius-full: 9999px;
+    --um-transition-duration: 250ms;
+    --um-transition-easing: ease;
+    --um-transition-easing-soft-spring: cubic-bezier(0.155, 1.105, 0.295, 1.12);
+    --um-ease: cubic-bezier(0.36, 0.66, 0.4, 1);
+    --um-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --um-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --um-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --um-duration-enter: 500ms;
+  }
+
+  :where([data-theme="dark"], .dark) {
+    color-scheme: dark;
+    --um-background: hsl(0 0% 0%);
+    --um-foreground-50: hsl(240 5.88% 10%);
+    --um-foreground-100: hsl(240 3.7% 15.88%);
+    --um-foreground-200: hsl(240 5.26% 26.08%);
+    --um-foreground-300: hsl(240 5.2% 33.92%);
+    --um-foreground-400: hsl(240 3.83% 46.08%);
+    --um-foreground-500: hsl(240 5.03% 64.9%);
+    --um-foreground-600: hsl(240 4.88% 83.92%);
+    --um-foreground-700: hsl(240 5.88% 90%);
+    --um-foreground-800: hsl(240 4.76% 95.88%);
+    --um-foreground-900: hsl(0 0% 98.04%);
+    --um-foreground: hsl(210 5.56% 92.94%);
+    --um-focus: hsl(212.01999999999998 100% 46.67%);
+    --um-overlay: hsl(0 0% 0%);
+    --um-divider: hsl(0 0% 100% / 0.15);
+    --um-content1: hsl(240 5.88% 10%);
+    --um-content1-foreground: hsl(0 0% 98.04%);
+    --um-content2: hsl(240 3.7% 15.88%);
+    --um-content2-foreground: hsl(240 4.76% 95.88%);
+    --um-content3: hsl(240 5.26% 26.08%);
+    --um-content3-foreground: hsl(240 5.88% 90%);
+    --um-content4: hsl(240 5.2% 33.92%);
+    --um-content4-foreground: hsl(240 4.88% 83.92%);
+    --um-default-50: hsl(240 5.88% 10%);
+    --um-default-100: hsl(240 3.7% 15.88%);
+    --um-default-200: hsl(240 5.26% 26.08%);
+    --um-default-300: hsl(240 5.2% 33.92%);
+    --um-default-400: hsl(240 3.83% 46.08%);
+    --um-default-500: hsl(240 5.03% 64.9%);
+    --um-default-600: hsl(240 4.88% 83.92%);
+    --um-default-700: hsl(240 5.88% 90%);
+    --um-default-800: hsl(240 4.76% 95.88%);
+    --um-default-900: hsl(0 0% 98.04%);
+    --um-default-foreground: hsl(0 0% 100%);
+    --um-default: hsl(240 5.26% 26.08%);
+    --um-primary-50: hsl(211.84000000000003 100% 9.61%);
+    --um-primary-100: hsl(211.84000000000003 100% 19.22%);
+    --um-primary-200: hsl(212.24 100% 28.82%);
+    --um-primary-300: hsl(212.14 100% 38.43%);
+    --um-primary-400: hsl(212.01999999999998 100% 46.67%);
+    --um-primary-500: hsl(212.14 92.45% 58.43%);
+    --um-primary-600: hsl(212.24 92.45% 68.82%);
+    --um-primary-700: hsl(211.84000000000003 92.45% 79.22%);
+    --um-primary-800: hsl(211.84000000000003 92.45% 89.61%);
+    --um-primary-900: hsl(212.5 92.31% 94.9%);
+    --um-primary-foreground: hsl(0 0% 100%);
+    --um-primary: hsl(212.01999999999998 100% 46.67%);
+    --um-secondary-50: hsl(270 66.67% 9.41%);
+    --um-secondary-100: hsl(270 66.67% 18.82%);
+    --um-secondary-200: hsl(270 66.67% 28.24%);
+    --um-secondary-300: hsl(270 66.67% 37.65%);
+    --um-secondary-400: hsl(270 66.67% 47.06%);
+    --um-secondary-500: hsl(270 59.26% 57.65%);
+    --um-secondary-600: hsl(270 59.26% 68.24%);
+    --um-secondary-700: hsl(270 59.26% 78.82%);
+    --um-secondary-800: hsl(270 59.26% 89.41%);
+    --um-secondary-900: hsl(270 61.54% 94.9%);
+    --um-secondary-foreground: hsl(0 0% 100%);
+    --um-secondary: hsl(270 59.26% 57.65%);
+    --um-success-50: hsl(145.71000000000004 77.78% 8.82%);
+    --um-success-100: hsl(146.2 79.78% 17.45%);
+    --um-success-200: hsl(145.78999999999996 79.26% 26.47%);
+    --um-success-300: hsl(146.01 79.89% 35.1%);
+    --um-success-400: hsl(145.96000000000004 79.46% 43.92%);
+    --um-success-500: hsl(146.01 62.45% 55.1%);
+    --um-success-600: hsl(145.78999999999996 62.57% 66.47%);
+    --um-success-700: hsl(146.2 61.74% 77.45%);
+    --um-success-800: hsl(145.71000000000004 61.4% 88.82%);
+    --um-success-900: hsl(146.66999999999996 64.29% 94.51%);
+    --um-success-foreground: hsl(0 0% 0%);
+    --um-success: hsl(145.96000000000004 79.46% 43.92%);
+    --um-warning-50: hsl(37.139999999999986 75% 10.98%);
+    --um-warning-100: hsl(37.139999999999986 75% 21.96%);
+    --um-warning-200: hsl(36.95999999999998 73.96% 33.14%);
+    --um-warning-300: hsl(37.00999999999999 74.22% 44.12%);
+    --um-warning-400: hsl(37.02999999999997 91.27% 55.1%);
+    --um-warning-500: hsl(37.00999999999999 91.26% 64.12%);
+    --um-warning-600: hsl(36.95999999999998 91.24% 73.14%);
+    --um-warning-700: hsl(37.139999999999986 91.3% 81.96%);
+    --um-warning-800: hsl(37.139999999999986 91.3% 90.98%);
+    --um-warning-900: hsl(54.55000000000001 91.67% 95.29%);
+    --um-warning-foreground: hsl(0 0% 0%);
+    --um-warning: hsl(37.02999999999997 91.27% 55.1%);
+    --um-danger-50: hsl(340 84.91% 10.39%);
+    --um-danger-100: hsl(339.3299999999999 86.54% 20.39%);
+    --um-danger-200: hsl(339.11 85.99% 30.78%);
+    --um-danger-300: hsl(339 86.54% 40.78%);
+    --um-danger-400: hsl(339.20000000000005 90.36% 51.18%);
+    --um-danger-500: hsl(339 90% 60.78%);
+    --um-danger-600: hsl(339.11 90.6% 70.78%);
+    --um-danger-700: hsl(339.3299999999999 90% 80.39%);
+    --um-danger-800: hsl(340 91.84% 90.39%);
+    --um-danger-900: hsl(339.13 92% 95.1%);
+    --um-danger-foreground: hsl(0 0% 100%);
+    --um-danger: hsl(339.20000000000005 90.36% 51.18%);
+    --um-divider-weight: 1px;
+    --um-opacity-disabled: .5;
+    --um-font-size-tiny: 0.75rem;
+    --um-font-size-small: 0.875rem;
+    --um-font-size-medium: 1rem;
+    --um-font-size-large: 1.125rem;
+    --um-line-height-tiny: 1rem;
+    --um-line-height-small: 1.25rem;
+    --um-line-height-medium: 1.5rem;
+    --um-line-height-large: 1.75rem;
+    --um-radius-small: 8px;
+    --um-radius-medium: 12px;
+    --um-radius-large: 14px;
+    --um-border-width-small: 1px;
+    --um-border-width-medium: 2px;
+    --um-border-width-large: 3px;
+    --um-shadow-small: 0px 0px 5px 0px rgb(0 0 0 / 0.05), 0px 2px 10px 0px rgb(0 0 0 / 0.2), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);
+    --um-shadow-medium: 0px 0px 15px 0px rgb(0 0 0 / 0.06), 0px 2px 30px 0px rgb(0 0 0 / 0.22), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);
+    --um-shadow-large: 0px 0px 30px 0px rgb(0 0 0 / 0.07), 0px 30px 60px 0px rgb(0 0 0 / 0.26), inset 0px 0px 1px 0px rgb(255 255 255 / 0.15);
+    --um-opacity-hover: .9;
+    --um-white: #fff;
+    --um-black: #000;
+    --um-radius-none: 0;
+    --um-radius-full: 9999px;
+    --um-transition-duration: 250ms;
+    --um-transition-easing: ease;
+    --um-transition-easing-soft-spring: cubic-bezier(0.155, 1.105, 0.295, 1.12);
+    --um-ease: cubic-bezier(0.36, 0.66, 0.4, 1);
+    --um-ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --um-ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --um-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --um-duration-enter: 500ms;
+  }
+
+  :where(:root, [data-theme], .light, .dark) {
+    color: var(--um-foreground);
+    background-color: var(--um-background);
+  }
+}

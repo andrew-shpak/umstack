@@ -9,6 +9,12 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'empty-state': resolve(import.meta.dirname, 'src/empty-state.tsx'),
+        'stat': resolve(import.meta.dirname, 'src/stat.tsx'),
+        'copy-button': resolve(import.meta.dirname, 'src/copy-button.tsx'),
+        'search-input': resolve(import.meta.dirname, 'src/search-input.tsx'),
+        'stepper': resolve(import.meta.dirname, 'src/stepper.tsx'),
+        'nav-link': resolve(import.meta.dirname, 'src/nav-link.tsx'),
         'multi-autocomplete': resolve(import.meta.dirname, 'src/multi-autocomplete.tsx'),
         'calendar': resolve(import.meta.dirname, 'src/calendar.tsx'),
         'date-input': resolve(import.meta.dirname, 'src/date-input.tsx'),

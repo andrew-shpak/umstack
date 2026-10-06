@@ -1,3 +1,4 @@
+import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
@@ -18,6 +19,7 @@ export interface SwitchProps {
   disabled?: boolean
   readOnly?: boolean
   required?: boolean
+  onValueChange?: (checked: boolean) => void
   startContent?: RemixNode
   endContent?: RemixNode
   thumbIcon?: RemixNode
@@ -29,6 +31,14 @@ export interface SwitchProps {
 
 export function Switch(handle: Handle, setup: SwitchSetup = {}) {
   let { color = 'primary', size = 'md', disableAnimation } = setup
+  let inputElement: HTMLInputElement | undefined
+  let selected: boolean | undefined
+  let initialChecked = false
+  let controlledChecked: boolean | undefined
+  let currentChecked = false
+  const sync = () => {
+    if (inputElement) inputElement.checked = currentChecked
+  }
 
   return ({
     id,
@@ -39,6 +49,7 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
     disabled,
     readOnly,
     required,
+    onValueChange,
     startContent,
     endContent,
     thumbIcon,
@@ -47,9 +58,16 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
     class: className,
     children,
   }: SwitchProps) => {
-    let isSelected = checked ?? defaultChecked ?? false
+    if (selected === undefined) {
+      selected = defaultChecked ?? false
+      initialChecked = selected
+    }
+    controlledChecked = checked
+    currentChecked = checked ?? selected
+    let isSelected = currentChecked
     let inputName = readOnly ? undefined : name
     let inputValue = value ?? 'on'
+    handle.queueTask(sync)
 
     return (
       <label
@@ -68,13 +86,40 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
           id={id}
           name={inputName}
           value={inputValue}
-          checked={checked}
+          checked={currentChecked}
           defaultChecked={defaultChecked}
           disabled={disabled || readOnly}
           aria-readonly={readOnly ? 'true' : undefined}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
           required={required}
+          mix={[
+            ref((node: HTMLInputElement, signal) => {
+              inputElement = node
+              sync()
+              node.form?.addEventListener('reset', event => {
+                queueMicrotask(() => {
+                  if (signal.aborted || event.defaultPrevented) return
+                  selected = initialChecked
+                  currentChecked = controlledChecked ?? selected
+                  sync()
+                  handle.update()
+                })
+              }, { signal })
+              signal.addEventListener('abort', () => { inputElement = undefined }, { once: true })
+            }),
+            on('change', event => {
+              if (disabled || readOnly) return
+              const next = (event.currentTarget as HTMLInputElement).checked
+              if (checked === undefined) {
+                selected = next
+                currentChecked = next
+              }
+              onValueChange?.(next)
+              sync()
+              handle.update()
+            }),
+          ]}
         />
         <span class="switch-wrapper" aria-hidden="true">
           {startContent && <span class="switch-start-content">{startContent}</span>}

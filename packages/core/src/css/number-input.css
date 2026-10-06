@@ -242,6 +242,7 @@
 	}
 
 	.number-input {
+		appearance: textfield;
 		flex: 1;
 		width: 100%;
 		min-width: 0;
@@ -255,6 +256,12 @@
 
 		&::placeholder {
 			color: var(--um-default-500);
+		}
+
+		&::-webkit-inner-spin-button,
+		&::-webkit-outer-spin-button {
+			appearance: none;
+			margin: 0;
 		}
 	}
 

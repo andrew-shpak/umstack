@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,63 +44,7 @@
         --font-body: "Inter", system-ui, sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-        /* ── Component library theme (--um-*) ────── */
-        --um-primary: oklch(0.62 0.20 255);
-        --um-primary-foreground: #fff;
-        --um-primary-600: oklch(0.52 0.20 255);
 
-        --um-secondary: oklch(0.60 0.17 300);
-        --um-secondary-foreground: #fff;
-        --um-secondary-600: oklch(0.50 0.17 300);
-
-        --um-success: oklch(0.68 0.19 155);
-        --um-success-foreground: #fff;
-        --um-success-700: oklch(0.50 0.17 155);
-
-        --um-warning: oklch(0.80 0.16 80);
-        --um-warning-foreground: #000;
-        --um-warning-700: oklch(0.55 0.14 80);
-
-        --um-danger: oklch(0.60 0.24 25);
-        --um-danger-foreground: #fff;
-        --um-danger-600: oklch(0.50 0.22 25);
-
-        --um-default: oklch(0.37 0.005 260);
-        --um-default-foreground: #e5e5e5;
-        --um-default-100: oklch(0.18 0.003 260);
-        --um-default-200: oklch(0.23 0.003 260);
-        --um-default-400: oklch(0.37 0.005 260);
-        --um-default-500: oklch(0.47 0.005 260);
-        --um-default-600: oklch(0.57 0.005 260);
-        --um-default-700: oklch(0.67 0.005 260);
-
-        --um-foreground: #e5e5e5;
-        --um-content1: #1a1a1a;
-        --um-content1-foreground: #e5e5e5;
-        --um-overlay: #000;
-        --um-focus: oklch(0.62 0.20 255);
-
-        --um-font-size-tiny: 0.7rem;
-        --um-font-size-small: 0.8rem;
-        --um-font-size-medium: 0.875rem;
-        --um-font-size-large: 1rem;
-        --um-line-height-tiny: 1rem;
-        --um-line-height-small: 1.25rem;
-        --um-line-height-medium: 1.5rem;
-
-        --um-radius-small: 6px;
-        --um-radius-medium: 8px;
-        --um-radius-large: 12px;
-        --um-border-width-medium: 2px;
-
-        --um-shadow-small: 0 1px 3px rgba(0,0,0,0.4);
-        --um-shadow-medium: 0 4px 8px rgba(0,0,0,0.4);
-        --um-shadow-large: 0 10px 20px rgba(0,0,0,0.4);
-
-        --um-transition-duration: 200ms;
-        --um-transition-easing: ease;
-        --um-opacity-hover: 0.85;
-        --um-opacity-disabled: 0.5;
       }
 
       html {
@@ -115,7 +59,7 @@
         height: 100vh;
         display: grid;
         grid-template-rows: var(--topbar-h) 1fr;
-        grid-template-columns: var(--sidebar-w) 1fr;
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
         overflow: hidden;
       }
 
@@ -313,6 +257,7 @@
 
       /* ── Main Content ──────────────────────────────── */
       #main {
+        min-width: 0;
         grid-row: 2;
         overflow-y: auto;
         padding: 32px 40px 64px;
@@ -582,7 +527,7 @@
       }
       .showcase__grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
         gap: 12px;
         flex: 1 1 100%;
         width: 100%;
@@ -692,7 +637,7 @@
       }
 
       /* ── Badges ────────────────────────────────────── */
-      .badge {
+      .status-badge {
         font-family: var(--font-mono);
         font-size: 0.65rem;
         font-weight: 500;
@@ -701,15 +646,15 @@
         text-transform: uppercase;
         letter-spacing: 0.04em;
       }
-      .badge--stable {
+      .status-badge--stable {
         background: rgba(52, 211, 153, 0.12);
         color: var(--green);
       }
-      .badge--beta {
+      .status-badge--beta {
         background: rgba(250, 204, 21, 0.12);
         color: var(--yellow);
       }
-      .badge--planned {
+      .status-badge--planned {
         background: rgba(90, 90, 90, 0.2);
         color: var(--text-3);
       }
@@ -721,6 +666,21 @@
         border: 1px solid var(--border);
         padding: 2px 8px;
         border-radius: 4px;
+      }
+      @media (max-width: 640px) {
+        body {
+          height: 100dvh;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: var(--topbar-h) 160px minmax(0, 1fr);
+        }
+        .topbar { padding-inline: 16px; }
+        .topbar__meta { display: none; }
+        .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+        #main { grid-row: 3; padding: 20px 16px 40px; }
+        .preview__container { padding: 12px; }
+        .showcase__item { max-width: 100%; }
+        .home__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .home__title { font-size: 2rem; }
       }
     </style>
   </head>
