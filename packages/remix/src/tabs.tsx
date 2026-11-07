@@ -56,7 +56,7 @@ export function Tabs(handle: Handle, setup: TabsSetup = {}) {
     for (const cursor of element.querySelectorAll<HTMLElement>('.tab-cursor')) {
       if (cursor.closest('.tabs') !== element) continue
       const visible = selected?.closest('[role="tablist"]') === cursor.parentElement
-        && current.variant !== 'underlined' && current.variant !== 'light'
+        && current.variant !== 'underlined'
       cursor.hidden = !visible
       if (!visible || !selected) continue
       cursor.style.left = `${selected.offsetLeft}px`

@@ -44,9 +44,7 @@ test.describe('Dropdown', () => {
     await expect(host.locator('.dropdown')).toBeHidden()
   })
 
-  // Core CSS gives `.dropdown-trigger` `display: contents`, so a plain-label trigger
-  // button has no box and Chromium refuses focus. Re-enable once core CSS fixes it.
-  test.fixme('Escape returns focus to a plain-label trigger', async ({ page }) => {
+  test('Escape returns focus to a plain-label trigger', async ({ page }) => {
     const host = dropdown.section('With disabled items').locator('um-dropdown')
     const trigger = host.locator('.dropdown-trigger')
     await trigger.focus()

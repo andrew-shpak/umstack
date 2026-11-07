@@ -33,8 +33,8 @@
 			--avatar-color-foreground: var(--um-warning-foreground);
 		}
 		&[data-color="danger"] {
-			--avatar-color: var(--um-danger);
-			--avatar-color-foreground: var(--um-danger-foreground);
+			--avatar-color: var(--um-danger-solid);
+			--avatar-color-foreground: var(--um-danger-solid-foreground);
 		}
 
 		background-color: var(--avatar-color);

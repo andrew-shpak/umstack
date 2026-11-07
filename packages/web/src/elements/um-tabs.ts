@@ -168,7 +168,7 @@ export class UmTabs extends HTMLElement {
     const cursor = this._cursorEl
     if (cursor.parentElement !== tablist) tablist.prepend(cursor)
 
-    const visible = Boolean(selectedTab) && variant !== 'underlined' && variant !== 'light'
+    const visible = Boolean(selectedTab) && variant !== 'underlined'
     cursor.hidden = !visible
     if (!visible || !selectedTab) return
 

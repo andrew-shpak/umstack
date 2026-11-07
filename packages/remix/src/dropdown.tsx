@@ -2,6 +2,7 @@ import { ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import '@umstack/core/css/dropdown'
+import '@umstack/core/css/button'
 import { controlledDismiss } from './popover.js'
 
 export interface DropdownSetup {
@@ -147,7 +148,9 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
             id={triggerId}
             type="button"
             popovertarget={!controlled ? id : undefined}
-            class="dropdown-trigger"
+            class="dropdown-trigger btn"
+            data-variant="flat"
+            data-color="default"
             aria-controls={id}
             aria-haspopup="menu"
             aria-expanded={controlled ? Boolean(open) : nativeOpen}

@@ -127,6 +127,7 @@
     --um-danger: hsl(339.20000000000005 90.36% 51.18%);
     /* UMSystem utils/variants.ts solid danger: bg-danger-600 text-white dark:bg-danger-300. */
     --um-danger-solid: var(--um-danger-600);
+    --um-tabs-default-cursor: var(--um-background);
     --um-danger-solid-foreground: hsl(0 0% 100%);
     --um-divider-weight: 1px;
     --um-opacity-disabled: .5;
@@ -261,6 +262,7 @@
     --um-danger: hsl(339.20000000000005 90.36% 51.18%);
     /* UMSystem utils/variants.ts solid danger: bg-danger-600 text-white dark:bg-danger-300. */
     --um-danger-solid: var(--um-danger-300);
+    --um-tabs-default-cursor: var(--um-default);
     --um-danger-solid-foreground: hsl(0 0% 100%);
     --um-divider-weight: 1px;
     --um-opacity-disabled: .5;

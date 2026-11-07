@@ -1,5 +1,5 @@
 @layer components {
-	.popover-trigger {
+	.popover-trigger:not(button) {
 		display: contents;
 	}
 

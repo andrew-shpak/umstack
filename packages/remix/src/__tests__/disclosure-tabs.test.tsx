@@ -163,7 +163,7 @@ describe('Tabs interaction', () => {
     expect(changed).not.toHaveBeenCalled()
   })
 
-  it('positions the shared animated cursor at the selected tab and hides it for light variants', () => {
+  it('positions the shared animated cursor at the selected tab and hides it for underlined variants', () => {
     const container = mount(tabsView())
     const billing = tab(container, 'billing')
     // jsdom has no layout: supplied geometry verifies cursor synchronization only.
@@ -178,6 +178,9 @@ describe('Tabs interaction', () => {
     expect(cursor.dataset.animated).toBe('true')
     expect([cursor.style.left, cursor.style.top, cursor.style.width, cursor.style.height]).toEqual(['120px', '4px', '88px', '32px'])
     root.render(tabsView({ variant: 'light' }))
+    root.flush()
+    expect(cursor.hidden).toBe(false)
+    root.render(tabsView({ variant: 'underlined' }))
     root.flush()
     expect(cursor.hidden).toBe(true)
   })

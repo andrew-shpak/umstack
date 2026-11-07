@@ -13,55 +13,69 @@
 		--chip-color-foreground: var(--um-default-foreground);
 		--chip-color-600: var(--um-default-600);
 		--chip-color-700: var(--um-default-700);
+		--chip-solid: var(--chip-color);
+		--chip-text: var(--um-foreground);
+		--chip-flat-text: var(--um-default-700);
 
 		&[data-color="primary"] {
+			--chip-text: var(--um-primary-700);
+			--chip-flat-text: var(--um-primary-800);
 			--chip-color: var(--um-primary);
 			--chip-color-foreground: var(--um-primary-foreground);
 			--chip-color-600: var(--um-primary-600);
 			--chip-color-700: var(--um-primary-700);
 		}
 		&[data-color="secondary"] {
+			--chip-text: var(--um-secondary-700);
+			--chip-flat-text: var(--um-secondary-800);
 			--chip-color: var(--um-secondary);
 			--chip-color-foreground: var(--um-secondary-foreground);
 			--chip-color-600: var(--um-secondary-600);
 			--chip-color-700: var(--um-secondary-700);
 		}
 		&[data-color="success"] {
+			--chip-text: var(--um-success-800);
+			--chip-flat-text: var(--um-success-800);
 			--chip-color: var(--um-success);
 			--chip-color-foreground: var(--um-success-foreground);
 			--chip-color-600: var(--um-success-600);
 			--chip-color-700: var(--um-success-700);
 		}
 		&[data-color="warning"] {
+			--chip-text: var(--um-warning-800);
+			--chip-flat-text: var(--um-warning-800);
 			--chip-color: var(--um-warning);
 			--chip-color-foreground: var(--um-warning-foreground);
 			--chip-color-600: var(--um-warning-600);
 			--chip-color-700: var(--um-warning-700);
 		}
 		&[data-color="danger"] {
+			--chip-solid: var(--um-danger-solid);
+			--chip-text: var(--um-danger-700);
+			--chip-flat-text: var(--um-danger-700);
 			--chip-color: var(--um-danger);
-			--chip-color-foreground: var(--um-danger-foreground);
+			--chip-color-foreground: var(--um-danger-solid-foreground);
 			--chip-color-600: var(--um-danger-600);
 			--chip-color-700: var(--um-danger-700);
 		}
 
 		&[data-variant="solid"],
 		&:not([data-variant]) {
-			background-color: var(--chip-color);
+			background-color: var(--chip-solid);
 			color: var(--chip-color-foreground);
 		}
 		&[data-variant="bordered"] {
 			border: var(--um-border-width-medium) solid var(--chip-color);
 			background-color: transparent;
-			color: var(--chip-color);
+			color: var(--chip-text);
 		}
 		&[data-variant="light"] {
 			background-color: transparent;
-			color: var(--chip-color);
+			color: var(--chip-text);
 		}
 		&[data-variant="flat"] {
 			background-color: color-mix(in oklch, var(--chip-color) 20%, transparent);
-			color: var(--chip-color-600);
+			color: var(--chip-flat-text);
 			&[data-color="default"] {
 				background-color: color-mix(in oklch, var(--chip-color) 40%, transparent);
 				color: var(--chip-color-700);
@@ -70,10 +84,10 @@
 		&[data-variant="faded"] {
 			border: var(--um-border-width-medium) solid var(--um-default);
 			background-color: var(--um-default-100);
-			color: var(--chip-color);
+			color: var(--chip-text);
 		}
 		&[data-variant="shadow"] {
-			background-color: var(--chip-color);
+			background-color: var(--chip-solid);
 			color: var(--chip-color-foreground);
 			box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--chip-color) 40%, transparent);
 		}

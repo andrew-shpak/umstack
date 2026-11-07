@@ -1,13 +1,13 @@
 @layer components {
   .input-wrapper {
-    --input-color: var(--um-primary);
+    --input-color: var(--um-foreground);
 
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     width: 100%;
 
-    &[data-color="default"] { --input-color: var(--um-default); }
+    &[data-color="default"] { --input-color: var(--um-foreground); }
     &[data-color="primary"] { --input-color: var(--um-primary); }
     &[data-color="secondary"] { --input-color: var(--um-secondary); }
     &[data-color="success"] { --input-color: var(--um-success); }
@@ -52,20 +52,23 @@
   /* ── Sizes ───────────────────────────────── */
 
   .input-wrapper[data-size="sm"] .input-field-wrapper {
+    height: 2rem;
     min-height: 2rem;
-    padding: 0.25rem 0.5rem;
+    padding: 0 0.5rem;
     font-size: var(--um-font-size-small);
   }
   .input-wrapper:not([data-size]) .input-field-wrapper,
   .input-wrapper[data-size="md"] .input-field-wrapper {
+    height: 2.5rem;
     min-height: 2.5rem;
-    padding: 0.375rem 0.75rem;
-    font-size: var(--um-font-size-medium);
+    padding: 0 0.75rem;
+    font-size: var(--um-font-size-small);
   }
   .input-wrapper[data-size="lg"] .input-field-wrapper {
+    height: 3rem;
     min-height: 3rem;
-    padding: 0.5rem 1rem;
-    font-size: var(--um-font-size-large);
+    padding: 0 0.75rem;
+    font-size: var(--um-font-size-medium);
   }
 
   /* ── Radius ──────────────────────────────── */
@@ -78,6 +81,8 @@
   .input-wrapper[data-radius="sm"] .input-field-wrapper { border-radius: var(--um-radius-small); }
   .input-wrapper[data-radius="lg"] .input-field-wrapper { border-radius: var(--um-radius-large); }
   .input-wrapper[data-radius="full"] .input-field-wrapper { border-radius: 9999px; }
+  .input-wrapper[data-size="sm"]:not([data-radius]) .input-field-wrapper { border-radius: var(--um-radius-small); }
+  .input-wrapper[data-size="lg"]:not([data-radius]) .input-field-wrapper { border-radius: var(--um-radius-large); }
 
   /* ── Variants ────────────────────────────── */
 
@@ -103,9 +108,9 @@
   }
 
   .input-wrapper[data-variant="underlined"] .input-field-wrapper {
+    padding-inline: 0.25rem;
     border-radius: 0;
     border-bottom: var(--um-border-width-medium) solid var(--um-default-200);
-    padding-inline: 0;
     &:hover { border-bottom-color: var(--um-default-400); }
     &:focus-within { border-bottom-color: var(--input-color); }
   }
@@ -172,6 +177,7 @@
   /* ── Inside label: column stack ──────────── */
 
   .input-wrapper[data-label-placement="inside"] .input-field-wrapper {
+    height: auto;
     flex-direction: column;
     align-items: flex-start;
     gap: 0;

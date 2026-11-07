@@ -1,5 +1,5 @@
 @layer components {
-	.dropdown-trigger {
+	.dropdown-trigger:not(button) {
 		display: contents;
 	}
 

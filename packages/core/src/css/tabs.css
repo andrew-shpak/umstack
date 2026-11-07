@@ -1,11 +1,11 @@
 @layer components {
 	.tabs {
-		/* underlined/light selected text + underline color */
+		/* Underlined selected text and underline color. */
 		--tabs-color: var(--um-foreground);
-		/* solid/bordered cursor background */
-		--tabs-cursor-bg: var(--um-background);
+		/* Solid, bordered and light selected cursor background. */
+		--tabs-cursor-bg: var(--um-tabs-default-cursor);
 		/* selected tab text on top of cursor */
-		--tabs-cursor-fg: var(--um-foreground);
+		--tabs-cursor-fg: var(--um-default-foreground);
 
 		&[data-color="primary"] {
 			--tabs-color: var(--um-primary);
@@ -82,6 +82,12 @@
 	}
 
 	.tab {
+		appearance: none;
+		background: transparent;
+		border: 0 solid;
+		box-sizing: border-box;
+		position: relative;
+		font-family: inherit;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -147,6 +153,7 @@
 		}
 		&[data-disabled="true"] {
 			opacity: 0.3;
+			cursor: not-allowed;
 			pointer-events: none;
 		}
 
@@ -166,10 +173,6 @@
 					background-color: var(--tabs-color);
 					border-radius: 9999px;
 				}
-			}
-
-			.tabs[data-variant="light"] & {
-				color: var(--tabs-color);
 			}
 		}
 	}
@@ -211,6 +214,13 @@
 				width 200ms,
 				height 200ms;
 		}
+	}
+
+	.tabs[data-size="lg"]:not([data-radius]) .tabs-list {
+		border-radius: var(--um-radius-large);
+	}
+	.tabs[data-size="lg"]:not([data-radius]) :is(.tab, .tab-cursor) {
+		border-radius: var(--um-radius-medium);
 	}
 
 	.tab-panel {

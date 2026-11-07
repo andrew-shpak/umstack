@@ -13,6 +13,8 @@ export default defineConfig({
     __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
   },
   server: { port: 3000 },
+  // Keep native direction selectors: lowering :dir() to language selectors breaks dir="rtl" demos.
+  build: { cssTarget: 'esnext' },
   resolve: {
     alias: [
       { find: /^@umstack\/core\/css\/(.+)$/, replacement: cssAlias('$1') },

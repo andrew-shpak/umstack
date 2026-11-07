@@ -51,6 +51,23 @@ const collectionProps: PropEntry[] = [
 ]
 
 export const registry: ComponentEntry[] = [
+  {
+    name: 'UMSystem Workflow',
+    slug: 'umsystem-workflow',
+    category: 'Forms',
+    description: 'A complete course form combining bordered fields, native submission and reset, themed actions, tabs and cards.',
+    status: 'stable',
+    example: `import '@umstack/web'
+
+// Native form submission includes the web components' input values.
+// Use type="submit" and type="reset" for form action buttons.
+const form = document.querySelector('form')!
+form.addEventListener('submit', event => {
+  event.preventDefault()
+  const values = new FormData(form)
+  console.log(values.get('courseName'), values.get('credits'))
+})`,
+  },
   // ── Actions ──────────────────────────────────────────────
   {
     name: 'Button',

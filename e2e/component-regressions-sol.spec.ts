@@ -1,29 +1,9 @@
-import { resolve } from 'node:path'
 import { test, expect, type Page } from '@playwright/test'
 
-/**
- * Browser regressions for the text-entry web components (NumberInput, Input, InputOTP).
- *
- * The playground consumes the built `@umstack/web` dist, so these specs load the element
- * sources through the Vite dev server (`/@fs/`) and register them under private tag names.
- * That exercises the current source with real focus, selection, keyboard and form behavior.
- */
-const elementsDir = resolve(import.meta.dirname, '../packages/web/src/elements')
-const sources = {
-  'sol-number-input': ['um-number-input.ts', 'UmNumberInput'],
-  'sol-input': ['um-input.ts', 'UmInput'],
-  'sol-input-otp': ['um-input-otp.ts', 'UmInputOtp'],
-} as const
-
+/** Browser regressions against the same built web components used by the playground. */
 async function setup(page: Page, markup: string) {
   await page.goto('/')
-  await page.evaluate(async (defs) => {
-    for (const [tag, url, exportName] of defs) {
-      if (customElements.get(tag)) continue
-      const module = await import(/* @vite-ignore */ url)
-      customElements.define(tag, module[exportName])
-    }
-  }, Object.entries(sources).map(([tag, [file, exportName]]) => [tag, `/@fs${resolve(elementsDir, file)}`, exportName]))
+  await page.waitForFunction(() => customElements.get('um-input') !== undefined)
   await page.evaluate((html) => {
     const host = document.createElement('div')
     host.id = 'sol-host'
@@ -32,13 +12,13 @@ async function setup(page: Page, markup: string) {
   }, markup)
 }
 
-test.describe('NumberInput source regressions', () => {
+test.describe('NumberInput built-package regressions', () => {
   test('keeps typed draft, caret and focus while validation rerenders the field', async ({ page }) => {
-    await setup(page, '<sol-number-input value="2" label="Quantity"></sol-number-input>')
+    await setup(page, '<um-number-input value="2" label="Quantity"></um-number-input>')
     const input = page.getByLabel('Quantity')
     await input.fill('12.50')
     await input.evaluate((el: HTMLInputElement) => el.setSelectionRange(2, 4))
-    await page.locator('sol-number-input').evaluate(el => el.setAttribute('error-message', 'Check quantity'))
+    await page.locator('um-number-input').evaluate(el => el.setAttribute('error-message', 'Check quantity'))
     await expect(input).toHaveValue('12.50')
     await expect(input).toBeFocused()
     await expect(input).toHaveAttribute('aria-invalid', 'true')
@@ -48,7 +28,7 @@ test.describe('NumberInput source regressions', () => {
   })
 
   test('steps with stepper buttons and arrow keys without float artifacts and within bounds', async ({ page }) => {
-    await setup(page, '<sol-number-input label="Rate" value="0.1" step="0.2" min="0" max="0.7"></sol-number-input>')
+    await setup(page, '<um-number-input label="Rate" value="0.1" step="0.2" min="0" max="0.7"></um-number-input>')
     const input = page.getByLabel('Rate')
     await page.getByRole('button', { name: 'Increase value' }).click()
     await expect(input).toHaveValue('0.3')
@@ -68,8 +48,8 @@ test.describe('NumberInput source regressions', () => {
 
   test('starts stepping from zero inside a negative range and blocks readonly keyboard stepping', async ({ page }) => {
     await setup(page, `
-      <sol-number-input label="Offset" value="0" min="-10"></sol-number-input>
-      <sol-number-input label="Locked" value="4" readonly></sol-number-input>`)
+      <um-number-input label="Offset" value="0" min="-10"></um-number-input>
+      <um-number-input label="Locked" value="4" readonly></um-number-input>`)
     await page.getByRole('button', { name: 'Increase value' }).click()
     await expect(page.getByLabel('Offset')).toHaveValue('1')
     const locked = page.getByLabel('Locked')
@@ -79,22 +59,22 @@ test.describe('NumberInput source regressions', () => {
   })
 
   test('submits the edited value and restores the initial value on native reset after rerender', async ({ page }) => {
-    await setup(page, '<form><sol-number-input name="quantity" label="Qty" value="3"></sol-number-input><button type="reset">Reset</button></form>')
+    await setup(page, '<form><um-number-input name="quantity" label="Qty" value="3"></um-number-input><button type="reset">Reset</button></form>')
     const input = page.getByLabel('Qty')
     await input.fill('8')
-    await page.locator('sol-number-input').evaluate(el => el.setAttribute('size', 'lg'))
+    await page.locator('um-number-input').evaluate(el => el.setAttribute('size', 'lg'))
     expect(await page.locator('form').evaluate((form: HTMLFormElement) => new FormData(form).get('quantity'))).toBe('8')
     await page.getByRole('button', { name: 'Reset' }).click()
     await expect(input).toHaveValue('3')
   })
 })
 
-test.describe('Input source regressions', () => {
+test.describe('Input built-package regressions', () => {
   test('keeps its label association and typed text across rerenders and resets natively', async ({ page }) => {
-    await setup(page, '<form><sol-input name="query" label="Query" value="initial"></sol-input><button type="reset">Reset</button></form>')
+    await setup(page, '<form><um-input name="query" label="Query" value="initial"></um-input><button type="reset">Reset</button></form>')
     const input = page.getByLabel('Query')
     await input.fill('edited')
-    await page.locator('sol-input').evaluate(el => el.setAttribute('error-message', 'Try another query'))
+    await page.locator('um-input').evaluate(el => el.setAttribute('error-message', 'Try another query'))
     await expect(input).toHaveValue('edited')
     await expect(input).toBeFocused()
     await expect(input).toHaveAttribute('aria-invalid', 'true')
@@ -103,9 +83,9 @@ test.describe('Input source regressions', () => {
   })
 
   test('emits exactly one change per edit and clear after presentation rerenders', async ({ page }) => {
-    await setup(page, '<sol-input label="Name" value="a"></sol-input>')
+    await setup(page, '<um-input label="Name" value="a"></um-input>')
     await page.evaluate(() => {
-      const el = document.querySelector('sol-input')!
+      const el = document.querySelector('um-input')!
       ;(window as unknown as { solChanges: string[] }).solChanges = []
       el.addEventListener('um-value-change', e => (window as unknown as { solChanges: string[] }).solChanges.push((e as CustomEvent).detail.value))
       el.setAttribute('size', 'lg')
@@ -120,15 +100,15 @@ test.describe('Input source regressions', () => {
   })
 })
 
-test.describe('InputOTP source regressions', () => {
+test.describe('InputOTP built-package regressions', () => {
   test('auto-advances while typing and keeps digits through size and length changes', async ({ page }) => {
-    await setup(page, '<sol-input-otp length="4"></sol-input-otp>')
-    const cells = page.locator('sol-input-otp .input-otp-cell')
+    await setup(page, '<um-input-otp length="4"></um-input-otp>')
+    const cells = page.locator('um-input-otp .input-otp-cell')
     await cells.first().click()
     await page.keyboard.type('12')
     await expect(cells.nth(2)).toBeFocused()
-    await page.locator('sol-input-otp').evaluate(el => el.setAttribute('size', 'lg'))
-    await page.locator('sol-input-otp').evaluate(el => el.setAttribute('length', '6'))
+    await page.locator('um-input-otp').evaluate(el => el.setAttribute('size', 'lg'))
+    await page.locator('um-input-otp').evaluate(el => el.setAttribute('length', '6'))
     await expect(cells).toHaveCount(6)
     await expect(cells.nth(0)).toHaveValue('1')
     await expect(cells.nth(1)).toHaveValue('2')
@@ -136,8 +116,8 @@ test.describe('InputOTP source regressions', () => {
   })
 
   test('pastes sanitized digits, ignores digit-free paste and clears with Backspace', async ({ page }) => {
-    await setup(page, '<sol-input-otp length="4"></sol-input-otp>')
-    const cells = page.locator('sol-input-otp .input-otp-cell')
+    await setup(page, '<um-input-otp length="4"></um-input-otp>')
+    const cells = page.locator('um-input-otp .input-otp-cell')
     const paste = (index: number, text: string) => cells.nth(index).evaluate((el, value) => {
       const data = new DataTransfer()
       data.setData('text', value)
@@ -156,8 +136,8 @@ test.describe('InputOTP source regressions', () => {
   })
 
   test('rejects edits and paste while readonly', async ({ page }) => {
-    await setup(page, '<sol-input-otp length="4" value="1234" readonly></sol-input-otp>')
-    const cells = page.locator('sol-input-otp .input-otp-cell')
+    await setup(page, '<um-input-otp length="4" value="1234" readonly></um-input-otp>')
+    const cells = page.locator('um-input-otp .input-otp-cell')
     await cells.nth(1).focus()
     await page.keyboard.press('Backspace')
     await page.keyboard.type('9')
@@ -168,6 +148,6 @@ test.describe('InputOTP source regressions', () => {
     })
     await expect(cells.nth(0)).toHaveValue('1')
     await expect(cells.nth(1)).toHaveValue('2')
-    await expect(page.locator('sol-input-otp .input-otp')).toHaveAttribute('data-readonly', 'true')
+    await expect(page.locator('um-input-otp .input-otp')).toHaveAttribute('data-readonly', 'true')
   })
 })

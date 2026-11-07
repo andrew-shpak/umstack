@@ -1,4 +1,5 @@
 import '@umstack/web'
+import { workflowPreview } from './workflow-example'
 import { mountRemixDialog } from './remix-dialogs'
 import { copyButtonPreview, emptyStatePreview, navLinkPreview, searchInputPreview, statPreview, stepperPreview } from './umsystem-examples'
 import type { UmToastOptions, UmToastRegion } from '@umstack/web'
@@ -2110,6 +2111,7 @@ function checkboxGroupPreview(c: HTMLElement) {
 }
 
 const previews: Record<string, (container: HTMLElement) => void | (() => void)> = {
+  'umsystem-workflow': workflowPreview,
   'copy-button': copyButtonPreview,
   'empty-state': emptyStatePreview,
   'search-input': searchInputPreview,

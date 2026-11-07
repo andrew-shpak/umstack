@@ -91,6 +91,30 @@ CSS, except the adapter-written `--tooltip-offset`, `--toast-duration` and
 `--autocomplete-item-height`. These are source contracts; computed colors and
 sizes are checked in the browser suite.
 
+The browser follow-up also aligns the rendered field heights, size-dependent
+radii, underlined input padding, large-tab radii, default tab cursor in each
+theme, visible selected cursors for light Web/Remix tabs, and Chip/Avatar semantic colors. Full-width Web buttons stretch their
+hosts, and grouped Web buttons collapse borders across their custom-element
+wrappers. These behaviors are covered by `e2e/umsystem-style-parity.spec.ts`.
+Its checkbox checks inspect the native input that paints the border and fill;
+the reference paints those same values on pseudo-elements instead.
+
+Tab buttons reset native browser borders/backgrounds so the selected cursor
+remains visible without importing the optional preflight. The built playground
+preserves `:dir()` selectors (`build.cssTarget: 'esnext'`): lowering them to
+language selectors breaks explicit RTL pagination and scroll masks. Its theme
+comes from the shared tokens rather than an overriding dark color scheme.
+Plain-text popover and dropdown triggers use the shared button recipe and keep
+a real focusable box; wrappers around authored buttons still use `display: contents`.
+The shared dialog controller cycles Tab/Shift+Tab inside open dialogs, including
+dynamic disabled/hidden controls and native radio-group tab stops.
+
+The `UMSystem Workflow` playground example composes a course form, tabs, card,
+buttons, input, number input, switch and chip. `e2e/umsystem-workflow.spec.ts`
+checks native submission/reset, retained drafts, theme changes and a 390px
+viewport. The input lifecycle browser suite uses the regular built Web package,
+as do the other playground scenarios.
+
 ## Importing the shared presentation
 
 Import `@umstack/core/css` once for the complete theme, motion, and component

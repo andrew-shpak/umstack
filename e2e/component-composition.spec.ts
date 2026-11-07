@@ -220,7 +220,7 @@ test.describe('Keyboard navigation composition', () => {
     const scope = preview.section('Disabled tab')
     const active = scope.getByRole('tab', { name: 'Active' })
     const disabled = scope.getByRole('tab', { name: 'Disabled' })
-    await expect(disabled).toHaveAttribute('aria-disabled', 'true')
+    await expect(disabled).toBeDisabled()
     await active.focus()
     await page.keyboard.press('ArrowRight')
     await expect(scope.getByRole('tab', { name: 'Other' })).toHaveAttribute('aria-selected', 'true')

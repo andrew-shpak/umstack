@@ -1,4 +1,5 @@
 import '@umstack/core/css/popover'
+import '@umstack/core/css/button'
 
 let popoverCounter = 0
 
@@ -43,6 +44,11 @@ export class OverlayTrigger {
     this.wrapper = document.createElement(wrapsNativeInvoker ? 'span' : 'button')
     if (this.wrapper instanceof HTMLButtonElement) this.wrapper.type = 'button'
     this.wrapper.className = options.className
+    if (this.wrapper instanceof HTMLButtonElement) {
+      this.wrapper.classList.add('btn')
+      this.wrapper.dataset.variant = 'flat'
+      this.wrapper.dataset.color = 'default'
+    }
     this.wrapper.append(...nodes)
     this.wrapper.addEventListener('click', (event) => {
       const invoker = this._invoker

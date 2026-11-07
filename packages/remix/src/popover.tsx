@@ -3,6 +3,7 @@ import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { PopoverPlacement } from '@umstack/core'
 import '@umstack/core/css/popover'
+import '@umstack/core/css/button'
 
 export interface PopoverSetup {
   placement?: PopoverPlacement
@@ -130,7 +131,9 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
         {trigger && (
           <button
             type="button"
-            class="popover-trigger"
+            class="popover-trigger btn"
+            data-variant="flat"
+            data-color="default"
             popovertarget={!controlled ? resolvedId : undefined}
             aria-controls={resolvedId}
             aria-haspopup={role as 'dialog' | 'menu' | 'listbox' | 'tree' | 'true'}

@@ -54,9 +54,8 @@ for (const kind of ['modal', 'drawer', 'alert-dialog']) {
       await page.keyboard.press('Tab')
       await expect(page.getByRole('button', { name: 'Confirm', exact: true })).toBeFocused()
       await page.keyboard.press('Tab')
-      // Native Chromium dialogs allow a stop in browser chrome before wrapping.
+      // The shared focus loop wraps directly, without a stop in browser chrome.
       await expect(page.locator('#outside')).not.toBeFocused()
-      await page.keyboard.press('Tab')
       await expect(page.getByRole('textbox', { name: 'Comment' })).toBeFocused()
       await page.locator('#outside').evaluate(node => node.focus())
       await expect(page.getByRole('textbox', { name: 'Comment' })).toBeFocused()

@@ -103,9 +103,10 @@ async function setTheme(page: Page, theme: Theme) {
 async function open(page: Page, slug: string, theme: Theme = 'light') {
   const preview = new ComponentPreview(page, slug)
   await preview.goto()
-  await setTheme(page, theme)
   // Freeze transitions/animations so computed values are final, not mid-transition.
   await page.addStyleTag({ content: '*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }' })
+  await setTheme(page, theme)
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
   return preview
 }
 
@@ -139,10 +140,11 @@ async function paint(page: Page, color: string): Promise<number[]> {
 
 async function expectColor(locator: Locator, prop: string, expected: string, pseudo: Pseudo = '', label = '') {
   const page = locator.page()
-  const actualValue = await css(locator, prop, pseudo)
-  const [actual, want] = [await paint(page, actualValue), await paint(page, expected)]
-  const message = `${label || prop}${pseudo}: got ${actualValue} (${actual}), want ${expected} (${want})`
-  for (let i = 0; i < 4; i++) expect(Math.abs(actual[i] - want[i]), message).toBeLessThanOrEqual(3)
+  const want = await paint(page, expected)
+  await expect.poll(async () => {
+    const actual = await paint(page, await css(locator, prop, pseudo))
+    return Math.max(...actual.map((channel, index) => Math.abs(channel - want[index])))
+  }, { message: `${label || prop}${pseudo} should resolve to ${expected}` }).toBeLessThanOrEqual(3)
 }
 
 async function expectTransparent(locator: Locator, prop = 'background-color') {
@@ -177,6 +179,7 @@ async function rem(page: Page, value: number) {
 }
 
 async function box(locator: Locator) {
+  await expect(locator).toBeVisible()
   const b = await locator.boundingBox()
   expect(b, 'element is rendered').not.toBeNull()
   return b!
@@ -454,7 +457,7 @@ test.describe('Checkbox parity', () => {
     const sizes = { sm: [16, 6, 0.875], md: [20, 7.2, 1], lg: [24, 8.4, 1.125] } as const
     for (const [size, [edge, radius, font]] of Object.entries(sizes)) {
       const root = item(preview, 'Sizes', size).locator('.checkbox')
-      const wrapper = root.locator('.checkbox-icon-wrapper')
+      const wrapper = root.locator('.checkbox-input')
       const b = await box(wrapper)
       near(b.width, edge)
       near(b.height, edge)
@@ -469,14 +472,14 @@ test.describe('Checkbox parity', () => {
     test(`unchecked border and checked fills follow tokens (${theme})`, async ({ page }) => {
       const preview = await open(page, 'checkbox', theme)
       // REF checkbox.ts:31-45 before:border-2 before:border-default
-      const unchecked = item(preview, 'States', 'unchecked').locator('.checkbox-icon-wrapper')
+      const unchecked = item(preview, 'States', 'unchecked').locator('.checkbox-input')
       const ownBorder = await px(unchecked, 'border-top-width')
       const pseudo: Pseudo = ownBorder > 0 ? '' : '::before'
       expect(await px(unchecked, 'border-top-width', pseudo), 'unchecked border width').toBe(2)
       await expectColor(unchecked, 'border-top-color', tok(theme, 'default'), pseudo, 'unchecked border')
       // REF checkbox.ts color.* after:bg-<color>
       for (const [color, token] of [['primary', 'primary'], ['secondary', 'secondary'], ['success', 'success'], ['default', 'default']] as const) {
-        const wrapper = item(preview, 'Colors', color).locator('.checkbox-icon-wrapper')
+        const wrapper = item(preview, 'Colors', color).locator('.checkbox-input')
         const painted = await paintedBackground(wrapper)
         const [actual, want] = [await paint(page, painted), await paint(page, tok(theme, token))]
         for (let i = 0; i < 4; i++) expect(Math.abs(actual[i] - want[i]), `checked ${color} fill ${painted}`).toBeLessThanOrEqual(3)
@@ -660,6 +663,8 @@ test.describe('Tabs parity', () => {
       await expect(list).toHaveCSS('column-gap', '8px')
       await expect(list, `${size} list radius`).toHaveCSS('border-top-left-radius', `${listRadius}px`)
       const tab = scope.locator('.tab').first()
+      await expect(tab).toHaveCSS('border-top-width', '0px')
+      await expectTransparent(tab)
       near((await box(tab)).height, h)
       await expect(tab).toHaveCSS('padding-left', '12px')
       await expect(tab, `${size} tab font`).toHaveCSS('font-size', `${await rem(page, font)}px`)
@@ -681,6 +686,10 @@ test.describe('Tabs parity', () => {
       expect(await css(defaultCursor, 'box-shadow')).toBe(await computedShadow(page, SHADOWS[theme].small))
       // REF tabs.ts:93 light → transparent list; :96 bordered → border-medium border-default-200
       await expectTransparent(item(preview, 'Variants', 'light').locator('.tabs-list'))
+      const light = item(preview, 'Variants', 'light')
+      await expect(light.locator('.tab-cursor')).toBeVisible()
+      await expectColor(light.locator('.tab-cursor'), 'background-color', tok(theme, 'primary'), '', 'light selected cursor')
+      await expectColor(light.locator('.tab[aria-selected="true"]'), 'color', tok(theme, 'primary-foreground'), '', 'light selected text')
       const bordered = item(preview, 'Variants', 'bordered').locator('.tabs-list')
       await expectTransparent(bordered)
       await expect(bordered).toHaveCSS('border-top-width', '2px')
