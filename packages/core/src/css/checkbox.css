@@ -38,15 +38,18 @@
 
 		&[data-size="sm"] {
 			--checkbox-size: 1rem;
+			--checkbox-radius: calc(var(--um-radius-medium) * 0.5);
 			font-size: var(--um-font-size-small);
 		}
 		&:not([data-size]),
 		&[data-size="md"] {
 			--checkbox-size: 1.25rem;
+			--checkbox-radius: calc(var(--um-radius-medium) * 0.6);
 			font-size: var(--um-font-size-medium);
 		}
 		&[data-size="lg"] {
 			--checkbox-size: 1.5rem;
+			--checkbox-radius: calc(var(--um-radius-medium) * 0.7);
 			font-size: var(--um-font-size-large);
 		}
 
@@ -73,7 +76,7 @@
 		width: var(--checkbox-size);
 		height: var(--checkbox-size);
 		border: 2px solid var(--um-default);
-		border-radius: var(--um-radius-small);
+		border-radius: var(--checkbox-radius);
 		cursor: pointer;
 		transition:
 			background-color 200ms,
@@ -84,13 +87,13 @@
 			border-radius: 0;
 		}
 		.checkbox[data-radius="sm"] & {
-			border-radius: var(--um-radius-small);
+			border-radius: calc(var(--um-radius-medium) * 0.5);
 		}
 		.checkbox[data-radius="md"] & {
-			border-radius: var(--um-radius-medium);
+			border-radius: calc(var(--um-radius-medium) * 0.6);
 		}
 		.checkbox[data-radius="lg"] & {
-			border-radius: var(--um-radius-large);
+			border-radius: calc(var(--um-radius-medium) * 0.7);
 		}
 		.checkbox[data-radius="full"] & {
 			border-radius: 9999px;

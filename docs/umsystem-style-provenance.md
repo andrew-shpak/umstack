@@ -50,6 +50,47 @@ plain CSS tokens. Their focused tests cover their public behavior; CSS contract
 tests check token coverage, light/dark values, keyframe schedules, opt-outs,
 and reduced motion. These static contracts do not assert browser rendering.
 
+## Component recipe parity (2026-11-07)
+
+Component styles were re-audited against `umsystem-ui` revision
+`b508993b070a95dc84d8d70737bd1b538741362e`. The core CSS adopts these UMSystem
+deviations from the original HeroUI recipes:
+
+- Buttons (`app/src/components/ui/styles/utils/variants.ts`,
+  `components/button.ts`): bordered, light, ghost and faded text uses
+  `primary-700`, `secondary-700`, `success-800`, `warning-800` and `danger-700`;
+  flat text uses the `-800` tones (`danger-700`). Solid, shadow and hovered
+  ghost danger use `--um-danger-solid` (`danger-600`, or `danger-300` inside a
+  dark boundary) with white `--um-danger-solid-foreground`; theme boundaries
+  define both, so nested light/dark regions resolve correctly. Enabled buttons
+  no longer fade on hover. Labels wrap (`white-space: normal`, centered) inside
+  `min-height` size boxes with `py-1`/`py-2`/`py-3`; icon-only buttons stay square.
+- Transitions (`app/styles/ui-utilities.css`): `transition-transform-colors-opacity`
+  now animates only `transform, scale, opacity`; Button and ToggleButton follow it.
+- Fields (`utils/field-compound-variants.ts`, `components/input.ts`): Input,
+  Select, Textarea, NumberInput, Autocomplete and DatePicker labels,
+  placeholders and descriptions use `foreground-600`; errors and invalid
+  labels use `danger-700`.
+- Choice controls (`utils/choice-group-variants.ts`, `components/checkbox.ts`,
+  `components/radio.ts`): CheckboxGroup label `foreground-500`, helper
+  `foreground-600`, invalid text `danger-700`; Radio descriptions
+  `foreground-600`. Checkbox corners are `radius-medium × 0.5/0.6/0.7` for
+  sm/md/lg size and radius.
+- Tabs (`components/tabs.ts`): tab text `default-600`, `px-3` at every size,
+  disabled opacity `0.3`, and a `default-100` hover surface for unselected tabs.
+  The library-only underlined variant keeps its hover fade.
+- Card (`components/card.ts`): header, body and footer use `p-3` (0.75rem).
+  Card and Tooltip previously referenced `--space-*` and `--page-gutter`, which
+  no core stylesheet defines, so card slots rendered without padding outside the
+  playground. The library keeps its card border and slot dividers; UMSystem
+  screens commonly add a border to cards.
+
+`packages/core/src/__tests__/umsystem-style-parity.test.ts` holds the captured
+values and checks that every fallback-free custom property resolves inside core
+CSS, except the adapter-written `--tooltip-offset`, `--toast-duration` and
+`--autocomplete-item-height`. These are source contracts; computed colors and
+sizes are checked in the browser suite.
+
 ## Importing the shared presentation
 
 Import `@umstack/core/css` once for the complete theme, motion, and component

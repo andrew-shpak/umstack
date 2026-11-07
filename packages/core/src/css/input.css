@@ -28,7 +28,7 @@
 
   .input-label {
     font-size: var(--um-font-size-small);
-    color: var(--um-default-600);
+    color: var(--um-foreground-600);
     font-weight: 500;
     padding-bottom: 0.125rem;
   }
@@ -134,7 +134,7 @@
   .input-wrapper:has([aria-invalid="true"]) .input-label,
   .input-wrapper[data-invalid="true"] .input-label,
   .input-wrapper[data-validation-state="invalid"] .input-label {
-    color: var(--um-danger);
+    color: var(--um-danger-700);
   }
 
   /* ── Validation state: warning ──────────── */
@@ -192,7 +192,7 @@
 
   .input-wrapper[data-label-placement="inside"] .input-label {
     font-size: var(--um-font-size-tiny);
-    color: var(--um-default-600);
+    color: var(--um-foreground-600);
     padding-bottom: 0;
     cursor: text;
   }
@@ -223,7 +223,7 @@
     font: inherit;
 
     &::placeholder {
-      color: var(--um-default-500);
+      color: var(--um-foreground-600);
     }
   }
 
@@ -268,10 +268,10 @@
   }
 
   .input-description {
-    color: var(--um-default-500);
+    color: var(--um-foreground-600);
   }
 
   .input-error {
-    color: var(--um-danger);
+    color: var(--um-danger-700);
   }
 }

@@ -22,7 +22,7 @@
 		-webkit-tap-highlight-color: transparent;
 
 		/* Animation */
-		transition-property: transform, scale, color, background-color, border-color, opacity;
+		transition-property: transform, scale, opacity;
 		transition-timing-function: var(--um-transition-easing);
 		transition-duration: var(--um-transition-duration);
 

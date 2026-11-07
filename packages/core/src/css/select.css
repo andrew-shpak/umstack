@@ -37,7 +37,7 @@
 
 	.select-label {
 		font-size: var(--um-font-size-small);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		font-weight: 500;
 	}
 
@@ -241,14 +241,14 @@
 
 	.select-wrapper[data-label-placement="inside"] .select-label {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		padding-bottom: 0;
 		cursor: pointer;
 	}
 
 	.select-wrapper:has([aria-invalid="true"]) .select-label,
 	.select-wrapper[data-invalid="true"] .select-label {
-		color: var(--um-danger);
+		color: var(--um-danger-700);
 	}
 
 	/* ── Control row (value + icon in a horizontal line) ── */
@@ -287,7 +287,7 @@
 		white-space: nowrap;
 
 		&.select-placeholder {
-			color: var(--um-default-500);
+			color: var(--um-foreground-600);
 		}
 	}
 
@@ -392,11 +392,11 @@
 
 	.select-description {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-default-400);
+		color: var(--um-foreground-600);
 	}
 
 	.select-error {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-danger);
+		color: var(--um-danger-700);
 	}
 }

@@ -51,7 +51,7 @@
 
 	.date-picker-label {
 		font-size: var(--um-font-size-small);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		font-weight: 500;
 		padding-bottom: 0.125rem;
 	}
@@ -63,7 +63,7 @@
 
 	.date-picker-wrapper:has([aria-invalid="true"]) .date-picker-label,
 	.date-picker-wrapper[data-invalid="true"] .date-picker-label {
-		color: var(--um-danger);
+		color: var(--um-danger-700);
 	}
 
 	.date-picker-field-wrapper {
@@ -213,7 +213,7 @@
 
 	.date-picker-wrapper[data-label-placement="inside"] .date-picker-label {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		padding-bottom: 0;
 		cursor: text;
 	}
@@ -499,11 +499,11 @@
 
 	.date-picker-description {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-default-400);
+		color: var(--um-foreground-600);
 	}
 
 	.date-picker-error {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-danger);
+		color: var(--um-danger-700);
 	}
 }

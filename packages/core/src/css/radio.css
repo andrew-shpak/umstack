@@ -111,6 +111,6 @@
 
 	.radio-description {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-default-500);
+		color: var(--um-foreground-600);
 	}
 }

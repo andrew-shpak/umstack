@@ -40,7 +40,7 @@
 
 	.textarea-label {
 		font-size: var(--um-font-size-small);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		font-weight: 500;
 		padding-bottom: 0.125rem;
 	}
@@ -187,7 +187,7 @@
 
 	.textarea-wrapper[data-label-placement="inside"] .textarea-label {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		padding-bottom: 0;
 		cursor: text;
 	}
@@ -195,7 +195,7 @@
 	.textarea-wrapper:has(:user-invalid) .textarea-label,
 	.textarea-wrapper:has([aria-invalid="true"]) .textarea-label,
 	.textarea-wrapper[data-invalid="true"] .textarea-label {
-		color: var(--um-danger);
+		color: var(--um-danger-700);
 	}
 
 	.textarea-wrapper[data-label-placement="inside"] .textarea-inner-wrapper {
@@ -231,7 +231,7 @@
 		}
 
 		&::placeholder {
-			color: var(--um-default-500);
+			color: var(--um-foreground-600);
 		}
 	}
 

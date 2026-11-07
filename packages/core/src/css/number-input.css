@@ -51,7 +51,7 @@
 
 	.number-input-label {
 		font-size: var(--um-font-size-small);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		font-weight: 500;
 		padding-bottom: 0.125rem;
 	}
@@ -64,7 +64,7 @@
 	.number-input-wrapper:has(:user-invalid) .number-input-label,
 	.number-input-wrapper:has([aria-invalid="true"]) .number-input-label,
 	.number-input-wrapper[data-invalid="true"] .number-input-label {
-		color: var(--um-danger);
+		color: var(--um-danger-700);
 	}
 
 	.number-input-field-wrapper {
@@ -223,7 +223,7 @@
 
 	.number-input-wrapper[data-label-placement="inside"] .number-input-label {
 		font-size: var(--um-font-size-tiny);
-		color: var(--um-default-600);
+		color: var(--um-foreground-600);
 		padding-bottom: 0;
 		cursor: text;
 	}
@@ -255,7 +255,7 @@
 		text-align: start;
 
 		&::placeholder {
-			color: var(--um-default-500);
+			color: var(--um-foreground-600);
 		}
 
 		&::-webkit-inner-spin-button,

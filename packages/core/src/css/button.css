@@ -8,8 +8,9 @@
     justify-content: center;
     box-sizing: border-box;
     overflow: hidden;
-    white-space: nowrap;
-    min-width: max-content;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
 
     /* Typography */
     font-weight: 400;
@@ -24,7 +25,8 @@
     -webkit-tap-highlight-color: transparent;
 
     /* Animation */
-    transition-property: transform, scale, color, background-color, border-color, opacity;
+    /* UMSystem transition-transform-colors-opacity no longer animates colors. */
+    transition-property: transform, scale, opacity;
     transition-timing-function: var(--um-transition-easing);
     transition-duration: var(--um-transition-duration);
     transform: translateZ(0);
@@ -33,8 +35,9 @@
 
     &[data-size="sm"] {
       padding-inline: 0.75rem;
+      padding-block: 0.25rem;
       min-width: 4rem;
-      height: 2rem;
+      min-height: 2rem;
       font-size: var(--um-font-size-tiny);
       line-height: var(--um-line-height-tiny);
       gap: 0.5rem;
@@ -43,8 +46,9 @@
 
     &[data-size="md"] {
       padding-inline: 1rem;
+      padding-block: 0.5rem;
       min-width: 5rem;
-      height: 2.5rem;
+      min-height: 2.5rem;
       font-size: var(--um-font-size-small);
       line-height: var(--um-line-height-small);
       gap: 0.5rem;
@@ -53,8 +57,9 @@
 
     &[data-size="lg"] {
       padding-inline: 1.5rem;
+      padding-block: 0.75rem;
       min-width: 6rem;
-      height: 3rem;
+      min-height: 3rem;
       font-size: var(--um-font-size-medium);
       line-height: var(--um-line-height-medium);
       gap: 0.75rem;
@@ -79,9 +84,9 @@
       padding-inline: 0;
       gap: 0;
 
-      &[data-size="sm"] { min-width: 2rem; width: 2rem; }
-      &[data-size="md"] { min-width: 2.5rem; width: 2.5rem; }
-      &[data-size="lg"] { min-width: 3rem; width: 3rem; }
+      &[data-size="sm"] { min-width: 2rem; width: 2rem; height: 2rem; }
+      &[data-size="md"] { min-width: 2.5rem; width: 2.5rem; height: 2.5rem; }
+      &[data-size="lg"] { min-width: 3rem; width: 3rem; height: 3rem; }
     }
 
     &:not([data-icon-only]) > svg {
@@ -96,7 +101,7 @@
       &[data-color="secondary"] { background-color: var(--um-secondary); color: var(--um-secondary-foreground); }
       &[data-color="success"] { background-color: var(--um-success); color: var(--um-success-foreground); }
       &[data-color="warning"] { background-color: var(--um-warning); color: var(--um-warning-foreground); }
-      &[data-color="danger"] { background-color: var(--um-danger); color: var(--um-danger-foreground); }
+      &[data-color="danger"] { background-color: var(--um-danger-solid); color: var(--um-danger-solid-foreground); }
     }
 
     /* ── Variant: bordered ───────────────────── */
@@ -106,11 +111,11 @@
       border: var(--um-border-width-medium) solid;
 
       &[data-color="default"] { border-color: var(--um-default); color: var(--um-foreground); }
-      &[data-color="primary"] { border-color: var(--um-primary); color: var(--um-primary); }
-      &[data-color="secondary"] { border-color: var(--um-secondary); color: var(--um-secondary); }
-      &[data-color="success"] { border-color: var(--um-success); color: var(--um-success); }
-      &[data-color="warning"] { border-color: var(--um-warning); color: var(--um-warning); }
-      &[data-color="danger"] { border-color: var(--um-danger); color: var(--um-danger); }
+      &[data-color="primary"] { border-color: var(--um-primary); color: var(--um-primary-700); }
+      &[data-color="secondary"] { border-color: var(--um-secondary); color: var(--um-secondary-700); }
+      &[data-color="success"] { border-color: var(--um-success); color: var(--um-success-800); }
+      &[data-color="warning"] { border-color: var(--um-warning); color: var(--um-warning-800); }
+      &[data-color="danger"] { border-color: var(--um-danger); color: var(--um-danger-700); }
     }
 
     /* ── Variant: light ──────────────────────── */
@@ -119,11 +124,11 @@
       background-color: transparent;
 
       &[data-color="default"] { color: var(--um-default-foreground); }
-      &[data-color="primary"] { color: var(--um-primary); }
-      &[data-color="secondary"] { color: var(--um-secondary); }
-      &[data-color="success"] { color: var(--um-success); }
-      &[data-color="warning"] { color: var(--um-warning); }
-      &[data-color="danger"] { color: var(--um-danger); }
+      &[data-color="primary"] { color: var(--um-primary-700); }
+      &[data-color="secondary"] { color: var(--um-secondary-700); }
+      &[data-color="success"] { color: var(--um-success-800); }
+      &[data-color="warning"] { color: var(--um-warning-800); }
+      &[data-color="danger"] { color: var(--um-danger-700); }
 
       &:is(:hover, [data-hover="true"]) {
         &[data-color="default"] { background-color: color-mix(in oklch, var(--um-default) 40%, transparent); }
@@ -139,11 +144,11 @@
 
     &[data-variant="flat"] {
       &[data-color="default"] { background-color: color-mix(in oklch, var(--um-default) 40%, transparent); color: var(--um-default-700); }
-      &[data-color="primary"] { background-color: color-mix(in oklch, var(--um-primary) 20%, transparent); color: var(--um-primary-600); }
-      &[data-color="secondary"] { background-color: color-mix(in oklch, var(--um-secondary) 20%, transparent); color: var(--um-secondary-600); }
-      &[data-color="success"] { background-color: color-mix(in oklch, var(--um-success) 20%, transparent); color: var(--um-success-700); }
-      &[data-color="warning"] { background-color: color-mix(in oklch, var(--um-warning) 20%, transparent); color: var(--um-warning-700); }
-      &[data-color="danger"] { background-color: color-mix(in oklch, var(--um-danger) 20%, transparent); color: var(--um-danger-600); }
+      &[data-color="primary"] { background-color: color-mix(in oklch, var(--um-primary) 20%, transparent); color: var(--um-primary-800); }
+      &[data-color="secondary"] { background-color: color-mix(in oklch, var(--um-secondary) 20%, transparent); color: var(--um-secondary-800); }
+      &[data-color="success"] { background-color: color-mix(in oklch, var(--um-success) 20%, transparent); color: var(--um-success-800); }
+      &[data-color="warning"] { background-color: color-mix(in oklch, var(--um-warning) 20%, transparent); color: var(--um-warning-800); }
+      &[data-color="danger"] { background-color: color-mix(in oklch, var(--um-danger) 20%, transparent); color: var(--um-danger-700); }
     }
 
     /* ── Variant: faded ──────────────────────── */
@@ -153,11 +158,11 @@
       background-color: var(--um-default-100);
 
       &[data-color="default"] { color: var(--um-default-foreground); }
-      &[data-color="primary"] { color: var(--um-primary); }
-      &[data-color="secondary"] { color: var(--um-secondary); }
-      &[data-color="success"] { color: var(--um-success); }
-      &[data-color="warning"] { color: var(--um-warning); }
-      &[data-color="danger"] { color: var(--um-danger); }
+      &[data-color="primary"] { color: var(--um-primary-700); }
+      &[data-color="secondary"] { color: var(--um-secondary-700); }
+      &[data-color="success"] { color: var(--um-success-800); }
+      &[data-color="warning"] { color: var(--um-warning-800); }
+      &[data-color="danger"] { color: var(--um-danger-700); }
     }
 
     /* ── Variant: shadow ─────────────────────── */
@@ -168,7 +173,7 @@
       &[data-color="secondary"] { background-color: var(--um-secondary); color: var(--um-secondary-foreground); box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--um-secondary) 40%, transparent); }
       &[data-color="success"] { background-color: var(--um-success); color: var(--um-success-foreground); box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--um-success) 40%, transparent); }
       &[data-color="warning"] { background-color: var(--um-warning); color: var(--um-warning-foreground); box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--um-warning) 40%, transparent); }
-      &[data-color="danger"] { background-color: var(--um-danger); color: var(--um-danger-foreground); box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--um-danger) 40%, transparent); }
+      &[data-color="danger"] { background-color: var(--um-danger-solid); color: var(--um-danger-solid-foreground); box-shadow: 0 10px 15px -3px color-mix(in oklch, var(--um-danger) 40%, transparent); }
     }
 
     /* ── Variant: ghost ──────────────────────── */
@@ -178,11 +183,11 @@
       border: var(--um-border-width-medium) solid;
 
       &[data-color="default"] { border-color: var(--um-default); color: var(--um-default-foreground); }
-      &[data-color="primary"] { border-color: var(--um-primary); color: var(--um-primary); }
-      &[data-color="secondary"] { border-color: var(--um-secondary); color: var(--um-secondary); }
-      &[data-color="success"] { border-color: var(--um-success); color: var(--um-success); }
-      &[data-color="warning"] { border-color: var(--um-warning); color: var(--um-warning); }
-      &[data-color="danger"] { border-color: var(--um-danger); color: var(--um-danger); }
+      &[data-color="primary"] { border-color: var(--um-primary); color: var(--um-primary-700); }
+      &[data-color="secondary"] { border-color: var(--um-secondary); color: var(--um-secondary-700); }
+      &[data-color="success"] { border-color: var(--um-success); color: var(--um-success-800); }
+      &[data-color="warning"] { border-color: var(--um-warning); color: var(--um-warning-800); }
+      &[data-color="danger"] { border-color: var(--um-danger); color: var(--um-danger-700); }
 
       &:is(:hover, [data-hover="true"]) {
         &[data-color="default"] { background-color: var(--um-default); }
@@ -190,7 +195,7 @@
         &[data-color="secondary"] { background-color: var(--um-secondary); color: var(--um-secondary-foreground); }
         &[data-color="success"] { background-color: var(--um-success); color: var(--um-success-foreground); }
         &[data-color="warning"] { background-color: var(--um-warning); color: var(--um-warning-foreground); }
-        &[data-color="danger"] { background-color: var(--um-danger); color: var(--um-danger-foreground); }
+        &[data-color="danger"] { background-color: var(--um-danger-solid); color: var(--um-danger-solid-foreground); }
       }
     }
 
@@ -200,17 +205,7 @@
       scale: 0.97;
     }
 
-    &:is(
-      [data-variant="solid"],
-      [data-variant="faded"],
-      [data-variant="flat"],
-      [data-variant="bordered"],
-      [data-variant="shadow"]
-    ) {
-      &:is(:hover, [data-hover="true"]) {
-        opacity: var(--um-opacity-hover);
-      }
-    }
+    /* UMSystem keeps enabled buttons opaque on hover: fading lowers text contrast. */
 
     &:is(:focus-visible, [data-focus-visible="true"]) {
       z-index: 10;
