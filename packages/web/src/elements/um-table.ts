@@ -1,5 +1,14 @@
 import '@umstack/core/css/table'
 
+/**
+ * Custom-element wrappers sit between native table parts (`table > um-table-header > thead`).
+ * As ordinary inline boxes they make the browser generate anonymous table boxes, so header
+ * and body cells stop sharing columns; `display: contents` removes the wrapper box itself.
+ */
+function removeWrapperBox(el: HTMLElement) {
+  el.style.display = 'contents'
+}
+
 export class UmTable extends HTMLElement {
   static observedAttributes = ['striped', 'compact', 'sticky-header', 'layout']
 
@@ -8,6 +17,8 @@ export class UmTable extends HTMLElement {
   private _table: HTMLTableElement | null = null
 
   connectedCallback() {
+    // Moving an upgraded table reconnects it; its native structure already exists.
+    if (this._root) return
     this._buildDom()
   }
 
@@ -29,12 +40,15 @@ export class UmTable extends HTMLElement {
     const childNodes = Array.from(this.childNodes).filter(
       (n) => !(n instanceof HTMLElement && n.classList.contains('table-root'))
     )
+    // The footer is a sibling of the scroll wrapper, never a part of the native table.
+    const footers: Node[] = []
     for (const child of childNodes) {
-      table.appendChild(child)
+      if (child instanceof HTMLElement && child.localName === 'um-table-footer') footers.push(child)
+      else table.appendChild(child)
     }
 
     wrapper.appendChild(table)
-    root.appendChild(wrapper)
+    root.append(wrapper, ...footers)
 
     this._root = root
     this._wrapper = wrapper
@@ -57,7 +71,12 @@ export class UmTable extends HTMLElement {
 }
 
 export class UmTableHeader extends HTMLElement {
+  private _built = false
+
   connectedCallback() {
+    if (this._built) return
+    this._built = true
+    removeWrapperBox(this)
     const el = document.createElement('thead')
     el.className = 'table-header'
     for (const child of Array.from(this.childNodes)) {
@@ -73,6 +92,7 @@ export class UmTableColumn extends HTMLElement {
   private _el: HTMLTableCellElement | null = null
 
   connectedCallback() {
+    if (this._el) return
     this._buildDom()
   }
 
@@ -82,6 +102,7 @@ export class UmTableColumn extends HTMLElement {
   }
 
   private _buildDom() {
+    removeWrapperBox(this)
     const el = document.createElement('th')
     el.className = 'table-column-header'
     el.scope = 'col'
@@ -106,13 +127,23 @@ export class UmTableColumn extends HTMLElement {
     const sortDirection = this.getAttribute('sort-direction')
     if (sortDirection) { el.dataset.sortDirection = sortDirection } else { delete el.dataset.sortDirection }
 
+    // Matches React Aria column headers: sorted columns announce their direction, other sortable columns "none".
+    const ariaSort = sortDirection === 'asc' ? 'ascending' : sortDirection === 'desc' ? 'descending'
+      : this.hasAttribute('sortable') ? 'none' : null
+    if (ariaSort) { el.setAttribute('aria-sort', ariaSort) } else { el.removeAttribute('aria-sort') }
+
     const width = this.getAttribute('width')
     if (width) { el.style.width = width } else { el.style.removeProperty('width') }
   }
 }
 
 export class UmTableBody extends HTMLElement {
+  private _built = false
+
   connectedCallback() {
+    if (this._built) return
+    this._built = true
+    removeWrapperBox(this)
     const el = document.createElement('tbody')
     el.className = 'table-body'
 
@@ -150,6 +181,7 @@ export class UmTableRow extends HTMLElement {
   private _el: HTMLTableRowElement | null = null
 
   connectedCallback() {
+    if (this._el) return
     this._buildDom()
   }
 
@@ -159,6 +191,7 @@ export class UmTableRow extends HTMLElement {
   }
 
   private _buildDom() {
+    removeWrapperBox(this)
     const el = document.createElement('tr')
     el.className = 'table-row'
 
@@ -185,6 +218,7 @@ export class UmTableCell extends HTMLElement {
   private _el: HTMLTableCellElement | null = null
 
   connectedCallback() {
+    if (this._el) return
     this._buildDom()
   }
 
@@ -194,6 +228,7 @@ export class UmTableCell extends HTMLElement {
   }
 
   private _buildDom() {
+    removeWrapperBox(this)
     const el = document.createElement('td')
     el.className = 'table-cell'
 
@@ -213,12 +248,16 @@ export class UmTableCell extends HTMLElement {
     if (pinned) { el.dataset.pinned = pinned } else { delete el.dataset.pinned }
 
     const colSpan = this.getAttribute('col-span')
-    if (colSpan) { el.colSpan = parseInt(colSpan, 10) }
+    if (colSpan) { el.colSpan = parseInt(colSpan, 10) } else { el.removeAttribute('colspan') }
   }
 }
 
 export class UmTableFooter extends HTMLElement {
+  private _built = false
+
   connectedCallback() {
+    if (this._built) return
+    this._built = true
     const el = document.createElement('div')
     el.className = 'table-footer'
     for (const child of Array.from(this.childNodes)) {

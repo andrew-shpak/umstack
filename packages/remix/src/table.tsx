@@ -75,6 +75,7 @@ export function TableColumn(handle: Handle, setup: TableColumnSetup = {}) {
         data-pinned={pinned}
         data-sortable={sortable ? '' : undefined}
         data-sort-direction={sortDirection}
+        aria-sort={sortDirection === 'asc' ? 'ascending' : sortDirection === 'desc' ? 'descending' : sortable ? 'none' : undefined}
       >
         {children}
       </th>
@@ -89,10 +90,16 @@ export interface TableBodyProps {
   children?: RemixNode
 }
 
+/** Mapped data arrives as (possibly nested) arrays; an array of nothing is still empty. */
+function hasRows(children: RemixNode): boolean {
+  if (Array.isArray(children)) return children.some(hasRows)
+  return children != null && children !== false && children !== true && children !== ''
+}
+
 export function TableBody(handle: Handle, _setup: {} = {}) {
   return ({ class: className, emptyContent, colSpan = 1, children }: TableBodyProps) => (
     <tbody class={cls('table-body', className)}>
-      {children ? (
+      {hasRows(children) ? (
         children
       ) : emptyContent ? (
         <tr class="table-row table-empty-row">

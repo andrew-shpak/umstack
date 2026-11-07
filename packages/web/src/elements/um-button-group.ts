@@ -1,35 +1,33 @@
 import '@umstack/core/css/button'
 
 export class UmButtonGroup extends HTMLElement {
-  static observedAttributes = ['variant', 'color', 'size', 'full-width']
+  static observedAttributes = ['variant', 'color', 'size', 'radius', 'full-width', 'disabled']
 
   connectedCallback() {
-    this.className = 'btn-group'
+    this.classList.add('btn-group')
     this.setAttribute('role', 'group')
     this._syncAttributes()
   }
 
   attributeChangedCallback() {
-    if (this.isConnected) {
-      this._syncAttributes()
+    if (!this.isConnected) return
+    this._syncAttributes()
+    // Grouped buttons inherit appearance and disabled state, like the reference ButtonGroup context.
+    for (const button of this.querySelectorAll('um-button')) {
+      const refresh = (button as HTMLElement & { refresh?: () => void }).refresh
+      if (typeof refresh === 'function' && button.closest('um-button-group') === this) refresh.call(button)
     }
   }
 
   private _syncAttributes() {
-    const variant = this.getAttribute('variant')
-    const color = this.getAttribute('color')
-    const size = this.getAttribute('size')
-
-    if (variant) this.dataset.variant = variant
-    else delete this.dataset.variant
-
-    if (color) this.dataset.color = color
-    else delete this.dataset.color
-
-    if (size) this.dataset.size = size
-    else delete this.dataset.size
-
+    for (const name of ['variant', 'color', 'size'] as const) {
+      const value = this.getAttribute(name)
+      if (value) this.dataset[name] = value
+      else delete this.dataset[name]
+    }
     if (this.hasAttribute('full-width')) this.dataset.fullWidth = ''
     else delete this.dataset.fullWidth
+    if (this.hasAttribute('disabled')) this.setAttribute('aria-disabled', 'true')
+    else this.removeAttribute('aria-disabled')
   }
 }

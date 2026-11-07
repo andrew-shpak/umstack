@@ -2,28 +2,44 @@ import '@umstack/core/css/button'
 import '@umstack/core/css/ripple'
 import { triggerRipple } from '@umstack/core'
 
-const CLOSE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+/** Appearance attributes a surrounding `<um-button-group>` supplies when the button omits them. */
+const GROUP_ATTRIBUTES = ['variant', 'color', 'size', 'radius'] as const
+const DEFAULTS: Record<string, string> = { variant: 'solid', color: 'default', size: 'md' }
 
 export class UmButton extends HTMLElement {
   static observedAttributes = [
     'variant', 'color', 'size', 'radius', 'full-width', 'icon-only',
     'disable-animation', 'disable-ripple', 'disabled', 'loading', 'spinner-placement',
-    'href', 'type', 'name', 'value', 'form', 'title',
+    'href', 'type', 'name', 'value', 'form', 'title', 'aria-label',
   ]
 
   private _slot: Node[] | null = null
   private _spinnerSlot: Node[] | null = null
+  private _el: HTMLButtonElement | HTMLAnchorElement | null = null
+  private _defaultSpinner: HTMLSpanElement | null = null
 
   connectedCallback() {
     this._captureSlot()
-    this._render()
+    this.refresh()
   }
 
   attributeChangedCallback() {
     if (this.isConnected) {
       this._captureSlot()
-      this._render()
+      this.refresh()
     }
+  }
+
+  /** Re-reads own and inherited group attributes; called by `<um-button-group>` when it changes. */
+  refresh() {
+    const isAnchor = this.hasAttribute('href')
+    let el = this._el
+    if (!el || (el.tagName === 'A') !== isAnchor) {
+      el = this._createElement(isAnchor)
+      this._el = el
+    }
+    this._patch(el, isAnchor)
+    if (el.parentNode !== this || this.childNodes.length !== 1) this.replaceChildren(el)
   }
 
   private _captureSlot() {
@@ -44,104 +60,97 @@ export class UmButton extends HTMLElement {
     this._spinnerSlot = spinner.length > 0 ? spinner : null
   }
 
-  private _render() {
-    const href = this.getAttribute('href')
-    const isAnchor = href != null
-    const isDisabled = this.hasAttribute('disabled')
-    const isLoading = this.hasAttribute('loading')
-    const spinnerPlacement = this.getAttribute('spinner-placement') || 'start'
-    const disableRipple = this.hasAttribute('disable-ripple') || this.hasAttribute('disable-animation')
-
-    const tag = isAnchor ? 'a' : 'button'
-    const el = document.createElement(tag)
+  private _createElement(isAnchor: boolean) {
+    const el = document.createElement(isAnchor ? 'a' : 'button')
     el.className = 'btn'
-
-    // Data attributes with defaults
-    el.dataset.variant = this.getAttribute('variant') || 'flat'
-    el.dataset.color = this.getAttribute('color') || 'default'
-    el.dataset.size = this.getAttribute('size') || 'md'
-
-    const radius = this.getAttribute('radius')
-    if (radius) el.dataset.radius = radius
-
-    if (this.hasAttribute('full-width')) el.dataset.fullWidth = ''
-    if (this.hasAttribute('icon-only')) el.dataset.iconOnly = ''
-    if (this.hasAttribute('disable-animation')) el.dataset.disableAnimation = ''
-
-    // Loading state
-    if (isLoading) {
-      el.dataset.loading = 'true'
-      el.setAttribute('aria-busy', 'true')
-      el.setAttribute('disabled', '')
-    }
-
-    // Disabled state
-    if (isDisabled && !isLoading) {
-      if (isAnchor) {
-        el.setAttribute('aria-disabled', 'true')
-        el.setAttribute('tabindex', '-1')
-      } else {
-        ;(el as HTMLButtonElement).disabled = true
-      }
-    }
-
-    // Anchor-specific attributes
-    if (isAnchor) {
-      ;(el as HTMLAnchorElement).href = href!
-    } else {
-      // Button-specific attributes
-      const type = this.getAttribute('type')
-      if (type) (el as HTMLButtonElement).type = type as 'submit' | 'reset' | 'button'
-
-      const name = this.getAttribute('name')
-      if (name) (el as HTMLButtonElement).name = name
-
-      const value = this.getAttribute('value')
-      if (value) (el as HTMLButtonElement).value = value
-
-      const form = this.getAttribute('form')
-      if (form) el.setAttribute('form', form)
-
-      if (isDisabled || isLoading) {
-        ;(el as HTMLButtonElement).disabled = true
-      }
-    }
-
-    const titleAttr = this.getAttribute('title')
-    if (titleAttr) el.title = titleAttr
-
-    // Build content — custom spinner (slot="spinner") wins over default
-    const spinnerNodes: Node[] = this._spinnerSlot
-      ? this._spinnerSlot
-      : [(() => {
-          const s = document.createElement('span')
-          s.className = 'btn-spinner'
-          s.setAttribute('aria-hidden', 'true')
-          return s
-        })()]
-
-    if (isLoading && spinnerPlacement === 'start') {
-      for (const n of spinnerNodes) el.appendChild(n)
-    }
-
-    // Move captured slot content into the inner element
-    if (this._slot) {
-      for (const child of this._slot) {
-        el.appendChild(child)
-      }
-    }
-
-    if (isLoading && spinnerPlacement === 'end') {
-      for (const n of spinnerNodes) el.appendChild(n)
-    }
-
-    if (!disableRipple && !isDisabled && !isLoading) {
-      el.addEventListener('pointerdown', (e) => {
-        if ((e as PointerEvent).button !== 0) return
-        triggerRipple(el, e as PointerEvent)
-      })
-    }
-
-    this.replaceChildren(el)
+    ;(el as HTMLElement).addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return
+      if (this._rippleDisabled()) return
+      triggerRipple(el, e)
+    })
+    return el
   }
+
+  private _rippleDisabled() {
+    return this.hasAttribute('disable-ripple') || this.hasAttribute('disable-animation')
+      || this.hasAttribute('loading') || this._isDisabled()
+  }
+
+  private _group() {
+    return this.closest('um-button-group')
+  }
+
+  private _isDisabled() {
+    return this.hasAttribute('disabled') || this._group()?.hasAttribute('disabled') === true
+  }
+
+  /** Own attribute, then the surrounding group's, then the reference default. */
+  private _appearance(name: typeof GROUP_ATTRIBUTES[number]) {
+    return this.getAttribute(name) || this._group()?.getAttribute(name) || DEFAULTS[name] || null
+  }
+
+  private _patch(el: HTMLButtonElement | HTMLAnchorElement, isAnchor: boolean) {
+    const isLoading = this.hasAttribute('loading')
+    const isDisabled = this._isDisabled()
+    const inactive = isDisabled || isLoading
+
+    for (const name of GROUP_ATTRIBUTES) setData(el, name, this._appearance(name))
+    el.toggleAttribute('data-full-width', this.hasAttribute('full-width'))
+    el.toggleAttribute('data-icon-only', this.hasAttribute('icon-only'))
+    el.toggleAttribute('data-disable-animation', this.hasAttribute('disable-animation'))
+    setData(el, 'loading', isLoading ? 'true' : null)
+    setAttr(el, 'aria-busy', isLoading ? 'true' : null)
+    setAttr(el, 'title', this.getAttribute('title'))
+    setAttr(el, 'aria-label', this.getAttribute('aria-label'))
+
+    if (isAnchor) {
+      // Disabled and pending links lose their destination so no activation path can navigate.
+      setAttr(el, 'href', inactive ? null : this.getAttribute('href'))
+      setAttr(el, 'aria-disabled', inactive ? 'true' : null)
+      setAttr(el, 'tabindex', inactive ? '-1' : null)
+    } else {
+      const button = el as HTMLButtonElement
+      // Match the reference (React Aria) default: only explicit submit/reset buttons act on forms.
+      const type = this.getAttribute('type')
+      button.type = type === 'submit' || type === 'reset' ? type : 'button'
+      setAttr(button, 'name', this.getAttribute('name'))
+      setAttr(button, 'value', this.getAttribute('value'))
+      setAttr(button, 'form', this.getAttribute('form'))
+      button.disabled = inactive
+    }
+
+    this._patchContent(el, isLoading)
+  }
+
+  private _patchContent(el: HTMLElement, isLoading: boolean) {
+    const placement = this.getAttribute('spinner-placement') === 'end' ? 'end' : 'start'
+    const spinner = isLoading ? this._spinnerNodes() : []
+    const content = this._slot ?? []
+    const next = placement === 'start' ? [...spinner, ...content] : [...content, ...spinner]
+    // Ripples are transient children owned by triggerRipple; keep them across patches.
+    const ripples = Array.from(el.children).filter((n) => n.classList.contains('ripple'))
+    const current = Array.from(el.childNodes).filter((n) => !ripples.includes(n as Element))
+    if (current.length === next.length && current.every((n, i) => n === next[i])) return
+    el.replaceChildren(...next, ...ripples)
+  }
+
+  private _spinnerNodes(): Node[] {
+    if (this._spinnerSlot) return this._spinnerSlot
+    if (!this._defaultSpinner) {
+      this._defaultSpinner = document.createElement('span')
+      this._defaultSpinner.className = 'btn-spinner'
+      this._defaultSpinner.setAttribute('aria-hidden', 'true')
+    }
+    return [this._defaultSpinner]
+  }
+}
+
+function setAttr(el: Element, name: string, value: string | null) {
+  if (value == null) el.removeAttribute(name)
+  else if (el.getAttribute(name) !== value) el.setAttribute(name, value)
+}
+
+function setData(el: HTMLElement, name: string, value: string | null) {
+  if (value == null) delete el.dataset[name]
+  else el.dataset[name] = value
 }

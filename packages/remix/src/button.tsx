@@ -44,12 +44,11 @@ function combineMix<T extends HTMLElement>(
 }
 
 export function Button(handle: Handle, setup: ButtonSetup = {}) {
+  // Group appearance fills in whatever this button leaves unset, like the reference ButtonGroup context.
+  const group = handle.context.get(ButtonGroup)
+  group?.addEventListener('change', () => handle.update(), { signal: handle.signal })
   let {
     type = 'button',
-    variant,
-    color,
-    size,
-    radius,
     fullWidth,
     iconOnly,
     spinnerPlacement = 'start',
@@ -84,27 +83,27 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
     children,
     mix,
   }: ButtonProps) => {
-    let isDisabled = disabled || loading
+    let groupSetup = group?.setup
+    let isDisabled = disabled || loading || group?.disabled
 
     let spinner = loading
       ? (customSpinner ?? <span class="btn-spinner" aria-hidden="true" />)
       : null
 
+    // While loading, the spinner takes the place of the content on its side (reference Button).
     let content = (
       <>
-        {spinnerPlacement === 'start' && spinner}
-        {startContent}
+        {spinner && spinnerPlacement === 'start' ? spinner : startContent}
         {children}
-        {endContent}
-        {spinnerPlacement === 'end' && spinner}
+        {spinner && spinnerPlacement === 'end' ? spinner : endContent}
       </>
     )
 
     let dataAttrs = {
-      'data-variant': variant,
-      'data-color': color,
-      'data-size': size,
-      'data-radius': radius,
+      'data-variant': setup.variant ?? groupSetup?.variant ?? 'solid',
+      'data-color': setup.color ?? groupSetup?.color ?? 'default',
+      'data-size': setup.size ?? groupSetup?.size ?? 'md',
+      'data-radius': setup.radius ?? groupSetup?.radius,
       ...(fullWidth ? { 'data-full-width': '' } : {}),
       ...(iconOnly ? { 'data-icon-only': '' } : {}),
       ...(disableAnimation ? { 'data-disable-animation': '' } : {}),
@@ -117,7 +116,6 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
           href={href}
           class={cls('btn', className)}
           title={title}
-          role="button"
           {...dataAttrs}
           mix={combineMix<HTMLAnchorElement>(mix, rippleAnchor)}
         >
@@ -149,26 +147,45 @@ export interface ButtonGroupSetup {
   variant?: ButtonVariant
   color?: SemanticColor
   size?: Size
+  radius?: Radius
   fullWidth?: boolean
 }
 
 export interface ButtonGroupProps {
+  disabled?: boolean
   class?: string
   children?: RemixNode
 }
 
-export function ButtonGroup(handle: Handle, setup: ButtonGroupSetup = {}) {
-  let { variant, color, size, fullWidth } = setup
+class ButtonGroupContext extends EventTarget {
+  setup: ButtonGroupSetup = {}
+  disabled = false
+}
 
-  return ({ class: className, children }: ButtonGroupProps) => (
-    <div
-      class={cls('btn-group', className)}
-      data-variant={variant}
-      data-color={color}
-      data-size={size}
-      {...(fullWidth ? { 'data-full-width': '' } : {})}
-    >
-      {children}
-    </div>
-  )
+export function ButtonGroup(handle: Handle<ButtonGroupContext>, setup: ButtonGroupSetup = {}) {
+  let { variant, color, size, fullWidth } = setup
+  const context = new ButtonGroupContext()
+  context.setup = setup
+  handle.context.set(context)
+
+  return ({ disabled, class: className, children }: ButtonGroupProps) => {
+    if (context.disabled !== Boolean(disabled)) {
+      context.disabled = Boolean(disabled)
+      // Notify after reconciliation so removed buttons cannot schedule stale renders.
+      handle.queueTask(() => context.dispatchEvent(new Event('change')))
+    }
+    return (
+      <div
+        class={cls('btn-group', className)}
+        role="group"
+        aria-disabled={disabled || undefined}
+        data-variant={variant}
+        data-color={color}
+        data-size={size}
+        {...(fullWidth ? { 'data-full-width': '' } : {})}
+      >
+        {children}
+      </div>
+    )
+  }
 }
