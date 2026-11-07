@@ -89,6 +89,9 @@ export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupS
         role="radiogroup"
         data-orientation={orientation}
         data-disabled={disabled ? 'true' : undefined}
+        aria-orientation={orientation === 'horizontal' ? 'horizontal' : 'vertical'}
+        aria-disabled={disabled ? 'true' : undefined}
+        aria-required={required ? 'true' : undefined}
         mix={[ref((node: HTMLDivElement, signal) => {
           node.closest('form')?.addEventListener('reset', event => {
             queueMicrotask(() => {

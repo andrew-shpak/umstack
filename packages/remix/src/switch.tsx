@@ -64,8 +64,6 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
     }
     controlledChecked = checked
     currentChecked = checked ?? selected
-    let isSelected = currentChecked
-    let inputName = readOnly ? undefined : name
     let inputValue = value ?? 'on'
     handle.queueTask(sync)
 
@@ -78,22 +76,24 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
         data-readonly={readOnly ? 'true' : undefined}
         {...(disableAnimation && { 'data-disable-animation': '' })}
       >
-        {readOnly && isSelected && <input type="hidden" name={name} value={inputValue} />}
         <input
           class="switch-input"
           type="checkbox"
           role="switch"
           id={id}
-          name={inputName}
+          name={name}
           value={inputValue}
           checked={currentChecked}
           defaultChecked={defaultChecked}
-          disabled={disabled || readOnly}
+          disabled={disabled}
+          readOnly={readOnly}
           aria-readonly={readOnly ? 'true' : undefined}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
-          required={required}
+          required={required && !readOnly}
           mix={[
+            // Readonly stays focusable and submits natively, so block the toggle instead of disabling.
+            on('click', event => { if (readOnly) event.preventDefault() }),
             ref((node: HTMLInputElement, signal) => {
               inputElement = node
               sync()

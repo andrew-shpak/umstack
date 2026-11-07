@@ -11,6 +11,7 @@ export interface SliderSetup {
 }
 
 export interface SliderProps {
+  id?: string
   name?: string
   value?: number
   defaultValue?: number
@@ -20,6 +21,8 @@ export interface SliderProps {
   label?: RemixNode
   disabled?: boolean
   onValueChange?: (value: number) => void
+  'aria-label'?: string
+  'aria-labelledby'?: string
   class?: string
 }
 
@@ -32,6 +35,7 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
   let inputElement: HTMLInputElement | undefined
 
   return ({
+    id,
     name,
     value,
     defaultValue,
@@ -41,6 +45,8 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
     label,
     disabled,
     onValueChange,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
     class: className,
   }: SliderProps) => {
     controlledValue = value
@@ -60,7 +66,7 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
       if (inputElement) inputElement.value = String(resolvedValue)
     }
     handle.queueTask(sync)
-    const inputId = `${handle.id}-input`
+    const inputId = id ?? `${handle.id}-input`
 
     return (
       <div
@@ -85,6 +91,8 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
           max={max}
           step={step}
           disabled={disabled}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
           style={`--slider-percent: ${pct}%`}
           mix={[
             ref((node: HTMLInputElement, signal: AbortSignal) => {

@@ -9,12 +9,20 @@ export class UmSwitch extends HTMLElement {
   private _label: HTMLLabelElement | null = null
   private _input: HTMLInputElement | null = null
 
+  get checked(): boolean { return this._input?.checked ?? this.hasAttribute('checked') }
+  set checked(value: boolean) { if (this._input) this._input.checked = value; else this.toggleAttribute('checked', value) }
+  get defaultChecked(): boolean { return this.hasAttribute('checked') }
+  set defaultChecked(value: boolean) { this.toggleAttribute('checked', value) }
+
   connectedCallback() {
-    this._buildDom()
+    if (!this._input) this._buildDom()
+    else this._patch()
   }
 
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._input) return
+  attributeChangedCallback(name: string) {
+    if (!this._input) return
+    // A changed checked attribute is both the new reset default and the live state.
+    if (name === 'checked') this._input.checked = this.defaultChecked
     this._patch()
   }
 
@@ -27,8 +35,12 @@ export class UmSwitch extends HTMLElement {
     input.className = 'switch-input'
     input.type = 'checkbox'
     input.setAttribute('role', 'switch')
+    input.defaultChecked = this.defaultChecked
+    input.checked = this.defaultChecked
     this._input = input
 
+    // Readonly stays focusable and submits natively, so block the toggle instead of disabling.
+    input.addEventListener('click', event => { if (input.readOnly) event.preventDefault() })
     input.addEventListener('change', () => {
       this.dispatchEvent(new CustomEvent('um-change', {
         detail: { checked: input.checked },
@@ -54,10 +66,7 @@ export class UmSwitch extends HTMLElement {
     // Label text
     const labelSpan = document.createElement('span')
     labelSpan.className = 'switch-label'
-    const textContent = this.textContent?.trim()
-    if (textContent) {
-      labelSpan.textContent = textContent
-    }
+    labelSpan.append(...this.childNodes)
     label.appendChild(labelSpan)
 
     this._label = label
@@ -85,11 +94,12 @@ export class UmSwitch extends HTMLElement {
     if (isReadonly) { label.dataset.readonly = 'true' } else { delete label.dataset.readonly }
     if (disableAnimation) { label.dataset.disableAnimation = '' } else { delete label.dataset.disableAnimation }
 
-    if (name && !isReadonly) { input.name = name } else { input.removeAttribute('name') }
+    if (name) { input.name = name } else { input.removeAttribute('name') }
     input.value = value || 'on'
-    input.checked = isChecked
-    input.disabled = isDisabled || isReadonly
-    input.required = isRequired
+    input.defaultChecked = isChecked
+    input.disabled = isDisabled
+    input.readOnly = isReadonly
+    input.required = isRequired && !isReadonly
 
     if (isReadonly) {
       input.setAttribute('aria-readonly', 'true')

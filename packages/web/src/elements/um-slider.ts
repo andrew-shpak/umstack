@@ -1,9 +1,12 @@
 import '@umstack/core/css/slider'
 
+let sliderId = 0
+
 export class UmSlider extends HTMLElement {
   static observedAttributes = [
     'color', 'size', 'min', 'max', 'step',
     'value', 'label', 'show-value', 'disabled', 'name',
+    'aria-label', 'aria-labelledby',
   ]
 
   private _wrapper: HTMLDivElement | null = null
@@ -11,21 +14,41 @@ export class UmSlider extends HTMLElement {
   private _labelWrapper: HTMLDivElement | null = null
   private _labelEl: HTMLLabelElement | null = null
   private _valueEl: HTMLSpanElement | null = null
+  private _formAbort: AbortController | null = null
 
-  connectedCallback() {
-    this._buildDom()
+  /** Current (possibly user-edited) value of the native range. */
+  get value(): number { return this._input ? Number(this._input.value) : Number(this.getAttribute('value') ?? this.getAttribute('min') ?? 0) }
+  set value(value: number) {
+    if (!this._input) { this.setAttribute('value', String(value)); return }
+    this._input.value = String(value)
+    this._sync()
   }
 
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._input) return
+  connectedCallback() {
+    if (!this._input) this._buildDom()
+    else this._patch()
+    this._listenForReset()
+  }
+
+  disconnectedCallback() {
+    this._formAbort?.abort()
+    this._formAbort = null
+  }
+
+  attributeChangedCallback(name: string) {
+    if (!this._input) return
     this._patch()
+    // A changed value attribute is both the new reset default and the live value.
+    if (name === 'value') this._input.value = this._input.defaultValue
+    // Re-assigning sanitizes the live value against changed constraints (not every engine does it eagerly).
+    else if (name === 'min' || name === 'max' || name === 'step') this._input.value = this._input.value
+    this._sync()
   }
 
   private _buildDom() {
     const wrapper = document.createElement('div')
     wrapper.className = 'slider'
 
-    // Label wrapper (conditional)
     const labelWrapper = document.createElement('div')
     labelWrapper.className = 'slider-label-wrapper'
     this._labelWrapper = labelWrapper
@@ -42,18 +65,17 @@ export class UmSlider extends HTMLElement {
 
     wrapper.appendChild(labelWrapper)
 
-    // Range input
     const input = document.createElement('input')
     input.className = 'slider-input'
     input.type = 'range'
+    input.id = `um-slider-${++sliderId}`
+    labelEl.htmlFor = input.id
     this._input = input
 
     input.addEventListener('input', () => {
-      const val = Number(input.value)
-      this._updatePercent(val)
-      this._updateValueDisplay(val)
+      this._sync()
       this.dispatchEvent(new CustomEvent('um-change', {
-        detail: { value: val },
+        detail: { value: Number(input.value) },
         bubbles: true,
         composed: true,
       }))
@@ -64,6 +86,17 @@ export class UmSlider extends HTMLElement {
     this._wrapper = wrapper
     this.replaceChildren(wrapper)
     this._patch()
+    input.value = input.defaultValue
+    this._sync()
+  }
+
+  private _listenForReset() {
+    this._formAbort?.abort()
+    const form = this._input?.form
+    if (!form) return
+    this._formAbort = new AbortController()
+    // Native reset restores the value attribute after the event; re-sync visuals afterwards.
+    form.addEventListener('reset', () => queueMicrotask(() => this._sync()), { signal: this._formAbort.signal })
   }
 
   private _patch() {
@@ -76,45 +109,42 @@ export class UmSlider extends HTMLElement {
     const label = this.getAttribute('label')
     const showValue = this.hasAttribute('show-value')
     const name = this.getAttribute('name')
-
-    const min = Number(this.getAttribute('min') ?? 0)
-    const max = Number(this.getAttribute('max') ?? 100)
-    const step = Number(this.getAttribute('step') ?? 1)
-    const value = Number(this.getAttribute('value') ?? min)
+    const ariaLabel = this.getAttribute('aria-label')
+    const ariaLabelledby = this.getAttribute('aria-labelledby')
 
     if (color) { wrapper.dataset.color = color } else { delete wrapper.dataset.color }
     if (size) { wrapper.dataset.size = size } else { delete wrapper.dataset.size }
     if (isDisabled) { wrapper.dataset.disabled = 'true' } else { delete wrapper.dataset.disabled }
 
-    input.min = String(min)
-    input.max = String(max)
-    input.step = String(step)
-    input.value = String(value)
+    // Constraints are applied before the default so the browser sanitizes against the final range.
+    input.min = this.getAttribute('min') ?? '0'
+    input.max = this.getAttribute('max') ?? '100'
+    input.step = this.getAttribute('step') ?? '1'
+    const defaultValue = this.getAttribute('value')
+    // Without a value attribute the slider starts (and resets) at min, matching the Remix adapter.
+    input.defaultValue = defaultValue ?? input.min
     input.disabled = isDisabled
     if (name) { input.name = name } else { input.removeAttribute('name') }
+    if (ariaLabel) input.setAttribute('aria-label', ariaLabel)
+    else input.removeAttribute('aria-label')
+    if (ariaLabelledby) input.setAttribute('aria-labelledby', ariaLabelledby)
+    else input.removeAttribute('aria-labelledby')
 
-    this._updatePercent(value)
-
-    // Label wrapper visibility
-    const hasLabel = Boolean(label)
-    this._labelWrapper!.style.display = (hasLabel || showValue) ? '' : 'none'
-    this._labelEl!.style.display = hasLabel ? '' : 'none'
+    this._labelWrapper!.style.display = (label || showValue) ? '' : 'none'
+    this._labelEl!.style.display = label ? '' : 'none'
     this._labelEl!.textContent = label || ''
     this._valueEl!.style.display = showValue ? '' : 'none'
-    this._updateValueDisplay(value)
   }
 
-  private _updatePercent(value: number) {
-    const min = Number(this.getAttribute('min') ?? 0)
-    const max = Number(this.getAttribute('max') ?? 100)
-    const range = Math.max(max - min, 1)
-    const pct = ((value - min) / range) * 100
-    this._input!.style.setProperty('--slider-percent', `${pct}%`)
-  }
-
-  private _updateValueDisplay(value: number) {
-    if (this._valueEl) {
-      this._valueEl.textContent = String(value)
-    }
+  /** Mirror the sanitized native value into the fill and value display. */
+  private _sync() {
+    const input = this._input!
+    const min = Number(input.min)
+    const max = Number(input.max)
+    const value = Number(input.value)
+    const range = max - min
+    const pct = range > 0 ? ((value - min) / range) * 100 : 0
+    input.style.setProperty('--slider-percent', `${Math.min(100, Math.max(0, pct))}%`)
+    this._valueEl!.textContent = input.value
   }
 }
