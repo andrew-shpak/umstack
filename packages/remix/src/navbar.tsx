@@ -11,16 +11,15 @@ export interface NavbarSetup {
   position?: 'static' | 'sticky'
 }
 
-export interface NavbarProps {
+export interface NavbarProps extends NavbarSetup {
   class?: string
   children?: RemixNode
 }
 
 export function Navbar(handle: Handle, setup: NavbarSetup = {}) {
-  const { maxWidth, bordered, blurred, position } = setup
-
-  return ({ class: className, children }: NavbarProps) => (
-    <header
+  return (props: NavbarProps) => {
+    const { maxWidth, bordered, blurred, position, class: className, children } = { ...setup, ...props }
+    return <header
       class={cls('navbar', className)}
       data-position={position}
       data-max-width={maxWidth}
@@ -31,7 +30,7 @@ export function Navbar(handle: Handle, setup: NavbarSetup = {}) {
         {children}
       </div>
     </header>
-  )
+  }
 }
 
 export interface NavbarBrandSetup {}
@@ -53,15 +52,13 @@ export interface NavbarContentSetup {
   justify?: 'start' | 'center' | 'end'
 }
 
-export interface NavbarContentProps {
+export interface NavbarContentProps extends NavbarContentSetup {
   class?: string
   children?: RemixNode
 }
 
 export function NavbarContent(handle: Handle, setup: NavbarContentSetup = {}) {
-  const { justify } = setup
-
-  return ({ class: className, children }: NavbarContentProps) => (
+  return ({ justify = setup.justify, class: className, children }: NavbarContentProps) => (
     <div class={cls('navbar-content', className)} data-justify={justify}>
       {children}
     </div>
@@ -91,18 +88,21 @@ export interface NavbarMenuToggleSetup {}
 
 export interface NavbarMenuToggleProps {
   isOpen?: boolean
+  /** Id of the NavbarMenu this toggle controls. */
+  menuId?: string
   onChange?: (isOpen: boolean) => void
   class?: string
   children?: RemixNode
 }
 
 export function NavbarMenuToggle(handle: Handle, _setup: NavbarMenuToggleSetup = {}) {
-  return ({ isOpen, onChange, class: className, children }: NavbarMenuToggleProps) => (
+  return ({ isOpen, menuId, onChange, class: className, children }: NavbarMenuToggleProps) => (
     <button
       type="button"
       class={cls('navbar-toggle', className)}
       aria-label="Toggle navigation"
-      aria-expanded={isOpen || undefined}
+      aria-expanded={isOpen ? 'true' : 'false'}
+      aria-controls={menuId}
       mix={on('click', () => onChange?.(!isOpen))}
     >
       {children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
@@ -113,17 +113,20 @@ export function NavbarMenuToggle(handle: Handle, _setup: NavbarMenuToggleSetup =
 export interface NavbarMenuSetup {}
 
 export interface NavbarMenuProps {
+  id?: string
   isOpen?: boolean
   class?: string
   children?: RemixNode
 }
 
 export function NavbarMenu(handle: Handle, _setup: NavbarMenuSetup = {}) {
-  return ({ isOpen, class: className, children }: NavbarMenuProps) => (
+  return ({ id, isOpen, class: className, children }: NavbarMenuProps) => (
     <div
+      id={id}
       class={cls('navbar-menu', className)}
       role="menu"
       data-open={isOpen ? 'true' : undefined}
+      hidden={!isOpen || undefined}
     >
       {children}
     </div>

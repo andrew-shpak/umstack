@@ -1,40 +1,96 @@
 import '@umstack/core/css/navbar'
 
-export class UmNavbar extends HTMLElement {
-  static observedAttributes = ['position', 'bordered', 'blurred', 'max-width']
+let menuIds = 0
 
-  private _el: HTMLElement | null = null
+/**
+ * Light-DOM wrapper that renders its element once and moves authored children into it.
+ * Reconnecting (e.g. moving the element) must not rebuild, or content would be lost or double-wrapped.
+ */
+abstract class NavbarPart<T extends HTMLElement = HTMLElement> extends HTMLElement {
+  protected _el: T | null = null
+
+  protected abstract _create(): T
+  protected _patch(): void {}
 
   connectedCallback() {
-    this._buildDom()
+    if (!this._el) {
+      const el = this._create()
+      const slot = el.querySelector<HTMLElement>('[data-slot]') ?? el
+      slot.removeAttribute('data-slot')
+      for (const child of Array.from(this.childNodes)) slot.appendChild(child)
+      this._el = el
+      this.replaceChildren(el)
+    }
+    this._patch()
   }
 
   attributeChangedCallback() {
-    if (!this.isConnected || !this._el) return
-    this._patch()
+    if (this._el) this._patch()
+  }
+}
+
+function element(tag: string, className: string) {
+  const el = document.createElement(tag)
+  el.className = className
+  return el
+}
+
+/** Toggles and menus are linked only within the same navbar. */
+function scopeOf(node: HTMLElement): ParentNode | null {
+  return node.closest('um-navbar')
+}
+
+function ownToggles(scope: ParentNode | null) {
+  if (!scope) return []
+  return Array.from(scope.querySelectorAll<UmNavbarMenuToggle>('um-navbar-menu-toggle'))
+}
+
+function ownMenus(scope: ParentNode | null) {
+  if (!scope) return []
+  return Array.from(scope.querySelectorAll<UmNavbarMenu>('um-navbar-menu'))
+}
+
+export class UmNavbar extends NavbarPart {
+  static observedAttributes = ['position', 'bordered', 'blurred', 'max-width']
+
+  private readonly _onToggle = (event: Event) => {
+    if (!(event instanceof CustomEvent) || !(event.target instanceof UmNavbarMenuToggle)) return
+    if (event.target.closest('um-navbar') !== this) return
+    this._setOpen(Boolean(event.detail?.isOpen))
   }
 
-  private _buildDom() {
-    const el = document.createElement('header')
-    el.className = 'navbar'
+  private readonly _onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape') return
+    const menus = ownMenus(this).filter(menu => menu.closest('um-navbar') === this)
+    if (!menus.some(menu => menu.hasAttribute('is-open'))) return
+    event.preventDefault()
+    const focusInMenu = menus.some(menu => menu.contains(document.activeElement))
+    const toggle = ownToggles(this).find(item => item.closest('um-navbar') === this)
+    this._setOpen(false)
+    if (focusInMenu) toggle?.querySelector('button')?.focus()
+    toggle?.dispatchEvent(new CustomEvent('toggle', { detail: { isOpen: false }, bubbles: true }))
+  }
 
-    const container = document.createElement('div')
-    container.className = 'navbar-container'
+  connectedCallback() {
+    super.connectedCallback()
+    this.addEventListener('toggle', this._onToggle)
+    this.addEventListener('keydown', this._onKeyDown)
+  }
 
-    const childNodes = Array.from(this.childNodes).filter(
-      (n) => !(n instanceof HTMLElement && n.classList.contains('navbar')),
-    )
-    for (const child of childNodes) {
-      container.appendChild(child)
-    }
+  disconnectedCallback() {
+    this.removeEventListener('toggle', this._onToggle)
+    this.removeEventListener('keydown', this._onKeyDown)
+  }
 
+  protected _create() {
+    const el = element('header', 'navbar')
+    const container = element('div', 'navbar-container')
+    container.dataset.slot = ''
     el.appendChild(container)
-    this._el = el
-    this.replaceChildren(el)
-    this._patch()
+    return el
   }
 
-  private _patch() {
+  protected _patch() {
     const el = this._el!
     const position = this.getAttribute('position')
     const maxWidth = this.getAttribute('max-width')
@@ -44,174 +100,123 @@ export class UmNavbar extends HTMLElement {
     if (this.hasAttribute('blurred')) { el.dataset.blurred = '' } else { delete el.dataset.blurred }
     if (maxWidth) { el.dataset.maxWidth = maxWidth } else { delete el.dataset.maxWidth }
   }
-}
 
-export class UmNavbarBrand extends HTMLElement {
-  connectedCallback() {
-    const el = document.createElement('div')
-    el.className = 'navbar-brand'
-
-    for (const child of Array.from(this.childNodes)) {
-      el.appendChild(child)
+  private _setOpen(open: boolean) {
+    for (const node of [...ownMenus(this), ...ownToggles(this)]) {
+      if (node.closest('um-navbar') === this) node.toggleAttribute('is-open', open)
     }
-
-    this.replaceChildren(el)
   }
 }
 
-export class UmNavbarContent extends HTMLElement {
+export class UmNavbarBrand extends NavbarPart {
+  protected _create() {
+    return element('div', 'navbar-brand')
+  }
+}
+
+export class UmNavbarContent extends NavbarPart {
   static observedAttributes = ['justify']
 
-  private _el: HTMLElement | null = null
-
-  connectedCallback() {
-    this._buildDom()
+  protected _create() {
+    return element('div', 'navbar-content')
   }
 
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._el) return
-    this._patch()
-  }
-
-  private _buildDom() {
-    const el = document.createElement('div')
-    el.className = 'navbar-content'
-
-    for (const child of Array.from(this.childNodes)) {
-      el.appendChild(child)
-    }
-
-    this._el = el
-    this.replaceChildren(el)
-    this._patch()
-  }
-
-  private _patch() {
+  protected _patch() {
     const el = this._el!
     const justify = this.getAttribute('justify')
     if (justify) { el.dataset.justify = justify } else { delete el.dataset.justify }
   }
 }
 
-export class UmNavbarItem extends HTMLElement {
+export class UmNavbarItem extends NavbarPart {
   static observedAttributes = ['active']
 
-  private _el: HTMLElement | null = null
-
-  connectedCallback() {
-    this._buildDom()
+  protected _create() {
+    return element('div', 'navbar-item')
   }
 
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._el) return
-    this._patch()
-  }
-
-  private _buildDom() {
-    const el = document.createElement('div')
-    el.className = 'navbar-item'
-
-    for (const child of Array.from(this.childNodes)) {
-      el.appendChild(child)
-    }
-
-    this._el = el
-    this.replaceChildren(el)
-    this._patch()
-  }
-
-  private _patch() {
+  protected _patch() {
     const el = this._el!
     if (this.hasAttribute('active')) { el.dataset.active = 'true' } else { delete el.dataset.active }
   }
 }
 
-export class UmNavbarMenuToggle extends HTMLElement {
+export class UmNavbarMenuToggle extends NavbarPart<HTMLButtonElement> {
   static observedAttributes = ['is-open']
 
-  private _btn: HTMLButtonElement | null = null
-
   connectedCallback() {
-    this._buildDom()
+    const first = !this._el
+    super.connectedCallback()
+    if (first) {
+      this._el!.addEventListener('click', () => {
+        const isOpen = !this.hasAttribute('is-open')
+        this.toggleAttribute('is-open', isOpen)
+        this.dispatchEvent(new CustomEvent('toggle', { detail: { isOpen }, bubbles: true }))
+      })
+    }
+    this._link()
   }
 
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._btn) return
-    this._patch()
+  /** The rendered button, used to link the controlling relationship. */
+  get button() {
+    return this._el
   }
 
-  private _buildDom() {
-    const btn = document.createElement('button')
-    btn.className = 'navbar-toggle'
+  protected _create() {
+    const btn = element('button', 'navbar-toggle') as HTMLButtonElement
     btn.type = 'button'
     btn.setAttribute('aria-label', 'Toggle navigation')
-
-    const hasChildren = Array.from(this.childNodes).some(
-      (n) => !(n instanceof HTMLElement && n.tagName === 'BUTTON'),
-    )
-    if (hasChildren) {
-      for (const child of Array.from(this.childNodes)) {
-        btn.appendChild(child)
-      }
-    } else {
-      const icon = document.createElement('span')
-      icon.className = 'navbar-toggle-icon'
-      icon.textContent = '\u2630'
+    const hasChildren = Array.from(this.childNodes).some(node =>
+      node.nodeType === Node.ELEMENT_NODE || node.textContent?.trim())
+    if (!hasChildren) {
+      const icon = element('span', 'navbar-toggle-icon')
+      icon.textContent = '☰'
       btn.appendChild(icon)
     }
-
-    btn.addEventListener('click', () => {
-      const isOpen = this.hasAttribute('is-open')
-      if (isOpen) {
-        this.removeAttribute('is-open')
-      } else {
-        this.setAttribute('is-open', '')
-      }
-      this.dispatchEvent(new CustomEvent('toggle', { detail: { isOpen: !isOpen }, bubbles: true }))
-    })
-
-    this._btn = btn
-    this.replaceChildren(btn)
-    this._patch()
+    return btn
   }
 
-  private _patch() {
-    const btn = this._btn!
-    const isOpen = this.hasAttribute('is-open')
-    btn.setAttribute('aria-expanded', String(isOpen))
+  protected _patch() {
+    this._el!.setAttribute('aria-expanded', String(this.hasAttribute('is-open')))
+  }
+
+  private _link() {
+    const menu = ownMenus(scopeOf(this)).find(item => item.menuId)
+    if (menu) this._el!.setAttribute('aria-controls', menu.menuId!)
   }
 }
 
-export class UmNavbarMenu extends HTMLElement {
+export class UmNavbarMenu extends NavbarPart {
   static observedAttributes = ['is-open']
 
-  private _el: HTMLElement | null = null
-
   connectedCallback() {
-    this._buildDom()
-  }
-
-  attributeChangedCallback() {
-    if (!this.isConnected || !this._el) return
-    this._patch()
-  }
-
-  private _buildDom() {
-    const el = document.createElement('div')
-    el.className = 'navbar-menu'
-    el.setAttribute('role', 'menu')
-
-    for (const child of Array.from(this.childNodes)) {
-      el.appendChild(child)
+    super.connectedCallback()
+    if (!this._el!.id) this._el!.id = `um-navbar-menu-${++menuIds}`
+    for (const toggle of ownToggles(scopeOf(this))) {
+      if (toggle.button && !toggle.button.hasAttribute('aria-controls')) {
+        toggle.button.setAttribute('aria-controls', this._el!.id)
+      }
     }
-
-    this._el = el
-    this.replaceChildren(el)
-    this._patch()
   }
 
-  private _patch() {
+  /** Id of the rendered menu region, once rendered. */
+  get menuId() {
+    return this._el?.id || undefined
+  }
+
+  protected _create() {
+    const el = element('div', 'navbar-menu')
+    el.setAttribute('role', 'menu')
+    return el
+  }
+
+  protected _patch() {
     const el = this._el!
-    if (this.hasAttribute('is-open')) { el.dataset.open = 'true' } else { delete el.dataset.open }
+    const open = this.hasAttribute('is-open')
+    if (open) { el.dataset.open = 'true' } else { delete el.dataset.open }
+    const navbar = scopeOf(this)
+    for (const toggle of ownToggles(navbar)) {
+      if (toggle.closest('um-navbar') === navbar) toggle.toggleAttribute('is-open', open)
+    }
   }
 }
