@@ -5,12 +5,22 @@ export class UmInputOtp extends HTMLElement {
 
   private _wrapper: HTMLDivElement | null = null
   private _inputs: HTMLInputElement[] = []
+  private _digits: string[] | undefined
+  private _cellsController: AbortController | undefined
 
   connectedCallback() {
+    this._digits ??= this._fromValue(this.getAttribute('value') || '')
     this._buildDom()
   }
 
-  attributeChangedCallback() {
+  disconnectedCallback() {
+    this._cellsController?.abort()
+    this._cellsController = undefined
+  }
+
+  attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
+    if (oldValue === newValue) return
+    if (name === 'value') this._digits = this._fromValue(newValue || '')
     if (!this.isConnected || !this._wrapper) return
     this._patch()
   }
@@ -19,6 +29,15 @@ export class UmInputOtp extends HTMLElement {
     const attr = this.getAttribute('length')
     const n = attr ? parseInt(attr, 10) : 6
     return Number.isFinite(n) && n > 0 ? n : 6
+  }
+
+  private get _isLocked(): boolean {
+    return this.hasAttribute('disabled') || this.hasAttribute('readonly')
+  }
+
+  private _fromValue(value: string): string[] {
+    const digits = value.replace(/\D/g, '').slice(0, this._length)
+    return Array.from({ length: this._length }, (_, index) => digits[index] ?? '')
   }
 
   private _buildDom() {
@@ -35,14 +54,15 @@ export class UmInputOtp extends HTMLElement {
 
   private _createCells() {
     const wrapper = this._wrapper!
-    // Remove existing children safely
-    while (wrapper.firstChild) {
-      wrapper.removeChild(wrapper.firstChild)
-    }
+    this._cellsController?.abort()
+    this._cellsController = new AbortController()
+    const { signal } = this._cellsController
+    wrapper.replaceChildren()
     this._inputs = []
 
     const length = this._length
-    const currentValue = this.getAttribute('value') || ''
+    const previous = this._digits ?? []
+    this._digits = Array.from({ length }, (_, index) => previous[index] ?? '')
 
     for (let i = 0; i < length; i++) {
       const input = document.createElement('input')
@@ -51,69 +71,88 @@ export class UmInputOtp extends HTMLElement {
       input.inputMode = 'numeric'
       input.maxLength = 1
       input.pattern = '[0-9]'
-      input.autocomplete = 'one-time-code'
+      input.autocomplete = i === 0 ? 'one-time-code' : 'off'
       input.setAttribute('aria-label', `Digit ${i + 1} of ${length}`)
-      input.value = currentValue[i] || ''
+      input.value = this._digits[i] ?? ''
 
-      input.addEventListener('input', (e) => this._onInput(e, i))
-      input.addEventListener('keydown', (e) => this._onKeydown(e, i))
-      input.addEventListener('paste', (e) => this._onPaste(e))
-      input.addEventListener('focus', () => input.select())
+      input.addEventListener('input', () => this._onInput(i), { signal })
+      input.addEventListener('keydown', (e) => this._onKeydown(e, i), { signal })
+      input.addEventListener('paste', (e) => this._onPaste(e), { signal })
+      input.addEventListener('focus', () => input.select(), { signal })
 
       this._inputs.push(input)
       wrapper.appendChild(input)
     }
   }
 
-  private _onInput(_e: Event, index: number) {
-    const input = this._inputs[index]
-    const val = input.value
+  private _syncCells() {
+    this._inputs.forEach((input, index) => {
+      input.value = this._digits?.[index] ?? ''
+    })
+  }
 
-    // Only allow digits
-    if (val && !/^\d$/.test(val)) {
-      input.value = ''
-      return
-    }
-
-    if (val && index < this._inputs.length - 1) {
-      this._inputs[index + 1].focus()
-    }
-
+  private _commit(next: string[]) {
+    this._digits = next
+    this._syncCells()
     this._emitChange()
   }
 
-  private _onKeydown(e: KeyboardEvent, index: number) {
-    if (e.key === 'Backspace') {
-      const input = this._inputs[index]
-      if (!input.value && index > 0) {
-        this._inputs[index - 1].focus()
-        this._inputs[index - 1].value = ''
-        e.preventDefault()
-        this._emitChange()
+  private _onInput(index: number) {
+    const val = this._inputs[index]!.value
+
+    // Restore the model when locked or when the entry contains no usable digits
+    if (this._isLocked || (val && !/^\d+$/.test(val))) {
+      this._syncCells()
+      return
+    }
+
+    const next = [...this._digits!]
+    if (val) {
+      // A multi-digit value comes from browser one-time-code autofill: distribute it forward
+      for (let offset = 0; offset < val.length && index + offset < next.length; offset++) {
+        next[index + offset] = val[offset]!
       }
+    } else {
+      next[index] = ''
+    }
+
+    this._commit(next)
+    if (val) this._inputs[Math.min(index + val.length, this._inputs.length - 1)]!.focus()
+  }
+
+  private _onKeydown(e: KeyboardEvent, index: number) {
+    if (this.hasAttribute('disabled')) return
+    if (e.key === 'Backspace') {
+      if (this.hasAttribute('readonly')) return
+      const target = this._digits![index] || index === 0 ? index : index - 1
+      const next = [...this._digits!]
+      next[target] = ''
+      e.preventDefault()
+      this._commit(next)
+      this._inputs[target]!.focus()
     } else if (e.key === 'ArrowLeft' && index > 0) {
-      this._inputs[index - 1].focus()
+      e.preventDefault()
+      this._inputs[index - 1]!.focus()
     } else if (e.key === 'ArrowRight' && index < this._inputs.length - 1) {
-      this._inputs[index + 1].focus()
+      e.preventDefault()
+      this._inputs[index + 1]!.focus()
     }
   }
 
   private _onPaste(e: ClipboardEvent) {
     e.preventDefault()
+    if (this._isLocked) return
     const data = e.clipboardData?.getData('text') || ''
     const digits = data.replace(/\D/g, '').slice(0, this._inputs.length)
+    if (!digits) return
 
-    for (let i = 0; i < this._inputs.length; i++) {
-      this._inputs[i].value = digits[i] || ''
-    }
-
+    this._commit(this._fromValue(digits))
     const focusIndex = Math.min(digits.length, this._inputs.length - 1)
-    this._inputs[focusIndex].focus()
-    this._emitChange()
+    this._inputs[focusIndex]!.focus()
   }
 
   private _emitChange() {
-    const value = this._inputs.map((i) => i.value).join('')
+    const value = this._digits!.join('')
     this.dispatchEvent(
       new CustomEvent('um-change', {
         detail: { value },
@@ -133,20 +172,18 @@ export class UmInputOtp extends HTMLElement {
 
     if (color) { wrapper.dataset.color = color } else { delete wrapper.dataset.color }
     if (size) { wrapper.dataset.size = size } else { delete wrapper.dataset.size }
-    wrapper.dataset.disabled = isDisabled ? 'true' : ''
-    if (!isDisabled) delete wrapper.dataset.disabled
+    if (isDisabled) { wrapper.dataset.disabled = 'true' } else { delete wrapper.dataset.disabled }
+    if (isReadonly) { wrapper.dataset.readonly = 'true' } else { delete wrapper.dataset.readonly }
 
-    // Rebuild cells if length changed
+    // Rebuild cells if length changed, preserving digits by position
     if (this._inputs.length !== this._length) {
       this._createCells()
     }
 
-    // Sync value
-    const val = this.getAttribute('value') || ''
-    for (let i = 0; i < this._inputs.length; i++) {
-      this._inputs[i].value = val[i] || ''
-      this._inputs[i].disabled = isDisabled
-      this._inputs[i].readOnly = isReadonly
+    this._syncCells()
+    for (const input of this._inputs) {
+      input.disabled = isDisabled
+      input.readOnly = isReadonly
     }
   }
 }

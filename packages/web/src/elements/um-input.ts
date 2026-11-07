@@ -9,14 +9,23 @@ export class UmInput extends HTMLElement {
     'autocomplete', 'minlength', 'maxlength', 'min', 'max', 'step', 'pattern',
   ]
 
+  private static _counter = 0
+
   private _input: HTMLInputElement | null = null
+  private readonly _baseId = `um-input-${UmInput._counter++}`
+  private _controller: AbortController | undefined
+  private _initialValue: string | undefined
 
   connectedCallback() {
     this._render()
   }
 
+  disconnectedCallback() {
+    this._controller?.abort()
+  }
+
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
-    if (!this.isConnected) return
+    if (!this.isConnected || oldValue === newValue) return
 
     // Optimize: for value changes, just sync the inner input
     if (name === 'value' && this._input) {
@@ -31,6 +40,10 @@ export class UmInput extends HTMLElement {
     const focused = this._input === document.activeElement
     const selectionStart = this._input?.selectionStart
     const selectionEnd = this._input?.selectionEnd
+    this._controller?.abort()
+    this._controller = new AbortController()
+    const { signal } = this._controller
+    this._initialValue ??= this.getAttribute('value') ?? ''
     const variant = this.getAttribute('variant')
     const color = this.getAttribute('color')
     const size = this.getAttribute('size')
@@ -60,7 +73,7 @@ export class UmInput extends HTMLElement {
     const isInvalid = validationState === 'invalid'
 
     // Generate unique IDs
-    const baseId = this.id || `um-input-${UmInput._counter++}`
+    const baseId = this.id || this._baseId
     const inputId = `${baseId}-field`
     const helperId = `${baseId}-helper`
 
@@ -114,6 +127,7 @@ export class UmInput extends HTMLElement {
     input.className = 'input'
     input.id = inputId
     input.type = type
+    input.defaultValue = this._initialValue
     input.value = value
     // Use a space as placeholder when none given to ensure :placeholder-shown works for clear button visibility
     input.placeholder = placeholder
@@ -138,12 +152,13 @@ export class UmInput extends HTMLElement {
 
     // Input event
     input.addEventListener('input', () => {
+      if (input.disabled || input.readOnly) return
       this.dispatchEvent(new CustomEvent('um-value-change', {
         detail: { value: input.value },
         bubbles: true,
         composed: true,
       }))
-    })
+    }, { signal })
 
     this._input = input
     innerWrapper.appendChild(input)
@@ -158,6 +173,7 @@ export class UmInput extends HTMLElement {
       clearBtn.appendChild(createXIcon())
 
       clearBtn.addEventListener('click', () => {
+        if (input.disabled || input.readOnly) return
         input.value = ''
         input.focus()
         this.dispatchEvent(new CustomEvent('um-clear', {
@@ -169,7 +185,7 @@ export class UmInput extends HTMLElement {
           bubbles: true,
           composed: true,
         }))
-      })
+      }, { signal })
 
       innerWrapper.appendChild(clearBtn)
     }
@@ -206,5 +222,4 @@ export class UmInput extends HTMLElement {
     }
   }
 
-  private static _counter = 0
 }

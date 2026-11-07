@@ -25,6 +25,7 @@ export interface InputSetup {
 export interface InputProps {
   name?: string
   value?: string
+  defaultValue?: string
   placeholder?: string
   label?: string
   description?: string
@@ -56,10 +57,14 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
   } = setup
 
   let inputEl: HTMLInputElement | undefined
-  let currentOnValueChange: InputProps['onValueChange']
+  let controlledValue: string | undefined
+
+  function syncControlledValue() {
+    if (inputEl && controlledValue !== undefined) inputEl.value = controlledValue
+  }
 
   function clear() {
-    if (!inputEl) return
+    if (!inputEl || inputEl.disabled || inputEl.readOnly) return
     inputEl.value = ''
     inputEl.focus()
     inputEl.dispatchEvent(new Event('input', { bubbles: true }))
@@ -68,6 +73,7 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
   return ({
     name,
     value,
+    defaultValue,
     placeholder,
     label,
     description,
@@ -85,7 +91,8 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
     onValueChange,
     class: className,
   }: InputProps) => {
-    currentOnValueChange = onValueChange
+    controlledValue = value
+    handle.queueTask(syncControlledValue)
     let isInside = labelPlacement === 'inside'
     let resolvedValidationState = errorMessage ? 'invalid' : validationState
     let isInvalid = resolvedValidationState === 'invalid'
@@ -114,7 +121,8 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
               aria-describedby={description || errorMessage ? `${handle.id}-helper` : undefined}
               type={type as 'text'}
               name={name}
-              value={value}
+              {...(value !== undefined ? { value } : {})}
+              {...(defaultValue !== undefined ? { defaultValue } : {})}
               placeholder={placeholder ?? (clearable ? ' ' : undefined)}
               disabled={disabled}
               readOnly={readOnly}
@@ -130,16 +138,20 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
               mix={[
                 ref((node: HTMLInputElement, signal: AbortSignal) => {
                   inputEl = node
-                  node.addEventListener(
-                    'input',
-                    (e) => {
-                      currentOnValueChange?.((e.target as HTMLInputElement).value)
-                    },
-                    { signal },
-                  )
+                  node.form?.addEventListener('reset', event => {
+                    queueMicrotask(() => {
+                      if (!signal.aborted && !event.defaultPrevented) syncControlledValue()
+                    })
+                  }, { signal })
                   signal.addEventListener('abort', () => {
                     inputEl = undefined
-                  })
+                  }, { once: true })
+                }),
+                on('input', event => {
+                  const input = event.currentTarget as HTMLInputElement
+                  if (input.disabled || input.readOnly) return
+                  onValueChange?.(input.value)
+                  syncControlledValue()
                 }),
               ]}
             />
