@@ -28,7 +28,9 @@ export class UmInput extends HTMLElement {
     if (!this.isConnected || oldValue === newValue) return
 
     // Optimize: for value changes, just sync the inner input
+    if (name === 'value') this._initialValue = newValue ?? ''
     if (name === 'value' && this._input) {
+      this._input.defaultValue = this._initialValue!
       this._input.value = newValue ?? ''
       return
     }

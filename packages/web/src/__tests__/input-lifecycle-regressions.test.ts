@@ -32,6 +32,16 @@ describe('input lifecycle regressions', () => {
     expect(el.querySelector('input')!.value).toBe('initial')
   })
 
+  it('treats a changed value attribute as the new reset default', () => {
+    const el = mount('um-input-lifecycle', 'value="initial" name="query"')
+    el.setAttribute('value', 'updated')
+    const input = el.querySelector('input')!
+    enter(input, 'typed')
+    el.setAttribute('size', 'lg')
+    document.querySelector('form')!.reset()
+    expect(el.querySelector('input')!.value).toBe('updated')
+  })
+
   it('releases obsolete clear and input listeners', () => {
     const el = mount('um-input-lifecycle', 'value="initial"')
     const oldInput = el.querySelector('input')!

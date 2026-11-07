@@ -27,7 +27,9 @@ export class UmNumberInput extends HTMLElement {
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     if (!this.isConnected || oldValue === newValue) return
 
+    if (name === 'value') this._initialValue = newValue ?? ''
     if (name === 'value' && this._input) {
+      this._input.defaultValue = this._initialValue!
       this._input.value = newValue ?? ''
       return
     }

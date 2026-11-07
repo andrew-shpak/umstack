@@ -69,6 +69,18 @@ describe('number input editing regressions', () => {
     expect(new FormData(form).get('quantity')).toBe('3')
   })
 
+  it('treats a changed value attribute as the new reset default', () => {
+    const form = document.createElement('form')
+    const el = mount('value="3" name="quantity"')
+    form.append(el)
+    document.body.append(form)
+    el.setAttribute('value', '7')
+    const input = el.querySelector('input')!
+    input.value = '9'
+    form.reset()
+    expect(input.value).toBe('7')
+  })
+
   it('steps with ArrowUp and ArrowDown like the native spin button and respects bounds', () => {
     const el = mount('value="9" min="0" max="10" step="0.5"')
     const input = el.querySelector('input')!
