@@ -9,6 +9,11 @@ function getPlacementSide(placement: string): string {
   return 'right'
 }
 
+function readDelay(value: string | null): number {
+  const parsed = Number.parseInt(value ?? '', 10)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+}
+
 export class UmTooltip extends HTMLElement {
   static observedAttributes = [
     'content', 'color', 'radius', 'placement', 'delay', 'close-delay',
@@ -17,8 +22,12 @@ export class UmTooltip extends HTMLElement {
 
   private _tooltipEl: HTMLElement | null = null
   private _triggerEl: HTMLElement | null = null
+  private _contentEl: HTMLElement | null = null
   private _showTimeout: ReturnType<typeof setTimeout> | undefined
   private _hideTimeout: ReturnType<typeof setTimeout> | undefined
+  private _focusFrame: number | undefined
+  private _escape: AbortController | null = null
+  private _hovered = false
   private _id: string
   private _anchorName: string
 
@@ -30,139 +39,168 @@ export class UmTooltip extends HTMLElement {
   }
 
   connectedCallback() {
-    this._render()
+    if (!this._tooltipEl) this._build()
+    this._patch()
   }
 
   disconnectedCallback() {
-    this._clearTimeouts()
+    this._hovered = false
+    this._clearTimers()
+    this._close()
   }
 
   attributeChangedCallback() {
-    if (!this.isConnected) return
-    this._render()
+    if (!this._tooltipEl) return
+    this._patch()
   }
 
-  private _clearTimeouts() {
-    if (this._showTimeout) {
-      clearTimeout(this._showTimeout)
-      this._showTimeout = undefined
-    }
-    if (this._hideTimeout) {
-      clearTimeout(this._hideTimeout)
-      this._hideTimeout = undefined
-    }
+  private get _disabled() { return this.hasAttribute('is-disabled') }
+
+  private _clearTimers() {
+    if (this._showTimeout !== undefined) clearTimeout(this._showTimeout)
+    if (this._hideTimeout !== undefined) clearTimeout(this._hideTimeout)
+    if (this._focusFrame !== undefined) cancelAnimationFrame(this._focusFrame)
+    this._showTimeout = this._hideTimeout = this._focusFrame = undefined
   }
 
-  private _showTooltip(delayMs: number) {
-    if (this.hasAttribute('is-disabled')) return
-    this._clearTimeouts()
+  private _scheduleShow() {
+    if (this._disabled) return
+    this._clearTimers()
     this._showTimeout = setTimeout(() => {
-      if (!this._tooltipEl) return
-      try {
-        if (!this._tooltipEl.matches(':popover-open')) {
-          this._tooltipEl.showPopover()
-        }
-      } catch { /* popover API not supported */ }
-      this._tooltipEl.setAttribute('data-open', '')
-      this._triggerEl?.setAttribute('data-open', '')
       this._showTimeout = undefined
-    }, delayMs)
+      // Re-check: the tooltip may have been disabled or removed while pending.
+      if (this._disabled || !this.isConnected) return
+      this._open()
+    }, readDelay(this.getAttribute('delay')))
   }
 
-  private _hideTooltip(delayMs: number) {
-    this._clearTimeouts()
+  private _scheduleHide(delayMs = readDelay(this.getAttribute('close-delay'))) {
+    this._clearTimers()
     this._hideTimeout = setTimeout(() => {
-      if (!this._tooltipEl) return
-      try {
-        if (this._tooltipEl.matches(':popover-open')) {
-          this._tooltipEl.hidePopover()
-        }
-      } catch { /* popover API not supported */ }
-      this._tooltipEl.removeAttribute('data-open')
-      this._triggerEl?.removeAttribute('data-open')
       this._hideTimeout = undefined
+      this._close()
     }, delayMs)
   }
 
-  private _render() {
-    const content = this.getAttribute('content') || ''
-    const color = this.getAttribute('color')
-    const radius = this.getAttribute('radius') || 'sm'
-    const placement = this.getAttribute('placement') || 'top'
-    const delay = parseInt(this.getAttribute('delay') || '0', 10)
-    const closeDelay = parseInt(this.getAttribute('close-delay') || '0', 10)
-    const showArrow = this.hasAttribute('show-arrow')
-    const isDisabled = this.hasAttribute('is-disabled')
-    const disableAnimation = this.hasAttribute('disable-animation')
-    const side = getPlacementSide(placement)
-    const offset = showArrow ? 7 : 3
+  private _open() {
+    const tooltip = this._tooltipEl!
+    try {
+      if (!tooltip.matches(':popover-open')) tooltip.showPopover()
+    } catch { /* popover API not supported */ }
+    tooltip.setAttribute('data-open', '')
+    this._triggerEl!.setAttribute('data-open', '')
+    if (!this._escape) {
+      // Dismissible without moving pointer or focus (WCAG 1.4.13).
+      this._escape = new AbortController()
+      this.ownerDocument.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') this._scheduleHide(0)
+      }, { signal: this._escape.signal })
+    }
+  }
 
-    const existingChildren = Array.from(this.childNodes).filter(
-      (n) => !(n instanceof HTMLElement && (n.classList.contains('tooltip') || n.classList.contains('tooltip-trigger')))
-    )
+  private _close() {
+    const tooltip = this._tooltipEl
+    if (!tooltip) return
+    try {
+      if (tooltip.matches(':popover-open')) tooltip.hidePopover()
+    } catch { /* popover API not supported */ }
+    tooltip.removeAttribute('data-open')
+    this._triggerEl!.removeAttribute('data-open')
+    this._escape?.abort()
+    this._escape = null
+  }
 
-    // Trigger
+  /** Captures authored children once; every child is trigger content. */
+  private _build() {
     const trigger = document.createElement('span')
     trigger.className = 'tooltip-trigger'
-    trigger.style.cssText = `anchor-name: ${this._anchorName}`
-    if (!isDisabled) {
-      trigger.setAttribute('aria-describedby', this._id)
-    }
-    if (isDisabled) trigger.dataset.disabled = ''
-
-    trigger.addEventListener('pointerenter', () => this._showTooltip(delay))
-    trigger.addEventListener('pointerleave', () => this._hideTooltip(closeDelay))
-    trigger.addEventListener('focusin', () => this._showTooltip(delay))
+    trigger.append(...Array.from(this.childNodes))
+    trigger.addEventListener('pointerenter', () => {
+      this._hovered = !this._disabled
+      this._scheduleShow()
+    })
+    trigger.addEventListener('pointerleave', () => {
+      this._hovered = false
+      if (this._disabled) return
+      if (!trigger.contains(document.activeElement)) this._scheduleHide()
+      else if (this._showTimeout !== undefined) this._clearTimers()
+    })
+    trigger.addEventListener('focusin', () => this._scheduleShow())
     trigger.addEventListener('focusout', () => {
-      requestAnimationFrame(() => {
-        if (!trigger.contains(document.activeElement)) {
-          this._hideTooltip(closeDelay)
-        }
+      if (this._disabled) return
+      if (this._focusFrame !== undefined) cancelAnimationFrame(this._focusFrame)
+      this._focusFrame = requestAnimationFrame(() => {
+        this._focusFrame = undefined
+        if (!this._hovered && !trigger.contains(document.activeElement)) this._scheduleHide()
       })
     })
     trigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') this._hideTooltip(0)
+      if (e.key === 'Escape') this._scheduleHide(0)
     })
 
-    for (const child of existingChildren) {
-      trigger.appendChild(child)
-    }
-    this._triggerEl = trigger
-
-    // Tooltip
     const tooltip = document.createElement('div')
     tooltip.id = this._id
     tooltip.className = 'tooltip'
     tooltip.setAttribute('popover', 'manual')
-    tooltip.dataset.placement = placement
-    tooltip.dataset.side = side
-    tooltip.dataset.radius = radius
-    tooltip.style.cssText = `position-anchor: ${this._anchorName}; --tooltip-offset: ${offset}px`
+    const content = document.createElement('div')
+    content.className = 'tooltip-content'
+    tooltip.append(content)
 
-    if (!isDisabled) {
-      tooltip.setAttribute('role', 'tooltip')
-    } else {
+    this._triggerEl = trigger
+    this._tooltipEl = tooltip
+    this._contentEl = content
+    this.replaceChildren(trigger, tooltip)
+  }
+
+  /** Applies attributes in place so trigger descendants and focus survive. */
+  private _patch() {
+    const trigger = this._triggerEl!
+    const tooltip = this._tooltipEl!
+    const placement = this.getAttribute('placement') || 'top'
+    const showArrow = this.hasAttribute('show-arrow')
+    const disabled = this._disabled
+
+    trigger.style.setProperty('anchor-name', this._anchorName)
+    trigger.toggleAttribute('data-disabled', disabled)
+    if (disabled) trigger.removeAttribute('aria-describedby')
+    else trigger.setAttribute('aria-describedby', this._id)
+
+    tooltip.dataset.placement = placement
+    tooltip.dataset.side = getPlacementSide(placement)
+    tooltip.dataset.radius = this.getAttribute('radius') || 'sm'
+    const color = this.getAttribute('color')
+    if (color) tooltip.dataset.color = color
+    else delete tooltip.dataset.color
+    tooltip.toggleAttribute('data-disable-animation', this.hasAttribute('disable-animation'))
+    tooltip.toggleAttribute('data-show-arrow', showArrow)
+    tooltip.toggleAttribute('data-disabled', disabled)
+    tooltip.style.setProperty('position-anchor', this._anchorName)
+    tooltip.style.setProperty('--tooltip-offset', `${showArrow ? 7 : 3}px`)
+    if (disabled) {
+      tooltip.removeAttribute('role')
       tooltip.setAttribute('aria-hidden', 'true')
-      tooltip.dataset.disabled = ''
+    } else {
+      tooltip.setAttribute('role', 'tooltip')
+      tooltip.removeAttribute('aria-hidden')
     }
 
-    if (color) tooltip.dataset.color = color
-    if (disableAnimation) tooltip.dataset.disableAnimation = ''
-    if (showArrow) tooltip.dataset.showArrow = ''
-
-    if (showArrow) {
-      const arrow = document.createElement('span')
+    let arrow = tooltip.querySelector(':scope > .tooltip-arrow')
+    if (showArrow && !arrow) {
+      arrow = document.createElement('span')
       arrow.className = 'tooltip-arrow'
       arrow.setAttribute('aria-hidden', 'true')
-      tooltip.appendChild(arrow)
+      tooltip.prepend(arrow)
+    } else if (!showArrow) {
+      arrow?.remove()
     }
 
-    const contentEl = document.createElement('div')
-    contentEl.className = 'tooltip-content'
-    contentEl.textContent = content
-    tooltip.appendChild(contentEl)
+    const content = this.getAttribute('content') || ''
+    if (this._contentEl!.textContent !== content) this._contentEl!.textContent = content
 
-    this._tooltipEl = tooltip
-    this.replaceChildren(trigger, tooltip)
+    if (disabled) {
+      this._hovered = false
+      this._clearTimers()
+      this._close()
+    }
   }
 }

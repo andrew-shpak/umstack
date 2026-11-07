@@ -21,6 +21,32 @@ export interface PopoverProps {
   children?: RemixNode
 }
 
+/**
+ * Listens for Escape and outside pointerdown while a controlled overlay is open,
+ * since a `popover="manual"` element gets no native light dismiss.
+ */
+export function controlledDismiss(inside: () => Array<Element | undefined>, requestClose: () => void) {
+  let abort: AbortController | undefined
+  return (active: boolean) => {
+    if (active === (abort !== undefined)) return
+    if (!active) {
+      abort?.abort()
+      abort = undefined
+      return
+    }
+    abort = new AbortController()
+    const { signal } = abort
+    document.addEventListener('pointerdown', (event) => {
+      const target = event.target
+      if (target instanceof Node && inside().some((node) => node?.contains(target))) return
+      requestClose()
+    }, { capture: true, signal })
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) requestClose()
+    }, { signal })
+  }
+}
+
 export function Popover(handle: Handle, setup: PopoverSetup = {}) {
   let { placement = 'bottom', showArrow, role = 'dialog', disableAnimation } = setup
 
@@ -30,6 +56,9 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
   let initialized = false
   let internalOpen = false
   let defaultId = `popover-${handle.id}`
+  const dismiss = controlledDismiss(() => [popoverEl, triggerEl], () => {
+    if (current.open) current.onOpenChange?.(false)
+  })
 
   function syncTrigger(isOpen: boolean) {
     if (!triggerEl) return
@@ -47,6 +76,7 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
     if (isOpen && !popoverEl.matches(':popover-open')) popoverEl.showPopover()
     if (!isOpen && popoverEl.matches(':popover-open')) popoverEl.hidePopover()
     syncTrigger(isOpen)
+    dismiss(current.open === true)
   }
 
   const triggerRef = ref((node: HTMLButtonElement, signal: AbortSignal) => {
@@ -75,6 +105,7 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
       current.onOpenChange?.(internalOpen)
     }, { signal })
     signal.addEventListener('abort', () => {
+      dismiss(false)
       if (node.matches(':popover-open')) node.hidePopover()
       syncTrigger(false)
       popoverEl = undefined

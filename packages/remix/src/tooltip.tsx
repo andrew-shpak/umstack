@@ -51,6 +51,16 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
   let focusFrame: number | undefined
   let disabled = false
   let hovered = false
+  let escape: AbortController | undefined
+
+  function listenForEscape() {
+    if (escape) return
+    // Dismissible without moving pointer or focus (WCAG 1.4.13).
+    escape = new AbortController()
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') hideTooltipFn()
+    }, { signal: escape.signal })
+  }
 
   function syncOpenState(isOpen: boolean) {
     if (tooltipEl) {
@@ -72,6 +82,7 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
       if (disabled || !tooltipEl || tooltipEl.matches(':popover-open')) return
       tooltipEl.showPopover()
       syncOpenState(true)
+      listenForEscape()
     }, delayMs)
   }
 
@@ -106,6 +117,8 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
   function closeTooltip() {
     if (tooltipEl?.matches(':popover-open')) tooltipEl.hidePopover()
     syncOpenState(false)
+    escape?.abort()
+    escape = undefined
   }
 
   function cleanup() {

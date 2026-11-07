@@ -2,6 +2,7 @@ import { ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import '@umstack/core/css/dropdown'
+import { controlledDismiss } from './popover.js'
 
 export interface DropdownSetup {
   disableAnimation?: boolean
@@ -21,11 +22,14 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
 
   let menuEl: HTMLElement | undefined
   let triggerEl: HTMLButtonElement | undefined
-  let prevOpen: boolean | undefined
+  let nativeOpen = false
   let hasAppliedDefaultOpen = false
   let current: DropdownProps = {}
   let id = `dropdown-${handle.id}`
   let triggerId = `${id}-trigger`
+  const dismiss = controlledDismiss(() => [menuEl, triggerEl], () => {
+    if (current.open) current.onOpenChange?.(false)
+  })
 
   function syncTrigger(isOpen: boolean) {
     if (!triggerEl) return
@@ -37,33 +41,104 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
     }
   }
 
+  function commitOpenState() {
+    if (!menuEl) return
+    if (current.open !== undefined) {
+      if (current.open && !menuEl.matches(':popover-open')) menuEl.showPopover()
+      if (!current.open && menuEl.matches(':popover-open')) menuEl.hidePopover()
+    } else if (current.defaultOpen && !hasAppliedDefaultOpen && !menuEl.matches(':popover-open')) {
+      menuEl.showPopover()
+    }
+    hasAppliedDefaultOpen = true
+    const isOpen = current.open ?? menuEl.matches(':popover-open')
+    syncTrigger(isOpen)
+    dismiss(current.open === true)
+  }
+
+  function items(): HTMLElement[] {
+    return menuEl ? Array.from(menuEl.querySelectorAll<HTMLElement>('.dropdown-item:not([data-disabled])')) : []
+  }
+
+  function focusItem(index: number) {
+    const list = items()
+    if (list.length === 0) return
+    list[(index + list.length) % list.length]!.focus()
+  }
+
+  /** Closes the menu (or asks the controller to) and optionally returns focus to the trigger. */
+  function close(restoreFocus: boolean) {
+    if (current.open !== undefined) current.onOpenChange?.(false)
+    else if (menuEl?.matches(':popover-open')) menuEl.hidePopover()
+    if (restoreFocus) triggerEl?.focus()
+  }
+
+  const triggerRef = ref((node: HTMLButtonElement, signal: AbortSignal) => {
+    triggerEl = node
+    node.addEventListener('click', (event: Event) => {
+      if (current.open === undefined) return
+      event.preventDefault()
+      current.onOpenChange?.(!current.open)
+    }, { signal })
+    node.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+      event.preventDefault()
+      if (menuEl?.matches(':popover-open')) focusItem(event.key === 'ArrowDown' ? 0 : -1)
+      else if (current.open !== undefined) current.onOpenChange?.(true)
+      else menuEl?.showPopover()
+    }, { signal })
+    signal.addEventListener('abort', () => { triggerEl = undefined }, { once: true })
+    handle.queueTask(commitOpenState)
+  })
+
+  const menuRef = ref((node: HTMLElement, signal: AbortSignal) => {
+    menuEl = node
+    node.addEventListener('toggle', (event: Event) => {
+      let nextState =
+        'newState' in event
+          ? (event as Event & { newState?: string }).newState
+          : node.matches(':popover-open') ? 'open' : 'closed'
+      nativeOpen = nextState === 'open'
+      syncTrigger(nativeOpen)
+      if (nativeOpen) focusItem(0)
+      current.onOpenChange?.(nativeOpen)
+    }, { signal })
+    node.addEventListener('click', (event: Event) => {
+      const item = (event.target as Element | null)?.closest?.('.dropdown-item')
+      if (!item || item.hasAttribute('data-disabled')) return
+      close(true)
+    }, { signal })
+    node.addEventListener('keydown', (event: KeyboardEvent) => {
+      const list = items()
+      const index = list.indexOf(document.activeElement as HTMLElement)
+      switch (event.key) {
+        case 'ArrowDown': focusItem(index + 1); break
+        case 'ArrowUp': focusItem(index < 0 ? -1 : index - 1); break
+        case 'Home': focusItem(0); break
+        case 'End': focusItem(-1); break
+        case 'Escape': close(true); break
+        case 'Enter':
+        case ' ':
+          if (index >= 0) list[index]!.click()
+          break
+        case 'Tab': close(false); return
+        default: return
+      }
+      event.preventDefault()
+      event.stopPropagation()
+    }, { signal })
+    signal.addEventListener('abort', () => {
+      dismiss(false)
+      if (node.matches(':popover-open')) node.hidePopover()
+      menuEl = undefined
+    }, { once: true })
+    handle.queueTask(commitOpenState)
+  })
+
   return (props: DropdownProps) => {
     current = props
-    const {
-      trigger,
-      open,
-      defaultOpen,
-      class: className,
-      children,
-    } = props
+    const { trigger, open, class: className, children } = props
     let controlled = open !== undefined
-
-    if (controlled && open !== prevOpen) {
-      prevOpen = open
-      handle.queueTask(() => {
-        if (!menuEl) return
-        if (open && !menuEl.matches(':popover-open')) menuEl.showPopover()
-        if (!open && menuEl.matches(':popover-open')) menuEl.hidePopover()
-        syncTrigger(Boolean(open))
-      })
-    } else if (!controlled && defaultOpen && !hasAppliedDefaultOpen) {
-      hasAppliedDefaultOpen = true
-      handle.queueTask(() => {
-        if (!menuEl || menuEl.matches(':popover-open')) return
-        menuEl.showPopover()
-        syncTrigger(true)
-      })
-    }
+    handle.queueTask(commitOpenState)
 
     return (
       <>
@@ -75,19 +150,8 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
             class="dropdown-trigger"
             aria-controls={id}
             aria-haspopup="menu"
-            aria-expanded={controlled ? Boolean(open) : Boolean(prevOpen)}
-            mix={[
-              ref((node: HTMLButtonElement, signal: AbortSignal) => {
-                triggerEl = node
-                syncTrigger(current.open !== undefined ? current.open : Boolean(prevOpen))
-                node.addEventListener('click', (event: Event) => {
-                  if (current.open === undefined) return
-                  event.preventDefault()
-                  current.onOpenChange?.(!current.open)
-                }, { signal })
-                signal.addEventListener('abort', () => { triggerEl = undefined })
-              }),
-            ]}
+            aria-expanded={controlled ? Boolean(open) : nativeOpen}
+            mix={[triggerRef]}
           >
             {trigger}
           </button>
@@ -97,25 +161,8 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
           class={cls('dropdown', className)}
           popover={controlled ? 'manual' : 'auto'}
           role="menu"
-          aria-labelledby={triggerId}
-          mix={[
-            ref((node: HTMLElement, signal: AbortSignal) => {
-              menuEl = node
-              node.addEventListener('toggle', (event: Event) => {
-                let nextState =
-                  'newState' in event
-                    ? (event as Event & { newState?: string }).newState
-                    : menuEl?.matches(':popover-open')
-                      ? 'open'
-                      : 'closed'
-                let nextOpen = nextState === 'open'
-                prevOpen = nextOpen
-                syncTrigger(nextOpen)
-                current.onOpenChange?.(nextOpen)
-              }, { signal })
-              signal.addEventListener('abort', () => { menuEl = undefined })
-            }),
-          ]}
+          aria-labelledby={trigger ? triggerId : undefined}
+          mix={[menuRef]}
           {...(disableAnimation && { 'data-disable-animation': '' })}
         >
           {children}
@@ -139,7 +186,7 @@ export function DropdownItem(handle: Handle, _setup: {} = {}) {
       class={cls('dropdown-item', className)}
       role="menuitem"
       aria-disabled={disabled || undefined}
-      tabIndex={disabled ? -1 : 0}
+      tabIndex={-1}
       data-active={active ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}
       data-danger={danger ? 'true' : undefined}
