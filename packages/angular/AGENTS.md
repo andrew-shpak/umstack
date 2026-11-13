@@ -1,0 +1,44 @@
+# Agent instructions for `@umstack/angular`
+
+Applies to this package and all its components. Follow the [root guidance](../../AGENTS.md) for workspace rules.
+
+## Source map and boundaries
+
+- Standalone Angular components live in `src/<name>.component.ts`; related compound components can share a file. `src/index.ts` exports their public classes.
+- This package mixes native HTML implementations (`checkbox.component.ts`, `form.component.ts`, `accordion.component.ts`) with custom-element wrappers (`button.component.ts`, `input.component.ts`, `modal.component.ts`). Inspect the actual template rather than assuming every component has migrated.
+- Shared types and component styles come from `@umstack/core`; each component imports its `@umstack/core/css/<name>` stylesheet.
+- Native templates must preserve the shared class names, `data-*` attributes, and semantic HTML. Keep common behavior in core when it can serve multiple adapters.
+- Wrappers use `CUSTOM_ELEMENTS_SCHEMA`, distinct Angular selectors such as `um-btn`, and inner `um-*` elements. Rendering those tags does not itself register the Web Component runtime; check the consumer's registration separately.
+
+## Component authoring
+
+- Use Angular standalone components and signal APIs (`input`, `model`, `output`, `viewChild`) consistent with the component being changed. Do not copy Remix handles or another framework's state model.
+- Keep selectors and projected content stable, including named `ng-content` selections. Native migrated components commonly use `ChangeDetectionStrategy.OnPush` and a `display: contents` host.
+- Preserve the distinction between input signals, writable model signals, and emitted events. Inspect existing public binding names and model-generated outputs before adding another output with the same name.
+- In wrapper templates, presence attributes use `condition ? '' : null`; a present string `"false"` still represents a present boolean attribute. Preserve explicit string-valued exceptions such as Input's `clearable` contract.
+- Bridge each custom event using its actual `CustomEvent.detail` shape (for example `detail.value` or `detail.open`). Keep model updates and public output payloads consistent.
+- Access rendered elements through Angular view queries and rendering lifecycle APIs. Any listeners or observers added for a component need teardown when it is destroyed.
+- For native controls, retain form names/values, validation, reset semantics, labels, ARIA state, keyboard interactions, and disabled/read-only behavior. TypeScript checking alone does not prove these runtime contracts.
+
+## Changing or adding a component
+
+1. Read the component's template, public signals, and corresponding core/Web behavior before editing.
+2. Export public classes from `src/index.ts`.
+3. Keep `vite.config.ts` entries and `package.json` subpath exports synchronized. Runtime outputs use names such as `dist/button.js`; declarations use names such as `dist/button.component.d.ts`.
+4. Preserve the build's external Angular/core dependencies and ES module output.
+5. Update relevant [component documentation](../../docs/components/) and consumer examples when changing public behavior. Do not claim full parity with another adapter merely because the props or selectors match.
+
+## Verification
+
+Run from the repository root:
+
+```sh
+pnpm --filter @umstack/core build
+pnpm --filter @umstack/angular typecheck
+pnpm --filter @umstack/angular build
+```
+
+- The established package scripts are `typecheck` (`tsgo --noEmit`) and `build` (`vite build`). There is no established package `test` script or tracked Angular runtime test suite at this checkpoint.
+- The build bundles TypeScript with Vite and emits declarations; it does not by itself validate Angular template compilation, mounted signal/output behavior, or custom-element registration.
+- Run `pnpm build` after public export changes to validate emitted runtime/declaration paths across the workspace.
+- Document the actual runtime verification performed when changing Angular behavior; distinguish it from type/build checks. See [verification guidance](../../docs/verification.md) and the [parity backlog](../../docs/heroui-parity.md).
