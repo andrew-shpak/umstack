@@ -28,21 +28,34 @@ function summarize(component: ComponentInfo) {
   return { ...metadata, frameworks: Object.keys(implementations) }
 }
 
-function matches(query: string | undefined, ...fields: string[]) {
-  const search = query?.trim().toLowerCase()
-  return !search || fields.some(field => field.toLowerCase().includes(search))
+function searchIndex<T>(values: T[], fields: (value: T) => string[]) {
+  return values.map(value => ({ value, fields: fields(value).map(field => field.toLowerCase()) }))
+}
+
+function matches(query: string, fields: string[]) {
+  return !query || fields.some(field => field.includes(query))
 }
 
 /** Create a read-only server from the catalog shipped with this package. */
 export function createServer(catalog: Catalog) {
-  const components = new Map(catalog.components.map(component => [component.slug, component]))
+  const componentEntries = catalog.components.map(component => ({
+    component,
+    summary: summarize(component),
+    category: component.category.toLowerCase(),
+  }))
+  const componentSearch = searchIndex(componentEntries, ({ component }) => [component.slug, component.name, component.description])
+  const guideSearch = searchIndex(catalog.guides.map(({ slug, title, content }) => ({
+    summary: { slug, title },
+    slug, title, content,
+  })), guide => [guide.slug, guide.title, guide.content])
+  const components = new Map(componentEntries.map(entry => [entry.component.slug, entry]))
   const frameworks = new Map(catalog.frameworks.map(framework => [framework.id, framework]))
   const guides = new Map(catalog.guides.map(guide => [guide.slug, guide]))
   const summary = {
     version: catalog.version,
     frameworks: catalog.frameworks.map(({ id, packageName, version }) => ({ id, packageName, version })),
-    components: catalog.components.map(summarize),
-    guides: catalog.guides.map(({ slug, title }) => ({ slug, title })),
+    components: componentEntries.map(entry => entry.summary),
+    guides: guideSearch.map(entry => entry.value.summary),
   }
 
   const server = new McpServer(
@@ -58,22 +71,26 @@ export function createServer(catalog: Catalog) {
       category: z.string().max(100).optional(),
     }).strict(),
     annotations: readOnlyAnnotations,
-  }, ({ query, framework, category }) => result(catalog.components.filter(component =>
-    (!framework || !!component.implementations[framework])
-    && (!category || component.category.toLowerCase() === category.trim().toLowerCase())
-    && matches(query, component.slug, component.name, component.description),
-  ).map(summarize)))
+  }, ({ query, framework, category }) => {
+    const search = query?.trim().toLowerCase() ?? ''
+    const categoryFilter = category ? category.trim().toLowerCase() : undefined
+    return result(componentSearch.filter(({ value, fields }) =>
+      (!framework || !!value.component.implementations[framework])
+      && (categoryFilter === undefined || value.category === categoryFilter)
+      && matches(search, fields),
+    ).map(({ value }) => value.summary))
+  })
 
   server.registerTool('get_component', {
     description: 'Read one component and its exact implementation source for an explicitly chosen framework. Availability does not imply feature parity across frameworks.',
     inputSchema: z.object({ slug: slugSchema, framework: frameworkSchema }).strict(),
     annotations: readOnlyAnnotations,
   }, ({ slug, framework }) => {
-    const component = components.get(slug)
-    if (!component) return failure(`Unknown component: ${slug}. Use list_components to find an exact slug.`)
-    const implementation = component.implementations[framework]
-    if (!implementation) return failure(`Component ${slug} is not available for ${framework}. Available frameworks: ${Object.keys(component.implementations).join(', ') || 'none'}.`)
-    return result({ ...summarize(component), framework, implementation })
+    const entry = components.get(slug)
+    if (!entry) return failure(`Unknown component: ${slug}. Use list_components to find an exact slug.`)
+    const implementation = entry.component.implementations[framework]
+    if (!implementation) return failure(`Component ${slug} is not available for ${framework}. Available frameworks: ${entry.summary.frameworks.join(', ') || 'none'}.`)
+    return result({ ...entry.summary, framework, implementation })
   })
 
   server.registerTool('get_setup', {
@@ -89,9 +106,10 @@ export function createServer(catalog: Catalog) {
     description: 'Find bundled integration and component guides. Returns titles and slugs without full guide content.',
     inputSchema: z.object({ query: querySchema }).strict(),
     annotations: readOnlyAnnotations,
-  }, ({ query }) => result(catalog.guides
-    .filter(guide => matches(query, guide.slug, guide.title, guide.content))
-    .map(({ slug, title }) => ({ slug, title }))))
+  }, ({ query }) => {
+    const search = query?.trim().toLowerCase() ?? ''
+    return result(guideSearch.filter(({ fields }) => matches(search, fields)).map(({ value }) => value.summary))
+  })
 
   server.registerTool('get_guide', {
     description: 'Read a bundled guide by exact slug from list_guides.',

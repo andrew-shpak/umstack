@@ -27,8 +27,8 @@ const catalog: Catalog = {
   guides: [{ slug: 'pagination', title: 'Pagination contract', content: '# Pagination\nAccessible page navigation.' }],
 }
 
-async function withClient(run: (client: Client) => Promise<void>) {
-  const server = createServer(catalog)
+async function withClient(run: (client: Client) => Promise<void>, input: Catalog = catalog) {
+  const server = createServer(input)
   const client = new Client({ name: 'umstack-mcp-test', version: '0.1.0' })
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
   try {
@@ -75,6 +75,60 @@ test('component discovery filters actual availability and never includes impleme
       assert.deepEqual(JSON.parse(textContent(unavailable)), [])
     }
   })
+})
+
+test('indexed discovery preserves field boundaries, order, and normalized filters', async () => {
+  const input: Catalog = {
+    ...catalog,
+    components: [
+      ...catalog.components,
+      { slug: 'alpha', name: 'Beta', description: 'Other control', category: 'Navigation', implementations: {} },
+      { slug: 'footer', name: 'Footer', description: 'A page landmark', category: 'Layout', implementations: {} },
+    ],
+    guides: [
+      ...catalog.guides,
+      { slug: 'alpha', title: 'Beta', content: 'A separate guide' },
+    ],
+  }
+  await withClient(async client => {
+    const list = async (name: string, args: Record<string, string>) =>
+      JSON.parse(textContent(await client.callTool({ name, arguments: args })))
+
+    assert.deepEqual((await list('list_components', { query: '  PAGES  ', category: '  NAVIGATION  ' })).map((entry: { slug: string }) => entry.slug), ['pagination'])
+    assert.deepEqual((await list('list_components', { query: '   ' })).map((entry: { slug: string }) => entry.slug), ['pagination', 'alpha', 'footer'])
+    assert.deepEqual((await list('list_components', { category: 'navigation' })).map((entry: { slug: string }) => entry.slug), ['pagination', 'alpha'])
+    assert.deepEqual(await list('list_components', { query: 'alpha beta' }), [])
+    assert.deepEqual(await list('list_components', { category: '   ' }), [])
+    assert.deepEqual(await list('list_components', { framework: 'web', category: 'layout' }), [])
+    assert.deepEqual(await list('list_guides', { query: '  ACCESSIBLE  ' }), [{ slug: 'pagination', title: 'Pagination contract' }])
+    assert.deepEqual(await list('list_guides', { query: 'alpha beta' }), [])
+    assert.deepEqual(await list('list_guides', { query: '  ' }), [
+      { slug: 'pagination', title: 'Pagination contract' },
+      { slug: 'alpha', title: 'Beta' },
+    ])
+  }, input)
+})
+
+test('repeated guide searches reuse normalized catalog text', async () => {
+  const content = 'Unique Search Payload: Accessible Navigation'
+  const input: Catalog = { ...catalog, guides: [{ slug: 'search-test', title: 'Search test', content }] }
+  const original = String.prototype.toLowerCase
+  let normalizations = 0
+  String.prototype.toLowerCase = function () {
+    if (String(this) === content) normalizations++
+    return original.call(this)
+  }
+  try {
+    await withClient(async client => {
+      for (const query of ['accessible', ' NAVIGATION ', 'missing', 'unique']) {
+        const result = await client.callTool({ name: 'list_guides', arguments: { query } })
+        assert.equal(JSON.parse(textContent(result)).length, query === 'missing' ? 0 : 1)
+      }
+    }, input)
+    assert.equal(normalizations, 1)
+  } finally {
+    String.prototype.toLowerCase = original
+  }
 })
 
 test('component retrieval returns exact source and errors for unavailable or unknown components', async () => {
