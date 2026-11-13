@@ -44,9 +44,12 @@ export interface AutocompleteWindow {
   total: number
 }
 
+function normalizeSearchText(value: string, locale?: string) {
+  return value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{Diacritic}/gu, '')
+}
+
 export function autocompleteContains(text: string, query: string, locale?: string) {
-  const normalize = (value: string) => value.toLocaleLowerCase(locale).normalize('NFD').replace(/\p{Diacritic}/gu, '')
-  return normalize(text).includes(normalize(query))
+  return normalizeSearchText(text, locale).includes(normalizeSearchText(query, locale))
 }
 
 /** Selection is keyed; input text and the active suggestion have independent state. */
@@ -99,29 +102,48 @@ export class AutocompleteState {
   get virtualized() { return this.options.virtualized ?? this.currentItems.length > 50 }
   get filteredItems() {
     const query = !this.multiple && !this.editing ? '' : this.inputValue
-    return this.currentItems.filter(item => !query || this.options.filter === false || (this.options.filter
-      ? this.options.filter(item.textValue ?? item.label, query)
-      : autocompleteContains(item.textValue ?? item.label, query, this.options.locale)))
+    if (!query || this.options.filter === false || !this.currentItems.length) return [...this.currentItems]
+    const { filter, locale } = this.options
+    if (filter) return this.currentItems.filter(item => filter.call(this.options, item.textValue ?? item.label, query))
+    const normalizedQuery = normalizeSearchText(query, locale)
+    return this.currentItems.filter(item => normalizeSearchText(item.textValue ?? item.label, locale).includes(normalizedQuery))
   }
   get rows(): AutocompleteRow[] {
+    return this.createWindow(this.filteredItems).rows
+  }
+  window(scrollTop = 0): AutocompleteWindow {
+    return this.createWindow(this.filteredItems, this.virtualized ? scrollTop : undefined)
+  }
+  private createWindow(items: AutocompleteItem[], scrollTop?: number): AutocompleteWindow {
     const groups = new Map<string | undefined, AutocompleteItem[]>()
-    for (const item of this.filteredItems) {
+    let headings = 0
+    for (const item of items) {
+      if (!groups.has(item.section) && item.section) headings++
       const group = groups.get(item.section) ?? []
       group.push(item)
       groups.set(item.section, group)
     }
+    const length = items.length + headings
+    const start = scrollTop === undefined ? 0 : Math.max(0, Math.min(length - 1, Math.floor(scrollTop / this.itemHeight)) - 2)
+    const end = scrollTop === undefined ? length : Math.min(length, start + Math.ceil(this.maxListboxHeight / this.itemHeight) + 5)
+    const rows: AutocompleteRow[] = []
+    let offset = 0
     let position = 0
-    return [...groups].flatMap(([section, items]) => [
-      ...(section ? [{ key: `section:${section}`, section, heading: section }] : []),
-      ...items.map(item => ({ key: `item:${item.value}`, section, item, position: ++position })),
-    ])
-  }
-  window(scrollTop = 0): AutocompleteWindow {
-    const rows = this.rows
-    if (!this.virtualized) return { rows, before: 0, after: 0, total: this.filteredItems.length }
-    const start = Math.max(0, Math.min(rows.length - 1, Math.floor(scrollTop / this.itemHeight)) - 2)
-    const end = Math.min(rows.length, start + Math.ceil(this.maxListboxHeight / this.itemHeight) + 5)
-    return { rows: rows.slice(start, end), before: start * this.itemHeight, after: (rows.length - end) * this.itemHeight, total: this.filteredItems.length }
+    for (const [section, group] of groups) {
+      if (section) {
+        if (offset >= start && offset < end) rows.push({ key: `section:${section}`, section, heading: section })
+        offset++
+      }
+      // Skip offscreen items without allocating their row metadata.
+      for (let index = Math.max(0, start - offset); index < Math.min(group.length, end - offset); index++) {
+        const item = group[index]!
+        rows.push({ key: `item:${item.value}`, section, item, position: position + index + 1 })
+      }
+      offset += group.length
+      position += group.length
+      if (offset >= end) break
+    }
+    return { rows, before: start * this.itemHeight, after: (length - end) * this.itemHeight, total: items.length }
   }
   get formValues() {
     if (this.multiple) return this.selectedKeys
@@ -154,8 +176,11 @@ export class AutocompleteState {
     }
     this.lastSelection = signature
     this.pendingSelection = false
-    if (this.activeKey !== undefined && !this.filteredItems.some(item => item.value === this.activeKey && !this.isDisabled(item.value))) {
-      this.activeKey = this.filteredItems.find(item => !this.isDisabled(item.value))?.value
+    if (this.activeKey !== undefined) {
+      const filtered = this.filteredItems
+      if (!filtered.some(item => item.value === this.activeKey && !this.isDisabled(item.value))) {
+        this.activeKey = filtered.find(item => !this.isDisabled(item.value))?.value
+      }
     }
     if (!this.notifications) for (const listener of this.listeners) listener()
   }

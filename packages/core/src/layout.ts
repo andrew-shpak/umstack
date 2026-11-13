@@ -14,22 +14,30 @@ export function updateScrollShadow(node: HTMLElement, orientation: Orientation =
   const extent = vertical ? node.scrollHeight - node.clientHeight : node.scrollWidth - node.clientWidth
   const start = position <= 1
   const end = position >= extent - 1
-  if (start && end) delete node.dataset.scroll
-  else node.dataset.scroll = start ? 'end' : end ? 'start' : 'both'
+  const state = start && end ? undefined : start ? 'end' : end ? 'start' : 'both'
+  if (node.dataset.scroll === state) return
+  if (state === undefined) delete node.dataset.scroll
+  else node.dataset.scroll = state
 }
 
 export function observeScrollShadow(node: HTMLElement, orientation: () => Orientation = () => 'vertical'): () => void {
   const update = () => updateScrollShadow(node, orientation())
   const resize = new ResizeObserver(update)
+  const observed = new Set<Element>()
   const observeSize = () => {
-    resize.disconnect()
-    resize.observe(node)
-    for (const child of node.children) resize.observe(child)
+    const children = new Set(node.children)
+    for (const child of observed) {
+      if (!children.has(child)) { resize.unobserve(child); observed.delete(child) }
+    }
+    for (const child of children) {
+      if (!observed.has(child)) { resize.observe(child); observed.add(child) }
+    }
     update()
   }
   const content = new MutationObserver(observeSize)
   content.observe(node, { childList: true, subtree: true, characterData: true })
   node.addEventListener('scroll', update)
+  resize.observe(node)
   observeSize()
-  return () => { resize.disconnect(); content.disconnect(); node.removeEventListener('scroll', update) }
+  return () => { resize.disconnect(); observed.clear(); content.disconnect(); node.removeEventListener('scroll', update) }
 }

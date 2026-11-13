@@ -87,6 +87,64 @@ describe('AutocompleteState', () => {
     expect(state.formValues).toEqual(['999'])
   })
 
+  it.each([true, false])('filters once per window with virtualization %s', virtualized => {
+    const filter = vi.fn((text: string, query: string) => text.includes(query))
+    const state = new AutocompleteState({ items, filter, virtualized, selectionMode: 'multiple', defaultInputValue: 'a' })
+    filter.mockClear()
+    const view = state.window()
+    expect(filter).toHaveBeenCalledTimes(items.length)
+    expect(view.total).toBe(3)
+    expect(view.rows.filter(row => row.item)).toHaveLength(3)
+  })
+
+  it('normalizes the query once and allocates row keys only for visible matches', () => {
+    let keyReads = 0
+    const large = Array.from({ length: 1000 }, (_, index) => ({
+      get value() { keyReads++; return String(index) }, label: `Café ${index}`,
+    }))
+    const state = new AutocompleteState({ items: large, selectionMode: 'multiple', defaultInputValue: 'cafe', itemHeight: 40, maxListboxHeight: 200 })
+    keyReads = 0
+    const normalize = vi.spyOn(String.prototype, 'toLocaleLowerCase')
+    let view: ReturnType<AutocompleteState['window']>
+    try {
+      view = state.window(20000)
+      expect(normalize).toHaveBeenCalledTimes(large.length + 1)
+    } finally { normalize.mockRestore() }
+    expect(view.total).toBe(1000)
+    expect(view.rows).toHaveLength(10)
+    expect(keyReads).toBe(10)
+    expect(view.rows[0].position).toBe(499)
+  })
+
+  it('preserves grouping, positions and spacer heights at every window boundary', () => {
+    const state = new AutocompleteState({ items: Array.from({ length: 60 }, (_, index) => ({
+      value: String(index), label: `Item ${index}`, section: [undefined, 'First', '', 'Second'][index % 4],
+    })), itemHeight: 40, maxListboxHeight: 200 })
+    const rows = state.rows
+    expect(rows.filter(row => row.heading).map(row => row.heading)).toEqual(['First', 'Second'])
+    expect(rows.flatMap(row => row.position ?? [])).toEqual(Array.from({ length: 60 }, (_, index) => index + 1))
+    for (let scroll = -40; scroll <= (rows.length + 5) * 40; scroll += 20) {
+      const start = Math.max(0, Math.min(rows.length - 1, Math.floor(scroll / 40)) - 2)
+      const end = Math.min(rows.length, start + 10)
+      expect(state.window(scroll)).toEqual({ rows: rows.slice(start, end), before: start * 40, after: (rows.length - end) * 40, total: 60 })
+    }
+    state.sync({ ...state.options, items: [] })
+    expect(state.window(1000)).toEqual({ rows: [], before: 0, after: 0, total: 0 })
+  })
+
+  it('uses current query, locale, filters and results after owner updates', () => {
+    const state = new AutocompleteState({ items: [{ value: 'city', label: 'Istanbul' }], inputValue: 'ı', selectionMode: 'multiple', locale: 'tr' })
+    expect(state.window().total).toBe(1)
+    state.sync({ ...state.options, locale: 'en' })
+    expect(state.window().total).toBe(0)
+    state.sync({ ...state.options, filter: false })
+    expect(state.window().total).toBe(1)
+    state.sync({ ...state.options, filter: undefined, inputValue: 'cake', items })
+    expect(state.window().rows.filter(row => row.item).map(row => row.item?.value)).toEqual(['cake'])
+    state.sync({ ...state.options, inputValue: '' })
+    expect(state.window().total).toBe(3)
+  })
+
   it('recovers an active key when results change and can bypass filtering for server results', () => {
     const state = new AutocompleteState({ items, filter: false })
     state.input('server query')

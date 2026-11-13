@@ -95,7 +95,7 @@ export class CalendarState {
   }
   select(value: string): string | undefined {
     const date = this.parse(value)
-    if (!date || this.options.disabled || this.options.readOnly || this.isDisabled(date) || this.isUnavailable(date)) return
+    if (!date || this.options.disabled || this.options.readOnly || this.isDisabled(date) || this.isUnavailable(date.toString())) return
     this.focusDate = date
     if (this.options.value === undefined) this.internalValue = date.toString()
     this.ensureVisible()
@@ -129,29 +129,34 @@ export class CalendarState {
     return true
   }
   get months(): CalendarMonth[] {
-    const today = currentDate(this.locale, this.options.calendar).toString()
+    const locale = this.locale
+    const today = currentDate(locale, this.options.calendar).toString()
     const selected = this.parse(this.value)?.toString()
-    const formatter = new Intl.NumberFormat(this.locale, { useGrouping: false })
+    const focused = this.focusedValue
+    const min = this.parse(this.options.min)
+    const max = this.parse(this.options.max)
+    const formatter = new Intl.NumberFormat(locale, { useGrouping: false })
     return Array.from({ length: this.visibleMonths }, (_, monthIndex) => {
       const month = this.view.add({ months: monthIndex })
-      const first = startOfWeek(month, this.locale, this.options.firstDayOfWeek)
-      const count = this.options.fixedWeeks ? 6 : getWeeksInMonth(month, this.locale, this.options.firstDayOfWeek)
+      const first = startOfWeek(month, locale, this.options.firstDayOfWeek)
+      const count = this.options.fixedWeeks ? 6 : getWeeksInMonth(month, locale, this.options.firstDayOfWeek)
       const weekdays = Array.from({ length: 7 }, (_, index) => {
         const date = first.add({ days: index })
-        return { short: formatCalendarDate(date, this.locale, { weekday: 'short' }), long: formatCalendarDate(date, this.locale, { weekday: 'long' }) }
+        return { short: formatCalendarDate(date, locale, { weekday: 'short' }), long: formatCalendarDate(date, locale, { weekday: 'long' }) }
       })
       const weeks = Array.from({ length: count }, (_, week) => Array.from({ length: 7 }, (_, day): CalendarCell => {
         const date = first.add({ days: week * 7 + day })
         const value = date.toString()
         const outside = !isSameMonth(date, month)
         return {
-          value, text: formatter.format(date.day), label: formatCalendarDate(date, this.locale, { dateStyle: 'full' }),
+          value, text: formatter.format(date.day), label: formatCalendarDate(date, locale, { dateStyle: 'full' }),
           selected: value === selected, today: value === today, outside,
-          disabled: !!this.options.disabled || this.isDisabled(date), unavailable: this.isUnavailable(date),
-          focused: value === this.focusedValue && !outside,
+          disabled: !!this.options.disabled || !!min && date.compare(min) < 0 || !!max && date.compare(max) > 0,
+          unavailable: this.isUnavailable(value),
+          focused: value === focused && !outside,
         }
       }))
-      return { value: month.toString(), title: formatCalendarDate(month, this.locale, { month: 'long', year: 'numeric' }), weekdays, weeks }
+      return { value: month.toString(), title: formatCalendarDate(month, locale, { month: 'long', year: 'numeric' }), weekdays, weeks }
     })
   }
   private parse(value?: string) { return calendarDate(value, this.locale, this.options.calendar) }
@@ -167,7 +172,7 @@ export class CalendarState {
     const max = this.parse(this.options.max)
     return !!min && date.compare(min) < 0 || !!max && date.compare(max) > 0
   }
-  private isUnavailable(date: CalendarDate) { return this.unavailable.has(date.toString()) || !!this.options.isDateUnavailable?.(date.toString()) }
+  private isUnavailable(value: string) { return this.unavailable.has(value) || !!this.options.isDateUnavailable?.(value) }
   private ensureVisible() {
     if (this.focusDate.compare(this.view) < 0) this.view = startOfMonth(this.focusDate)
     else if (this.focusDate.compare(this.view.add({ months: this.visibleMonths })) >= 0) this.view = startOfMonth(this.focusDate.subtract({ months: this.visibleMonths - 1 }))

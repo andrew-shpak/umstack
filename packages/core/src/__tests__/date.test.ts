@@ -60,6 +60,31 @@ describe('CalendarState', () => {
     expect(state.focusedValue).toBe('2026-09-20')
   })
 
+  it('reads bounds once per month grid and honors updates without stale constraints', () => {
+    let minReads = 0, maxReads = 0
+    let min = '2026-09-10', max = '2026-10-20'
+    const options = {
+      defaultValue: '2026-09-15', locale: 'en-US', visibleMonths: 2, fixedWeeks: true,
+      get min() { minReads++; return min },
+      get max() { maxReads++; return max },
+    }
+    const state = new CalendarState(options)
+    minReads = 0; maxReads = 0
+    const cells = state.months.flatMap(month => month.weeks.flat())
+    expect(cells).toHaveLength(84)
+    expect(minReads).toBe(1)
+    expect(maxReads).toBe(1)
+    for (const cell of cells) expect(cell.disabled).toBe(cell.value < min || cell.value > max)
+    min = '2026-09-12'; max = '2026-10-18'
+    state.sync(options)
+    for (const cell of state.months.flatMap(month => month.weeks.flat())) {
+      expect(cell.disabled).toBe(cell.value < min || cell.value > max)
+    }
+    state.sync({ ...options, min: 'invalid', max: undefined, locale: 'th-TH-u-ca-buddhist' })
+    expect(state.year).toBe(2569)
+    expect(state.months.flatMap(month => month.weeks.flat()).every(cell => !cell.disabled)).toBe(true)
+  })
+
   it('renders non-Gregorian calendar years while emitting ISO Gregorian dates', () => {
     const state = new CalendarState({ defaultValue: '2026-09-15', locale: 'th-TH-u-ca-buddhist' })
     expect(state.year).toBe(2569)

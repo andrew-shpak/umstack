@@ -67,6 +67,53 @@ describe('scroll shadows', () => {
     await Promise.resolve()
     expect(node.dataset.scroll).toBe('both')
     expect(observe).toHaveBeenCalledTimes(calls)
-    expect(disconnect).toHaveBeenCalledTimes(3)
+    expect(disconnect).toHaveBeenCalledOnce()
+  })
+
+  it('keeps resize subscriptions for unchanged children and releases removed children', async () => {
+    const observe = vi.fn(), unobserve = vi.fn(), disconnect = vi.fn()
+    vi.stubGlobal('ResizeObserver', class {
+      observe = observe
+      unobserve = unobserve
+      disconnect = disconnect
+    })
+    const node = document.createElement('div')
+    const first = document.createElement('div'), second = document.createElement('div')
+    const text = document.createTextNode('initial')
+    first.append(text)
+    node.append(first, second)
+    const cleanup = observeScrollShadow(node)
+    expect(observe.mock.calls).toEqual([[node], [first], [second]])
+    text.data = 'updated'
+    await Promise.resolve()
+    expect(observe).toHaveBeenCalledTimes(3)
+    const third = document.createElement('div')
+    node.append(third)
+    first.remove()
+    await Promise.resolve()
+    expect(observe.mock.calls).toEqual([[node], [first], [second], [third]])
+    expect(unobserve.mock.calls).toEqual([[first]])
+    expect(disconnect).not.toHaveBeenCalled()
+    cleanup()
+    expect(disconnect).toHaveBeenCalledOnce()
+  })
+
+  it('writes shadow attributes only when the visible edges change', async () => {
+    const node = document.createElement('div')
+    Object.defineProperties(node, { scrollHeight: { value: 300 }, clientHeight: { value: 100 } })
+    const mutations = vi.fn()
+    const observer = new MutationObserver(mutations)
+    observer.observe(node, { attributes: true, attributeFilter: ['data-scroll'] })
+    try {
+      updateScrollShadow(node)
+      await Promise.resolve()
+      expect(mutations).toHaveBeenCalledOnce()
+      mutations.mockClear()
+      for (const position of [2, 50, 100, 150]) { node.scrollTop = position; updateScrollShadow(node) }
+      await Promise.resolve()
+      expect(mutations).toHaveBeenCalledOnce()
+      expect(mutations.mock.calls[0][0]).toHaveLength(1)
+      expect(node.dataset.scroll).toBe('both')
+    } finally { observer.disconnect() }
   })
 })
