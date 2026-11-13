@@ -8,6 +8,8 @@ beforeAll(() => {
   // jsdom does not implement native popover visibility or light dismissal.
   for (const [method, state] of [['showPopover', 'open'], ['hidePopover', 'closed']] as const) {
     Object.defineProperty(HTMLElement.prototype, method, { configurable: true, value: function(this: HTMLElement) {
+      // Keep mocked visibility consistent with jsdom 31's focus checks.
+      this.style.display = state === 'open' ? 'block' : 'none'
       const event = new Event('toggle')
       Object.defineProperty(event, 'newState', { value: state })
       this.dispatchEvent(event)

@@ -15,6 +15,8 @@ const shown = vi.fn()
 const hidden = vi.fn()
 
 function toggle(node: HTMLElement, open: boolean) {
+  // jsdom 31 checks display when focusing; model visibility as well as events.
+  node.style.display = open ? 'block' : 'none'
   if (opened.has(node) === open) return
   if (open) opened.add(node)
   else opened.delete(node)
