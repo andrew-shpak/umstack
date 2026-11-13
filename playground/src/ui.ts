@@ -1,3 +1,5 @@
+import { categoryLabel, t } from './i18n'
+
 /** Minimal DOM helper — avoids innerHTML entirely. */
 export function el(
   tag: string,
@@ -28,11 +30,11 @@ export function clear(container: HTMLElement) {
 }
 
 export function statusBadge(status: 'stable' | 'beta' | 'planned'): HTMLElement {
-  return el('span', { className: `status-badge status-badge--${status}` }, status)
+  return el('span', { className: `status-badge status-badge--${status}` }, t(`status.${status}`))
 }
 
 export function categoryTag(category: string): HTMLElement {
-  return el('span', { className: 'category-tag' }, category)
+  return el('span', { className: 'category-tag' }, categoryLabel(category))
 }
 
 /** SVG chevron icon for sidebar categories. */

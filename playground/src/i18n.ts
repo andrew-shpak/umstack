@@ -1,0 +1,186 @@
+import { catalogUk } from './catalog-uk'
+
+export type Locale = 'en' | 'uk'
+
+const en = {
+  'app.title': 'umstack — Component playground',
+  'nav.components': 'Components',
+  'nav.search': 'Search components',
+  'nav.searchPlaceholder': 'Search name, description, category…',
+  'nav.noResults': 'No components found. Try another search.',
+  'nav.searchHint': 'Press / to search',
+  'nav.skipToContent': 'Skip to content',
+  'settings.language': 'Language',
+  'settings.theme': 'Theme',
+  'theme.system': 'System',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
+  'status.stable': 'Stable',
+  'status.beta': 'Beta',
+  'status.planned': 'Planned',
+  'home.eyebrow': 'UMSTACK / COMPONENT LAB',
+  'home.title': 'Explore. Compose. Verify.',
+  'home.intro': 'A hands-on workspace for the umstack component system. Try real controls, inspect their API, and check how they fit your interface.',
+  'home.openWorkflow': 'Try the course workflow',
+  'home.browseComponents': 'Browse components',
+  'home.catalog': 'Catalog entries',
+  'home.liveDemos': 'Live demos',
+  'home.quickstart': 'Start with a real interaction',
+  'home.tryTitle': '01 / Try a component',
+  'home.tryDescription': 'Open a live demo and use its keyboard, form, and pointer interactions. Reset it to try again.',
+  'home.resizeTitle': '02 / Check the fit',
+  'home.resizeDescription': 'Change the preview width and switch between light, dark, or system theme. Also resize your browser to check viewport behavior.',
+  'home.inspectTitle': '03 / Inspect the contract',
+  'home.inspectDescription': 'Read the props and examples for the selected component. Live demos are available where shown; a catalog entry alone does not establish adapter parity.',
+  'home.liveDemo': 'Live demo',
+  'home.referenceOnly': 'Reference only',
+  'catalog.components.one': '{count} component',
+  'catalog.components.few': '{count} components',
+  'catalog.components.many': '{count} components',
+  'catalog.components.other': '{count} components',
+  'preview.title': 'Preview',
+  'preview.reset': 'Reset demo',
+  'preview.resetDone': 'Demo reset to its initial state.',
+  'preview.width': 'Preview width',
+  'preview.full': 'Full width',
+  'preview.mobile': 'Mobile · 375px',
+  'preview.tablet': 'Tablet · 768px',
+  'preview.widthHint': 'Sets the maximum demo width. This does not emulate a device or change the browser viewport.',
+  'page.example': 'Example',
+  'page.props': 'Props',
+  'page.prop': 'Prop',
+  'page.type': 'Type',
+  'page.default': 'Default',
+  'page.description': 'Description',
+  'page.planned': 'This component is on the roadmap.',
+  'page.previewUnavailable': 'A live preview is not available for this component yet.',
+  'page.codeExample': '{name} code example',
+  'page.properties': '{name} properties',
+} as const
+
+export type MessageKey = keyof typeof en
+
+const uk: Record<MessageKey, string> = {
+  'app.title': 'umstack — Майданчик компонентів',
+  'nav.components': 'Компоненти',
+  'nav.search': 'Пошук компонентів',
+  'nav.searchPlaceholder': 'Пошук за назвою, описом, категорією…',
+  'nav.noResults': 'Компонентів не знайдено. Спробуйте інший запит.',
+  'nav.searchHint': 'Натисніть / для пошуку',
+  'nav.skipToContent': 'Перейти до вмісту',
+  'settings.language': 'Мова',
+  'settings.theme': 'Тема',
+  'theme.system': 'Системна',
+  'theme.light': 'Світла',
+  'theme.dark': 'Темна',
+  'status.stable': 'Стабільний',
+  'status.beta': 'Бета',
+  'status.planned': 'Запланований',
+  'home.eyebrow': 'UMSTACK / ЛАБОРАТОРІЯ КОМПОНЕНТІВ',
+  'home.title': 'Досліджуйте. Поєднуйте. Перевіряйте.',
+  'home.intro': 'Практичний майданчик системи компонентів umstack. Випробовуйте справжні елементи керування, вивчайте API та перевіряйте, як вони працюють у вашому інтерфейсі.',
+  'home.openWorkflow': 'Спробувати форму курсу',
+  'home.browseComponents': 'Переглянути компоненти',
+  'home.catalog': 'Записи каталогу',
+  'home.liveDemos': 'Інтерактивні демо',
+  'home.quickstart': 'Почніть зі справжньої взаємодії',
+  'home.tryTitle': '01 / Випробуйте компонент',
+  'home.tryDescription': 'Відкрийте інтерактивне демо та перевірте клавіатуру, форму й вказівник. Скиньте стан, щоб спробувати знову.',
+  'home.resizeTitle': '02 / Перевірте відображення',
+  'home.resizeDescription': 'Змінюйте ширину демо й перемикайте світлу, темну або системну тему. Також змінюйте розмір браузера для перевірки поведінки області перегляду.',
+  'home.inspectTitle': '03 / Вивчіть контракт',
+  'home.inspectDescription': 'Читайте властивості та приклади обраного компонента. Інтерактивні демо доступні там, де позначено; запис каталогу сам по собі не підтверджує однакові можливості адаптерів.',
+  'home.liveDemo': 'Інтерактивне демо',
+  'home.referenceOnly': 'Лише довідка',
+  'catalog.components.one': '{count} компонент',
+  'catalog.components.few': '{count} компоненти',
+  'catalog.components.many': '{count} компонентів',
+  'catalog.components.other': '{count} компонента',
+  'preview.title': 'Демо',
+  'preview.reset': 'Скинути демо',
+  'preview.resetDone': 'Демо повернуто до початкового стану.',
+  'preview.width': 'Ширина демо',
+  'preview.full': 'Повна ширина',
+  'preview.mobile': 'Телефон · 375px',
+  'preview.tablet': 'Планшет · 768px',
+  'preview.widthHint': 'Задає максимальну ширину демо. Не емулює пристрій і не змінює область перегляду браузера.',
+  'page.example': 'Приклад',
+  'page.props': 'Властивості',
+  'page.prop': 'Властивість',
+  'page.type': 'Тип',
+  'page.default': 'Типове значення',
+  'page.description': 'Опис',
+  'page.planned': 'Цей компонент заплановано до реалізації.',
+  'page.previewUnavailable': 'Інтерактивне демо цього компонента ще недоступне.',
+  'page.codeExample': 'Приклад коду {name}',
+  'page.properties': 'Властивості {name}',
+}
+
+const categoryNames: Record<string, string> = {
+  Actions: 'Дії',
+  Forms: 'Форми',
+  Layout: 'Компонування',
+  'Data Display': 'Відображення даних',
+  Feedback: 'Зворотний зв’язок',
+  Navigation: 'Навігація',
+  Overlay: 'Накладки',
+}
+
+const storageKey = 'umstack-playground-locale'
+const listeners = new Set<() => void>()
+let locale = initialLocale()
+
+function initialLocale(): Locale {
+  try {
+    const saved = localStorage.getItem(storageKey)
+    if (saved === 'en' || saved === 'uk') return saved
+  } catch {
+    // Storage can be disabled; language selection still works for this page.
+  }
+  const languages = typeof navigator === 'undefined' ? [] : navigator.languages
+  return languages[0]?.toLowerCase().startsWith('uk') ? 'uk' : 'en'
+}
+
+export function getLocale(): Locale {
+  return locale
+}
+
+export function setLocale(next: Locale): void {
+  if (next !== 'en' && next !== 'uk') return
+  if (typeof document !== 'undefined') document.documentElement.lang = next
+  if (locale === next) return
+  locale = next
+  try {
+    localStorage.setItem(storageKey, locale)
+  } catch {
+    // Do not let storage failures prevent rendering or changing the language.
+  }
+  for (const listener of listeners) listener()
+}
+
+export function subscribeLocale(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function t(key: MessageKey, params: Record<string, string | number> = {}): string {
+  const message = (locale === 'uk' ? uk : en)[key]
+  return message.replace(/\{(\w+)\}/g, (token, name: string) =>
+    params[name] === undefined ? token : String(params[name]),
+  )
+}
+
+export function componentCount(count: number): string {
+  const form = new Intl.PluralRules(locale).select(count)
+  const key = form === 'one' || form === 'few' || form === 'many' ? form : 'other'
+  return t(`catalog.components.${key}`, { count: new Intl.NumberFormat(locale).format(count) })
+}
+
+export function categoryLabel(category: string): string {
+  return locale === 'uk' ? categoryNames[category] ?? category : category
+}
+
+/** Catalog prose is localized; API identifiers and executable examples remain literal. */
+export function translateDescription(description: string): string {
+  return locale === 'uk' ? catalogUk[description] ?? description : description
+}

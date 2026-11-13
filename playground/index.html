@@ -1,13 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>library — Playground</title>
+    <title>umstack — Playground</title>
+    <meta name="theme-color" content="#f6f4f0" />
+    <script>
+      // Apply the saved preference before styles load, including restricted storage.
+      (() => {
+        let preference = 'system'
+        try { preference = localStorage.getItem('umstack.playground.theme') || 'system' } catch {}
+        const dark = preference === 'dark' || (preference !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.classList.add(dark ? 'dark' : 'light')
+      })()
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -24,27 +35,42 @@
       }
 
       :root {
-        --bg-root: #0a0a0a;
-        --bg-surface: #151515;
-        --bg-raised: #1e1e1e;
-        --bg-hover: #252525;
-        --border: #2e2e2e;
-        --border-subtle: #222;
-        --text-1: #f5f5f5;
-        --text-2: #c0c0c0;
-        --text-3: #8a8a8a;
-        --accent: #ff7a3d;
-        --accent-dim: rgba(255, 122, 61, 0.15);
-        --green: #34d399;
-        --yellow: #facc15;
-        --radius: 8px;
+        color-scheme: light;
+        --bg-root: #f6f4f0;
+        --bg-surface: #ffffff;
+        --bg-raised: #efede8;
+        --bg-hover: #e8e5df;
+        --border: #d8d4cc;
+        --border-subtle: #e9e5df;
+        --text-1: #25231f;
+        --text-2: #56524a;
+        --text-3: #6d665b;
+        --accent: #ac3d0b;
+        --accent-dim: #fce9de;
+        --green: #08774f;
+        --yellow: #886000;
+        --radius: 10px;
         --sidebar-w: 272px;
-        --topbar-h: 52px;
-        --font-display: "Inter", system-ui, sans-serif;
-        --font-body: "Inter", system-ui, sans-serif;
+        --font-display: "Manrope", system-ui, sans-serif;
+        --font-body: "Manrope", system-ui, sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
 
-
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg-root: #11100f;
+        --bg-surface: #1a1917;
+        --bg-raised: #24221f;
+        --bg-hover: #2e2b27;
+        --border: #3b3731;
+        --border-subtle: #2b2824;
+        --text-1: #f5f2eb;
+        --text-2: #c8c2b7;
+        --text-3: #a69c8b;
+        --accent: #ff925a;
+        --accent-dim: #3c251b;
+        --green: #6bdbad;
+        --yellow: #f4cb68;
       }
 
       body {
@@ -54,7 +80,7 @@
         line-height: 1.55;
         height: 100dvh;
         display: grid;
-        grid-template-rows: var(--topbar-h) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
         grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
         overflow: hidden;
       }
@@ -79,7 +105,10 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 20px;
+        gap: 20px;
+        min-width: 0;
+        min-height: 72px;
+        padding: 10px 24px;
         border-bottom: 1px solid var(--border);
         background: var(--bg-surface);
         z-index: 10;
@@ -94,14 +123,16 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        min-height: 44px;
         text-decoration: none;
       }
 
       .topbar__mark {
-        width: 20px;
-        height: 20px;
-        border-radius: 5px;
-        background: var(--accent);
+        width: 22px;
+        height: 22px;
+        border: 5px solid var(--accent);
+        border-radius: 6px;
+        transform: rotate(-8deg);
       }
 
       .topbar__navigation {
@@ -116,7 +147,7 @@
         cursor: pointer;
       }
 
-      :is(.topbar__brand, .topbar__navigation, .sidebar__category, .sidebar__item, .home__card, .code__block, .props__wrapper):focus-visible {
+      :is(.topbar__brand, .topbar__navigation, .sidebar__category, .sidebar__item, .home__card, .code__block, .props__wrapper, .playground-setting__select, .playground-settings select, .preview__control, .skip-link):focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: -2px;
       }
@@ -126,8 +157,50 @@
         font-size: 0.7rem;
         color: var(--text-3);
         display: flex;
+        align-items: center;
         gap: 16px;
+        margin-inline-start: auto;
       }
+
+      .playground-settings {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+        min-width: 0;
+      }
+      .playground-setting, .playground-settings label {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: var(--text-2);
+      }
+      .playground-setting__select, .playground-settings select {
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 26px 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-raised);
+        color: var(--text-1);
+        font: 500 0.8rem var(--font-body);
+        cursor: pointer;
+      }
+      .skip-link {
+        position: fixed;
+        inset-block-start: 8px;
+        inset-inline-start: 16px;
+        z-index: 100;
+        transform: translateY(-150%);
+        padding: 12px 18px;
+        background: var(--bg-surface);
+        color: var(--text-1);
+        border: 2px solid var(--accent);
+        border-radius: var(--radius);
+      }
+      .skip-link:focus { transform: none; }
 
       .topbar__kbd {
         background: var(--bg-raised);
@@ -275,7 +348,9 @@
         min-height: 0;
         grid-row: 2;
         overflow-y: auto;
-        padding: 32px 40px 64px;
+        padding: 40px clamp(20px, 4vw, 64px) 64px;
+        scrollbar-gutter: stable;
+        scroll-behavior: smooth;
         position: relative;
         z-index: 1;
       }
@@ -294,10 +369,12 @@
       /* ── Home View ─────────────────────────────────── */
       .home__hero {
         margin-bottom: 32px;
+        padding-block: 12px;
+        max-width: 58rem;
       }
       .home__title {
         font-family: var(--font-display);
-        font-size: 2.4rem;
+        font-size: clamp(2.4rem, 5vw, 4rem);
         font-weight: 700;
         letter-spacing: -0.03em;
         background: linear-gradient(135deg, var(--text-1) 40%, var(--accent) 100%);
@@ -308,12 +385,87 @@
       .home__subtitle {
         font-size: 1rem;
         color: var(--text-2);
-        margin-top: 4px;
+        margin-top: 12px;
+        max-width: 65ch;
+      }
+
+      .home__eyebrow {
+        color: var(--accent);
+        font: 500 0.75rem var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+      }
+      .home__intro {
+        color: var(--text-2);
+        max-width: 68ch;
+        margin-top: 12px;
+      }
+      .home__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .home__actions :is(a, button) {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        background: var(--accent);
+        color: var(--bg-surface);
+        font: 600 0.82rem var(--font-body);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .home__actions :is(a, button):nth-child(n + 2) {
+        background: transparent;
+        color: var(--accent);
+      }
+      .home__actions :is(a, button):focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .home__quickstart { margin-bottom: 36px; }
+      .home__quickstart > h2 {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+      }
+      .home__quickstart-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 12px;
+      }
+      .home__quickstart-item {
+        min-width: 0;
+        padding: 18px;
+        border-inline-start: 2px solid var(--accent);
+        background: var(--bg-raised);
+      }
+      .home__quickstart-item h3 {
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        margin-bottom: 6px;
+      }
+      .home__quickstart-item p {
+        color: var(--text-2);
+        font-size: 0.82rem;
+      }
+      .home__card-availability {
+        display: block;
+        margin-top: 12px;
+        padding-top: 9px;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-3);
+        font: 400 0.66rem var(--font-mono);
       }
 
       .home__stats {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
         gap: 12px;
         margin-bottom: 40px;
       }
@@ -322,7 +474,8 @@
         border: 1px solid var(--border);
         border-radius: var(--radius);
         padding: 16px;
-        text-align: center;
+        text-align: start;
+        border-block-start: 3px solid var(--border);
       }
       .home__stat-value {
         display: block;
@@ -476,6 +629,45 @@
       }
 
       /* Preview */
+      .preview__toolbar {
+        display: flex;
+        align-items: end;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .preview__control {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        color: var(--text-2);
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .preview__select, .preview__reset {
+        min-width: 0;
+        min-height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg-raised);
+        color: var(--text-1);
+        padding: 8px 12px;
+        font: 500 0.82rem var(--font-body);
+        cursor: pointer;
+      }
+      .preview__reset { margin-inline-start: auto; }
+      :is(.preview__select, .preview__reset):focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .preview__hint, .preview__feedback {
+        color: var(--text-3);
+        font-size: 0.75rem;
+        margin-bottom: 10px;
+      }
+      .preview__feedback { min-height: 1.4em; margin-top: 8px; }
+      .preview__viewport { width: 100%; min-width: 0; }
       .preview__container {
         background: var(--bg-surface);
         border: 1px solid var(--border);
@@ -696,6 +888,15 @@
         padding: 2px 8px;
         border-radius: 4px;
       }
+      @media (prefers-reduced-motion: reduce) {
+        #main { scroll-behavior: auto; }
+        .home__card { animation: none; }
+        :is(.home__card, .sidebar__item, .sidebar__category .chevron) { transition: none; }
+      }
+      @media (max-width: 1100px) {
+        .topbar__meta { display: none; }
+        .playground-settings { margin-inline-start: auto; }
+      }
       @media (pointer: coarse) {
         :is(.sidebar__category, .sidebar__item, .sidebar__search, .showcase__trigger, .preview__mount button:not([class])) {
           min-height: 44px;
@@ -705,15 +906,25 @@
       @media (max-width: 768px) {
         body {
           grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: var(--topbar-h) auto minmax(0, 1fr);
+          grid-template-rows: auto auto minmax(0, 1fr);
         }
-        .topbar { gap: 12px; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+        .topbar { flex-wrap: wrap; gap: 8px 12px; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+        .topbar__brand { flex: 1 1 auto; }
         .topbar__navigation { display: block; }
+        .playground-settings { flex: 1 0 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .playground-setting__select, .playground-settings select { width: 100%; font-size: 1rem; }
+        .sidebar__search { font-size: 1rem; }
+        .sidebar__category, .sidebar__item { min-height: 44px; }
+        .skip-link { max-width: calc(100vw - 32px); }
         .topbar__meta { display: none; }
         .sidebar { display: none; max-height: min(40dvh, 20rem); border-right: 0; border-bottom: 1px solid var(--border); overscroll-behavior-y: contain; }
         body[data-navigation-open] .sidebar { display: block; }
         #main { grid-row: 3; padding: 20px max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
         .preview__container { padding: 12px; }
+        .preview__toolbar { gap: 10px; }
+        .preview__control { flex: 1 1 120px; }
+        .preview__select { width: 100%; font-size: 1rem; }
+        .preview__reset { margin-inline-start: 0; }
         .home__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .home__category-header { flex-wrap: wrap; gap: 4px 12px; }
         .home__title { font-size: 2rem; }
@@ -721,17 +932,19 @@
     </style>
   </head>
   <body>
-    <div class="topbar">
+    <a class="skip-link" href="#main" id="skip-link">Skip to content</a>
+    <header class="topbar">
       <a href="#" class="topbar__brand">
-        <div class="topbar__mark"></div>
-        library
+        <span class="topbar__mark" aria-hidden="true"></span>
+        umstack
       </a>
       <button type="button" class="topbar__navigation" id="navigation-toggle" aria-expanded="false" aria-controls="sidebar">Components</button>
       <div class="topbar__meta">
         <span>v0.1.0</span>
-        <span>Press <span class="topbar__kbd">/</span> to search</span>
+        <span class="topbar__hint">Press <span class="topbar__kbd">/</span> to search</span>
       </div>
-    </div>
+      <div id="playground-settings" class="playground-settings"></div>
+    </header>
     <nav class="sidebar" id="sidebar" aria-label="Components"></nav>
     <main id="main" tabindex="-1"></main>
     <script type="module" src="/src/main.ts"></script>
