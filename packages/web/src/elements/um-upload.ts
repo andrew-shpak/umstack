@@ -5,6 +5,14 @@ import type { UploadOptions } from '@umstack/core'
 import { createXIcon } from '../icons.js'
 
 let uploadId = 0
+
+interface UploadFileRow {
+  file: File
+  element: HTMLDivElement
+  remove: HTMLButtonElement
+  index: number
+}
+
 export class UmUpload extends HTMLElement {
   static observedAttributes = [...accessibilityAttributes,
     'name', 'label', 'description', 'error-message', 'placeholder', 'hint', 'accept',
@@ -22,7 +30,7 @@ export class UmUpload extends HTMLElement {
   private _hint: HTMLParagraphElement | undefined
   private _sizeHint: HTMLParagraphElement | undefined
   private _list: HTMLDivElement | undefined
-  private _renderedFiles: File[] = []
+  private _fileRows: UploadFileRow[] = []
 
   connectedCallback() {
     if (!this._wrapper) this._build()
@@ -122,45 +130,73 @@ export class UmUpload extends HTMLElement {
     flag(this._wrapper!, 'data-invalid', !!error)
     flag(this._dropzone!, 'data-disabled', input.disabled)
     flag(this._dropzone!, 'data-dragging', !input.disabled && this._controller!.dragging)
-    for (const button of this._list!.querySelectorAll('button')) button.disabled = input.disabled
+    for (const row of this._fileRows) row.remove.disabled = input.disabled
   }
   private _renderFiles() {
     const files = this.files
-    if (files.length === this._renderedFiles.length && files.every((file, index) => file === this._renderedFiles[index])) return
-    this._renderedFiles = files
-    this._list!.replaceChildren()
-    this._list!.style.display = files.length ? '' : 'none'
-    files.forEach((file, index) => {
-      const item = document.createElement('div')
-      item.className = 'upload-file-item'
-      const info = document.createElement('div')
-      info.className = 'upload-file-info'
-      const details = document.createElement('div')
-      details.className = 'upload-file-details'
-      const name = document.createElement('span')
-      name.className = 'upload-file-name'
-      name.textContent = file.name
-      const size = document.createElement('span')
-      size.className = 'upload-file-size'
-      size.textContent = formatFileSize(file.size)
-      details.append(name, size)
-      info.append(details)
-      const remove = document.createElement('button')
-      remove.type = 'button'
-      remove.className = 'upload-file-remove'
-      remove.disabled = this._input!.disabled
-      remove.setAttribute('aria-label', `Remove ${file.name}`)
-      const icon = createXIcon()
-      icon.setAttribute('aria-hidden', 'true')
-      remove.append(icon)
-      remove.addEventListener('click', () => {
-        if (this._input!.disabled) return
-        this._controller!.removeFile(index)
-        const buttons = this._list!.querySelectorAll('button')
-        ;(buttons[Math.min(index, buttons.length - 1)] ?? this._input!).focus()
-      })
-      item.append(info, remove)
-      this._list!.append(item)
+    if (files.length === this._fileRows.length && files.every((file, index) => file === this._fileRows[index]!.file)) return
+    // Keep a queue per identity: the same File may legitimately be added more than once.
+    const available = new Map<File, { rows: UploadFileRow[]; used: number }>()
+    for (const row of this._fileRows) {
+      const group = available.get(row.file)
+      if (group) group.rows.push(row)
+      else available.set(row.file, { rows: [row], used: 0 })
+    }
+    this._fileRows = files.map((file, index) => {
+      const group = available.get(file)
+      const row = group && group.used < group.rows.length
+        ? group.rows[group.used++]!
+        : this._createFileRow(file)
+      row.index = index
+      return row
     })
+    for (const group of available.values()) {
+      for (let index = group.used; index < group.rows.length; index++) {
+        const row = group.rows[index]!
+        row.index = -1
+        row.remove.onclick = null
+        row.element.remove()
+      }
+    }
+    // Leave surviving rows in place so an append/removal does not disturb focus.
+    let next = this._list!.firstChild
+    for (const row of this._fileRows) {
+      if (row.element !== next) this._list!.insertBefore(row.element, next)
+      next = row.element.nextSibling
+    }
+    this._list!.style.display = files.length ? '' : 'none'
+  }
+  private _createFileRow(file: File): UploadFileRow {
+    const item = document.createElement('div')
+    item.className = 'upload-file-item'
+    const info = document.createElement('div')
+    info.className = 'upload-file-info'
+    const details = document.createElement('div')
+    details.className = 'upload-file-details'
+    const name = document.createElement('span')
+    name.className = 'upload-file-name'
+    name.textContent = file.name
+    const size = document.createElement('span')
+    size.className = 'upload-file-size'
+    size.textContent = formatFileSize(file.size)
+    details.append(name, size)
+    info.append(details)
+    const remove = document.createElement('button')
+    remove.type = 'button'
+    remove.className = 'upload-file-remove'
+    remove.disabled = this._input!.disabled
+    remove.setAttribute('aria-label', `Remove ${file.name}`)
+    const icon = createXIcon()
+    icon.setAttribute('aria-hidden', 'true')
+    remove.append(icon)
+    const row: UploadFileRow = { file, element: item, remove, index: -1 }
+    remove.onclick = () => {
+      if (this._input!.disabled || row.index < 0) return
+      const index = row.index
+      this._controller!.removeFile(index)
+      ;(this._fileRows[Math.min(index, this._fileRows.length - 1)]?.remove ?? this._input!).focus()
+    }
+    item.append(info, remove)
+    return row
   }
 }

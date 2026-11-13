@@ -136,17 +136,20 @@ export function Tab({ id, disabled, className, children }: TabProps) {
   const ctx = useContext(TabsContext)
   const isSelected = ctx?.selectedKey === id
   const btnRef = useRef<HTMLButtonElement>(null)
+  const registerTab = ctx?.registerTab
+  const unregisterTab = ctx?.unregisterTab
 
   useEffect(() => {
-    if (btnRef.current) ctx?.registerTab(id, btnRef.current)
-    return () => ctx?.unregisterTab(id)
-  }, [id, ctx])
+    if (btnRef.current) registerTab?.(id, btnRef.current)
+    return () => unregisterTab?.(id)
+  }, [id, registerTab, unregisterTab])
 
   const handleClick = () => {
     if (!disabled) ctx?.selectTab(id)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return
     const tablist = btnRef.current?.closest('[role="tablist"]')
     if (!tablist) return
     const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('.tab:not([data-disabled="true"])'))

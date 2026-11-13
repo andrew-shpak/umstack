@@ -112,6 +112,7 @@ export function Tab(props: TabProps) {
   }
 
   const handleKeyDown: JSX.EventHandler<HTMLButtonElement, KeyboardEvent> = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return
     const tablist = btnRef.closest('[role="tablist"]')
     if (!tablist) return
     const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('.tab:not([data-disabled="true"])'))

@@ -68,9 +68,10 @@
     if (defaultValue && !value) value = defaultValue
   })
 
-  let filteredItems = $derived(
-    items.filter((item) => !value || item.label.toLowerCase().includes(value.toLowerCase()))
-  )
+  let filteredItems = $derived.by(() => {
+    const query = value.toLowerCase()
+    return items.filter((item) => !value || item.label.toLowerCase().includes(query))
+  })
   let isInvalid = $derived(errorMessage != null && errorMessage !== '')
   let isInside = $derived(labelPlacement === 'inside')
 

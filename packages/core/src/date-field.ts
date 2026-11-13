@@ -28,6 +28,13 @@ export interface DateSegment {
   valueText?: string
 }
 const numericParts = ['year', 'month', 'day', 'hour', 'minute', 'second'] as const
+interface LocaleFormatting {
+  locale: string
+  integer: Intl.NumberFormat
+  padded: Intl.NumberFormat
+  labels: Intl.DisplayNames
+  digits?: readonly string[]
+}
 
 /** Locale-ordered segmented entry with a draft for incomplete user input. */
 export class DateFieldState {
@@ -39,6 +46,7 @@ export class DateFieldState {
   private pendingControlledCommit = false
   private invalidHour = false
   private inferredGranularity: DateGranularity = 'day'
+  private localeFormatting?: LocaleFormatting
   constructor(options: DateFieldOptions = {}) {
     this.options = options
     this.internalValue = options.defaultValue ?? ''
@@ -149,17 +157,19 @@ export class DateFieldState {
   get segments(): DateSegment[] {
     const candidate = this.candidate() ?? this.base
     const formatter = this.formatter()
-    const number = new Intl.NumberFormat(this.locale, { useGrouping: false, minimumIntegerDigits: 2 })
-    const labels = new Intl.DisplayNames(this.locale, { type: 'dateTimeField' })
-    return formatter.formatToParts(this.nativeDate(candidate)).map(part => {
+    const { integer, padded, labels } = this.getLocaleFormatting()
+    const hour12 = formatter.resolvedOptions().hour12 ?? false
+    const nativeDate = this.nativeDate(candidate)
+    let periods: string[] | undefined
+    return formatter.formatToParts(nativeDate).map(part => {
       if (!numericParts.includes(part.type as typeof numericParts[number]) && part.type !== 'dayPeriod') return { type: part.type, text: part.value, editable: false }
       const type = part.type as DateSegmentType
       let value = this.parts.get(type === 'dayPeriod' ? 'hour' : type)
       if (type === 'dayPeriod' && value !== undefined) value = value >= 12 ? 1 : 0
-      else if (type === 'hour' && this.hour12 && !this.invalidHour && value !== undefined) value = value % 12 || 12
+      else if (type === 'hour' && hour12 && !this.invalidHour && value !== undefined) value = value % 12 || 12
       const placeholder = type === 'year' ? 'yyyy' : type === 'month' ? 'mm' : type === 'day' ? 'dd' : type === 'dayPeriod' ? 'aa' : type === 'hour' ? 'hh' : type === 'minute' ? 'mm' : 'ss'
-      const text = value === undefined ? '' : type === 'dayPeriod' ? this.periodNames()[value] : type === 'year' ? new Intl.NumberFormat(this.locale, { useGrouping: false }).format(value) : number.format(value)
-      return { type, text, value, editable: true, placeholder, label: labels.of(type), valueText: value === undefined ? 'Empty' : type === 'month' ? new DateFormatter(this.locale, { month: 'long', calendar: candidate.calendar.identifier, timeZone: this.zone(candidate) }).format(this.nativeDate(candidate)) : text, ...this.range(type) }
+      const text = value === undefined ? '' : type === 'dayPeriod' ? (periods ??= this.periodNames(formatter))[value] : type === 'year' ? integer.format(value) : padded.format(value)
+      return { type, text, value, editable: true, placeholder, label: labels.of(type), valueText: value === undefined ? 'Empty' : type === 'month' ? new DateFormatter(this.locale, { month: 'long', calendar: candidate.calendar.identifier, timeZone: this.zone(candidate) }).format(nativeDate) : text, ...this.range(type, false, hour12) }
     })
   }
   private get requiredParts(): DateSegmentType[] {
@@ -192,13 +202,14 @@ export class DateFieldState {
     }
     return this.base.set(Object.fromEntries(this.parts))
   }
-  private range(type: DateSegmentType, stored = false): { min: number; max: number } {
+  private range(type: DateSegmentType, stored = false, hour12?: boolean): { min: number; max: number } {
+    if (type === 'hour') return !stored && (hour12 ?? this.hour12) ? { min: 1, max: 12 } : { min: 0, max: 23 }
+    if (type === 'dayPeriod') return { min: 0, max: 1 }
+    if (type === 'minute' || type === 'second') return { min: 0, max: 59 }
     const date = this.base.set({ year: this.parts.get('year') || this.base.year, month: this.parts.get('month') || this.base.month })
     if (type === 'year') return { min: 1, max: date.calendar.getYearsInEra(date) }
     if (type === 'month') return { min: 1, max: date.calendar.getMonthsInYear(date) }
     if (type === 'day') return { min: 1, max: date.calendar.getDaysInMonth(date) }
-    if (type === 'hour') return this.hour12 && !stored ? { min: 1, max: 12 } : { min: 0, max: 23 }
-    if (type === 'dayPeriod') return { min: 0, max: 1 }
     return { min: 0, max: 59 }
   }
   private constrainDay() {
@@ -228,14 +239,26 @@ export class DateFieldState {
     return new DateFormatter(this.locale, options)
   }
   private get hour12() { return this.formatter().resolvedOptions().hour12 ?? false }
-  private periodNames() {
-    const formatter = this.formatter()
+  private periodNames(formatter = this.formatter()) {
     return [0, 12].map(hour => formatter.formatToParts(this.nativeDate(this.base.set({ hour }))).find(part => part.type === 'dayPeriod')?.value ?? (hour ? 'PM' : 'AM'))
   }
+  private getLocaleFormatting(): LocaleFormatting {
+    const locale = this.locale
+    if (this.localeFormatting?.locale !== locale) {
+      this.localeFormatting = {
+        locale,
+        integer: new Intl.NumberFormat(locale, { useGrouping: false }),
+        padded: new Intl.NumberFormat(locale, { useGrouping: false, minimumIntegerDigits: 2 }),
+        labels: new Intl.DisplayNames(locale, { type: 'dateTimeField' }),
+      }
+    }
+    return this.localeFormatting
+  }
   private parseDigits(text: string): number | undefined {
-    const formatter = new Intl.NumberFormat(this.locale, { useGrouping: false })
+    const formatting = this.getLocaleFormatting()
+    const digits = formatting.digits ??= Array.from({ length: 10 }, (_, digit) => formatting.integer.format(digit))
     let value = text.trim()
-    for (let digit = 0; digit < 10; digit++) value = value.replaceAll(formatter.format(digit), String(digit))
+    for (let digit = 0; digit < 10; digit++) value = value.replaceAll(digits[digit], String(digit))
     return /^\d+$/.test(value) ? Number(value) : undefined
   }
 }

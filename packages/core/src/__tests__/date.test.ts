@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { CalendarState } from '../calendar.js'
 import { DateFieldState } from '../date-field.js'
 import { dateValidation, parseDateValue } from '../date.js'
@@ -97,6 +97,66 @@ describe('CalendarState', () => {
 })
 
 describe('DateFieldState', () => {
+  it('reuses locale number formatters and labels across segment renders and input', () => {
+    const state = new DateFieldState({ defaultValue: '2026-09-15T15:45', locale: 'ar-EG', hourCycle: 12 })
+    const numbers = vi.spyOn(Intl, 'NumberFormat')
+    const labels = vi.spyOn(Intl, 'DisplayNames')
+    try {
+      state.segments
+      state.input('day', '١٦')
+      numbers.mockClear()
+      labels.mockClear()
+
+      expect(state.segments.find(segment => segment.type === 'day')?.text).toBe('١٦')
+      expect(state.input('day', '١٧').value).toBe('2026-09-17T15:45:00')
+      expect(state.segments.find(segment => segment.type === 'day')?.text).toBe('١٧')
+      expect(numbers).not.toHaveBeenCalled()
+      expect(labels).not.toHaveBeenCalled()
+    } finally {
+      numbers.mockRestore()
+      labels.mockRestore()
+    }
+  })
+
+  it('refreshes locale formatting and digit parsing when the owner changes locale', () => {
+    const state = new DateFieldState({ defaultValue: '2026-09-15', locale: 'en-US' })
+    expect(state.segments.find(segment => segment.type === 'day')?.text).toBe('15')
+    state.sync({ locale: 'ar-EG' })
+    expect(state.segments.find(segment => segment.type === 'day')?.text).toBe('١٥')
+    expect(state.input('day', '١٦').value).toBe('2026-09-16')
+    state.sync({ locale: 'uk-UA' })
+    expect(state.segments.find(segment => segment.type === 'day')?.text).toBe('16')
+    expect(state.segments.find(segment => segment.type === 'day')?.label).toBe('день')
+    expect(state.input('day', '١٧').value).toBeUndefined()
+    expect(state.serializedValue).toBe('')
+    expect(state.input('day', '17').value).toBe('2026-09-17')
+  })
+
+  it('normalizes repeated digit input without formatting ten digits again', () => {
+    const state = new DateFieldState({ defaultValue: '2026-09-15', locale: 'ar-EG' })
+    state.input('day', '١٦')
+    // Intl exposes format as an accessor even though TypeScript models it as a method.
+    const prototype = Intl.NumberFormat.prototype as unknown as { readonly format: unknown }
+    const format = vi.spyOn(prototype, 'format', 'get')
+    try {
+      expect(state.input('day', '١٧').value).toBe('2026-09-17')
+      expect(format).not.toHaveBeenCalled()
+    } finally {
+      format.mockRestore()
+    }
+  })
+
+  it('refreshes numbering-system extensions and hour-cycle metadata independently', () => {
+    const state = new DateFieldState({ defaultValue: '2026-09-15T15:45', locale: 'en-US-u-nu-arab', hourCycle: 12 })
+    expect(state.segments.find(segment => segment.type === 'hour')).toMatchObject({ text: '٠٣', min: 1, max: 12 })
+    expect(state.segments.some(segment => segment.type === 'dayPeriod')).toBe(true)
+    state.sync({ locale: 'en-US-u-nu-latn', hourCycle: 24 })
+    expect(state.segments.find(segment => segment.type === 'hour')).toMatchObject({ text: '15', min: 0, max: 23 })
+    expect(state.segments.some(segment => segment.type === 'dayPeriod')).toBe(false)
+    expect(state.input('day', '١٦').value).toBeUndefined()
+    expect(state.input('day', '16').value).toBe('2026-09-16T15:45:00')
+  })
+
   it('holds incomplete input until all date segments are entered in locale order', () => {
     const state = new DateFieldState({ locale: 'en-US', placeholderValue: '2024-01-01' })
     expect(state.segments.filter(segment => segment.editable).map(segment => segment.type)).toEqual(['month', 'day', 'year'])
