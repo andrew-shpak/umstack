@@ -100,6 +100,7 @@
 
       & .modal-body {
         overflow-y: auto;
+        scrollbar-gutter: stable;
         flex: 1;
         min-height: 0;
       }
@@ -259,11 +260,13 @@
       width: calc(100% - 2rem);
       max-height: calc(100dvh - 2rem);
       overflow-y: auto;
+      scrollbar-gutter: stable;
       overscroll-behavior: contain;
     }
 
     .modal[data-scroll-behavior="inside"] {
       overflow: hidden;
+      scrollbar-gutter: auto;
     }
 
     .modal-body {
@@ -284,6 +287,7 @@
 
     .modal[data-size="full"] .modal-body {
       overflow-y: auto;
+      scrollbar-gutter: stable;
       overscroll-behavior: contain;
     }
 

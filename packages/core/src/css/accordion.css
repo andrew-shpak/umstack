@@ -144,7 +144,8 @@
 			rotate: -90deg;
 		}
 
-		.accordion-item[data-disable-animation] & {
+		.accordion-item[data-disable-animation]:not([data-disable-animation="false"]) &,
+		.accordion[data-disable-animation]:not([data-disable-animation="false"]) & {
 			transition: none;
 		}
 		@media (prefers-reduced-motion: reduce) {
@@ -158,27 +159,33 @@
 		min-inline-size: 0;
 		overflow-wrap: anywhere;
 		padding: 0.5rem 0.75rem;
-
-		@supports (interpolate-size: allow-keywords) {
-			overflow: clip;
-			height: 0;
-			transition:
-				height var(--um-transition-duration) var(--um-transition-easing),
-				padding var(--um-transition-duration) var(--um-transition-easing);
-
-			.accordion-item[open] & {
-				height: auto;
-			}
-
-			.accordion-item:not([open]) & {
-				padding: 0 0.75rem;
-			}
-		}
 	}
 
-	.accordion-item:not([open]) > .accordion-content {
-		@supports not (interpolate-size: allow-keywords) {
-			display: none;
+	/* Native details owns visibility. Animate its disclosure box, not the child. */
+	@supports selector(details::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+		.accordion-item::details-content {
+			interpolate-size: allow-keywords;
+			block-size: 0;
+			overflow: clip;
+			contain: layout;
+			transition:
+				block-size var(--um-transition-duration) var(--um-transition-easing),
+				content-visibility var(--um-transition-duration) var(--um-transition-easing) allow-discrete;
+		}
+
+		.accordion-item[open]::details-content {
+			block-size: auto;
+		}
+
+		.accordion-item[data-disable-animation]:not([data-disable-animation="false"])::details-content,
+		.accordion[data-disable-animation]:not([data-disable-animation="false"]) .accordion-item::details-content {
+			transition: none;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.accordion-item::details-content {
+				transition: none;
+			}
 		}
 	}
 }

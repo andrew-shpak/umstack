@@ -242,6 +242,7 @@
       width: calc(100% - 2rem);
       max-height: calc(100dvh - 2rem);
       overflow-y: auto;
+      scrollbar-gutter: stable;
       overscroll-behavior: contain;
     }
 

@@ -17,6 +17,7 @@
 		max-inline-size: calc(100dvi - 2rem);
 		max-block-size: calc(100dvb - 2rem);
 		overflow: auto;
+		scrollbar-gutter: stable;
 		overscroll-behavior: contain;
 		overflow-wrap: anywhere;
 		position-area: block-end span-inline-end;

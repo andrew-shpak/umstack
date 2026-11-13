@@ -709,7 +709,7 @@ form.addEventListener('submit', event => {
     name: 'Accordion',
     slug: 'accordion',
     category: 'Navigation',
-    description: 'Expandable/collapsible content sections.',
+    description: 'Native expandable sections with progressive open/close motion, reduced-motion support, and an animation opt-out.',
     status: 'stable',
     props: [
       { name: 'selection-mode', type: "'single' | 'multiple'", default: "'multiple'", description: 'Web/Remix group expansion policy. Remix: selectionMode.' },

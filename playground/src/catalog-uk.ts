@@ -211,6 +211,7 @@ export const catalogUk: Readonly<Record<string, string>> = {
   "Initially active tab.": "Початково активна вкладка.",
   "Tab change handler.": "Обробник зміни вкладки.",
   "Expandable/collapsible content sections.": "Розділи вмісту, які розгортаються та згортаються.",
+  "Native expandable sections with progressive open/close motion, reduced-motion support, and an animation opt-out.": "Нативні розгортні розділи з плавним відкриттям і закриттям у сумісних браузерах, підтримкою зменшеного руху та можливістю вимкнути анімацію.",
   "Remix expansion policy; single closes another uncontrolled open item.": "Політика розгортання Remix; single закриває інший некерований відкритий елемент.",
   "Remix controlled expansion or initial uncontrolled expansion.": "Кероване розгортання Remix або початкове некероване розгортання.",
   "Remix expansion request from pointer or keyboard activation. Controlled owners accept changes by updating open.": "Запит розгортання вказівником або клавіатурою в Remix. Власник приймає зміну, оновлюючи open.",

@@ -1,5 +1,8 @@
 # HeroUI Parity Audit
 
+Shared CSS enhancements are tracked separately in [modern CSS adoption](components/modern-css.md).
+They improve native accordion motion, scrolling stability, and text wrapping without changing adapter API coverage.
+
 This document compares the current Umstack library surface against the HeroUI component and docs surface in `/Users/andrewshpak/Workspace/Github/heroui`.
 
 ## Baseline

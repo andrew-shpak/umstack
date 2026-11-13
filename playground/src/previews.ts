@@ -1095,6 +1095,22 @@ function accordionPreview(c: HTMLElement) {
         <um-accordion-item title="Disabled" disabled>You cannot open this one.</um-accordion-item>
       </um-accordion>`
     ),
+    section('Long content',
+      `<um-accordion variant="bordered">
+        <um-accordion-item title="How can I prepare a course for the next semester?">
+          <p>Start with the course outline and add the topics you want students to explore.</p>
+          <p>Keep reading materials, assignments, and discussion prompts together so the group can find everything in one place.</p>
+          <label>Planning notes <textarea rows="3" placeholder="Add your ideas"></textarea></label>
+        </um-accordion-item>
+      </um-accordion>`
+    ),
+    section('Motion disabled',
+      `<um-accordion variant="bordered" disable-animation>
+        <um-accordion-item title="Where can I find my saved courses?">
+          Your saved courses remain available in your course library.
+        </um-accordion-item>
+      </um-accordion>`
+    ),
   )
   const accordion = c.querySelector<UmAccordion>('[data-controlled-accordion]')!
   const accept = c.querySelector<HTMLInputElement>('[data-accept-expansion]')!

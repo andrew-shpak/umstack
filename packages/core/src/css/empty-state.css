@@ -49,6 +49,7 @@
     font-weight: 600;
     color: var(--um-default-700);
     overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   .empty-state[data-size="compact"] .empty-state-title { font-size: var(--um-font-size-small); }
@@ -60,6 +61,7 @@
     line-height: 1.5;
     color: var(--um-default-600);
     overflow-wrap: anywhere;
+    text-wrap: pretty;
   }
 
   .empty-state-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; }

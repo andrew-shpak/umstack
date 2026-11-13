@@ -135,10 +135,12 @@
 		gap: 0.125rem;
 	}
 	.toast-title {
+		text-wrap: balance;
 		font-weight: 500;
 		font-size: var(--um-font-size-small);
 	}
 	.toast-description {
+		text-wrap: pretty;
 		font-size: var(--um-font-size-tiny);
 		opacity: 0.9;
 	}

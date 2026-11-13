@@ -97,10 +97,12 @@
 		gap: 0.125rem;
 	}
 	.alert-title {
+		text-wrap: balance;
 		font-weight: 500;
 		font-size: var(--um-font-size-medium);
 	}
 	.alert-description {
+		text-wrap: pretty;
 		font-size: var(--um-font-size-small);
 		opacity: 0.9;
 	}
