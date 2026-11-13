@@ -220,7 +220,7 @@
     "@umstack/core": "workspace:*"
   },
   "peerDependencies": {
-    "svelte": ">=5.0.0"
+    "svelte": "^5.57.3"
   },
   "devDependencies": {
     "@sveltejs/package": "^3.0.2",

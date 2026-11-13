@@ -49,6 +49,9 @@ Install `@umstack/core`, the adapter for your framework, and that adapter's peer
 dependencies. Inspect its `package.json` for the supported peer versions. Inside
 this workspace, depend on local packages with `workspace:*`.
 
+See [framework support](docs/framework-support.md) for the current stable
+minimum versions, supported major ranges, and toolchain requirements.
+
 For another project before registry publication, build and pack the packages.
 This example prepares Web Components and their core dependency:
 

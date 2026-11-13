@@ -1,4 +1,5 @@
 import { clear, el } from '../ui'
+import { frameworkSupport } from '../framework-support'
 import './getting-started.css'
 
 const en = {
@@ -11,6 +12,9 @@ const en = {
   chooseBody: 'Use the package for your application’s framework. Check that adapter’s exported props and component guide; a catalog entry or a demo in another framework does not guarantee identical behavior.',
   framework: 'Application',
   package: 'Package',
+  requirements: 'Supported framework versions',
+  noFramework: 'No framework required',
+  supportPolicy: 'These are current stable minimums. Caret ranges accept later minor and patch releases in the same major. Keep React and React DOM, and all Angular packages, on matching releases.',
   vanilla: 'Vanilla HTML / JavaScript',
   install: 'Install in an application',
   installBody: 'The following registry commands apply once the packages have been published to a registry you use. Install one adapter and its framework peer dependencies; the examples below show Web Components and Remix.',
@@ -49,6 +53,9 @@ const uk: Record<keyof typeof en, string> = {
   chooseBody: 'Використовуйте пакет для фреймворку вашого застосунку. Перевіряйте експортовані властивості та документацію саме цього адаптера: запис каталогу чи демо іншого фреймворку не гарантує однакову поведінку.',
   framework: 'Застосунок',
   package: 'Пакет',
+  requirements: 'Підтримувані версії фреймворку',
+  noFramework: 'Фреймворк не потрібен',
+  supportPolicy: 'Це мінімальні поточні стабільні версії. Діапазони з ^ допускають новіші мінорні версії та виправлення в межах тієї самої основної версії. Версії React і React DOM, а також усіх пакетів Angular, мають збігатися.',
   vanilla: 'Звичайний HTML / JavaScript',
   install: 'Установіть у застосунок',
   installBody: 'Наведені команди реєстру працюють після публікації пакетів у доступному вам реєстрі. Установіть один адаптер і залежності його фреймворку; нижче наведено приклади для Web Components і Remix.',
@@ -117,9 +124,11 @@ export function renderGettingStarted(container: HTMLElement): void {
     section(t.choose, paragraph(t.chooseBody),
       el('div', { className: 'getting-started__table' },
         el('table', null,
-          el('thead', null, el('tr', null, el('th', { scope: 'col' }, t.framework), el('th', { scope: 'col' }, t.package))),
+          el('thead', null, el('tr', null, el('th', { scope: 'col' }, t.framework), el('th', { scope: 'col' }, t.package), el('th', { scope: 'col' }, t.requirements))),
           el('tbody', null, ...adapters.map(([framework, name]) =>
-            el('tr', null, el('th', { scope: 'row' }, framework), el('td', null, el('code', null, name))))))),
+            el('tr', null, el('th', { scope: 'row' }, framework), el('td', null, el('code', null, name)),
+              el('td', null, el('code', null, frameworkSupport.get(name) ?? t.noFramework))))))),
+      paragraph(t.supportPolicy),
       el('h3', null, t.install), paragraph(t.installBody),
       code('pnpm add @umstack/core @umstack/web\n# Remix 3\npnpm add @umstack/core @umstack/remix @remix-run/component'),
       details(t.local, paragraph(t.localBody), paragraph(t.localPack),

@@ -1,7 +1,7 @@
 {
   "name": "@umstack/angular",
   "version": "0.1.0",
-  "description": "Angular 22 components for @umstack/core \u2014 native HTML with CSS classes and data attributes",
+  "description": "Angular 22 components for @umstack/core — native HTML with CSS classes and data attributes",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -208,7 +208,8 @@
     "@umstack/core": "workspace:*"
   },
   "peerDependencies": {
-    "@angular/core": "^22.1.5"
+    "@angular/common": "^22.2.6",
+    "@angular/core": "^22.2.6"
   },
   "devDependencies": {
     "@angular/compiler": "^22.2.6",
