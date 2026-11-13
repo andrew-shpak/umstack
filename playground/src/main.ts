@@ -2,6 +2,7 @@ import { getBySlug } from './registry'
 import { renderSidebar } from './views/sidebar'
 import { renderComponentPage } from './views/component-page'
 import { renderHome } from './views/home'
+import { gettingStartedLabel, renderGettingStarted } from './views/getting-started'
 import { disposePreview } from './previews'
 import { getLocale, setLocale, subscribeLocale, t, type Locale } from './i18n'
 import { getTheme, setTheme, type ThemePreference } from './theme'
@@ -98,7 +99,12 @@ function route() {
   let entry = slug ? getBySlug(slug) : null
   document.title = `${entry ? `${entry.name} — ` : ''}${t('app.title')}`
 
-  if (entry) {
+  if (slug === 'getting-started') {
+    document.title = `${gettingStartedLabel()} — umstack`
+    sidebar.setActive(null)
+    renderGettingStarted(mainEl)
+    mainEl.scrollTo(0, 0)
+  } else if (entry) {
     sidebar.setActive(slug)
     renderComponentPage(mainEl, entry)
     mainEl.scrollTo(0, 0)

@@ -1,0 +1,98 @@
+.getting-started {
+  max-width: 880px;
+  min-width: 0;
+  color: var(--text-1);
+}
+
+.getting-started > header,
+.getting-started > section,
+.getting-started > footer {
+  margin-bottom: 32px;
+}
+
+.getting-started h1 {
+  margin: 16px 0 12px;
+  font: 700 clamp(1.8rem, 4vw, 2.5rem) / 1.2 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.getting-started h2 {
+  margin-bottom: 12px;
+  font: 600 1.2rem / 1.4 var(--font-display);
+}
+
+.getting-started h3 {
+  margin: 20px 0 10px;
+  font-size: 1rem;
+}
+
+.getting-started p {
+  margin: 10px 0;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.getting-started pre {
+  margin: 14px 0;
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  tab-size: 2;
+}
+
+.getting-started code {
+  font: 0.85rem / 1.65 var(--font-mono);
+}
+
+.getting-started__table {
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.getting-started table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.getting-started th,
+.getting-started td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.getting-started tbody th {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.getting-started details {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.getting-started summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.getting-started-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.getting-started-link:focus-visible,
+.getting-started summary:focus-visible,
+.getting-started pre:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

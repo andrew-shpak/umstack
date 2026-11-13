@@ -1,4 +1,5 @@
 import { categories, registry } from '../registry'
+import { gettingStartedLabel } from './getting-started'
 import { hasPreview } from '../previews'
 import { categoryLabel, componentCount, t, translateDescription } from '../i18n'
 import { el, clear, statusBadge } from '../ui'
@@ -46,6 +47,8 @@ export function renderHome(
       quickstartItem(t('home.inspectTitle'), t('home.inspectDescription')),
     ),
   )
+  hero.append(el('a', { className: 'getting-started-link', href: '#getting-started' }, gettingStartedLabel()))
+
   container.append(hero, stats, quickstart)
 
   const catalog = el('div', { id: 'component-catalog', tabindex: '-1' })

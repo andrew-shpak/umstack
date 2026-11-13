@@ -5,6 +5,7 @@
 This guide covers `playground/`, the Vite documentation and demo site. Read the [root guide](../AGENTS.md) and the relevant framework guide before changing a mounted example.
 
 - [src/main.ts](src/main.ts) owns hash routing and disposes the active preview before navigation.
+- [src/views/getting-started.ts](src/views/getting-started.ts) and [src/views/getting-started.css](src/views/getting-started.css) own the consumer setup guide at `#getting-started`, linked from the home page.
 - [src/registry.ts](src/registry.ts) owns component slugs, categories, status, prop tables, and displayed source examples.
 - [src/previews.ts](src/previews.ts) maps slugs to live preview renderers and manages preview cleanup.
 - [src/views/component-page.ts](src/views/component-page.ts), the other views, and [src/ui.ts](src/ui.ts) render the site using DOM helpers.
@@ -20,6 +21,13 @@ This guide covers `playground/`, the Vite documentation and demo site. Read the 
 - Preserve native form submit/reset/validation, keyboard behavior, focus return, and controlled-owner acceptance/rejection in interactive examples. Keep labels and selectors specific enough to distinguish Web and framework versions on the same page.
 - Shared visual changes belong in core CSS. Scope playground styles and preserve cascade layers so site resets do not override component styles. Keep the `cssTarget: 'esnext'` setting that preserves native direction selectors for RTL demos.
 - Prefer checked-in assets such as [public/avatar-demo.svg](public/avatar-demo.svg) for deterministic image demos.
+
+## Usage instructions
+
+- Keep the getting-started guide and [root README](../README.md) aligned when installation, public imports, CSS setup, CLI commands, or MCP/skill distribution changes.
+- Check examples against the target package's manifest and source. Distinguish local checkout/packed-package setup from registry commands that require publication; install the chosen adapter's peer dependencies explicitly.
+- Preserve English and Ukrainian guide text. Translate explanations and labels, but keep commands, API identifiers, and executable snippets literal.
+- The guide describes component consumption; contributor instructions remain here. Keep the CLI's starter-template scope distinct from the adapter catalog, and keep MCP guidance aligned with its [package README](../packages/mcp/README.md).
 
 ## Verification
 
