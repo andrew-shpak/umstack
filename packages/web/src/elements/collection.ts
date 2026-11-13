@@ -1,14 +1,6 @@
 import { CollectionController } from '@umstack/core'
 import type { CollectionOptions } from '@umstack/core'
-
-const readKeys = (element: Element, name: string): string[] | undefined => {
-  const raw = element.getAttribute(name)
-  if (raw === null) return
-  try {
-    const keys: unknown = JSON.parse(raw)
-    return Array.isArray(keys) ? keys.filter((key): key is string => typeof key === 'string') : []
-  } catch { return [] }
-}
+import { readStringArrayAttribute } from './attributes.js'
 
 function moveContent(host: HTMLElement, container: HTMLElement, prefix: Node[] = []) {
   if (container.parentNode !== host) {
@@ -37,11 +29,11 @@ export abstract class CollectionElement extends HTMLElement {
   private _selectedKeys: string[] | undefined
   private _disabledKeys: string[] | undefined
 
-  get selectedKeys(): string[] { return this._controller?.state.selectedKeys ?? [...(this._selectedKeys ?? readKeys(this, 'selected-keys') ?? this.defaultSelectedKeys)] }
+  get selectedKeys(): string[] { return this._controller?.state.selectedKeys ?? [...(this._selectedKeys ?? readStringArrayAttribute(this, 'selected-keys') ?? this.defaultSelectedKeys)] }
   set selectedKeys(keys: Iterable<string>) { this._selectedKeys = [...keys]; this.syncCollection() }
-  get defaultSelectedKeys(): string[] { return readKeys(this, 'default-selected-keys') ?? [] }
+  get defaultSelectedKeys(): string[] { return readStringArrayAttribute(this, 'default-selected-keys') ?? [] }
   set defaultSelectedKeys(keys: Iterable<string>) { this.setAttribute('default-selected-keys', JSON.stringify([...keys])) }
-  get disabledKeys(): string[] { return [...(this._disabledKeys ?? readKeys(this, 'disabled-keys') ?? [])] }
+  get disabledKeys(): string[] { return [...(this._disabledKeys ?? readStringArrayAttribute(this, 'disabled-keys') ?? [])] }
   set disabledKeys(keys: Iterable<string>) { this._disabledKeys = [...keys]; this.syncCollection() }
 
   connectedCallback() {
@@ -53,7 +45,7 @@ export abstract class CollectionElement extends HTMLElement {
       this._wrapper.append(...this.childNodes)
       this.replaceChildren(this._wrapper)
       this._controller = new CollectionController(this._wrapper, this.kind)
-      this._selectedKeys ??= readKeys(this, 'selected-keys')
+      this._selectedKeys ??= readStringArrayAttribute(this, 'selected-keys')
     }
     this._lifecycle?.abort()
     this._lifecycle = new AbortController()
@@ -73,7 +65,7 @@ export abstract class CollectionElement extends HTMLElement {
 
   disconnectedCallback() { this._observer?.disconnect(); this._lifecycle?.abort() }
   attributeChangedCallback(name: string) {
-    if (name === 'selected-keys') this._selectedKeys = readKeys(this, 'selected-keys') ?? []
+    if (name === 'selected-keys') this._selectedKeys = readStringArrayAttribute(this, 'selected-keys') ?? []
     this.syncCollection()
   }
   override focus(options?: FocusOptions) { this._controller?.focus(undefined, options) }
@@ -90,7 +82,7 @@ export abstract class CollectionElement extends HTMLElement {
     this._controller.update({
       selectionMode: (this.getAttribute('selection-mode') ?? 'none') as CollectionOptions['selectionMode'],
       selectedKeys: this._selectedKeys,
-      defaultSelectedKeys: readKeys(this, 'default-selected-keys'),
+      defaultSelectedKeys: readStringArrayAttribute(this, 'default-selected-keys'),
       disabledKeys: this.disabledKeys,
       disabled: this.hasAttribute('disabled'),
       disallowEmptySelection: this.hasAttribute('disallow-empty-selection'),

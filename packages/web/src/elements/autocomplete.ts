@@ -2,13 +2,11 @@ import '@umstack/core/css/autocomplete'
 import { AutocompleteController, AutocompleteState } from '@umstack/core'
 import type { AutocompleteItem, AutocompleteOptions, ValidationBehavior } from '@umstack/core'
 import { createXIcon } from '../icons.js'
+import { parseStringArray } from './attributes.js'
 
 let nextId = 0
 export type AutocompleteItemRenderer = (item: AutocompleteItem, selected: boolean) => Node | string
 export type AutocompleteTagRenderer = (item: AutocompleteItem) => Node | string
-function strings(value: string | null): string[] {
-  try { const parsed: unknown = JSON.parse(value ?? '[]'); return Array.isArray(parsed) ? parsed.filter((key): key is string => typeof key === 'string') : [] } catch { return [] }
-}
 function items(value: string | null): AutocompleteItem[] {
   try {
     const parsed: unknown = JSON.parse(value ?? '[]')
@@ -81,26 +79,26 @@ export class UmAutocompleteBase extends HTMLElement {
   attributeChangedCallback(name: string, old: string | null, value: string | null) {
     if (old === value || !this.state) return
     if (name === 'items') this.itemData = items(value)
-    if (name === 'value') this.state.setSelectedKeys(this.multiple ? strings(value) : value ? [value] : [])
-    if (name === 'selected-keys') this.state.setSelectedKeys(strings(value))
+    if (name === 'value') this.state.setSelectedKeys(this.multiple ? parseStringArray(value) : value ? [value] : [])
+    if (name === 'selected-keys') this.state.setSelectedKeys(parseStringArray(value))
     if (name === 'input-value') this.state.setInputValue(value ?? '')
     if (name === 'open') this.state.setOpen(value !== null)
     this.patch()
   }
   private readInitialKeys() {
-    if (this.hasAttribute('selected-keys')) return strings(this.getAttribute('selected-keys'))
+    if (this.hasAttribute('selected-keys')) return parseStringArray(this.getAttribute('selected-keys'))
     const value = this.getAttribute('value') ?? this.getAttribute('default-value')
-    if (value !== null) return this.multiple ? strings(value) : value ? [value] : []
-    return strings(this.getAttribute('default-selected-keys'))
+    if (value !== null) return this.multiple ? parseStringArray(value) : value ? [value] : []
+    return parseStringArray(this.getAttribute('default-selected-keys'))
   }
   private emit(name: string, detail: object) { this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true })) }
   private options(): AutocompleteOptions {
     const defaultValue = this.getAttribute('default-value')
     return {
       items: this.itemData, selectionMode: this.multiple ? 'multiple' : 'single',
-      defaultSelectedKeys: this.hasAttribute('default-selected-keys') ? strings(this.getAttribute('default-selected-keys')) : defaultValue !== null ? (this.multiple ? strings(defaultValue) : defaultValue ? [defaultValue] : []) : this.initialKeys,
+      defaultSelectedKeys: this.hasAttribute('default-selected-keys') ? parseStringArray(this.getAttribute('default-selected-keys')) : defaultValue !== null ? (this.multiple ? parseStringArray(defaultValue) : defaultValue ? [defaultValue] : []) : this.initialKeys,
       defaultInputValue: this.getAttribute('default-input-value') ?? undefined,
-      disabledKeys: strings(this.getAttribute('disabled-keys')), disabled: this.hasAttribute('disabled'), readOnly: this.hasAttribute('read-only') || this.hasAttribute('readonly'), required: this.hasAttribute('required'),
+      disabledKeys: parseStringArray(this.getAttribute('disabled-keys')), disabled: this.hasAttribute('disabled'), readOnly: this.hasAttribute('read-only') || this.hasAttribute('readonly'), required: this.hasAttribute('required'),
       allowsCustomValue: this.hasAttribute('allows-custom-value'), locale: this.getAttribute('locale') ?? undefined,
       filter: this.customFilter ?? (this.getAttribute('filter') === 'false' ? false : undefined), loading: this.hasAttribute('loading'),
       menuTrigger: (this.getAttribute('menu-trigger') ?? undefined) as AutocompleteOptions['menuTrigger'],
@@ -225,6 +223,7 @@ export class UmAutocompleteBase extends HTMLElement {
       this.listbox!.style.paddingBlockStart = `${view.before}px`
       this.listbox!.style.paddingBlockEnd = `${view.after}px`
       this.listbox!.replaceChildren()
+      const selectedKeys = new Set(state.selectedKeys)
       let group: HTMLElement = this.listbox!, section: string | undefined
       for (const row of view.rows) {
         if (row.section !== section || group === this.listbox && row.section) {
@@ -236,7 +235,7 @@ export class UmAutocompleteBase extends HTMLElement {
         const node = document.createElement('div')
         if (row.heading) { node.className = 'autocomplete-section-title'; node.textContent = row.heading; node.setAttribute('aria-hidden', 'true') }
         else {
-          const item = row.item!, selected = state.selectedKeys.includes(item.value)
+          const item = row.item!, selected = selectedKeys.has(item.value)
           node.className = 'autocomplete-item'
           node.id = `${this.idPrefix}-option-${encodeURIComponent(item.value)}`
           node.dataset.optionKey = item.value

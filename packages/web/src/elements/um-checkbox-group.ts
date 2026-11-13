@@ -2,6 +2,7 @@ import { CheckboxGroupState } from '@umstack/core'
 import type { CheckboxGroupOptions, ValidationBehavior, ValidationState } from '@umstack/core'
 import type { UmCheckbox } from './um-checkbox.js'
 import '@umstack/core/css/checkbox-group'
+import { readStringArrayAttribute } from './attributes.js'
 
 let nextId = 0
 
@@ -21,13 +22,13 @@ export class UmCheckboxGroup extends HTMLElement {
   private _pendingValue: readonly string[] | undefined
   private _id = `um-checkbox-group-${++nextId}`
 
-  get value(): string[] { return this._fieldset ? this.state.value : [...(this._pendingValue ?? this._readValues('value') ?? this.defaultValue)] }
+  get value(): string[] { return this._fieldset ? this.state.value : [...(this._pendingValue ?? readStringArrayAttribute(this, 'value') ?? this.defaultValue)] }
   set value(value: readonly string[]) {
     this._pendingValue = [...value]
     this.state.setValue(value)
     this._patch()
   }
-  get defaultValue(): string[] { return this._readValues('default-value') ?? [] }
+  get defaultValue(): string[] { return readStringArrayAttribute(this, 'default-value') ?? [] }
   set defaultValue(value: readonly string[]) { this.setAttribute('default-value', JSON.stringify(value)) }
   get validate() { return this._validate }
   set validate(value: CheckboxGroupOptions['validate']) { this._validate = value; this._patch() }
@@ -58,7 +59,7 @@ export class UmCheckboxGroup extends HTMLElement {
       fieldset.append(legend, options, helper)
       this.replaceChildren(fieldset)
       this._configure()
-      const value = this._pendingValue ?? this._readValues('value')
+      const value = this._pendingValue ?? readStringArrayAttribute(this, 'value')
       if (value !== undefined) this.state.setValue(value)
     }
     this._lifecycle?.abort()
@@ -93,7 +94,7 @@ export class UmCheckboxGroup extends HTMLElement {
 
   attributeChangedCallback(name: string) {
     if (name === 'value') {
-      this._pendingValue = this._readValues('value') ?? []
+      this._pendingValue = readStringArrayAttribute(this, 'value') ?? []
       this.state.setValue(this._pendingValue)
     }
     this._patch()
@@ -107,15 +108,6 @@ export class UmCheckboxGroup extends HTMLElement {
     if (next) this.dispatchEvent(new CustomEvent('um-change', {
       detail: { value: next }, bubbles: true, composed: true,
     }))
-  }
-
-  private _readValues(name: string): string[] | undefined {
-    const raw = this.getAttribute(name)
-    if (raw === null) return
-    try {
-      const value: unknown = JSON.parse(raw)
-      return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
-    } catch { return [] }
   }
 
   private _configure() {

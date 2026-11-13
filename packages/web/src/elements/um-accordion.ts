@@ -1,14 +1,6 @@
 import '@umstack/core/css/accordion'
 import { CollectionState } from '@umstack/core'
-
-const readKeys = (element: Element, name: string): string[] | undefined => {
-  const raw = element.getAttribute(name)
-  if (raw === null) return
-  try {
-    const value: unknown = JSON.parse(raw)
-    return Array.isArray(value) ? value.filter((key): key is string => typeof key === 'string') : []
-  } catch { return [] }
-}
+import { readStringArrayAttribute } from './attributes.js'
 
 let nextItemId = 0
 const SVG_NS = 'http://www.w3.org/2000/svg'
@@ -29,14 +21,14 @@ export class UmAccordion extends HTMLElement {
   private readonly _onToggle = (event: Event) => this._handleToggle(event)
   private readonly _onKeyDown = (event: KeyboardEvent) => this._handleKeyDown(event)
 
-  get selectedKeys(): string[] { return this._el ? this._state.selectedKeys : [...(this._selectedKeys ?? readKeys(this, 'selected-keys') ?? this.defaultSelectedKeys)] }
+  get selectedKeys(): string[] { return this._el ? this._state.selectedKeys : [...(this._selectedKeys ?? readStringArrayAttribute(this, 'selected-keys') ?? this.defaultSelectedKeys)] }
   set selectedKeys(keys: Iterable<string> | undefined) {
     this._selectedKeys = keys === undefined ? undefined : [...keys]
     this._sync()
   }
-  get defaultSelectedKeys(): string[] { return readKeys(this, 'default-selected-keys') ?? [] }
+  get defaultSelectedKeys(): string[] { return readStringArrayAttribute(this, 'default-selected-keys') ?? [] }
   set defaultSelectedKeys(keys: Iterable<string>) { this.setAttribute('default-selected-keys', JSON.stringify([...keys])) }
-  get disabledKeys(): string[] { return readKeys(this, 'disabled-keys') ?? [] }
+  get disabledKeys(): string[] { return readStringArrayAttribute(this, 'disabled-keys') ?? [] }
   set disabledKeys(keys: Iterable<string>) { this.setAttribute('disabled-keys', JSON.stringify([...keys])) }
 
   connectedCallback() {
@@ -104,11 +96,11 @@ export class UmAccordion extends HTMLElement {
 
   private _refresh() {
     const items = this._items()
-    const controlledKeys = this._selectedKeys ?? readKeys(this, 'selected-keys')
+    const controlledKeys = this._selectedKeys ?? readStringArrayAttribute(this, 'selected-keys')
     this._state.update({
       selectionMode: this.getAttribute('selection-mode') === 'single' ? 'single' : 'multiple',
       selectedKeys: controlledKeys,
-      defaultSelectedKeys: readKeys(this, 'default-selected-keys'),
+      defaultSelectedKeys: readStringArrayAttribute(this, 'default-selected-keys'),
       disabledKeys: this.disabledKeys,
       disallowEmptySelection: this.hasAttribute('disallow-empty-selection'),
     }, items.map(item => ({ key: item.dataset.key!, textValue: '',
