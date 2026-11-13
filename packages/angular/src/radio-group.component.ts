@@ -17,6 +17,9 @@ import type { SemanticColor, Size, Orientation } from '@umstack/core'
   },
   template: `
     <div
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       class="radio-group"
       role="radiogroup"
       [attr.data-orientation]="orientation() || null"
@@ -27,6 +30,9 @@ import type { SemanticColor, Size, Orientation } from '@umstack/core'
   `,
 })
 export class UmRadioGroup {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   readonly name = input<string | undefined>(undefined)
   readonly value = model<string | undefined>(undefined)
   readonly color = input<SemanticColor | undefined>(undefined)

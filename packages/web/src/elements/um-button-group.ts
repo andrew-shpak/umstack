@@ -1,7 +1,8 @@
+import { accessibilityAttributes } from '@umstack/core'
 import '@umstack/core/css/button'
 
 export class UmButtonGroup extends HTMLElement {
-  static observedAttributes = ['variant', 'color', 'size', 'radius', 'full-width', 'disabled']
+  static observedAttributes = [...accessibilityAttributes, 'variant', 'color', 'size', 'radius', 'full-width', 'disabled']
 
   connectedCallback() {
     this.classList.add('btn-group')

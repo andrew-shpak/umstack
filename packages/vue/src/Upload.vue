@@ -1,7 +1,14 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+import { mergeAriaIds } from '@umstack/core'
+const fieldId = useId()
+
 import '@umstack/core/css/upload'
 
 withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   name?: string
   label?: string
   description?: string
@@ -26,13 +33,18 @@ withDefaults(defineProps<{
     :data-required="required ? 'true' : undefined"
     :data-invalid="errorMessage ? 'true' : undefined"
   >
-    <label v-if="label" class="upload-label">{{ label }}</label>
+    <label :for="fieldId" v-if="label" class="upload-label">{{ label }}</label>
 
     <div
       class="upload-dropzone"
       :data-disabled="disabled ? 'true' : undefined"
     >
       <input
+        :id="fieldId"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :aria-describedby="mergeAriaIds(ariaDescribedby, description ? `${fieldId}-description` : undefined, errorMessage ? `${fieldId}-error` : undefined)"
+        :aria-invalid="!!errorMessage || undefined"
         type="file"
         :name="name"
         :accept="accept"
@@ -57,7 +69,7 @@ withDefaults(defineProps<{
       <p v-if="hint || accept" class="upload-dropzone-hint">{{ hint ?? accept }}</p>
     </div>
 
-    <p v-if="description" class="upload-description">{{ description }}</p>
-    <p v-if="errorMessage" class="upload-error-message">{{ errorMessage }}</p>
+    <p v-if="description" class="upload-description" :id="`${fieldId}-description`">{{ description }}</p>
+    <p v-if="errorMessage" class="upload-error-message" :id="`${fieldId}-error`">{{ errorMessage }}</p>
   </div>
 </template>

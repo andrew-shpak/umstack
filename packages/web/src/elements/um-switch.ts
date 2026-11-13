@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/switch'
 
 export class UmSwitch extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'color', 'size', 'disable-animation',
     'name', 'value', 'checked', 'disabled', 'readonly', 'required',
   ]
@@ -17,6 +18,7 @@ export class UmSwitch extends HTMLElement {
   connectedCallback() {
     if (!this._input) this._buildDom()
     else this._patch()
+    syncAriaAttributes(this, this.querySelector('input[role="switch"]'))
   }
 
   attributeChangedCallback(name: string) {
@@ -24,6 +26,7 @@ export class UmSwitch extends HTMLElement {
     // A changed checked attribute is both the new reset default and the live state.
     if (name === 'checked') this._input.checked = this.defaultChecked
     this._patch()
+    syncAriaAttributes(this, this.querySelector('input[role="switch"]'))
   }
 
   private _buildDom() {

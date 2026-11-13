@@ -16,6 +16,9 @@ import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
   },
   template: `
     <a
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       class="link"
       [attr.href]="disabled() ? null : href() || null"
       [attr.data-color]="color()"
@@ -52,6 +55,9 @@ import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
   `,
 })
 export class UmLink {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   readonly href = input<string | undefined>(undefined)
   readonly color = input<LinkColor>('primary')
   readonly size = input<Size | undefined>(undefined)

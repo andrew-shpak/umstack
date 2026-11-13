@@ -1,9 +1,12 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/upload'
 import {
   Component,
   ChangeDetectionStrategy,
   input,
 } from '@angular/core'
+
+let nextFieldId = 0
 
 @Component({
   selector: 'um-upload',
@@ -20,7 +23,7 @@ import {
       [attr.data-invalid]="errorMessage() ? 'true' : null"
     >
       @if (label()) {
-        <label class="upload-label">{{ label() }}</label>
+        <label [attr.for]="fieldId()" class="upload-label">{{ label() }}</label>
       }
 
       <div
@@ -28,6 +31,11 @@ import {
         [attr.data-disabled]="disabled() ? 'true' : null"
       >
         <input
+        [id]="fieldId()"
+        [attr.aria-label]="ariaLabel()"
+        [attr.aria-labelledby]="ariaLabelledby()"
+        [attr.aria-describedby]="mergeAriaIds(ariaDescribedby(), description() ? fieldId() + '-description' : undefined, errorMessage() ? fieldId() + '-error' : undefined)"
+        [attr.aria-invalid]="!!errorMessage() || null"
           type="file"
           [name]="name() || null"
           [accept]="accept() || null"
@@ -55,15 +63,20 @@ import {
       </div>
 
       @if (description()) {
-        <p class="upload-description">{{ description() }}</p>
+        <p class="upload-description" [id]="fieldId() + '-description'">{{ description() }}</p>
       }
       @if (errorMessage()) {
-        <p class="upload-error-message">{{ errorMessage() }}</p>
+        <p class="upload-error-message" [id]="fieldId() + '-error'">{{ errorMessage() }}</p>
       }
     </div>
   `,
 })
 export class UmUpload {
+  readonly fieldId = input('um-upload-' + nextFieldId++)
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
+  protected readonly mergeAriaIds = mergeAriaIds
   readonly name = input<string | undefined>(undefined)
   readonly label = input<string | undefined>(undefined)
   readonly description = input<string | undefined>(undefined)

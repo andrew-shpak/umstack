@@ -4,6 +4,9 @@ import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } fr
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
 
 export interface AlertDialogProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   open?: boolean
   size?: AlertDialogSize
   placement?: ModalPlacement
@@ -18,6 +21,9 @@ export interface AlertDialogProps {
 }
 
 export function AlertDialog({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   open,
   size,
   placement,
@@ -85,6 +91,9 @@ export function AlertDialog({
 
   return (
     <dialog
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
       ref={setRef}
       className={cls('alert-dialog', className)}
       role="alertdialog"

@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/toggle-button'
 
 export class UmToggleButton extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'variant', 'color', 'size', 'selected', 'icon-only',
     'disabled', 'disable-animation',
   ]
@@ -10,11 +11,13 @@ export class UmToggleButton extends HTMLElement {
 
   connectedCallback() {
     this._buildDom()
+    syncAriaAttributes(this, this.querySelector('button'))
   }
 
   attributeChangedCallback() {
     if (!this.isConnected || !this._btn) return
     this._patch()
+    syncAriaAttributes(this, this.querySelector('button'))
   }
 
   private _buildDom() {

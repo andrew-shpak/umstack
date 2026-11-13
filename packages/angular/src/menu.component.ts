@@ -9,12 +9,19 @@ import {
   standalone: true,
   styles: [`:host { display: contents; }`],
   template: `
-    <div class="menu" role="menu">
+    <div
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()" class="menu" role="menu">
       <ng-content />
     </div>
   `,
 })
-export class UmMenu {}
+export class UmMenu {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
+}
 
 @Component({
   selector: 'um-menu-item',

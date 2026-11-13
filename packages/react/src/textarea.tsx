@@ -1,3 +1,4 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/textarea'
 import { cls, xIcon } from '@umstack/core'
 import type {
@@ -7,9 +8,12 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { useRef, useCallback, type ReactNode, type Ref, type ChangeEvent } from 'react'
+import { useId, useRef, useCallback, type ReactNode, type Ref, type ChangeEvent } from 'react'
 
 export interface TextareaProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -39,6 +43,9 @@ export interface TextareaProps {
 }
 
 export function Textarea({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   variant = 'flat',
   color = 'default',
   size = 'md',
@@ -66,6 +73,7 @@ export function Textarea({
   startContent,
   endContent,
 }: TextareaProps) {
+  const fieldId = useId()
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   const isInvalid = !!errorMessage
@@ -105,7 +113,7 @@ export function Textarea({
   if (isInvalid) wrapperDataAttrs['data-invalid'] = 'true'
 
   const labelEl = label ? (
-    <label className="textarea-label">{label}</label>
+    <label htmlFor={fieldId} className="textarea-label">{label}</label>
   ) : null
 
   const outsideLabel = labelPlacement !== 'inside' ? labelEl : null
@@ -126,7 +134,7 @@ export function Textarea({
   ) : null
 
   const helperText = (errorMessage || description) ? (
-    <div className="input-helper">
+    <div className="input-helper" id={`${fieldId}-helper`}>
       {errorMessage ? (
         <p className="input-error">{errorMessage}</p>
       ) : description ? (
@@ -147,6 +155,10 @@ export function Textarea({
         <div className="textarea-inner-wrapper">
           {startContent}
           <textarea
+            id={fieldId}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledby}
+            aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${fieldId}-helper` : undefined)}
             ref={textareaRef}
             className="textarea"
             name={name}

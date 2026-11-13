@@ -22,7 +22,10 @@ import type { TableLayout } from '@umstack/core'
       [attr.data-sticky-header]="stickyHeader() ? 'true' : null"
     >
       <div class="table-wrapper">
-        <table class="table" [attr.data-layout]="layout() || null">
+        <table
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()" class="table" [attr.data-layout]="layout() || null">
           <ng-content />
         </table>
       </div>
@@ -30,6 +33,9 @@ import type { TableLayout } from '@umstack/core'
   `,
 })
 export class UmTable {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   readonly striped = input(false)
   readonly compact = input(false)
   readonly stickyHeader = input(false)

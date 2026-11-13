@@ -1,9 +1,10 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/slider'
 
 let sliderId = 0
 
 export class UmSlider extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'color', 'size', 'min', 'max', 'step',
     'value', 'label', 'show-value', 'disabled', 'name',
     'aria-label', 'aria-labelledby',
@@ -28,6 +29,7 @@ export class UmSlider extends HTMLElement {
     if (!this._input) this._buildDom()
     else this._patch()
     this._listenForReset()
+    syncAriaAttributes(this, this.querySelector('input[type="range"]'))
   }
 
   disconnectedCallback() {
@@ -43,6 +45,7 @@ export class UmSlider extends HTMLElement {
     // Re-assigning sanitizes the live value against changed constraints (not every engine does it eagerly).
     else if (name === 'min' || name === 'max' || name === 'step') this._input.value = this._input.value
     this._sync()
+    syncAriaAttributes(this, this.querySelector('input[type="range"]'))
   }
 
   private _buildDom() {

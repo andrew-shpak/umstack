@@ -5,6 +5,9 @@
   import { setContext } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     name?: string
     value?: string
     color?: SemanticColor
@@ -16,6 +19,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     name,
     value = $bindable(undefined),
     color,
@@ -38,6 +44,9 @@
 </script>
 
 <div
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
   class="radio-group"
   role="radiogroup"
   data-orientation={orientation}

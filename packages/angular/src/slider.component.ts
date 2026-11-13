@@ -1,3 +1,4 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/slider'
 import {
   Component,
@@ -8,6 +9,8 @@ import {
   computed,
 } from '@angular/core'
 import type { SemanticColor, Size } from '@umstack/core'
+
+let nextFieldId = 0
 
 @Component({
   selector: 'um-slider',
@@ -26,7 +29,7 @@ import type { SemanticColor, Size } from '@umstack/core'
       @if (label() || showValue()) {
         <div class="slider-label-wrapper">
           @if (label()) {
-            <label class="slider-label">{{ label() }}</label>
+            <label [attr.for]="fieldId()" class="slider-label">{{ label() }}</label>
           }
           @if (showValue()) {
             <span class="slider-value">{{ resolvedValue() }}</span>
@@ -34,6 +37,10 @@ import type { SemanticColor, Size } from '@umstack/core'
         </div>
       }
       <input
+        [id]="fieldId()"
+        [attr.aria-label]="ariaLabel()"
+        [attr.aria-labelledby]="ariaLabelledby()"
+        [attr.aria-describedby]="mergeAriaIds(ariaDescribedby())"
         class="slider-input"
         type="range"
         [name]="name() ?? null"
@@ -49,6 +56,11 @@ import type { SemanticColor, Size } from '@umstack/core'
   `,
 })
 export class UmSlider {
+  readonly fieldId = input('um-slider-' + nextFieldId++)
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
+  protected readonly mergeAriaIds = mergeAriaIds
   readonly color = input<SemanticColor>('default')
   readonly size = input<Size>('md')
   readonly min = input(0)

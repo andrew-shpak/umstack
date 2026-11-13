@@ -1,3 +1,4 @@
+import { describeTooltipTrigger } from '@umstack/core'
 import '@umstack/core/css/tooltip'
 
 let tooltipCounter = 0
@@ -27,6 +28,7 @@ export class UmTooltip extends HTMLElement {
   private _hideTimeout: ReturnType<typeof setTimeout> | undefined
   private _focusFrame: number | undefined
   private _escape: AbortController | null = null
+  private _describe: (() => void) | undefined
   private _hovered = false
   private _id: string
   private _anchorName: string
@@ -44,6 +46,8 @@ export class UmTooltip extends HTMLElement {
   }
 
   disconnectedCallback() {
+    this._describe?.()
+    this._describe = undefined
     this._hovered = false
     this._clearTimers()
     this._close()
@@ -159,6 +163,9 @@ export class UmTooltip extends HTMLElement {
     const placement = this.getAttribute('placement') || 'top'
     const showArrow = this.hasAttribute('show-arrow')
     const disabled = this._disabled
+
+    this._describe?.()
+    this._describe = disabled ? undefined : describeTooltipTrigger(trigger, this._id)
 
     trigger.style.setProperty('anchor-name', this._anchorName)
     trigger.toggleAttribute('data-disabled', disabled)

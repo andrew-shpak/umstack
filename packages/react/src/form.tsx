@@ -4,6 +4,9 @@ import type { ValidationBehavior } from '@umstack/core'
 import type { FormEventHandler, ReactNode, Ref } from 'react'
 
 export interface FormProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   validationBehavior?: ValidationBehavior
   inline?: boolean
   onSubmit?: FormEventHandler<HTMLFormElement>
@@ -15,6 +18,9 @@ export interface FormProps {
 }
 
 export function Form({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   validationBehavior = 'native',
   inline,
   onSubmit,
@@ -26,6 +32,9 @@ export function Form({
 }: FormProps) {
   return (
     <form
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={ref}
       className={cls('form', className)}
       noValidate={validationBehavior !== 'native' || undefined}

@@ -4,6 +4,9 @@ import type { TableLayout } from '@umstack/core'
 import type { ReactNode, Ref } from 'react'
 
 export interface TableProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   striped?: boolean
   compact?: boolean
   stickyHeader?: boolean
@@ -14,6 +17,9 @@ export interface TableProps {
 }
 
 export function Table({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   striped,
   compact,
   stickyHeader,
@@ -31,7 +37,11 @@ export function Table({
       data-sticky-header={stickyHeader ? 'true' : undefined}
     >
       <div className="table-wrapper">
-        <table className="table" data-layout={layout}>
+        <table
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
+          className="table" data-layout={layout}>
           {children}
         </table>
       </div>

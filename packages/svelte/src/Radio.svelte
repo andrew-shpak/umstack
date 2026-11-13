@@ -5,6 +5,9 @@
   import { getContext } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     value: string
     color?: SemanticColor
     size?: Size
@@ -14,6 +17,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     value,
     color,
     size,
@@ -46,6 +52,9 @@
   data-size={resolvedSize}
 >
   <input
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
     class="radio-input"
     type="radio"
     name={resolvedName}

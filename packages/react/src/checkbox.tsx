@@ -4,6 +4,9 @@ import type { SemanticColor, Size, Radius } from '@umstack/core'
 import { useRef, useEffect, type ReactNode, type Ref, type ChangeEvent } from 'react'
 
 export interface CheckboxProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   color?: SemanticColor
   size?: Size
   radius?: Radius
@@ -24,6 +27,9 @@ export interface CheckboxProps {
 }
 
 export function Checkbox({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   color,
   size,
   radius,
@@ -62,6 +68,9 @@ export function Checkbox({
     >
       <span className="checkbox-icon-wrapper">
         <input
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
           ref={inputRef}
           className="checkbox-input"
           type="checkbox"

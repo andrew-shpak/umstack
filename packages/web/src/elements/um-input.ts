@@ -1,8 +1,9 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/input'
 import { createXIcon } from '../icons.js'
 
 export class UmInput extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'variant', 'color', 'size', 'radius', 'label-placement', 'validation-state',
     'type', 'name', 'value', 'placeholder', 'label', 'description',
     'error-message', 'disabled', 'readonly', 'required', 'clearable',
@@ -18,6 +19,7 @@ export class UmInput extends HTMLElement {
 
   connectedCallback() {
     this._render()
+    syncAriaAttributes(this, this.querySelector('input.input'))
   }
 
   disconnectedCallback() {
@@ -36,6 +38,7 @@ export class UmInput extends HTMLElement {
     }
 
     this._render()
+    syncAriaAttributes(this, this.querySelector('input.input'))
   }
 
   private _render() {

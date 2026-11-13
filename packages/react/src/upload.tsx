@@ -1,6 +1,7 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { cls } from '@umstack/core'
-import { useState, useRef, useCallback, type ReactNode, type Ref } from 'react'
+import { useId, useState, useRef, useCallback, type ReactNode, type Ref } from 'react'
 
 function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 B'
@@ -11,6 +12,9 @@ function formatFileSize(bytes: number): string {
 }
 
 export interface UploadProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   name?: string
   label?: string
   description?: string
@@ -29,6 +33,9 @@ export interface UploadProps {
 }
 
 export function Upload({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   name,
   label,
   description,
@@ -45,6 +52,7 @@ export function Upload({
   className,
   ref,
 }: UploadProps) {
+  const fieldId = useId()
   const [files, setFiles] = useState<File[]>([])
   const [isDragging, setIsDragging] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -106,7 +114,7 @@ export function Upload({
       data-required={required ? 'true' : undefined}
       data-invalid={errorMessage ? 'true' : undefined}
     >
-      {label && <label className="upload-label">{label}</label>}
+      {label && <label htmlFor={fieldId} className="upload-label">{label}</label>}
 
       <div
         className="upload-dropzone"
@@ -139,6 +147,10 @@ export function Upload({
         }}
       >
         <input
+          id={fieldId}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={mergeAriaIds(ariaDescribedby, description ? `${fieldId}-description` : undefined, errorMessage ? `${fieldId}-error` : undefined)}
           ref={inputRef}
           type="file"
           name={name}
@@ -208,8 +220,8 @@ export function Upload({
         </div>
       )}
 
-      {description && <p className="upload-description">{description}</p>}
-      {errorMessage && <p className="upload-error-message">{errorMessage}</p>}
+      {description && <p className="upload-description" id={`${fieldId}-description`}>{description}</p>}
+      {errorMessage && <p className="upload-error-message" id={`${fieldId}-error`}>{errorMessage}</p>}
     </div>
   )
 }

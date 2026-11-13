@@ -4,6 +4,9 @@ import type { ToggleVariant, SemanticColor, Size, Orientation } from '@umstack/c
 import { splitProps, type JSX, type ParentProps } from 'solid-js'
 
 export interface ToggleButtonProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: ToggleVariant
   color?: SemanticColor
   size?: Size
@@ -31,6 +34,7 @@ export function ToggleButton(props: ToggleButtonProps) {
 
   return (
     <button
+      {...others}
       type="button"
       class={cls('toggle-btn', local.class)}
       aria-pressed={local.isSelected ? 'true' : 'false'}
@@ -50,6 +54,9 @@ export function ToggleButton(props: ToggleButtonProps) {
 }
 
 export interface ToggleButtonGroupProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   orientation?: Orientation
   class?: string
 }
@@ -59,6 +66,7 @@ export function ToggleButtonGroup(props: ToggleButtonGroupProps) {
 
   return (
     <div
+      {...others}
       class={cls('toggle-btn-group', local.class)}
       role="group"
       data-orientation={local.orientation || 'horizontal'}

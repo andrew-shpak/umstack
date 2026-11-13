@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mergeAriaIds } from '@umstack/core'
   import '@umstack/core/css/input'
   import { xIcon } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
@@ -8,6 +9,9 @@
   const fieldId = $props.id()
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     variant?: InputVariant
     color?: SemanticColor
     size?: Size
@@ -37,6 +41,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant,
     color,
     size,
@@ -102,6 +109,9 @@
       {#if start}{@render start()}{/if}
       <input
         id={fieldId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${fieldId}-helper` : undefined)}
         bind:this={inputRef}
         class="input"
         {type}
@@ -135,7 +145,7 @@
     </div>
   </div>
   {#if errorMessage || description}
-    <div class="input-helper">
+    <div class="input-helper" id={`${fieldId}-helper`}>
       {#if errorMessage}
         <p class="input-error">{errorMessage}</p>
       {:else if description}

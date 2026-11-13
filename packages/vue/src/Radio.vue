@@ -4,6 +4,9 @@ import type { SemanticColor, Size } from '@umstack/core/types'
 import { computed, inject } from 'vue'
 
 const props = withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   value: string
   color?: SemanticColor
   size?: Size
@@ -36,6 +39,9 @@ function onChange() {
     :data-size="resolvedSize"
   >
     <input
+      :aria-label="ariaLabel"
+      :aria-labelledby="ariaLabelledby"
+      :aria-describedby="ariaDescribedby"
       class="radio-input"
       type="radio"
       :name="resolvedName"

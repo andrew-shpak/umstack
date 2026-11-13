@@ -4,6 +4,9 @@ import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
 import type { ReactNode, Ref } from 'react'
 
 export interface LinkProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   href?: string
   color?: LinkColor
   size?: Size
@@ -19,6 +22,9 @@ export interface LinkProps {
 }
 
 export function Link({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   href,
   color = 'primary',
   size,
@@ -34,6 +40,9 @@ export function Link({
 }: LinkProps) {
   return (
     <a
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={ref}
       href={disabled ? undefined : href}
       className={cls('link', className)}

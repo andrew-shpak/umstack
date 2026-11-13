@@ -29,6 +29,9 @@ import type { SemanticColor, Size, Radius } from '@umstack/core'
     >
       <span class="checkbox-icon-wrapper">
         <input
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
           #inputEl
           class="checkbox-input"
           type="checkbox"
@@ -61,6 +64,9 @@ import type { SemanticColor, Size, Radius } from '@umstack/core'
   `,
 })
 export class UmCheckbox {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   readonly color = input<SemanticColor | undefined>(undefined)
   readonly size = input<Size | undefined>(undefined)
   readonly radius = input<Radius | undefined>(undefined)

@@ -1,3 +1,4 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/number-input'
 import { cls } from '@umstack/core'
 import type {
@@ -7,9 +8,12 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { useRef, useCallback, type ReactNode, type Ref, type ChangeEvent } from 'react'
+import { useId, useRef, useCallback, type ReactNode, type Ref, type ChangeEvent } from 'react'
 
 export interface NumberInputProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -43,6 +47,9 @@ function getStepPrecision(step: number): number {
 }
 
 export function NumberInput({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   variant = 'flat',
   color = 'default',
   size = 'md',
@@ -69,6 +76,7 @@ export function NumberInput({
   endContent,
   onValueChange,
 }: NumberInputProps) {
+  const fieldId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
 
   const isInvalid = !!errorMessage
@@ -118,7 +126,7 @@ export function NumberInput({
   if (fullWidth) wrapperDataAttrs['data-full-width'] = 'true'
 
   const labelEl = label ? (
-    <label className="number-input-label">{label}</label>
+    <label htmlFor={fieldId} className="number-input-label">{label}</label>
   ) : null
 
   const outsideLabel = labelPlacement !== 'inside' ? labelEl : null
@@ -140,7 +148,7 @@ export function NumberInput({
   )
 
   const helperText = (errorMessage || description) ? (
-    <div className="input-helper">
+    <div className="input-helper" id={`${fieldId}-helper`}>
       {errorMessage ? (
         <p className="input-error">{errorMessage}</p>
       ) : description ? (
@@ -161,6 +169,10 @@ export function NumberInput({
         <div className="number-input-inner-wrapper">
           {startContent}
           <input
+            id={fieldId}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledby}
+            aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${fieldId}-helper` : undefined)}
             ref={inputRef}
             className="number-input"
             type="text"

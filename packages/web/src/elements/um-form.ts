@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/form'
 
 export class UmForm extends HTMLElement {
-  static observedAttributes = ['validation-behavior', 'inline', 'action', 'method', 'enctype', 'target', 'autocomplete']
+  static observedAttributes = [...accessibilityAttributes, 'validation-behavior', 'inline', 'action', 'method', 'enctype', 'target', 'autocomplete']
   private _form: HTMLFormElement | null = null
 
   get form(): HTMLFormElement | null { return this._form }
@@ -25,9 +26,13 @@ export class UmForm extends HTMLElement {
       this.replaceChildren(form)
     }
     this._patch()
+    syncAriaAttributes(this, this.querySelector('form'))
   }
 
-  attributeChangedCallback() { if (this._form) this._patch() }
+  attributeChangedCallback() {
+    if (this._form) this._patch()
+    syncAriaAttributes(this, this.querySelector('form'))
+  }
 
   private _patch() {
     const form = this._form!

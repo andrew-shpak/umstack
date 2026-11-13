@@ -12,6 +12,9 @@
   import type { Snippet } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     open?: boolean
     size?: ModalSize
     radius?: ModalRadius
@@ -28,6 +31,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     open = $bindable(false),
     size,
     radius,
@@ -91,6 +97,9 @@
 </script>
 
 <dialog
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
   bind:this={dialogRef}
   class="modal"
   data-size={size}

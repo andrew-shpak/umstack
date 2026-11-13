@@ -9,6 +9,9 @@ import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <um-button
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       [attr.variant]="variant()"
       [attr.color]="color()"
       [attr.size]="size()"
@@ -33,6 +36,9 @@ import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
   `,
 })
 export class UmButton {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   variant = input<ButtonVariant>()
   color = input<SemanticColor>()
   size = input<Size>()

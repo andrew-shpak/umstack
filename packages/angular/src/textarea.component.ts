@@ -1,3 +1,4 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/textarea'
 import { xIcon } from '@umstack/core'
 import {
@@ -17,6 +18,8 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
+
+let nextFieldId = 0
 
 @Component({
   selector: 'um-textarea',
@@ -38,15 +41,19 @@ import type {
       [attr.data-invalid]="isInvalid() ? 'true' : null"
     >
       @if (label() && labelPlacement() !== 'inside') {
-        <label class="textarea-label">{{ label() }}</label>
+        <label [attr.for]="fieldId()" class="textarea-label">{{ label() }}</label>
       }
       <div class="textarea-field-wrapper">
         @if (label() && labelPlacement() === 'inside') {
-          <label class="textarea-label">{{ label() }}</label>
+          <label [attr.for]="fieldId()" class="textarea-label">{{ label() }}</label>
         }
         <div class="textarea-inner-wrapper">
           <ng-content select="[startContent]" />
           <textarea
+        [id]="fieldId()"
+        [attr.aria-label]="ariaLabel()"
+        [attr.aria-labelledby]="ariaLabelledby()"
+        [attr.aria-describedby]="mergeAriaIds(ariaDescribedby(), (errorMessage() || description()) ? fieldId() + '-helper' : undefined)"
             #textareaEl
             class="textarea"
             [name]="name() ?? null"
@@ -79,7 +86,7 @@ import type {
         </div>
       </div>
       @if (errorMessage() || description()) {
-        <div class="input-helper">
+        <div class="input-helper" [id]="fieldId() + '-helper'">
           @if (errorMessage()) {
             <p class="input-error">{{ errorMessage() }}</p>
           } @else if (description()) {
@@ -91,6 +98,11 @@ import type {
   `,
 })
 export class UmTextarea {
+  readonly fieldId = input('um-textarea-' + nextFieldId++)
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
+  protected readonly mergeAriaIds = mergeAriaIds
   protected readonly xIcon = xIcon
 
   readonly variant = input<InputVariant>('flat')

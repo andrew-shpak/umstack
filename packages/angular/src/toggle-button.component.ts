@@ -15,6 +15,9 @@ import type { ToggleVariant, SemanticColor, Size, Orientation } from '@umstack/c
   },
   template: `
     <button
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       type="button"
       class="toggle-btn"
       [attr.aria-pressed]="isSelected() ? 'true' : 'false'"
@@ -32,6 +35,9 @@ import type { ToggleVariant, SemanticColor, Size, Orientation } from '@umstack/c
   `,
 })
 export class UmToggleButton {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   readonly variant = input<ToggleVariant>('default')
   readonly color = input<SemanticColor>('default')
   readonly size = input<Size>('md')

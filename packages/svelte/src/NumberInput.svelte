@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mergeAriaIds } from '@umstack/core'
   import '@umstack/core/css/number-input'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
   import type { Snippet as SvelteSnippet } from 'svelte'
@@ -6,6 +7,9 @@
   const fieldId = $props.id()
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     variant?: InputVariant
     color?: SemanticColor
     size?: Size
@@ -31,6 +35,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant = 'flat',
     color = 'default',
     size = 'md',
@@ -112,6 +119,9 @@
       {/if}
       <input
         id={fieldId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${fieldId}-helper` : undefined)}
         bind:this={inputEl}
         class="number-input"
         type="text"
@@ -161,7 +171,7 @@
     </div>
   </div>
   {#if errorMessage || description}
-    <div class="input-helper">
+    <div class="input-helper" id={`${fieldId}-helper`}>
       {#if errorMessage}
         <p class="input-error">{errorMessage}</p>
       {:else if description}

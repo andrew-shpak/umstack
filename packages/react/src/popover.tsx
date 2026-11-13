@@ -4,6 +4,9 @@ import { cls } from '@umstack/core'
 import { useEffect, useId, useRef, type ReactNode, type Ref } from 'react'
 
 export interface PopoverProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   id?: string
   open?: boolean
   defaultOpen?: boolean
@@ -19,6 +22,9 @@ export interface PopoverProps {
 }
 
 export function Popover({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   id: propsId,
   open,
   defaultOpen,
@@ -104,6 +110,9 @@ export function Popover({
         </button>
       )}
       <div
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
         ref={setRef}
         id={resolvedId}
         className={cls('popover', className)}

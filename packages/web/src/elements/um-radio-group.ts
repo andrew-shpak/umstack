@@ -1,8 +1,9 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/radio'
 import type { UmRadio } from './um-radio.js'
 
 export class UmRadioGroup extends HTMLElement {
-  static observedAttributes = ['orientation', 'disabled', 'name', 'value', 'color', 'size', 'required']
+  static observedAttributes = [...accessibilityAttributes, 'orientation', 'disabled', 'name', 'value', 'color', 'size', 'required']
 
   private _wrapper: HTMLDivElement | null = null
 
@@ -18,6 +19,7 @@ export class UmRadioGroup extends HTMLElement {
   connectedCallback() {
     if (!this._wrapper) this._buildDom()
     else this._patch()
+    syncAriaAttributes(this, this.querySelector('.radio-group'))
   }
 
   attributeChangedCallback(name: string) {
@@ -25,6 +27,7 @@ export class UmRadioGroup extends HTMLElement {
     this._patch()
     // A changed value attribute is both the new reset default and the live selection.
     this._syncRadios(name === 'value')
+    syncAriaAttributes(this, this.querySelector('.radio-group'))
   }
 
   private _radios(): UmRadio[] {

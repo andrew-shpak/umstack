@@ -19,6 +19,9 @@ export interface ButtonSetup {
 }
 
 export interface ButtonProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   href?: string
   name?: string
   value?: string
@@ -69,6 +72,9 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
   let rippleButton = ref((node: HTMLButtonElement, signal: AbortSignal) => attachRippleHandler(node, signal))
 
   return ({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     href,
     name,
     value,
@@ -113,6 +119,9 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
     if (href && !isDisabled) {
       return (
         <a
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
           href={href}
           class={cls('btn', className)}
           title={title}
@@ -126,6 +135,9 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
 
     return (
       <button
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
         type={type}
         class={cls('btn', className)}
         name={name}

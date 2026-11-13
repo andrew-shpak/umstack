@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/radio'
 
 export class UmRadio extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'color', 'size', 'name', 'value', 'checked', 'disabled', 'required', 'description',
   ]
 
@@ -16,6 +17,7 @@ export class UmRadio extends HTMLElement {
   connectedCallback() {
     if (!this._input) this._buildDom()
     else this._patch()
+    syncAriaAttributes(this, this.querySelector('input[type="radio"]'))
   }
 
   attributeChangedCallback(name: string) {
@@ -23,6 +25,7 @@ export class UmRadio extends HTMLElement {
     this._patch()
     // A changed checked/value attribute is both the new reset default and the live state.
     if (name === 'checked' || name === 'value') this._applyDefault()
+    syncAriaAttributes(this, this.querySelector('input[type="radio"]'))
   }
 
   /**

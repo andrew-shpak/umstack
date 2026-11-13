@@ -1,8 +1,9 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/textarea'
 import { createXIcon } from '../icons.js'
 
 export class UmTextarea extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'variant', 'color', 'size', 'radius', 'label-placement',
     'name', 'value', 'placeholder', 'label', 'description',
     'error-message', 'rows', 'disabled', 'readonly', 'required',
@@ -27,6 +28,7 @@ export class UmTextarea extends HTMLElement {
     this._textareaId = `${this._baseId}-field`
     this._helperId = `${this._baseId}-helper`
     this._buildDom()
+    syncAriaAttributes(this, this.querySelector('textarea'))
   }
 
   attributeChangedCallback(name: string, _oldValue: string | null, newValue: string | null) {
@@ -43,6 +45,7 @@ export class UmTextarea extends HTMLElement {
     }
 
     this._patch()
+    syncAriaAttributes(this, this.querySelector('textarea'))
   }
 
   private _buildDom() {

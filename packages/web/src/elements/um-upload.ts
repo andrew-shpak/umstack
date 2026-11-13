@@ -1,3 +1,4 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { UploadController, formatFileSize } from '@umstack/core'
 import type { UploadOptions } from '@umstack/core'
@@ -5,7 +6,7 @@ import { createXIcon } from '../icons.js'
 
 let uploadId = 0
 export class UmUpload extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'name', 'label', 'description', 'error-message', 'placeholder', 'hint', 'accept',
     'multiple', 'max-size', 'max-files', 'disabled', 'required', 'aria-label',
   ]
@@ -27,9 +28,13 @@ export class UmUpload extends HTMLElement {
     if (!this._wrapper) this._build()
     this._patch()
     this._controller!.connect(this._dropzone!)
+    syncAriaAttributes(this, this.querySelector('input[type="file"]'))
   }
   disconnectedCallback() { this._controller?.disconnect() }
-  attributeChangedCallback() { if (this._wrapper) this._patch() }
+  attributeChangedCallback() {
+    if (this._wrapper) this._patch()
+    syncAriaAttributes(this, this.querySelector('input[type="file"]'))
+  }
   get files(): File[] { return this._controller?.files ?? [] }
 
   private _options(): UploadOptions {

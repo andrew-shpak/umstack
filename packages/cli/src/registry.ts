@@ -21,27 +21,26 @@ export interface CounterProps {
   step?: number
 }
 
-export function Counter(handle: Handle, props: CounterProps) {
-  let count = props.initial ?? 0
-  let step = props.step ?? 1
+export function Counter(handle: Handle<CounterProps>) {
+  let count = handle.props.initial ?? 0
 
   return () => (
     <div>
-      <span>{count}</span>
-      <button
+      <output aria-live="polite" aria-atomic="true">{count}</output>
+      <button type="button" aria-label="Increase count"
         mix={[
           on('click', () => {
-            count += step
+            count += handle.props.step ?? 1
             handle.update()
           }),
         ]}
       >
         +
       </button>
-      <button
+      <button type="button" aria-label="Decrease count"
         mix={[
           on('click', () => {
-            count -= step
+            count -= handle.props.step ?? 1
             handle.update()
           }),
         ]}
@@ -70,15 +69,15 @@ export interface ToggleProps {
   onToggle?: (active: boolean) => void
 }
 
-export function Toggle(handle: Handle, props: ToggleProps) {
-  let active = props.defaultActive ?? false
+export function Toggle(handle: Handle<ToggleProps>) {
+  let active = handle.props.defaultActive ?? false
 
   return () => (
-    <button
+    <button type="button" aria-pressed={active}
       mix={[
         on('click', () => {
           active = !active
-          props.onToggle?.(active)
+          handle.props.onToggle?.(active)
           handle.update()
         }),
       ]}

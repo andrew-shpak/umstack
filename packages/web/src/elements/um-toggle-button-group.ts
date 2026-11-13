@@ -1,7 +1,8 @@
+import { accessibilityAttributes } from '@umstack/core'
 import '@umstack/core/css/toggle-button'
 
 export class UmToggleButtonGroup extends HTMLElement {
-  static observedAttributes = ['orientation', 'disabled']
+  static observedAttributes = [...accessibilityAttributes, 'orientation', 'disabled']
 
   connectedCallback() {
     this.className = 'toggle-btn-group'

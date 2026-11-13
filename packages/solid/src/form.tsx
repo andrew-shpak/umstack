@@ -5,6 +5,9 @@ import { cls } from '@umstack/core'
 import type { ValidationBehavior } from '@umstack/core'
 
 export interface FormProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   validationBehavior?: ValidationBehavior
   inline?: boolean
   onSubmit?: JSX.EventHandlerUnion<HTMLFormElement, SubmitEvent>

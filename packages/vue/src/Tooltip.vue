@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { describeTooltipTrigger } from '@umstack/core'
+
 import '@umstack/core/css/tooltip'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core/types'
-import { ref, onUnmounted, useId } from 'vue'
+import { ref, onUnmounted, useId, watchEffect } from 'vue'
 
 const props = withDefaults(defineProps<{
   content: string
@@ -78,6 +80,10 @@ function handleFocusout() {
     }
   })
 }
+
+watchEffect(onCleanup => {
+  if (triggerRef.value && !props.isDisabled) onCleanup(describeTooltipTrigger(triggerRef.value, id))
+}, { flush: 'post' })
 
 onUnmounted(() => clearTimeouts())
 </script>

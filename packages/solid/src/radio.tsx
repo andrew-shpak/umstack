@@ -17,6 +17,9 @@ interface RadioGroupContextValue {
 const RadioGroupContext = createContext<RadioGroupContextValue>({})
 
 export interface RadioGroupProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   name?: string
   value?: string
   defaultValue?: string
@@ -72,6 +75,9 @@ export function RadioGroup(props: RadioGroupProps) {
 }
 
 export interface RadioProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   value: string
   color?: SemanticColor
   size?: Size
@@ -113,6 +119,9 @@ export function Radio(props: RadioProps) {
       data-size={resolvedSize()}
     >
       <input
+        aria-label={props['aria-label']}
+        aria-labelledby={props['aria-labelledby']}
+        aria-describedby={props['aria-describedby']}
         class="radio-input"
         type="radio"
         name={resolvedName()}

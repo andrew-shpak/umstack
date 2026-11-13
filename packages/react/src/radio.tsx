@@ -17,6 +17,9 @@ interface RadioGroupContextValue {
 const RadioGroupContext = createContext<RadioGroupContextValue>({})
 
 export interface RadioGroupProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   name?: string
   value?: string
   defaultValue?: string
@@ -32,6 +35,9 @@ export interface RadioGroupProps {
 }
 
 export function RadioGroup({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   name,
   value,
   defaultValue,
@@ -50,6 +56,9 @@ export function RadioGroup({
       value={{ name, value, defaultValue, color, size, disabled, required, onChange }}
     >
       <div
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
         ref={ref}
         className={cls('radio-group', className)}
         role="radiogroup"
@@ -63,6 +72,9 @@ export function RadioGroup({
 }
 
 export interface RadioProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   value: string
   color?: SemanticColor
   size?: Size
@@ -74,6 +86,9 @@ export interface RadioProps {
 }
 
 export function Radio({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
   value,
   color,
   size,
@@ -105,6 +120,9 @@ export function Radio({
       data-size={resolvedSize}
     >
       <input
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
         className="radio-input"
         type="radio"
         name={resolvedName}

@@ -7,6 +7,9 @@ import type { ValidationBehavior } from '@umstack/core'
   standalone: true,
   template: `
     <form
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       class="form"
       [attr.novalidate]="validationBehavior() !== 'native' ? '' : null"
       [attr.data-inline]="inline() ? 'true' : null"
@@ -19,6 +22,9 @@ import type { ValidationBehavior } from '@umstack/core'
   `,
 })
 export class UmForm {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   validationBehavior = input<ValidationBehavior>('native')
   inline = input(false)
   submit = output<SubmitEvent>()

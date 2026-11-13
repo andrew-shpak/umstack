@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+import { mergeAriaIds } from '@umstack/core'
+const fieldId = useId()
+
 import '@umstack/core/css/slider'
 import { computed } from 'vue'
 import type { SemanticColor, Size } from '@umstack/core/types'
@@ -6,6 +10,9 @@ import type { SemanticColor, Size } from '@umstack/core/types'
 const model = defineModel<number>()
 
 const props = withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   color?: SemanticColor
   size?: Size
   min?: number
@@ -46,10 +53,14 @@ function onInput(event: Event) {
     :data-disabled="disabled ? 'true' : undefined"
   >
     <div v-if="label || showValue" class="slider-label-wrapper">
-      <label v-if="label" class="slider-label">{{ label }}</label>
+      <label :for="fieldId" v-if="label" class="slider-label">{{ label }}</label>
       <span v-if="showValue" class="slider-value">{{ resolvedValue }}</span>
     </div>
     <input
+        :id="fieldId"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :aria-describedby="mergeAriaIds(ariaDescribedby)"
       class="slider-input"
       type="range"
       :name="name"

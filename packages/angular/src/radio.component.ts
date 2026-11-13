@@ -24,6 +24,9 @@ import { UmRadioGroup } from './radio-group.component.js'
       [attr.data-size]="resolvedSize()"
     >
       <input
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
         class="radio-input"
         type="radio"
         [name]="resolvedName()"
@@ -43,6 +46,9 @@ import { UmRadioGroup } from './radio-group.component.js'
   `,
 })
 export class UmRadio {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   private readonly group = inject(UmRadioGroup, { optional: true })
 
   readonly value = input.required<string>()

@@ -16,6 +16,9 @@ import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } fr
   standalone: true,
   template: `
     <dialog
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       #dialogEl
       class="alert-dialog"
       role="alertdialog"
@@ -29,6 +32,9 @@ import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } fr
   `,
 })
 export class UmAlertDialog {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   open = model(false)
   size = input<AlertDialogSize>('sm')
   placement = input<ModalPlacement>('center')

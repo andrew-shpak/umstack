@@ -11,6 +11,9 @@ import type {
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
 
 export interface ModalProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   open?: boolean
   size?: ModalSize
   radius?: ModalRadius
@@ -29,6 +32,9 @@ export interface ModalProps {
 }
 
 export function Modal({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   open,
   size,
   radius,
@@ -78,6 +84,9 @@ export function Modal({
 
   return (
     <um-modal
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={setRef}
       open={open || undefined}
       size={size}

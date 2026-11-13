@@ -9,6 +9,9 @@ import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } fr
 // ---------------------------------------------------------------------------
 
 export interface AlertDialogProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   open?: boolean
   size?: AlertDialogSize
   placement?: ModalPlacement

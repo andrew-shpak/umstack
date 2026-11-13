@@ -3,18 +3,27 @@ import { cls } from '@umstack/core'
 import type { ReactNode, Ref, MouseEventHandler } from 'react'
 
 export interface MenuProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   className?: string
   children?: ReactNode
   ref?: Ref<HTMLDivElement>
 }
 
 export function Menu({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   className,
   children,
   ref,
 }: MenuProps) {
   return (
     <div
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={ref}
       className={cls('menu', className)}
       role="menu"

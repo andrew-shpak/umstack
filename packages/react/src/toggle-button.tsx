@@ -4,6 +4,9 @@ import type { ToggleVariant, SemanticColor, Size, Orientation } from '@umstack/c
 import type { ReactNode, Ref, MouseEventHandler } from 'react'
 
 export interface ToggleButtonProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: ToggleVariant
   color?: SemanticColor
   size?: Size
@@ -18,6 +21,9 @@ export interface ToggleButtonProps {
 }
 
 export function ToggleButton({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   variant = 'default',
   color = 'default',
   size = 'md',
@@ -32,6 +38,9 @@ export function ToggleButton({
 }: ToggleButtonProps) {
   return (
     <button
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={ref}
       type="button"
       className={cls('toggle-btn', className)}

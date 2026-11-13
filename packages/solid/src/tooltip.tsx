@@ -1,5 +1,6 @@
+import { describeTooltipTrigger } from '@umstack/core'
 import '@umstack/core/css/tooltip'
-import { splitProps, onMount, onCleanup, createUniqueId } from 'solid-js'
+import { splitProps, createEffect, onMount, onCleanup, createUniqueId } from 'solid-js'
 import type { JSX, ParentProps } from 'solid-js'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
 
@@ -70,6 +71,10 @@ export function Tooltip(props: TooltipProps) {
       hideTimeout = undefined
     }, delayMs)
   }
+
+  createEffect(() => {
+    if (triggerEl && !local.isDisabled) onCleanup(describeTooltipTrigger(triggerEl, id))
+  })
 
   onCleanup(() => clearTimeouts())
 

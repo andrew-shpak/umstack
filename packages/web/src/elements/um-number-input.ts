@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/number-input'
 
 export class UmNumberInput extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'variant', 'color', 'size', 'radius', 'label-placement',
     'name', 'value', 'min', 'max', 'step', 'placeholder',
     'label', 'description', 'error-message',
@@ -18,6 +19,7 @@ export class UmNumberInput extends HTMLElement {
 
   connectedCallback() {
     this._render()
+    syncAriaAttributes(this, this.querySelector('input.number-input'))
   }
 
   disconnectedCallback() {
@@ -35,6 +37,7 @@ export class UmNumberInput extends HTMLElement {
     }
 
     this._render()
+    syncAriaAttributes(this, this.querySelector('input.number-input'))
   }
 
   private _render() {

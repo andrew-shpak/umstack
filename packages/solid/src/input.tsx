@@ -8,6 +8,9 @@ import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '
 // ---------------------------------------------------------------------------
 
 export interface InputProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size

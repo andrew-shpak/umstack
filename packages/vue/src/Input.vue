@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+import { mergeAriaIds } from '@umstack/core'
+const fieldId = useId()
+
 import '@umstack/core/css/input'
 import { xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
@@ -7,6 +11,9 @@ import { computed, ref } from 'vue'
 const model = defineModel<string>()
 
 const props = withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -67,12 +74,16 @@ function clear() {
     :data-required="required ? 'true' : undefined"
     :data-invalid="isInvalid ? 'true' : undefined"
   >
-    <label v-if="label && !isInside" class="input-label">{{ label }}</label>
+    <label :for="fieldId" v-if="label && !isInside" class="input-label">{{ label }}</label>
     <div class="input-field-wrapper">
-      <label v-if="label && isInside" class="input-label">{{ label }}</label>
+      <label :for="fieldId" v-if="label && isInside" class="input-label">{{ label }}</label>
       <div class="input-inner-wrapper">
         <slot name="start" />
         <input
+        :id="fieldId"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :aria-describedby="mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${fieldId}-helper` : undefined)"
           ref="inputRef"
           class="input"
           :type="type"
@@ -104,7 +115,7 @@ function clear() {
         <slot name="end" />
       </div>
     </div>
-    <div v-if="errorMessage || description" class="input-helper">
+    <div v-if="errorMessage || description" class="input-helper" :id="`${fieldId}-helper`">
       <p v-if="errorMessage" class="input-error">{{ errorMessage }}</p>
       <p v-else-if="description" class="input-description">{{ description }}</p>
     </div>

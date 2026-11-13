@@ -1,3 +1,4 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/button'
 import '@umstack/core/css/ripple'
 import { triggerRipple } from '@umstack/core'
@@ -7,7 +8,7 @@ const GROUP_ATTRIBUTES = ['variant', 'color', 'size', 'radius'] as const
 const DEFAULTS: Record<string, string> = { variant: 'solid', color: 'default', size: 'md' }
 
 export class UmButton extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'variant', 'color', 'size', 'radius', 'full-width', 'icon-only',
     'disable-animation', 'disable-ripple', 'disabled', 'loading', 'spinner-placement',
     'href', 'type', 'name', 'value', 'form', 'title', 'aria-label',
@@ -21,6 +22,7 @@ export class UmButton extends HTMLElement {
   connectedCallback() {
     this._captureSlot()
     this.refresh()
+    syncAriaAttributes(this, this.querySelector('.btn'))
   }
 
   attributeChangedCallback() {
@@ -28,6 +30,7 @@ export class UmButton extends HTMLElement {
       this._captureSlot()
       this.refresh()
     }
+    syncAriaAttributes(this, this.querySelector('.btn'))
   }
 
   /** Re-reads own and inherited group attributes; called by `<um-button-group>` when it changes. */

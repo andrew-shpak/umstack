@@ -1,10 +1,14 @@
 <script lang="ts">
+  import { mergeAriaIds } from '@umstack/core'
   import '@umstack/core/css/slider'
   import type { SemanticColor, Size } from '@umstack/core/types'
 
   const fieldId = $props.id()
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     color?: SemanticColor
     size?: Size
     min?: number
@@ -18,6 +22,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     color = 'default',
     size = 'md',
     min = 0,
@@ -56,6 +63,9 @@
   {/if}
   <input
         id={fieldId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={mergeAriaIds(ariaDescribedby)}
     class="slider-input"
     type="range"
     {name}

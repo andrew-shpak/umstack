@@ -98,6 +98,9 @@ function inputPreview(c: HTMLElement) {
   const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
 
   c.innerHTML = showcase(
+    section('Accessible descriptions',
+      '<div><p id="input-accessibility-help">Use your work email address.</p><um-input label="Work email" type="email" aria-describedby="input-accessibility-help"></um-input></div>'
+    ),
     section('Variants', grid(
       VARIANTS.map(v =>
         `<um-input variant="${v}" label-placement="outside" label="${v}" placeholder="${v} variant"></um-input>`

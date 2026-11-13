@@ -26,6 +26,9 @@ export interface RadioGroupSetup {
 }
 
 export interface RadioGroupProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   name?: string
   value?: string
   defaultValue?: string
@@ -55,6 +58,9 @@ export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupS
   }
 
   return ({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     name,
     value,
     defaultValue,
@@ -85,6 +91,9 @@ export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupS
 
     return (
       <div
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
         class={cls('radio-group', className)}
         role="radiogroup"
         data-orientation={orientation}
@@ -116,6 +125,9 @@ export interface RadioSetup {
 }
 
 export interface RadioProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   value?: string
   description?: string
   disabled?: boolean
@@ -129,6 +141,9 @@ export function Radio(handle: Handle, setup: RadioSetup = {}) {
   group?.addEventListener('change', () => handle.update(), { signal: handle.signal })
 
   return ({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     value,
     description,
     disabled,
@@ -154,6 +169,9 @@ export function Radio(handle: Handle, setup: RadioSetup = {}) {
         data-size={resolvedSize}
       >
         <input
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
           class="radio-input"
           type="radio"
           name={resolvedName}

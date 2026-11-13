@@ -10,6 +10,9 @@ declare module 'solid-js' {
 }
 
 export interface PopoverProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   id?: string
   open?: boolean
   defaultOpen?: boolean

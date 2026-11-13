@@ -6,6 +6,9 @@
   import type { Snippet } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     variant?: ButtonVariant
     color?: SemanticColor
     size?: Size
@@ -29,6 +32,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant = 'solid',
     color = 'default',
     size = 'md',
@@ -62,6 +68,9 @@
 
 {#if href && !isDisabled}
   <a
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
     {href}
     class={cls('btn')}
     data-variant={variant}
@@ -84,6 +93,9 @@
   </a>
 {:else}
   <button
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
     class={cls('btn')}
     data-variant={variant}
     data-color={color}

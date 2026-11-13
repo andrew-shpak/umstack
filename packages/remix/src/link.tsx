@@ -14,6 +14,9 @@ export interface LinkSetup {
 }
 
 export interface LinkProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   href?: string
   disabled?: boolean
   class?: string
@@ -23,8 +26,14 @@ export interface LinkProps {
 export function Link(handle: Handle, setup: LinkSetup = {}) {
   let { color, size, underline, block, external, showAnchorIcon, disableAnimation } = setup
 
-  return ({ href, disabled, class: className, children }: LinkProps) => (
+  return ({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby, href, disabled, class: className, children }: LinkProps) => (
     <a
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
       href={disabled ? undefined : href}
       class={cls('link', className)}
       data-color={color}

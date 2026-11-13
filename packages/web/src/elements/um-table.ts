@@ -1,3 +1,4 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/table'
 
 /**
@@ -10,7 +11,7 @@ function removeWrapperBox(el: HTMLElement) {
 }
 
 export class UmTable extends HTMLElement {
-  static observedAttributes = ['striped', 'compact', 'sticky-header', 'layout']
+  static observedAttributes = [...accessibilityAttributes, 'striped', 'compact', 'sticky-header', 'layout']
 
   private _root: HTMLDivElement | null = null
   private _wrapper: HTMLDivElement | null = null
@@ -20,11 +21,13 @@ export class UmTable extends HTMLElement {
     // Moving an upgraded table reconnects it; its native structure already exists.
     if (this._root) return
     this._buildDom()
+    syncAriaAttributes(this, this.querySelector('table'))
   }
 
   attributeChangedCallback() {
     if (!this.isConnected || !this._root) return
     this._patch()
+    syncAriaAttributes(this, this.querySelector('table'))
   }
 
   private _buildDom() {

@@ -4,6 +4,9 @@
   import type { Snippet } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     variant?: ToggleVariant
     color?: SemanticColor
     size?: Size
@@ -15,6 +18,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant = 'default',
     color = 'default',
     size = 'md',
@@ -27,6 +33,9 @@
 </script>
 
 <button
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
   type="button"
   class="toggle-btn"
   aria-pressed={isSelected ? 'true' : 'false'}

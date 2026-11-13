@@ -11,6 +11,9 @@ export interface TableSetup {
 }
 
 export interface TableProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   class?: string
   children?: RemixNode
 }
@@ -18,7 +21,10 @@ export interface TableProps {
 export function Table(handle: Handle, setup: TableSetup = {}) {
   const { striped, compact, stickyHeader, layout } = setup
 
-  return ({ class: className, children }: TableProps) => (
+  return ({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby, class: className, children }: TableProps) => (
     <div
       class={cls('table-root', className)}
       data-striped={striped ? 'true' : undefined}
@@ -26,7 +32,10 @@ export function Table(handle: Handle, setup: TableSetup = {}) {
       data-sticky-header={stickyHeader ? 'true' : undefined}
     >
       <div class="table-wrapper">
-        <table class="table" data-layout={layout}>
+        <table
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby} class="table" data-layout={layout}>
           {children}
         </table>
       </div>

@@ -25,6 +25,9 @@ import type {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <um-modal
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       #umModal
       [attr.open]="open() ? '' : null"
       [attr.size]="size()"
@@ -43,6 +46,9 @@ import type {
   `,
 })
 export class UmModal {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   open = model(false)
   size = input<ModalSize>()
   radius = input<ModalRadius>()

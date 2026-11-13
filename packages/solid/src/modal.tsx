@@ -15,6 +15,9 @@ import type {
 // ---------------------------------------------------------------------------
 
 export interface ModalProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   open?: boolean
   size?: ModalSize
   radius?: ModalRadius

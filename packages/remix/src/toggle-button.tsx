@@ -12,6 +12,9 @@ export interface ToggleButtonSetup {
 }
 
 export interface ToggleButtonProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   isSelected?: boolean
   disabled?: boolean
   class?: string
@@ -21,8 +24,14 @@ export interface ToggleButtonProps {
 export function ToggleButton(handle: Handle, setup: ToggleButtonSetup = {}) {
   let { variant = 'default', color = 'default', size = 'md', iconOnly, disableAnimation } = setup
 
-  return ({ isSelected, disabled, class: className, children }: ToggleButtonProps) => (
+  return ({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby, isSelected, disabled, class: className, children }: ToggleButtonProps) => (
     <button
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={ariaDescribedby}
       type="button"
       class={cls('toggle-btn', className)}
       aria-pressed={isSelected ? 'true' : 'false'}

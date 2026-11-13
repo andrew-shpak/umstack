@@ -18,6 +18,9 @@ import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <um-input
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       #umInput
       [attr.variant]="variant()"
       [attr.color]="color()"
@@ -48,6 +51,9 @@ import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '
   `,
 })
 export class UmInput {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   variant = input<InputVariant>()
   color = input<SemanticColor>()
   size = input<Size>()

@@ -1,9 +1,13 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/slider'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
-import { splitProps, Show, createSignal, type JSX } from 'solid-js'
+import { createUniqueId, splitProps, Show, createSignal, type JSX } from 'solid-js'
 
 export interface SliderProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   color?: SemanticColor
   size?: Size
   min?: number
@@ -20,7 +24,8 @@ export interface SliderProps {
 }
 
 export function Slider(props: SliderProps) {
-  const [local, others] = splitProps(props, [
+  const fieldId = createUniqueId()
+  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
     'color',
     'size',
     'min',
@@ -68,7 +73,7 @@ export function Slider(props: SliderProps) {
       <Show when={local.label || local.showValue}>
         <div class="slider-label-wrapper">
           <Show when={local.label}>
-            <label class="slider-label">{local.label}</label>
+            <label for={fieldId} class="slider-label">{local.label}</label>
           </Show>
           <Show when={local.showValue}>
             <span class="slider-value">{resolvedValue()}</span>
@@ -76,6 +81,10 @@ export function Slider(props: SliderProps) {
         </div>
       </Show>
       <input
+        id={fieldId}
+        aria-label={local['aria-label']}
+        aria-labelledby={local['aria-labelledby']}
+        aria-describedby={mergeAriaIds(local['aria-describedby'])}
         class="slider-input"
         type="range"
         name={local.name}

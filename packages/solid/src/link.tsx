@@ -4,6 +4,9 @@ import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
 import { splitProps, Show, type JSX, type ParentProps } from 'solid-js'
 
 export interface LinkProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   href?: string
   color?: LinkColor
   size?: Size

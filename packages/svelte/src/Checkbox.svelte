@@ -1,5 +1,6 @@
 <script lang="ts">
   import '@umstack/core/css/checkbox'
+  import { mergeAriaIds } from '@umstack/core'
   import { getContext, onMount, untrack } from 'svelte'
   import type { CheckboxGroupBinding } from '@umstack/core'
   import type { CheckboxProps } from './checkbox-types.js'
@@ -86,6 +87,8 @@
   <span class="checkbox-icon-wrapper">
     <input
       bind:this={inputRef}
+      aria-label={rest['aria-label']}
+      aria-labelledby={rest['aria-labelledby']}
       class="checkbox-input"
       type="checkbox"
       name={options?.name ?? name}
@@ -98,7 +101,7 @@
       aria-readonly={resolvedReadOnly || undefined}
       aria-required={options?.required && options.validationBehavior === 'aria' || undefined}
       aria-invalid={groupState?.invalid || undefined}
-      aria-describedby={groupState?.helperId}
+      aria-describedby={mergeAriaIds(rest['aria-describedby'], groupState?.helperId)}
       onclick={event => { if (resolvedReadOnly) event.preventDefault() }}
       oninvalid={() => group?.reportInvalid()}
       onchange={onChange}

@@ -4,6 +4,9 @@
   import type { Snippet } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     validationBehavior?: ValidationBehavior
     inline?: boolean
     children?: Snippet
@@ -13,6 +16,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     validationBehavior = 'native',
     inline = false,
     children,
@@ -23,6 +29,9 @@
 </script>
 
 <form
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
   class="form"
   data-inline={inline ? 'true' : undefined}
   novalidate={validationBehavior !== 'native' || undefined}

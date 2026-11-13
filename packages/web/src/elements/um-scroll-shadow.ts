@@ -1,8 +1,9 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/scroll-shadow'
 import { cssLength, observeScrollShadow, updateScrollShadow } from '@umstack/core'
 
 export class UmScrollShadow extends HTMLElement {
-  static observedAttributes = ['size', 'orientation', 'hide-scrollbar', 'label', 'aria-label']
+  static observedAttributes = [...accessibilityAttributes, 'size', 'orientation', 'hide-scrollbar', 'label', 'aria-label']
   private _el: HTMLDivElement | null = null
   private _cleanup: (() => void) | undefined
   private _content: MutationObserver | undefined
@@ -29,9 +30,13 @@ export class UmScrollShadow extends HTMLElement {
     this._content = new MutationObserver(adoptContent)
     this._content.observe(this, { childList: true })
     this._patch()
+    syncAriaAttributes(this, this.querySelector('.scroll-shadow'))
   }
   disconnectedCallback() { this._cleanup?.(); this._content?.disconnect() }
-  attributeChangedCallback() { if (this._el) this._patch() }
+  attributeChangedCallback() {
+    if (this._el) this._patch()
+    syncAriaAttributes(this, this.querySelector('.scroll-shadow'))
+  }
 
   private _patch() {
     const el = this._el!

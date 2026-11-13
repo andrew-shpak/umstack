@@ -1,3 +1,4 @@
+import { describeTooltipTrigger } from '@umstack/core'
 import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
@@ -50,6 +51,7 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
   let hideTimeout: ReturnType<typeof setTimeout> | undefined
   let focusFrame: number | undefined
   let disabled = false
+  let describe: (() => void) | undefined
   let hovered = false
   let escape: AbortController | undefined
 
@@ -122,6 +124,8 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
   }
 
   function cleanup() {
+    describe?.()
+    describe = undefined
     clearShowTimeout()
     clearHideTimeout()
     clearFocusFrame()
@@ -135,6 +139,10 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
     children,
   }: TooltipProps) => {
     disabled = isDisabled
+    handle.queueTask(() => {
+      describe?.()
+      describe = triggerEl && !disabled ? describeTooltipTrigger(triggerEl, id) : undefined
+    })
     if (disabled) {
       hovered = false
       clearShowTimeout()

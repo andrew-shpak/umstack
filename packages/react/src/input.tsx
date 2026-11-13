@@ -4,6 +4,9 @@ import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, Validat
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
 
 export interface InputProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -36,6 +39,9 @@ export interface InputProps {
 }
 
 export function Input({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   variant,
   color,
   size,
@@ -110,6 +116,9 @@ export function Input({
 
   return (
     <um-input
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={setRef}
       variant={variant}
       color={color}

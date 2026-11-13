@@ -1,8 +1,9 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/checkbox'
 import type { UmCheckboxGroup } from './um-checkbox-group.js'
 
 export class UmCheckbox extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'color', 'size', 'radius', 'line-through', 'disable-animation',
     'name', 'value', 'checked', 'indeterminate', 'disabled', 'readonly', 'required',
   ]
@@ -24,6 +25,7 @@ export class UmCheckbox extends HTMLElement {
   connectedCallback() {
     if (!this._input) this._buildDom()
     else this._patch()
+    syncAriaAttributes(this, this.querySelector('input[type="checkbox"]'))
   }
 
   attributeChangedCallback(name: string) {
@@ -33,6 +35,7 @@ export class UmCheckbox extends HTMLElement {
       this.checked = this.defaultChecked
     }
     this._patch()
+    syncAriaAttributes(this, this.querySelector('input[type="checkbox"]'))
   }
 
   /** @internal Reapply group state without replacing the native input or label content. */

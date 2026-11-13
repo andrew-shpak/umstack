@@ -3,6 +3,9 @@ import '@umstack/core/css/table'
 import type { TableLayout } from '@umstack/core/types'
 
 withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   striped?: boolean
   compact?: boolean
   stickyHeader?: boolean
@@ -18,7 +21,7 @@ withDefaults(defineProps<{
     :data-sticky-header="stickyHeader ? 'true' : undefined"
   >
     <div class="table-wrapper">
-      <table class="table" :data-layout="layout">
+      <table :aria-label="ariaLabel" :aria-labelledby="ariaLabelledby" :aria-describedby="ariaDescribedby" class="table" :data-layout="layout">
         <slot />
       </table>
     </div>

@@ -1,3 +1,4 @@
+import { mergeAriaIds } from '@umstack/core'
 import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
 import { cls } from '@umstack/core'
@@ -14,6 +15,9 @@ export interface CheckboxSetup {
 }
 
 export interface CheckboxProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   name?: string
   value?: string
   checked?: boolean
@@ -34,6 +38,9 @@ export function Checkbox(handle: Handle, setup: CheckboxSetup = {}) {
   let inputElement: HTMLInputElement | undefined
 
   return ({
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     name,
     value,
     checked,
@@ -70,6 +77,8 @@ export function Checkbox(handle: Handle, setup: CheckboxSetup = {}) {
     >
       <span class="checkbox-icon-wrapper">
         <input
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
           class="checkbox-input"
           type="checkbox"
           name={groupProps?.name ?? name}
@@ -83,7 +92,7 @@ export function Checkbox(handle: Handle, setup: CheckboxSetup = {}) {
           aria-readonly={resolvedReadOnly || undefined}
           aria-required={groupProps?.required && groupProps.validationBehavior === 'aria' || undefined}
           aria-invalid={group?.state.invalid || undefined}
-          aria-describedby={group?.helperId}
+          aria-describedby={mergeAriaIds(ariaDescribedby, group?.helperId)}
           mix={[
             ref((node: HTMLInputElement, signal) => {
               inputElement = node

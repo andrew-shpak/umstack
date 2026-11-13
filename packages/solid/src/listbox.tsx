@@ -3,6 +3,9 @@ import { splitProps } from 'solid-js'
 import type { JSX, ParentProps } from 'solid-js'
 
 export interface ListboxProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   selectionMode?: 'single' | 'multiple'
   class?: string
   ref?: (el: HTMLDivElement) => void

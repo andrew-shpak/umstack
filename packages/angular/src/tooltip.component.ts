@@ -1,9 +1,10 @@
+import { describeTooltipTrigger } from '@umstack/core'
 import '@umstack/core/css/tooltip'
 import {
   Component,
   input,
   viewChild,
-  afterNextRender,
+  afterRenderEffect,
   ElementRef,
   OnDestroy,
 } from '@angular/core'
@@ -86,7 +87,10 @@ export class UmTooltip implements OnDestroy {
     this.side = getPlacementSide(this.placement())
     this.offset = this.showArrow() ? 7 : 3
 
-    afterNextRender(() => {})
+    afterRenderEffect(onCleanup => {
+      const trigger = this.triggerElRef()?.nativeElement
+      if (trigger && !this.isDisabled()) onCleanup(describeTooltipTrigger(trigger, this.id))
+    })
   }
 
   private clearTimeouts() {

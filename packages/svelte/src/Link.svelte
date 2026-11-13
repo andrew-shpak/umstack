@@ -4,6 +4,9 @@
   import type { Snippet } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     href?: string
     color?: LinkColor
     size?: Size
@@ -17,6 +20,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     href,
     color = 'primary',
     size,
@@ -31,6 +37,9 @@
 </script>
 
 <a
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
   href={disabled ? undefined : href}
   class="link"
   data-color={color}

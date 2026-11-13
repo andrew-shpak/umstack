@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/link'
 
 export class UmLink extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'color', 'size', 'underline', 'block', 'disabled',
     'external', 'show-anchor-icon', 'disable-animation',
     'href',
@@ -11,11 +12,13 @@ export class UmLink extends HTMLElement {
 
   connectedCallback() {
     this._buildDom()
+    syncAriaAttributes(this, this.querySelector('a'))
   }
 
   attributeChangedCallback() {
     if (!this.isConnected || !this._anchor) return
     this._patch()
+    syncAriaAttributes(this, this.querySelector('a'))
   }
 
   private _buildDom() {

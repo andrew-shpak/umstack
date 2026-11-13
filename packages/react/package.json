@@ -198,7 +198,8 @@
   ],
   "scripts": {
     "build": "tsgo --noEmit && vite build",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsgo --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@umstack/core": "workspace:*"

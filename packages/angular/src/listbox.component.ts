@@ -10,6 +10,9 @@ import {
   styles: [`:host { display: contents; }`],
   template: `
     <div
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-describedby]="ariaDescribedby()"
       class="listbox"
       role="listbox"
       [attr.aria-multiselectable]="selectionMode() === 'multiple' ? true : null"
@@ -19,6 +22,9 @@ import {
   `,
 })
 export class UmListbox {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   selectionMode = input<'single' | 'multiple'>()
 }
 

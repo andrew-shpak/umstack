@@ -1,0 +1,71 @@
+/* Shared keyboard and high-contrast baseline, available as @umstack/core/css/a11y. */
+@layer components {
+  :is(
+    .accordion, .alert, .alert-dialog, .autocomplete-wrapper, .avatar, .avatar-group,
+    .badge, .breadcrumbs, .btn, .btn-group, .calendar, .card, .checkbox,
+    .checkbox-group, .chip, .code, .copy-button, .date-input, .date-picker,
+    .date-picker-wrapper, .drawer, .dropdown, .empty-state, .form, .img,
+    .input-otp, .input-wrapper, .kbd, .link, .listbox, .menu, .modal, .navbar,
+    .nav-link, .number-input-wrapper, .pagination, .popover, .progress,
+    .progress-circle, .radio, .radio-group, .scroll-shadow, .search-input,
+    .search-input-wrapper, .select-wrapper, .skeleton, .slider, .snippet,
+    .spacer, .spinner, .stat, .stepper, .switch, .table, .table-root, .tabs,
+    .textarea-wrapper, .toast, .toast-region, .toggle-btn, .toggle-btn-group,
+    .tooltip, .tooltip-trigger, .upload-wrapper, .user
+  ) {
+    &:focus-visible,
+    & :focus-visible {
+      outline: 2px solid var(--um-focus, Highlight) !important;
+      outline-offset: 2px;
+    }
+  }
+
+  :is(.switch, .upload-dropzone, .input-field-wrapper, .textarea-field-wrapper,
+    .number-input-field-wrapper, .select-field-wrapper):has(:focus-visible) {
+    outline: 2px solid var(--um-focus, Highlight);
+    outline-offset: 2px;
+  }
+
+  /* Box shadows and background colors disappear in Windows high-contrast modes. */
+  @media (forced-colors: active) {
+    :is(.btn, .toggle-btn, .chip, .card, .input-field-wrapper,
+      .textarea-field-wrapper, .number-input-field-wrapper, .select-field-wrapper,
+      .upload-dropzone, .modal, .drawer, .alert-dialog, .popover, .tooltip) {
+      border: 1px solid ButtonText;
+    }
+    :is(.checkbox-input, .radio-input, .switch-input) {
+      appearance: auto;
+      forced-color-adjust: auto;
+      opacity: 1;
+    }
+    :is(.checkbox-icon-wrapper, .switch-wrapper) {
+      forced-color-adjust: auto;
+    }
+    .switch-input {
+      position: static;
+      clip: auto;
+      clip-path: none;
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin: 0;
+    }
+    .switch-wrapper { display: none; }
+    .checkbox-icon {
+      visibility: hidden;
+    }
+    .progress-native {
+      position: static;
+      width: 100%;
+      height: 1em;
+      overflow: visible;
+      clip-path: none;
+    }
+    :is(.progress-track, .progress-circle-track, .progress-circle-indicator) {
+      display: none;
+    }
+    :is(.slider-input, .progress-native) {
+      appearance: auto;
+      forced-color-adjust: auto;
+    }
+  }
+}

@@ -4,6 +4,9 @@ import type { SelectionMode } from '@umstack/core'
 import type { ReactNode, Ref, MouseEventHandler } from 'react'
 
 export interface ListboxProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   selectionMode?: SelectionMode
   className?: string
   children?: ReactNode
@@ -11,6 +14,9 @@ export interface ListboxProps {
 }
 
 export function Listbox({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   selectionMode,
   className,
   children,
@@ -18,6 +24,9 @@ export function Listbox({
 }: ListboxProps) {
   return (
     <div
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={ref}
       className={cls('listbox', className)}
       role="listbox"

@@ -1,6 +1,7 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { cls } from '@umstack/core'
-import { splitProps, createSignal, For, type ParentProps } from 'solid-js'
+import { createUniqueId, splitProps, createSignal, For, type ParentProps } from 'solid-js'
 
 function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 B'
@@ -11,6 +12,9 @@ function formatFileSize(bytes: number): string {
 }
 
 export interface UploadProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   name?: string
   label?: string
   description?: string
@@ -28,7 +32,8 @@ export interface UploadProps {
 }
 
 export function Upload(props: UploadProps) {
-  const [local, others] = splitProps(props, [
+  const fieldId = createUniqueId()
+  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
     'name', 'label', 'description', 'errorMessage', 'placeholder',
     'hint', 'accept', 'multiple', 'maxSize', 'maxFiles',
     'disabled', 'required', 'onFilesChange', 'class',
@@ -83,7 +88,7 @@ export function Upload(props: UploadProps) {
       data-invalid={local.errorMessage ? 'true' : undefined}
       {...others}
     >
-      {local.label && <label class="upload-label">{local.label}</label>}
+      {local.label && <label for={fieldId} class="upload-label">{local.label}</label>}
 
       <div
         class="upload-dropzone"
@@ -116,6 +121,10 @@ export function Upload(props: UploadProps) {
         }}
       >
         <input
+          id={fieldId}
+          aria-label={local['aria-label']}
+          aria-labelledby={local['aria-labelledby']}
+          aria-describedby={mergeAriaIds(local['aria-describedby'], local.description ? `${fieldId}-description` : undefined, local.errorMessage ? `${fieldId}-error` : undefined)}
           ref={inputRef}
           type="file"
           name={local.name}
@@ -187,8 +196,8 @@ export function Upload(props: UploadProps) {
         </div>
       )}
 
-      {local.description && <p class="upload-description">{local.description}</p>}
-      {local.errorMessage && <p class="upload-error-message">{local.errorMessage}</p>}
+      {local.description && <p class="upload-description" id={`${fieldId}-description`}>{local.description}</p>}
+      {local.errorMessage && <p class="upload-error-message" id={`${fieldId}-error`}>{local.errorMessage}</p>}
     </div>
   )
 }

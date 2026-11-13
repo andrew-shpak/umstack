@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/input-otp'
 
 export class UmInputOtp extends HTMLElement {
-  static observedAttributes = ['color', 'size', 'length', 'value', 'disabled', 'readonly']
+  static observedAttributes = [...accessibilityAttributes, 'color', 'size', 'length', 'value', 'disabled', 'readonly']
 
   private _wrapper: HTMLDivElement | null = null
   private _inputs: HTMLInputElement[] = []
@@ -11,6 +12,7 @@ export class UmInputOtp extends HTMLElement {
   connectedCallback() {
     this._digits ??= this._fromValue(this.getAttribute('value') || '')
     this._buildDom()
+    syncAriaAttributes(this, this.querySelector('[role="group"]'))
   }
 
   disconnectedCallback() {
@@ -23,6 +25,7 @@ export class UmInputOtp extends HTMLElement {
     if (name === 'value') this._digits = this._fromValue(newValue || '')
     if (!this.isConnected || !this._wrapper) return
     this._patch()
+    syncAriaAttributes(this, this.querySelector('[role="group"]'))
   }
 
   private get _length(): number {

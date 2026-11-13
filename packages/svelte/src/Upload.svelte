@@ -1,10 +1,14 @@
 <script lang="ts">
+  import { mergeAriaIds } from '@umstack/core'
   import '@umstack/core/css/upload'
   import type { Snippet } from 'svelte'
 
   const fieldId = $props.id()
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     name?: string
     label?: string
     description?: string
@@ -21,6 +25,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     name,
     label,
     description,
@@ -53,6 +60,10 @@
   >
     <input
         id={fieldId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={mergeAriaIds(ariaDescribedby, description ? `${fieldId}-description` : undefined, errorMessage ? `${fieldId}-error` : undefined)}
+        aria-invalid={!!errorMessage || undefined}
       type="file"
       {name}
       {accept}
@@ -80,9 +91,9 @@
   </div>
 
   {#if description}
-    <p class="upload-description">{description}</p>
+    <p class="upload-description" id={`${fieldId}-description`}>{description}</p>
   {/if}
   {#if errorMessage}
-    <p class="upload-error-message">{errorMessage}</p>
+    <p class="upload-error-message" id={`${fieldId}-error`}>{errorMessage}</p>
   {/if}
 </div>

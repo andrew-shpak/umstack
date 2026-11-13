@@ -1,4 +1,6 @@
 <script lang="ts">
+import { describeTooltipTrigger } from '@umstack/core'
+
   import '@umstack/core/css/tooltip'
   import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core/types'
   import type { Snippet } from 'svelte'
@@ -34,7 +36,7 @@
   let showTimeout: ReturnType<typeof setTimeout> | undefined
   let hideTimeout: ReturnType<typeof setTimeout> | undefined
 
-  const id = `tooltip-${crypto.randomUUID().slice(0, 8)}`
+  const id = $props.id()
   const anchorName = `--tooltip-anchor-${id}`
 
   function getPlacementSide(p: TooltipPlacement): string {
@@ -46,6 +48,10 @@
 
   $effect(() => {
     return () => clearTimeouts()
+  })
+
+  $effect(() => {
+    if (triggerRef && !isDisabled) return describeTooltipTrigger(triggerRef, id)
   })
 
   const side = $derived(getPlacementSide(placement))

@@ -1,9 +1,16 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+import { mergeAriaIds } from '@umstack/core'
+const fieldId = useId()
+
 import '@umstack/core/css/number-input'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
 import { ref, computed } from 'vue'
 
 const props = withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -83,12 +90,16 @@ function handleStep(direction: 1 | -1) {
     :data-invalid="isInvalid ? 'true' : undefined"
     :data-full-width="fullWidth ? 'true' : undefined"
   >
-    <label v-if="label && labelPlacement !== 'inside'" class="number-input-label">{{ label }}</label>
+    <label :for="fieldId" v-if="label && labelPlacement !== 'inside'" class="number-input-label">{{ label }}</label>
     <div class="number-input-field-wrapper">
-      <label v-if="label && labelPlacement === 'inside'" class="number-input-label">{{ label }}</label>
+      <label :for="fieldId" v-if="label && labelPlacement === 'inside'" class="number-input-label">{{ label }}</label>
       <div class="number-input-inner-wrapper">
         <slot name="startContent" />
         <input
+        :id="fieldId"
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :aria-describedby="mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${fieldId}-helper` : undefined)"
           ref="inputEl"
           class="number-input"
           type="text"
@@ -133,7 +144,7 @@ function handleStep(direction: 1 | -1) {
         </div>
       </div>
     </div>
-    <div v-if="errorMessage || description" class="input-helper">
+    <div v-if="errorMessage || description" class="input-helper" :id="`${fieldId}-helper`">
       <p v-if="errorMessage" class="input-error">{{ errorMessage }}</p>
       <p v-else-if="description" class="input-description">{{ description }}</p>
     </div>

@@ -1,9 +1,13 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/slider'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
-import { useState, useCallback, type Ref, type ChangeEvent } from 'react'
+import { useId, useState, useCallback, type Ref, type ChangeEvent } from 'react'
 
 export interface SliderProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   color?: SemanticColor
   size?: Size
   min?: number
@@ -21,6 +25,9 @@ export interface SliderProps {
 }
 
 export function Slider({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   color = 'default',
   size = 'md',
   min = 0,
@@ -36,6 +43,7 @@ export function Slider({
   ref,
   onChange,
 }: SliderProps) {
+  const fieldId = useId()
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? min)
   const isControlled = controlledValue !== undefined
   const currentValue = isControlled ? controlledValue : uncontrolledValue
@@ -65,11 +73,15 @@ export function Slider({
     >
       {(label || showValue) && (
         <div className="slider-label-wrapper">
-          {label && <label className="slider-label">{label}</label>}
+          {label && <label htmlFor={fieldId} className="slider-label">{label}</label>}
           {showValue && <span className="slider-value">{resolvedValue}</span>}
         </div>
       )}
       <input
+        id={fieldId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        aria-describedby={mergeAriaIds(ariaDescribedby)}
         className="slider-input"
         type="range"
         name={name}

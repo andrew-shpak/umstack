@@ -4,6 +4,9 @@ import type { TableLayout } from '@umstack/core'
 import { splitProps, type ParentProps, type JSX } from 'solid-js'
 
 export interface TableProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   striped?: boolean
   compact?: boolean
   stickyHeader?: boolean
@@ -14,6 +17,7 @@ export interface TableProps extends ParentProps {
 export function Table(props: TableProps) {
   const [local, others] = splitProps(props, [
     'striped', 'compact', 'stickyHeader', 'layout', 'class', 'children',
+    'aria-label', 'aria-labelledby', 'aria-describedby',
   ])
 
   return (
@@ -25,7 +29,7 @@ export function Table(props: TableProps) {
       {...others}
     >
       <div class="table-wrapper">
-        <table class="table" data-layout={local.layout}>
+        <table aria-label={local['aria-label']} aria-labelledby={local['aria-labelledby']} aria-describedby={local['aria-describedby']} class="table" data-layout={local.layout}>
           {local.children}
         </table>
       </div>

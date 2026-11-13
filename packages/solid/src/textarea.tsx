@@ -1,3 +1,4 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/textarea'
 import { cls, xIcon } from '@umstack/core'
 import type {
@@ -7,9 +8,12 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { splitProps, createSignal, type JSX } from 'solid-js'
+import { createUniqueId, splitProps, createSignal, type JSX } from 'solid-js'
 
 export interface TextareaProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -37,7 +41,8 @@ export interface TextareaProps {
 }
 
 export function Textarea(props: TextareaProps) {
-  const [local, others] = splitProps(props, [
+  const fieldId = createUniqueId()
+  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
     'variant', 'color', 'size', 'radius', 'name', 'value',
     'placeholder', 'label', 'labelPlacement', 'description',
     'errorMessage', 'rows', 'disabled', 'readOnly', 'required',
@@ -76,19 +81,19 @@ export function Textarea(props: TextareaProps) {
   }
 
   const labelEl = () =>
-    local.label ? <label class="textarea-label">{local.label}</label> : null
+    local.label ? <label for={fieldId} class="textarea-label">{local.label}</label> : null
 
   const helperEl = () => {
     if (local.errorMessage) {
       return (
-        <div class="input-helper">
+        <div class="input-helper" id={`${fieldId}-helper`}>
           <p class="input-error">{local.errorMessage}</p>
         </div>
       )
     }
     if (local.description) {
       return (
-        <div class="input-helper">
+        <div class="input-helper" id={`${fieldId}-helper`}>
           <p class="input-description">{local.description}</p>
         </div>
       )
@@ -107,6 +112,10 @@ export function Textarea(props: TextareaProps) {
 
   const textareaEl = () => (
     <textarea
+      id={fieldId}
+      aria-label={local['aria-label']}
+      aria-labelledby={local['aria-labelledby']}
+      aria-describedby={mergeAriaIds(local['aria-describedby'], (local.errorMessage || local.description) ? `${fieldId}-helper` : undefined)}
       ref={local.ref}
       class="textarea"
       name={local.name}

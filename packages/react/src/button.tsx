@@ -4,6 +4,9 @@ import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
 import type { ReactNode, MouseEventHandler, Ref } from 'react'
 
 export interface ButtonProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: ButtonVariant
   color?: SemanticColor
   size?: Size
@@ -29,6 +32,9 @@ export interface ButtonProps {
 }
 
 export function Button({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   variant,
   color,
   size,
@@ -54,6 +60,9 @@ export function Button({
 }: ButtonProps) {
   return (
     <um-button
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       ref={ref}
       variant={variant}
       color={color}

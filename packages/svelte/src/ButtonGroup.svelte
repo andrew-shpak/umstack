@@ -4,6 +4,9 @@
   import type { Snippet } from 'svelte'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     variant?: ButtonVariant
     color?: SemanticColor
     size?: Size
@@ -12,6 +15,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant,
     color,
     size,
@@ -21,6 +27,9 @@
 </script>
 
 <div
+    aria-label={ariaLabel}
+    aria-labelledby={ariaLabelledby}
+    aria-describedby={ariaDescribedby}
   class="btn-group"
   role="group"
   data-variant={variant}

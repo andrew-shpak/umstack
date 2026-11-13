@@ -1,3 +1,4 @@
+import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/number-input'
 import { cls } from '@umstack/core'
 import type {
@@ -7,9 +8,12 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { splitProps, type JSX } from 'solid-js'
+import { createUniqueId, splitProps, type JSX } from 'solid-js'
 
 export interface NumberInputProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -42,7 +46,8 @@ function getStepPrecision(step: number): number {
 }
 
 export function NumberInput(props: NumberInputProps) {
-  const [local, others] = splitProps(props, [
+  const fieldId = createUniqueId()
+  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
     'variant', 'color', 'size', 'radius', 'labelPlacement',
     'name', 'value', 'min', 'max', 'step', 'placeholder',
     'label', 'description', 'errorMessage',
@@ -96,7 +101,7 @@ export function NumberInput(props: NumberInputProps) {
   )
 
   const labelEl = () => local.label ? (
-    <label class="number-input-label">{local.label}</label>
+    <label for={fieldId} class="number-input-label">{local.label}</label>
   ) : null
 
   return (
@@ -119,6 +124,10 @@ export function NumberInput(props: NumberInputProps) {
         <div class="number-input-inner-wrapper">
           {local.startContent}
           <input
+            id={fieldId}
+            aria-label={local['aria-label']}
+            aria-labelledby={local['aria-labelledby']}
+            aria-describedby={mergeAriaIds(local['aria-describedby'], (local.errorMessage || local.description) ? `${fieldId}-helper` : undefined)}
             ref={inputEl}
             class="number-input"
             type="text"
@@ -162,7 +171,7 @@ export function NumberInput(props: NumberInputProps) {
         </div>
       </div>
       {(local.errorMessage || local.description) && (
-        <div class="input-helper">
+        <div class="input-helper" id={`${fieldId}-helper`}>
           {local.errorMessage ? (
             <p class="input-error">{local.errorMessage}</p>
           ) : local.description ? (

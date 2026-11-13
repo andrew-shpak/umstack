@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import '@umstack/core/css/checkbox'
+import { mergeAriaIds } from '@umstack/core'
 import { computed, inject, onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import type { CheckboxProps } from './checkbox-types.js'
 import { checkboxGroupKey } from './checkbox-group-context.js'
@@ -71,6 +72,8 @@ function onChange(event: Event) {
     <span class="checkbox-icon-wrapper">
       <input
         ref="inputRef"
+        :aria-label="$attrs['aria-label'] as string | undefined"
+        :aria-labelledby="$attrs['aria-labelledby'] as string | undefined"
         class="checkbox-input"
         type="checkbox"
         :name="options?.name ?? name"
@@ -83,7 +86,7 @@ function onChange(event: Event) {
         :aria-readonly="resolvedReadOnly || undefined"
         :aria-required="options?.required && options.validationBehavior === 'aria' || undefined"
         :aria-invalid="groupState?.invalid || undefined"
-        :aria-describedby="groupState?.helperId"
+        :aria-describedby="mergeAriaIds($attrs['aria-describedby'] as string | undefined, groupState?.helperId)"
         @click="event => { if (resolvedReadOnly) event.preventDefault() }"
         @invalid="group?.reportInvalid()"
         @change="onChange"

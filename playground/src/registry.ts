@@ -76,6 +76,7 @@ form.addEventListener('submit', event => {
     description: 'Primary action trigger with multiple variants, colors, sizes, and wrapping labels for narrow containers.',
     status: 'stable',
     props: [
+      { name: 'aria-label / aria-labelledby / aria-describedby', type: 'string', description: 'Name the native action and attach supplementary descriptions; required for icon-only actions without visible text.' },
       { name: 'variant', type: "'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'ghost'", default: "'flat'", description: 'Visual style variant.' },
       { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },

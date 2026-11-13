@@ -8,6 +8,9 @@ import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
 // ---------------------------------------------------------------------------
 
 export interface ButtonProps extends ParentProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: ButtonVariant
   color?: SemanticColor
   size?: Size

@@ -1,7 +1,8 @@
+import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/breadcrumbs'
 
 export class UmBreadcrumbs extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'size', 'radius', 'color', 'underline', 'disabled',
   ]
 
@@ -9,11 +10,13 @@ export class UmBreadcrumbs extends HTMLElement {
 
   connectedCallback() {
     this._buildDom()
+    syncAriaAttributes(this, this.querySelector('nav'))
   }
 
   attributeChangedCallback() {
     if (!this.isConnected || !this._el) return
     this._patch()
+    syncAriaAttributes(this, this.querySelector('nav'))
   }
 
   private _buildDom() {

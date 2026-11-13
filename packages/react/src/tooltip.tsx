@@ -1,3 +1,4 @@
+import { describeTooltipTrigger } from '@umstack/core'
 import '@umstack/core/css/tooltip'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
 import { cls } from '@umstack/core'
@@ -93,6 +94,10 @@ export function Tooltip({
   useEffect(() => {
     return () => clearTimeouts()
   }, [clearTimeouts])
+
+  useEffect(() => {
+    if (triggerRef.current && !isDisabled) return describeTooltipTrigger(triggerRef.current, id)
+  }, [isDisabled, id])
 
   const setRef = (el: HTMLDivElement | null) => {
     (tooltipRef as React.MutableRefObject<HTMLDivElement | null>).current = el
