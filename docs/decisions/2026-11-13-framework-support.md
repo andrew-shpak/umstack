@@ -57,6 +57,9 @@ requirement. Do not replace it with TypeScript 7 merely to follow the latest tag
   [GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4).
   Upstream reports no patched release. This finding is retained, not suppressed.
 - The initial workspace build failed during the concurrent Remix 1.2 lifecycle
-  migration. Playground `tsgo --noEmit` passed after that session fixed its demo
-  typing errors. Full build/typecheck/tests await that separate migration;
-  no workspace-wide success is claimed here. No browser/E2E run was requested.
+  migration. After migration commit `347ba18`, the coordinated final root
+  `pnpm build` passed (885 entry points), `pnpm typecheck` passed, and `pnpm test`
+  passed, including 309 Remix tests and eight playground tests. The Remix
+  session ran these once for the shared checkout; its final test log is
+  `/tmp/remix-workspace-test-verified.log`. No duplicate workspace run or
+  browser/E2E run was performed by this session.
