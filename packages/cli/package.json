@@ -12,7 +12,8 @@
   ],
   "scripts": {
     "build": "vite build && tsgo --emitDeclarationOnly",
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsgo --noEmit",
+    "test": "pnpm build && node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.4.1",

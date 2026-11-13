@@ -25,7 +25,8 @@ From the repository root:
 ```sh
 pnpm --filter library-cli typecheck
 pnpm --filter library-cli build
+pnpm --filter library-cli test
 node packages/cli/dist/index.js list
 ```
 
-There is no package test script. For parser/template changes, exercise `add` in a temporary directory, inspect the generated files, and repeat it to verify existing-file skips. Test missing/unknown names and custom output paths when those branches change. A successful CLI build alone does not validate generated components or every adapter.
+The test script builds the executable, then runs Node integration tests in isolated temporary directories. These cover output paths, missing/unknown names, existing-file preservation, repeated requests, dependency deduplication, and filesystem failures. For template changes, also check the generated code itself: copying a template successfully does not validate its compilation or runtime behavior. A successful CLI build alone does not validate generated components or every adapter.
