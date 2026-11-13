@@ -26,12 +26,24 @@ export class CollectionState {
   private options: CollectionOptions = {}
   private current = new Set<string>()
   private items = new Map<string, CollectionItem>()
+  private orderedKeys: string[] = []
+  private positions = new Map<string, number>()
   private disabled = new Set<string>()
   private initialized = false
 
   update(options: CollectionOptions, items: readonly CollectionItem[]) {
     this.options = { ...options, selectedKeys: options.selectedKeys === undefined ? undefined : [...options.selectedKeys] }
-    this.items = new Map(items.map(item => [item.key, item]))
+    this.items = new Map()
+    this.orderedKeys = []
+    this.positions = new Map()
+    for (const item of items) {
+      // Replacing duplicate metadata must retain the key's first position.
+      if (!this.items.has(item.key)) {
+        this.positions.set(item.key, this.orderedKeys.length)
+        this.orderedKeys.push(item.key)
+      }
+      this.items.set(item.key, item)
+    }
     this.disabled = new Set(options.disabledKeys)
     if (!this.initialized) {
       this.current = new Set(options.defaultSelectedKeys)
@@ -42,8 +54,13 @@ export class CollectionState {
   get mode() { return this.options.selectionMode ?? 'none' }
   get selectedKeys(): string[] {
     if (this.mode === 'none') return []
-    const keys = [...new Set(this.options.selectedKeys ?? this.current)].filter(key => this.items.has(key))
-    return this.mode === 'single' ? keys.slice(0, 1) : keys
+    const keys = new Set<string>()
+    for (const key of this.options.selectedKeys ?? this.current) {
+      if (!this.items.has(key)) continue
+      keys.add(key)
+      if (this.mode === 'single') break
+    }
+    return [...keys]
   }
   isDisabled(key: string) { return Boolean(this.options.disabled || this.disabled.has(key) || this.items.get(key)?.disabled) }
 
@@ -56,9 +73,9 @@ export class CollectionState {
   }
 
   private accept(next: Set<string>): string[] | undefined {
-    const previous = new Set(this.selectedKeys)
+    const previous = this.selectedKeys
     if (this.options.disallowEmptySelection && !next.size) return
-    if (previous.size === next.size && [...previous].every(key => next.has(key))) return
+    if (previous.length === next.size && previous.every(key => next.has(key))) return
     if (this.options.selectedKeys === undefined) this.current = next
     return [...next]
   }
@@ -76,21 +93,22 @@ export class CollectionState {
 
   selectRange(from: string, to: string, baseline: Iterable<string> = this.selectedKeys): string[] | undefined {
     if (this.mode !== 'multiple' || this.options.disabled) return
-    const keys = [...this.items.keys()]
-    const start = keys.indexOf(from)
-    const end = keys.indexOf(to)
-    if (start < 0 || end < 0) return
-    const next = new Set([...baseline].filter(key => this.items.has(key)))
+    const start = this.positions.get(from)
+    const end = this.positions.get(to)
+    if (start === undefined || end === undefined) return
+    const next = new Set<string>()
+    for (const key of baseline) { if (this.items.has(key)) next.add(key) }
     for (const key of this.selectedKeys) { if (this.isDisabled(key)) next.add(key) }
     for (let index = Math.min(start, end); index <= Math.max(start, end); index++) {
-      if (!this.isDisabled(keys[index]!)) next.add(keys[index]!)
+      const key = this.orderedKeys[index]!
+      if (!this.isDisabled(key)) next.add(key)
     }
     return this.accept(next)
   }
 
   toggleAll(): string[] | undefined {
     if (this.mode !== 'multiple' || this.options.disabled) return
-    const keys = [...this.items.keys()].filter(key => !this.isDisabled(key))
+    const keys = this.orderedKeys.filter(key => !this.isDisabled(key))
     const next = new Set(this.selectedKeys)
     const clear = keys.every(key => next.has(key)) && !this.options.disallowEmptySelection
     for (const key of keys) { if (clear) next.delete(key); else next.add(key) }

@@ -54,6 +54,43 @@ describe('CollectionState', () => {
     state.update({ selectionMode: 'multiple' }, items.filter(item => item.key !== 'b'))
     expect(state.selectedKeys).toEqual([])
   })
+  it('refreshes range positions after reordering, replacing, or removing items', () => {
+    const state = new CollectionState()
+    const options = { selectionMode: 'multiple' as const }
+    state.update(options, items)
+    expect(state.selectRange('a', 'b')).toEqual(['a', 'b'])
+    state.update(options, [items[3], items[1], items[0]])
+    expect(state.selectRange('d', 'a', [])).toEqual(['d', 'b', 'a'])
+    expect(state.selectRange('a', 'd', [])).toBeUndefined()
+    state.update(options, [items[0], { key: 'new', textValue: 'New' }])
+    expect(state.selectRange('d', 'a', [])).toBeUndefined()
+    expect(state.selectRange('new', 'a', [])).toEqual(['a', 'new'])
+  })
+  it('retains first key position and last item metadata for duplicate keys', () => {
+    const state = new CollectionState()
+    state.update({ selectionMode: 'multiple' }, [
+      { key: '', textValue: 'Empty key' },
+      { key: 'a', textValue: 'Original', disabled: true },
+      { key: 'b', textValue: 'Middle' },
+      { key: 'a', textValue: 'Replacement' },
+      { key: 'c', textValue: 'Last' },
+    ])
+    expect(state.selectRange('', 'b', ['missing'])).toEqual(['', 'a', 'b'])
+    expect(state.selectRange('a', 'c', [])).toEqual(['a', 'b', 'c'])
+    expect(state.toggleAll()).toEqual(['a', 'b', 'c', ''])
+  })
+  it('keeps controlled selection ordering and unique registered keys in each mode', () => {
+    const state = new CollectionState()
+    const options = { selectedKeys: ['missing', 'b', 'b', 'a', 'missing', 'd'] }
+    state.update({ ...options, selectionMode: 'single' }, items)
+    expect(state.selectedKeys).toEqual(['b'])
+    state.update({ ...options, selectionMode: 'multiple' }, items)
+    expect(state.selectedKeys).toEqual(['b', 'a', 'd'])
+    expect(state.selectRange('a', 'b', (function* () { yield 'b'; yield 'b'; yield 'missing' })())).toEqual(['b', 'a'])
+    expect(state.selectedKeys).toEqual(['b', 'a', 'd'])
+    state.update({ ...options, selectionMode: 'none' }, items)
+    expect(state.selectedKeys).toEqual([])
+  })
 })
 
 describe('CollectionTypeahead', () => {
