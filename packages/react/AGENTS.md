@@ -38,7 +38,11 @@ pnpm --filter @umstack/react build
 
 Run `pnpm build` when public entry points change; it checks the workspace's emitted package exports.
 
-- `package.json` currently has no React test script or package-local runtime test suite. Typechecking and builds prove types and packaging, not interaction behavior.
+- `pnpm --filter @umstack/react test` mounts the shared application components in React StrictMode under jsdom. Other components retain the verification limits below.
 - Use React-specific runtime regressions when adding behavioral coverage; Web/Remix suites do not mount these React components.
 - `tsconfig.json` owns the React JSX settings instead of inheriting the root Remix JSX configuration. Keep React and React DOM external in the Vite library build.
 - Use `pnpm` and the existing `tsgo` scripts. Do not edit generated `dist/` output or add browser/E2E runs unless requested.
+
+## Shared application components
+
+EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink render native HTML and use core behavior helpers. `pnpm --filter @umstack/react test` now runs a jsdom suite that mounts these components in StrictMode against the shared core contract. This adds runtime evidence for these six families only; it does not establish registration or interaction coverage for older Custom Element wrappers.

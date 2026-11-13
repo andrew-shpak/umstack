@@ -199,6 +199,30 @@
     "./checkbox-group": {
       "types": "./dist/checkbox-group.d.ts",
       "import": "./dist/checkbox-group.js"
+    },
+    "./empty-state": {
+      "types": "./dist/empty-state.d.ts",
+      "import": "./dist/empty-state.js"
+    },
+    "./stat": {
+      "types": "./dist/stat.d.ts",
+      "import": "./dist/stat.js"
+    },
+    "./nav-link": {
+      "types": "./dist/nav-link.d.ts",
+      "import": "./dist/nav-link.js"
+    },
+    "./copy-button": {
+      "types": "./dist/copy-button.d.ts",
+      "import": "./dist/copy-button.js"
+    },
+    "./search-input": {
+      "types": "./dist/search-input.d.ts",
+      "import": "./dist/search-input.js"
+    },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "import": "./dist/stepper.js"
     }
   },
   "files": [

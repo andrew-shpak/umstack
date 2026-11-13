@@ -1,14 +1,30 @@
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   plugins: [
+    {
+      name: 'compiled-application-components',
+      enforce: 'pre',
+      load(id) {
+        const match = id.match(/\/src\/(empty-state|stat|nav-link|copy-button|search-input|stepper|stepper-item|switch)\.component\.ts$/)
+        if (match) return readFileSync(resolve(import.meta.dirname, `.angular-build/${match[1]}.component.js`), 'utf8')
+      },
+    },
     dts({ include: ['src'] }),
   ],
   build: {
     lib: {
       entry: {
+        'empty-state': resolve(import.meta.dirname, 'src/empty-state.component.ts'),
+        'stat': resolve(import.meta.dirname, 'src/stat.component.ts'),
+        'nav-link': resolve(import.meta.dirname, 'src/nav-link.component.ts'),
+        'copy-button': resolve(import.meta.dirname, 'src/copy-button.component.ts'),
+        'search-input': resolve(import.meta.dirname, 'src/search-input.component.ts'),
+        'stepper': resolve(import.meta.dirname, 'src/stepper.component.ts'),
+
         'toast': resolve(import.meta.dirname, 'src/toast.component.ts'),
         'menu': resolve(import.meta.dirname, 'src/menu.component.ts'),
         'listbox': resolve(import.meta.dirname, 'src/listbox.component.ts'),
@@ -64,6 +80,7 @@ export default defineConfig({
     rolldownOptions: {
       external: [
         '@angular/core',
+        '@angular/common',
         '@angular/compiler',
         /^@umstack\//,
       ],

@@ -18,7 +18,15 @@
     "vue": "^3.5.45",
     "svelte": "^5.57.3",
     "@umstack/solid": "workspace:*",
-    "solid-js": "^1.9.19"
+    "solid-js": "^1.9.19",
+    "@umstack/react": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@umstack/angular": "workspace:*",
+    "@angular/core": "^22.2.6",
+    "@angular/common": "^22.2.6",
+    "@angular/compiler": "^22.2.6",
+    "@angular/platform-browser": "^22.2.6"
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
@@ -26,6 +34,8 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "svelte-check": "^4.7.8",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite-plugin-solid": "^2.11.16"
+    "vite-plugin-solid": "^2.11.16",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
   }
 }

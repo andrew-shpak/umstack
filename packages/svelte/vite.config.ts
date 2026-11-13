@@ -7,6 +7,13 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
+        'empty-state': resolve(import.meta.dirname, 'src/empty-state.ts'),
+        'stat': resolve(import.meta.dirname, 'src/stat.ts'),
+        'nav-link': resolve(import.meta.dirname, 'src/nav-link.ts'),
+        'copy-button': resolve(import.meta.dirname, 'src/copy-button.ts'),
+        'search-input': resolve(import.meta.dirname, 'src/search-input.ts'),
+        'stepper': resolve(import.meta.dirname, 'src/stepper.ts'),
+
         'checkbox-group': resolve(import.meta.dirname, 'src/checkbox-group.ts'),
         pagination: resolve(import.meta.dirname, 'src/pagination.ts'),
         'toast': resolve(import.meta.dirname, 'src/toast.ts'),

@@ -38,7 +38,13 @@ pnpm --filter @umstack/angular typecheck
 pnpm --filter @umstack/angular build
 ```
 
-- The established package scripts are `typecheck` (`tsgo --noEmit`) and `build` (`vite build`). There is no established package `test` script or tracked Angular runtime test suite at this checkpoint.
+- `typecheck` uses `tsgo`; `build` compiles the new application components with `ngc` before Vite. `test` runs their compiled-package runtime contracts under jsdom.
 - The build bundles TypeScript with Vite and emits declarations; it does not by itself validate Angular template compilation, mounted signal/output behavior, or custom-element registration.
 - Run `pnpm build` after public export changes to validate emitted runtime/declaration paths across the workspace.
 - Document the actual runtime verification performed when changing Angular behavior; distinguish it from type/build checks. See [verification guidance](../../docs/verification.md) and the [parity backlog](../../docs/heroui-parity.md).
+
+## Shared application components
+
+The EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink additions are native standalone components. `tsconfig.build.json` partially compiles these files with `ngc` before Vite bundles them; the build preserves their Angular declaration metadata. `tests/application-components.test.ts` mounts the emitted package under jsdom using the shared core contract. Run `pnpm --filter @umstack/angular build` before `pnpm --filter @umstack/angular test`.
+
+The older components retain their previous compilation path and known metadata limitations. The new test runner proves the listed additions only; the separate metadata audit is not part of `test`.

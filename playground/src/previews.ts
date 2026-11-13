@@ -1,3 +1,4 @@
+import { withFrameworkPreview } from './framework-application-components'
 import '@umstack/web'
 import { workflowPreview } from './workflow-example'
 import { mountRemixDialog } from './remix-dialogs'
@@ -2213,12 +2214,12 @@ function checkboxGroupPreview(c: HTMLElement) {
 
 const previews: Record<string, (container: HTMLElement) => void | (() => void)> = {
   'umsystem-workflow': workflowPreview,
-  'copy-button': copyButtonPreview,
-  'empty-state': emptyStatePreview,
-  'search-input': searchInputPreview,
-  stat: statPreview,
-  stepper: stepperPreview,
-  'nav-link': navLinkPreview,
+  'copy-button': withFrameworkPreview(copyButtonPreview, 'copy-button'),
+  'empty-state': withFrameworkPreview(emptyStatePreview, 'empty-state'),
+  'search-input': withFrameworkPreview(searchInputPreview, 'search-input'),
+  stat: withFrameworkPreview(statPreview, 'stat'),
+  stepper: withFrameworkPreview(stepperPreview, 'stepper'),
+  'nav-link': withFrameworkPreview(navLinkPreview, 'nav-link'),
   autocomplete: autocompletePreview,
   "multi-autocomplete": multiAutocompletePreview,
   calendar: calendarPreview,

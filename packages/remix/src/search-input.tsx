@@ -1,6 +1,6 @@
 import { on, ref } from '@remix-run/component'
 import type { Handle } from '@remix-run/component'
-import { cls, xIcon } from '@umstack/core'
+import { cls, SearchInputController, xIcon } from '@umstack/core'
 import type { InputVariant, LabelPlacement, Radius, SemanticColor, Size } from '@umstack/core'
 import '@umstack/core/css/input'
 import '@umstack/core/css/search-input'
@@ -49,89 +49,25 @@ export function SearchInput(handle: Handle<SearchInputProps & { setup?: SearchIn
     variant = 'bordered', color = 'default', size = 'md', radius,
     labelPlacement = 'outside', clearable = true, disableAnimation = false,
   } = setup
-  let props: SearchInputProps = {}
   let initialized = false
   let draft = ''
-  let input: HTMLInputElement | undefined
-  let timer: ReturnType<typeof setTimeout> | undefined
-  let pending: string | undefined
-  let resetForm: HTMLFormElement | null = null
-  let resetController: AbortController | undefined
-  let lifetime: AbortSignal | undefined
-
-  function cancel() {
-    if (timer !== undefined) clearTimeout(timer)
-    timer = undefined
-    pending = undefined
-  }
-
-  function search(value: string) {
-    cancel()
-    if (!props.disabled && !props.readOnly && input) props.onSearch?.(value)
-  }
-
-  function schedule(value: string) {
-    cancel()
-    const delay = props.debounceMs ?? 300
-    if (!Number.isFinite(delay) || delay <= 0) { search(value); return }
-    pending = value
-    timer = setTimeout(() => search(value), delay)
-  }
-
-  function change(value: string) {
-    if (!input) return
-    if (props.disabled || props.readOnly) { sync(); return }
-    if (props.value === undefined) draft = value
-    props.onValueChange?.(value)
-    if (!input || lifetime?.aborted || props.disabled || props.readOnly) return
-    if (props.value !== undefined) input.value = props.value
-    handle.update()
-    schedule(value)
-  }
-
-  function sync() {
-    if (!input) return
-    input.value = props.value ?? draft
-    input.defaultValue = props.defaultValue ?? ''
-    if (resetForm === input.form) return
-    resetController?.abort()
-    resetController = undefined
-    resetForm = input.form
-    if (!resetForm || lifetime?.aborted) return
-    resetController = new AbortController()
-    resetForm.addEventListener('reset', event => {
-      queueMicrotask(() => {
-        if (lifetime?.aborted || event.defaultPrevented || !input) return
-        cancel()
-        draft = props.defaultValue ?? ''
-        sync()
-        handle.update()
-      })
-    }, { signal: resetController.signal })
-  }
-
+  let props: SearchInputProps = {}
+  let controller: SearchInputController | undefined
   const bind = ref((node: HTMLInputElement, signal: AbortSignal) => {
-    input = node
-    lifetime = signal
-    sync()
-    signal.addEventListener('abort', () => {
-      cancel()
-      resetController?.abort()
-      resetForm = null
-      input = undefined
-    }, { once: true })
+    const binding = new SearchInputController(node, () => props, () => {
+      draft = binding.value
+      void handle.update()
+    })
+    controller = binding
+    draft = binding.value
+    signal.addEventListener('abort', () => { binding.dispose(); controller = undefined }, { once: true })
   })
-
   return () => {
     const next = handle.props
 
     if (!initialized) { draft = next.defaultValue ?? ''; initialized = true }
-    // A controlled owner accepting the pending query must retain its debounce.
-    // Replacing that query externally still invalidates the queued search.
-    if ((next.value !== props.value && next.value !== pending)
-      || next.debounceMs !== props.debounceMs || next.disabled || next.readOnly) cancel()
     props = next
-    handle.queueTask(sync)
+    handle.queueTask(() => controller?.sync())
     const value = props.value ?? draft
     const inputId = props.id ?? `${handle.id}-search`
     const helperId = `${inputId}-helper`
@@ -160,21 +96,12 @@ export function SearchInput(handle: Handle<SearchInputProps & { setup?: SearchIn
               aria-labelledby={props['aria-labelledby']} aria-describedby={props.description || invalid ? helperId : undefined}
               aria-invalid={invalid ? true : undefined} disabled={props.disabled} readOnly={props.readOnly}
               required={props.required} minLength={props.minLength} maxLength={props.maxLength}
-              mix={[bind, on('input', event => change((event.currentTarget as HTMLInputElement).value)),
-                on('keydown', event => {
-                  if (event.key === 'Enter' && !event.isComposing && !props.disabled && !props.readOnly) {
-                    search(pending ?? input?.value ?? value)
-                  }
-                })]} />
+              mix={[bind]} />
             {canClear && (
               <button class="search-input-clear" type="button" aria-label={props.clearLabel ?? `Clear ${props.label ?? props['aria-label'] ?? 'search'}`}
                 tabIndex={value ? 0 : -1} disabled={!value}
                 mix={[on('click', () => {
-                  if (!input || !value || props.disabled || props.readOnly) return
-                  input.value = ''
-                  input.focus()
-                  change('')
-                  props.onClear?.()
+                  controller?.clear()
                 })]}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round"><path d={xIcon} /></svg>

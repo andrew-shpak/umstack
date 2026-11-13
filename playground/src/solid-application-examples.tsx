@@ -1,0 +1,83 @@
+/** @jsxImportSource solid-js */
+import { createSignal } from 'solid-js'
+import { render } from 'solid-js/web'
+import { EmptyState } from '@umstack/solid/empty-state'
+import { Stat } from '@umstack/solid/stat'
+import { NavLink } from '@umstack/solid/nav-link'
+import { CopyButton } from '@umstack/solid/copy-button'
+import { SearchInput } from '@umstack/solid/search-input'
+import { Stepper, StepperItem } from '@umstack/solid/stepper'
+
+function Example(p: { kind: string }) {
+  const [result, setResult] = createSignal('')
+  return (
+    <div>
+      {p.kind === 'empty-state' && (
+        <EmptyState
+          title="No matching courses"
+          description="Adjust the search or create your first course."
+          action={
+            <button type="button" onClick={() => setResult('Course created')}>
+              Create course
+            </button>
+          }
+        />
+      )}
+      {p.kind === 'stat' && (
+        <Stat
+          label="Active courses"
+          value="42"
+          trend="5 this semester"
+          direction="up"
+          tone="success"
+        />
+      )}
+      {p.kind === 'nav-link' && (
+        <nav aria-label="Course navigation">
+          <NavLink href="#/components/nav-link" active>
+            Courses
+          </NavLink>
+          <NavLink disabled>Archived courses</NavLink>
+        </nav>
+      )}
+      {p.kind === 'copy-button' && (
+        <CopyButton
+          text="https://umsystem.example/courses"
+          label="Copy course link"
+          onCopy={() => setResult('Link copied')}
+          onCopyError={() => setResult('Clipboard unavailable')}
+        />
+      )}
+      {p.kind === 'search-input' && (
+        <form onSubmit={(event) => event.preventDefault()}>
+          <SearchInput
+            label="Search courses"
+            name="query"
+            placeholder="Type a course name"
+            onSearch={(value) => setResult(`Searching for: ${value}`)}
+          />
+          <button type="reset">Reset search</button>
+        </form>
+      )}
+      {p.kind === 'stepper' && (
+        <Stepper
+          label="Course setup"
+          onActiveStepChange={(value) => setResult(`Current step: ${value}`)}
+        >
+          <StepperItem
+            value="details"
+            title="Details"
+            description="Name the course"
+          />
+          <StepperItem value="students" title="Students" />
+          <StepperItem value="review" title="Review" />
+        </Stepper>
+      )}
+      <output aria-live="polite">{result()}</output>
+    </div>
+  )
+}
+
+export function mount(container: HTMLElement, kind: string) {
+  return render(() => <Example kind={kind} />, container)
+}

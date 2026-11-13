@@ -50,3 +50,10 @@ declare module '@umstack/core/css/ripple' {}
 declare module '@umstack/core/css/form' {}
 declare module '@umstack/core/css/pagination' {}
 declare module '@umstack/core/css/checkbox-group' {}
+
+declare module '@umstack/core/css/empty-state';
+declare module '@umstack/core/css/stat';
+declare module '@umstack/core/css/nav-link';
+declare module '@umstack/core/css/copy-button';
+declare module '@umstack/core/css/search-input';
+declare module '@umstack/core/css/stepper';

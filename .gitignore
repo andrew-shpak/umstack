@@ -38,3 +38,6 @@ yarn-error.log*
 
 # UI demonstration artifacts
 /ui-demos/
+
+# Angular compiler intermediate output
+.angular-build/

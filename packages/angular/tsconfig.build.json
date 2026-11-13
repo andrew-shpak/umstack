@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": ".angular-build",
+    "declarationDir": ".angular-build",
+    "noEmit": false
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial",
+    "strictTemplates": true
+  },
+  "include": [
+    "src/empty-state.component.ts",
+    "src/stat.component.ts",
+    "src/nav-link.component.ts",
+    "src/copy-button.component.ts",
+    "src/search-input.component.ts",
+    "src/stepper.component.ts",
+    "src/stepper-item.component.ts",
+    "src/css.d.ts",
+    "src/switch.component.ts"
+  ],
+  "exclude": [
+    "dist"
+  ]
+}

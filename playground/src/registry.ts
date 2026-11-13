@@ -134,7 +134,7 @@ form.addEventListener('submit', event => {
     name: 'CopyButton',
     slug: 'copy-button',
     category: 'Actions',
-    description: 'Copies text with pending, success, and error feedback using the UMSystem button styles.',
+    description: 'Copies text with pending, success, and error feedback using the UMSystem button styles. Available in all seven adapters; use the framework selector below.',
     status: 'stable',
     props: [
       { name: 'text', type: 'string', description: 'Text copied on activation.' },
@@ -383,7 +383,7 @@ form.addEventListener('submit', event => {
     name: 'SearchInput',
     slug: 'search-input',
     category: 'Forms',
-    description: 'UMSystem search field with immediate edits, debounced search, and a clear button.',
+    description: 'UMSystem search field with immediate edits, debounced search, and a clear button. Available in all seven adapters; use the framework selector below.',
     status: 'stable',
     props: [
       { name: 'value / default-value', type: 'string', description: 'Current query or the initial query restored by form reset. Remix: value / defaultValue.' },
@@ -592,7 +592,7 @@ form.addEventListener('submit', event => {
     name: 'Stat',
     slug: 'stat',
     category: 'Data Display',
-    description: 'UMSystem metric tile with semantic tones, rich content, and optional trend text.',
+    description: 'UMSystem metric tile with semantic tones, rich content, and optional trend text. Available in all seven adapters; use the framework selector below.',
     status: 'stable',
     props: [
       { name: 'label / value / description / trend', type: 'string', description: 'Metric content; named slots take precedence over text attributes.' },
@@ -681,7 +681,7 @@ form.addEventListener('submit', event => {
     name: 'EmptyState',
     slug: 'empty-state',
     category: 'Feedback',
-    description: 'UMSystem empty collection message with framed and unframed layouts and optional actions.',
+    description: 'UMSystem empty collection message with framed and unframed layouts and optional actions. Available in all seven adapters; use the framework selector below.',
     status: 'stable',
     props: [
       { name: 'title / description', type: 'string', description: 'Heading and associated supporting text. Remix title also accepts JSX.' },
@@ -802,7 +802,7 @@ form.addEventListener('submit', event => {
     name: 'Stepper',
     slug: 'stepper',
     category: 'Navigation',
-    description: 'UMSystem wizard navigation with current, completed, and error states and progress animations.',
+    description: 'UMSystem wizard navigation with current, completed, and error states and progress animations. Available in all seven adapters; use the framework selector below.',
     status: 'stable',
     props: [
       { name: 'active-step / default-active-step', type: 'string', description: 'Current step value or initial uncontrolled selection. Remix: activeStep / defaultActiveStep.' },

@@ -1,7 +1,7 @@
 {
   "name": "@umstack/angular",
   "version": "0.1.0",
-  "description": "Angular 22 components for @umstack/core — native HTML with CSS classes and data attributes",
+  "description": "Angular 22 components for @umstack/core \u2014 native HTML with CSS classes and data attributes",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -195,14 +195,39 @@
     "./toast": {
       "types": "./dist/toast.component.d.ts",
       "import": "./dist/toast.js"
+    },
+    "./empty-state": {
+      "types": "./dist/empty-state.component.d.ts",
+      "import": "./dist/empty-state.js"
+    },
+    "./stat": {
+      "types": "./dist/stat.component.d.ts",
+      "import": "./dist/stat.js"
+    },
+    "./nav-link": {
+      "types": "./dist/nav-link.component.d.ts",
+      "import": "./dist/nav-link.js"
+    },
+    "./copy-button": {
+      "types": "./dist/copy-button.component.d.ts",
+      "import": "./dist/copy-button.js"
+    },
+    "./search-input": {
+      "types": "./dist/search-input.component.d.ts",
+      "import": "./dist/search-input.js"
+    },
+    "./stepper": {
+      "types": "./dist/stepper.component.d.ts",
+      "import": "./dist/stepper.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "vite build",
-    "typecheck": "tsgo --noEmit"
+    "build": "ngc -p tsconfig.build.json && vite build && node scripts/copy-compiled-types.mjs",
+    "typecheck": "tsgo --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@umstack/core": "workspace:*"
@@ -217,6 +242,11 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.8",
     "vite-plugin-dts": "^5.1.2",
-    "@typescript/native-preview": "7.0.0-dev.20260707.2"
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "vitest": "^5.1.0",
+    "jsdom": "^31.0.0",
+    "@angular/common": "^22.2.6",
+    "@angular/compiler-cli": "22.2.6",
+    "@angular/platform-browser": "22.2.6"
   }
 }
