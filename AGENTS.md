@@ -19,6 +19,8 @@ This is a pnpm workspace for a shared component system, framework adapters, Web 
 
 ## Shared rules
 
+- Prefer native HTML controls in every adapter wherever the component contract permits it. Use ARIA composites only for behavior HTML does not supply. See the [native HTML audit](docs/components/native-html.md) for foundations and exceptions.
+
 - Use **pnpm**, with the version in [package.json](package.json). Respect its Node engine requirement.
 - Use **tsgo** for TypeScript checks and declaration emit, through package scripts. Keep the framework-specific Vue/Svelte compiler tooling used by those scripts.
 - **Remix is not React.** In `packages/remix/` and Remix examples/templates, never import `react`/`react-dom` or use React hooks. Use `@remix-run/component`, its handle lifecycle, and individual `@remix-run/*` packages rather than the `remix` meta-package. Other adapters use their own framework APIs.

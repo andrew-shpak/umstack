@@ -185,7 +185,7 @@ export interface DropdownItemProps {
 
 export function DropdownItem(handle: Handle, _setup: {} = {}) {
   return ({ active, disabled, danger, class: className, children }: DropdownItemProps) => (
-    <div
+    <button type="button" disabled={disabled}
       class={cls('dropdown-item', className)}
       role="menuitem"
       aria-disabled={disabled || undefined}
@@ -195,6 +195,6 @@ export function DropdownItem(handle: Handle, _setup: {} = {}) {
       data-danger={danger ? 'true' : undefined}
     >
       {children}
-    </div>
+    </button>
   )
 }

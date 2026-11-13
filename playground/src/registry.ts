@@ -190,7 +190,7 @@ form.addEventListener('submit', event => {
     name: 'Select',
     slug: 'select',
     category: 'Forms',
-    description: 'Dropdown selection with search and custom rendering.',
+    description: 'Native single-choice select with platform keyboard, touch, validation, and form behavior.',
     status: 'stable',
   },
   {

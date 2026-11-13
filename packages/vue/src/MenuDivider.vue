@@ -3,5 +3,5 @@ import '@umstack/core/css/menu'
 </script>
 
 <template>
-  <div class="menu-divider" role="separator" />
+  <hr class="menu-divider" />
 </template>

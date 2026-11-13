@@ -1,3 +1,6 @@
+export { NativeSelectController } from './native-select.js'
+export type { NativeSelectOptions } from './native-select.js'
+export { progressPercent } from './progress.js'
 import './css/theme.css'
 import './css/animations.css'
 export { cssLength, updateScrollShadow, observeScrollShadow } from './layout.js'

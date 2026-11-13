@@ -13,7 +13,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div
+  <button type="button" :disabled="disabled"
     class="dropdown-item"
     role="menuitem"
     :tabindex="disabled ? -1 : 0"
@@ -23,5 +23,5 @@ const emit = defineEmits<{
     @click="emit('click', $event)"
   >
     <slot />
-  </div>
+  </button>
 </template>

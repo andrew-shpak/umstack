@@ -62,6 +62,6 @@ export class UmMenuSection {
   selector: 'um-menu-divider',
   standalone: true,
   styles: [`:host { display: contents; }`],
-  template: `<div class="menu-divider" role="separator"></div>`,
+  template: `<hr class="menu-divider" />`,
 })
 export class UmMenuDivider {}

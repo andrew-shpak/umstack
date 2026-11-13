@@ -1,5 +1,5 @@
 import '@umstack/core/css/progress-circle'
-import { cls } from '@umstack/core'
+import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
 import type { ReactNode, Ref } from 'react'
 
@@ -16,6 +16,7 @@ export interface ProgressCircleProps {
   indeterminate?: boolean
   disableAnimation?: boolean
   className?: string
+  label?: string
   children?: ReactNode
   ref?: Ref<HTMLDivElement>
 }
@@ -31,25 +32,24 @@ export function ProgressCircle({
   disableAnimation,
   className,
   children,
+  label,
   ref,
 }: ProgressCircleProps) {
-  const pct = ((value - minValue) / (maxValue - minValue)) * 100
+  const pct = progressPercent(value, minValue, maxValue)
   const offset = indeterminate ? 0 : CIRCUMFERENCE - (pct / 100) * CIRCUMFERENCE
 
   return (
     <div
       ref={ref}
       className={cls('progress-circle', className)}
-      role="progressbar"
-      aria-valuenow={indeterminate ? undefined : value}
-      aria-valuemin={minValue}
-      aria-valuemax={maxValue}
       data-color={color}
       data-size={size}
       {...(indeterminate ? { 'data-indeterminate': '' } : {})}
       {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
     >
-      <svg className="progress-circle-track" viewBox="0 0 36 36" fill="none">
+      <progress className="progress-native" max={100} value={indeterminate ? undefined : pct}
+        aria-label={label ?? 'Progress'} aria-valuetext={indeterminate ? undefined : pct + '%'} />
+      <svg aria-hidden="true" className="progress-circle-track" viewBox="0 0 36 36" fill="none">
         <circle className="progress-circle-bg" cx={18} cy={18} r={RADIUS} strokeWidth={strokeWidth} />
         <circle
           className="progress-circle-fill"

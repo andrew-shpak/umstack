@@ -1,3 +1,4 @@
+import { progressPercent } from '@umstack/core'
 import '@umstack/core/css/progress'
 
 export class UmProgress extends HTMLElement {
@@ -25,8 +26,7 @@ export class UmProgress extends HTMLElement {
     const value = Number(this.getAttribute('value') ?? 0)
     const min = Number(this.getAttribute('min') ?? 0)
     const max = Number(this.getAttribute('max') ?? 100)
-    const safeRange = max - min || 1
-    const pct = Math.min(100, Math.max(0, ((value - min) / safeRange) * 100))
+    const pct = progressPercent(value, min, max)
 
     const color = this.getAttribute('color')
     const size = this.getAttribute('size')
@@ -38,20 +38,14 @@ export class UmProgress extends HTMLElement {
     const indeterminate = this.hasAttribute('indeterminate')
     const disableAnimation = this.hasAttribute('disable-animation')
 
-    el.setAttribute('role', 'progressbar')
-    if (!indeterminate) {
-      el.setAttribute('aria-valuenow', String(value))
-    }
-    el.setAttribute('aria-valuemin', String(min))
-    el.setAttribute('aria-valuemax', String(max))
-    if (label) {
-      el.setAttribute('aria-label', label)
-    }
-
+    const progress = document.createElement('progress')
+    progress.className = 'progress-native'
+    progress.max = 100
+    if (!indeterminate) progress.value = pct
     const displayValue = valueLabel || `${Math.round(pct)}%`
-    if (!indeterminate) {
-      el.setAttribute('aria-valuetext', displayValue)
-    }
+    if (label) progress.setAttribute('aria-label', label)
+    if (!indeterminate) progress.setAttribute('aria-valuetext', displayValue)
+    el.appendChild(progress)
 
     if (color) el.dataset.color = color
     if (size) el.dataset.size = size
@@ -83,6 +77,7 @@ export class UmProgress extends HTMLElement {
 
     const track = document.createElement('div')
     track.className = 'progress-track'
+    track.setAttribute('aria-hidden', 'true')
 
     const indicator = document.createElement('div')
     indicator.className = 'progress-indicator'

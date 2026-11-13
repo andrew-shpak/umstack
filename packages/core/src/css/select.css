@@ -438,3 +438,38 @@
     .select-native { min-block-size: 2.75rem; font-size: max(1rem, 16px); }
   }
 }
+
+@layer components {
+	/* The native select owns focus, keyboard navigation, validation and its picker. */
+	.select-native {
+		flex: 1;
+		min-width: 0;
+		width: 100%;
+		font: inherit;
+		color: inherit;
+		background: transparent;
+		border: 0;
+		cursor: pointer;
+	}
+
+	.select-field-wrapper:has(.select-native:focus-visible) {
+		outline: 2px solid var(--um-focus);
+		outline-offset: -2px;
+	}
+
+	.select-field-wrapper:has(.select-native:user-invalid) {
+		outline: 2px solid var(--um-danger);
+	}
+
+	.select-native:focus-visible {
+		outline: none;
+	}
+
+	.select-control-row {
+		width: 100%;
+	}
+
+	.select-clear-btn[hidden] {
+		display: none;
+	}
+}

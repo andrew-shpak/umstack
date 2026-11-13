@@ -9,25 +9,19 @@ test.describe('Select', () => {
     await select.goto()
   })
 
-  test('renders with placeholder', async () => {
-    const placeholder = select.preview
-      .locator('um-select[variant="bordered"][label="bordered"]')
-      .locator('.select-placeholder')
-    await expect(placeholder).toHaveText('bordered variant')
+  test('renders the placeholder as the selected native option', async () => {
+    await expect(select.select).toHaveValue('')
+    await expect(select.select.locator('option:checked')).toHaveText('bordered variant')
   })
 
-  test('clicking opens listbox', async () => {
-    await select.open()
-    await expect(select.select).toHaveAttribute('aria-expanded', 'true')
+  test('exposes a labelled native select', async () => {
+    await expect(select.select).toHaveAccessibleName('bordered')
+    await expect(select.select).toBeEnabled()
   })
 
-  test('selecting option closes listbox and shows value', async () => {
+  test('selects an option through the native control', async () => {
     await select.selectOption('Cherry')
-    await expect(select.select).toHaveAttribute('aria-expanded', 'false')
-
-    const value = select.preview
-      .locator('um-select[variant="bordered"][label="bordered"]')
-      .locator('.select-value')
-    await expect(value).toHaveText('Cherry')
+    await expect(select.select).toHaveValue('cherry')
+    await expect(select.select.locator('option:checked')).toHaveText('Cherry')
   })
 })

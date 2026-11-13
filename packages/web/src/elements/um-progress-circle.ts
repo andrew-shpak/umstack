@@ -1,3 +1,4 @@
+import { progressPercent } from '@umstack/core'
 import '@umstack/core/css/progress-circle'
 
 const RADIUS = 16
@@ -6,7 +7,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 export class UmProgressCircle extends HTMLElement {
   static observedAttributes = [
     'value', 'min', 'max', 'stroke-width', 'color', 'size',
-    'indeterminate', 'disable-animation',
+    'indeterminate', 'disable-animation', 'label',
   ]
 
   private _el: HTMLDivElement | null = null
@@ -28,7 +29,7 @@ export class UmProgressCircle extends HTMLElement {
     const min = Number(this.getAttribute('min') ?? 0)
     const max = Number(this.getAttribute('max') ?? 100)
     const strokeWidth = Number(this.getAttribute('stroke-width') ?? 3)
-    const pct = ((value - min) / (max - min)) * 100
+    const pct = progressPercent(value, min, max)
     const offset = CIRCUMFERENCE - (pct / 100) * CIRCUMFERENCE
 
     const color = this.getAttribute('color')
@@ -36,12 +37,13 @@ export class UmProgressCircle extends HTMLElement {
     const indeterminate = this.hasAttribute('indeterminate')
     const disableAnimation = this.hasAttribute('disable-animation')
 
-    el.setAttribute('role', 'progressbar')
-    if (!indeterminate) {
-      el.setAttribute('aria-valuenow', String(value))
-    }
-    el.setAttribute('aria-valuemin', String(min))
-    el.setAttribute('aria-valuemax', String(max))
+    const progress = document.createElement('progress')
+    progress.className = 'progress-native'
+    progress.max = 100
+    if (!indeterminate) progress.value = pct
+    progress.setAttribute('aria-label', this.getAttribute('label') || 'Progress')
+    if (!indeterminate) progress.setAttribute('aria-valuetext', `${Math.round(pct)}%`)
+    el.appendChild(progress)
 
     if (color) el.dataset.color = color
     if (size) el.dataset.size = size
@@ -50,6 +52,7 @@ export class UmProgressCircle extends HTMLElement {
 
     const svgNS = 'http://www.w3.org/2000/svg'
     const svg = document.createElementNS(svgNS, 'svg')
+    svg.setAttribute('aria-hidden', 'true')
     svg.setAttribute('class', 'progress-circle-track')
     svg.setAttribute('viewBox', '0 0 36 36')
     svg.setAttribute('fill', 'none')
@@ -77,7 +80,9 @@ export class UmProgressCircle extends HTMLElement {
     el.appendChild(svg)
 
     // Move existing children (slot content) into content div
-    const children = Array.from(this.childNodes)
+    const children = Array.from(this._el
+      ? this._el.querySelector('.progress-circle-content')?.childNodes ?? []
+      : this.childNodes)
     if (children.length > 0) {
       const contentDiv = document.createElement('div')
       contentDiv.className = 'progress-circle-content'

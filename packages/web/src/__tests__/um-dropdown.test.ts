@@ -78,7 +78,8 @@ describe('UmDropdownItem', () => {
     document.body.appendChild(el)
 
     const item = el.querySelector('.dropdown-item') as HTMLElement
-    expect(item).toBeTruthy()
+    expect(item).toBeInstanceOf(HTMLButtonElement)
+    expect((item as HTMLButtonElement).type).toBe('button')
     expect(item.getAttribute('role')).toBe('menuitem')
 
     el.remove()
@@ -102,6 +103,7 @@ describe('UmDropdownItem', () => {
 
     const item = el.querySelector('.dropdown-item') as HTMLElement
     expect(item.dataset.disabled).toBe('true')
+    expect((item as HTMLButtonElement).disabled).toBe(true)
     expect(item.tabIndex).toBe(-1)
 
     el.remove()

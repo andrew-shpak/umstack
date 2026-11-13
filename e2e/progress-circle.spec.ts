@@ -9,8 +9,8 @@ test.describe('ProgressCircle', () => {
     await progressCircle.goto()
   })
 
-  test('renders with role="progressbar"', async () => {
-    await expect(progressCircle.circles.first()).toHaveAttribute('role', 'progressbar')
+  test('renders native progress semantics', async () => {
+    await expect(progressCircle.circles.first().locator('progress')).toHaveAttribute('max', '100')
   })
 
   test('SVG element present', async () => {

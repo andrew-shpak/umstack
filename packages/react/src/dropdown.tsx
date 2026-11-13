@@ -115,8 +115,8 @@ export interface DropdownItemProps {
   danger?: boolean
   className?: string
   children?: ReactNode
-  ref?: Ref<HTMLDivElement>
-  onClick?: MouseEventHandler<HTMLDivElement>
+  ref?: Ref<HTMLButtonElement>
+  onClick?: MouseEventHandler<HTMLButtonElement>
 }
 
 export function DropdownItem({
@@ -129,7 +129,7 @@ export function DropdownItem({
   onClick,
 }: DropdownItemProps) {
   return (
-    <div
+    <button type="button" disabled={disabled}
       ref={ref}
       className={cls('dropdown-item', className)}
       role="menuitem"
@@ -140,6 +140,6 @@ export function DropdownItem({
       onClick={onClick}
     >
       {children}
-    </div>
+    </button>
   )
 }

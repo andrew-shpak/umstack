@@ -1,4 +1,16 @@
 @layer components {
+	/* Native progress supplies semantics; the adjacent track supplies the theme. */
+	.progress-native {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
 	.progress-circle {
 		--progress-circle-color: var(--um-primary);
 

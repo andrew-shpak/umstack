@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { progressPercent } from '@umstack/core'
   import '@umstack/core/css/progress-circle'
   import type { SemanticColor, Size } from '@umstack/core/types'
   import type { Snippet } from 'svelte'
@@ -7,6 +8,7 @@
   const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
   interface Props {
+    label?: string
     value?: number
     minValue?: number
     maxValue?: number
@@ -19,6 +21,7 @@
   }
 
   let {
+    label,
     value = 0,
     minValue = 0,
     maxValue = 100,
@@ -30,22 +33,20 @@
     children,
   }: Props = $props()
 
-  let pct = $derived(((value - minValue) / (maxValue - minValue)) * 100)
+  let pct = $derived(progressPercent(value, minValue, maxValue))
   let offset = $derived(indeterminate ? 0 : CIRCUMFERENCE - (pct / 100) * CIRCUMFERENCE)
 </script>
 
 <div
   class="progress-circle"
-  role="progressbar"
-  aria-valuenow={indeterminate ? undefined : value}
-  aria-valuemin={minValue}
-  aria-valuemax={maxValue}
   data-color={color}
   data-size={size}
   data-indeterminate={indeterminate || undefined}
   data-disable-animation={disableAnimation || undefined}
 >
-  <svg class="progress-circle-track" viewBox="0 0 36 36" fill="none">
+  <progress class="progress-native" max={100} value={indeterminate ? undefined : pct}
+    aria-label={label ?? 'Progress'} aria-valuetext={indeterminate ? undefined : `${pct}%`}></progress>
+  <svg aria-hidden="true" class="progress-circle-track" viewBox="0 0 36 36" fill="none">
     <circle
       class="progress-circle-bg"
       cx="18" cy="18" r={RADIUS}

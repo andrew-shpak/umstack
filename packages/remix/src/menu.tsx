@@ -108,5 +108,5 @@ export function MenuSection(handle: Handle, _setup: {} = {}) {
 }
 
 export function MenuDivider(handle: Handle, _setup: {} = {}) {
-  return () => <div class="menu-divider" role="separator" />
+  return () => <hr class="menu-divider" />
 }

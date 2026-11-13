@@ -93,5 +93,5 @@ export function MenuSection({
 }
 
 export function MenuDivider() {
-  return <div className="menu-divider" role="separator" />
+  return <hr className="menu-divider" />
 }

@@ -1,5 +1,5 @@
 import '@umstack/core/css/progress'
-import { cls } from '@umstack/core'
+import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
 import type { ReactNode, Ref } from 'react'
 
@@ -36,20 +36,13 @@ export function Progress({
   className,
   ref,
 }: ProgressProps) {
-  const safeRange = maxValue - minValue || 1
-  const pct = Math.min(100, Math.max(0, ((value - minValue) / safeRange) * 100))
+  const pct = progressPercent(value, minValue, maxValue)
   const displayValue = valueLabel || `${Math.round(pct)}%`
 
   return (
     <div
       ref={ref}
       className={cls('progress', className)}
-      role="progressbar"
-      aria-valuenow={indeterminate ? undefined : value}
-      aria-valuemin={minValue}
-      aria-valuemax={maxValue}
-      aria-label={label}
-      aria-valuetext={indeterminate ? undefined : displayValue}
       data-color={color}
       data-size={size}
       data-radius={radius}
@@ -57,13 +50,15 @@ export function Progress({
       {...(indeterminate ? { 'data-indeterminate': '' } : {})}
       {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
     >
+      <progress className="progress-native" max={100} value={indeterminate ? undefined : pct}
+        aria-label={label} aria-valuetext={indeterminate ? undefined : displayValue} />
       {(label || showValueLabel) && (
         <div className="progress-label-wrapper">
           {label && <span className="progress-label">{label}</span>}
           {showValueLabel && <span className="progress-value">{displayValue}</span>}
         </div>
       )}
-      <div className="progress-track">
+      <div aria-hidden="true" className="progress-track">
         <div
           className="progress-indicator"
           style={indeterminate ? undefined : { '--progress-value': `${pct}%` } as React.CSSProperties}

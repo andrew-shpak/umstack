@@ -87,7 +87,7 @@ export class UmDropdown {
   standalone: true,
   styles: [`:host { display: contents; }`],
   template: `
-    <div
+    <button type="button" [disabled]="disabled()"
       class="dropdown-item"
       role="menuitem"
       [tabIndex]="disabled() ? -1 : 0"
@@ -96,7 +96,7 @@ export class UmDropdown {
       [attr.data-danger]="danger() ? 'true' : null"
     >
       <ng-content />
-    </div>
+    </button>
   `,
 })
 export class UmDropdownItem {

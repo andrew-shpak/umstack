@@ -177,7 +177,8 @@ export class UmDropdownItem extends HTMLElement {
 
   /** Captures authored children once so moving the item never discards them. */
   private _build() {
-    const el = document.createElement('div')
+    const el = document.createElement('button')
+    el.type = 'button'
     el.className = 'dropdown-item'
     el.setAttribute('role', 'menuitem')
     el.append(...Array.from(this.childNodes))
@@ -187,9 +188,10 @@ export class UmDropdownItem extends HTMLElement {
   }
 
   private _patch() {
-    const el = this._el!
+    const el = this._el! as HTMLButtonElement
     const active = this.hasAttribute('active')
     const disabled = this.hasAttribute('disabled')
+    el.disabled = disabled
     const danger = this.hasAttribute('danger')
 
     if (active) el.dataset.active = 'true'; else delete el.dataset.active

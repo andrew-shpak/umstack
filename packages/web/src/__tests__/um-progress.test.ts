@@ -8,16 +8,18 @@ beforeAll(() => {
 })
 
 describe('UmProgress', () => {
-  it('renders with role=progressbar and default aria values', () => {
+  it('renders a native progress element with default values', () => {
     const el = document.createElement('um-progress') as UmProgress
     document.body.appendChild(el)
 
     const div = el.querySelector('.progress') as HTMLDivElement
     expect(div).toBeTruthy()
-    expect(div.getAttribute('role')).toBe('progressbar')
-    expect(div.getAttribute('aria-valuenow')).toBe('0')
-    expect(div.getAttribute('aria-valuemin')).toBe('0')
-    expect(div.getAttribute('aria-valuemax')).toBe('100')
+    const progress = el.querySelector('progress')!
+    expect(progress).toBeInstanceOf(HTMLProgressElement)
+    expect(div.hasAttribute('role')).toBe(false)
+    expect(progress.value).toBe(0)
+    expect(progress.position).toBe(0)
+    expect(progress.max).toBe(100)
 
     el.remove()
   })
@@ -104,7 +106,7 @@ describe('UmProgress', () => {
 
     const div = el.querySelector('.progress') as HTMLDivElement
     expect('indeterminate' in div.dataset).toBe(true)
-    expect(div.getAttribute('aria-valuenow')).toBeNull()
+    expect(el.querySelector('progress')!.hasAttribute('value')).toBe(false)
 
     el.remove()
   })

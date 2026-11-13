@@ -9,14 +9,14 @@ test.describe('Progress', () => {
     await progress.goto()
   })
 
-  test('renders progress with role="progressbar"', async () => {
+  test('renders native progress semantics', async () => {
     await expect(progress.progressBars.first()).toBeVisible()
-    await expect(progress.progressBars.first()).toHaveAttribute('role', 'progressbar')
+    await expect(progress.progressBars.first().locator('progress')).toHaveAttribute('max', '100')
   })
 
   test('displays correct percentage', async () => {
     const firstProgress = progress.progressBars.first()
-    await expect(firstProgress).toHaveAttribute('aria-valuenow', '25')
+    await expect(firstProgress.locator('progress')).toHaveJSProperty('value', 25)
     const valueLabel = firstProgress.locator('.progress-value')
     await expect(valueLabel).toHaveText('25%')
   })

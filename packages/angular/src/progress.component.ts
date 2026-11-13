@@ -1,3 +1,4 @@
+import { progressPercent } from '@umstack/core'
 import '@umstack/core/css/progress'
 import {
   Component,
@@ -17,12 +18,6 @@ import type { SemanticColor, Size, Radius } from '@umstack/core'
   template: `
     <div
       class="progress"
-      role="progressbar"
-      [attr.aria-valuenow]="indeterminate() ? null : value()"
-      [attr.aria-valuemin]="minValue()"
-      [attr.aria-valuemax]="maxValue()"
-      [attr.aria-label]="label() || null"
-      [attr.aria-valuetext]="indeterminate() ? null : displayValue()"
       [attr.data-color]="color() || null"
       [attr.data-size]="size() || null"
       [attr.data-radius]="radius() || null"
@@ -30,6 +25,8 @@ import type { SemanticColor, Size, Radius } from '@umstack/core'
       [attr.data-indeterminate]="indeterminate() ? '' : null"
       [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
+      <progress class="progress-native" [attr.max]="100" [attr.value]="indeterminate() ? null : pct()"
+        [attr.aria-label]="label() || null" [attr.aria-valuetext]="indeterminate() ? null : displayValue()"></progress>
       @if (label() || showValueLabel()) {
         <div class="progress-label-wrapper">
           @if (label()) {
@@ -40,7 +37,7 @@ import type { SemanticColor, Size, Radius } from '@umstack/core'
           }
         </div>
       }
-      <div class="progress-track">
+      <div aria-hidden="true" class="progress-track">
         <div
           class="progress-indicator"
           [style.--progress-value]="indeterminate() ? null : pct() + '%'"
@@ -63,10 +60,7 @@ export class UmProgress {
   readonly showValueLabel = input(false)
   readonly disableAnimation = input(false)
 
-  readonly pct = computed(() => {
-    const safeRange = this.maxValue() - this.minValue() || 1
-    return Math.min(100, Math.max(0, ((this.value() - this.minValue()) / safeRange) * 100))
-  })
+  readonly pct = computed(() => progressPercent(this.value(), this.minValue(), this.maxValue()))
 
   readonly displayValue = computed(() => {
     return this.valueLabel() || `${Math.round(this.pct())}%`

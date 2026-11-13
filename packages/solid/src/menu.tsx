@@ -95,5 +95,5 @@ export function MenuSection(props: MenuSectionProps) {
 }
 
 export function MenuDivider() {
-  return <div class="menu-divider" role="separator" />
+  return <hr class="menu-divider" />
 }

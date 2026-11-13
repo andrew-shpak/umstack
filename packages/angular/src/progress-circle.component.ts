@@ -1,3 +1,4 @@
+import { progressPercent } from '@umstack/core'
 import '@umstack/core/css/progress-circle'
 import {
   Component,
@@ -20,16 +21,14 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
   template: `
     <div
       class="progress-circle"
-      role="progressbar"
-      [attr.aria-valuenow]="indeterminate() ? null : value()"
-      [attr.aria-valuemin]="minValue()"
-      [attr.aria-valuemax]="maxValue()"
       [attr.data-color]="color() || null"
       [attr.data-size]="size() || null"
       [attr.data-indeterminate]="indeterminate() ? '' : null"
       [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
-      <svg class="progress-circle-track" viewBox="0 0 36 36" fill="none">
+      <progress class="progress-native" [attr.max]="100" [attr.value]="indeterminate() ? null : pct()"
+        [attr.aria-label]="label() || 'Progress'" [attr.aria-valuetext]="indeterminate() ? null : pct() + '%'"></progress>
+      <svg aria-hidden="true" class="progress-circle-track" viewBox="0 0 36 36" fill="none">
         <circle
           class="progress-circle-bg"
           cx="18" cy="18" [attr.r]="radius"
@@ -52,6 +51,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
   `,
 })
 export class UmProgressCircle {
+  readonly label = input<string | undefined>(undefined)
   readonly value = input(0)
   readonly minValue = input(0)
   readonly maxValue = input(100)
@@ -64,9 +64,11 @@ export class UmProgressCircle {
   readonly radius = RADIUS
   readonly circumference = CIRCUMFERENCE
 
+  readonly pct = computed(() => progressPercent(this.value(), this.minValue(), this.maxValue()))
+
   readonly offset = computed(() => {
     if (this.indeterminate()) return 0
-    const pct = ((this.value() - this.minValue()) / (this.maxValue() - this.minValue())) * 100
+    const pct = this.pct()
     return CIRCUMFERENCE - (pct / 100) * CIRCUMFERENCE
   })
 }

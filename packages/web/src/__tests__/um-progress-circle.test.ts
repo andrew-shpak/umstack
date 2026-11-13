@@ -11,13 +11,15 @@ beforeAll(() => {
 })
 
 describe('UmProgressCircle', () => {
-  it('renders with role=progressbar and SVG', () => {
+  it('renders a native progress element and decorative SVG', () => {
     const el = document.createElement('um-progress-circle') as UmProgressCircle
     document.body.appendChild(el)
 
     const div = el.querySelector('.progress-circle') as HTMLDivElement
     expect(div).toBeTruthy()
-    expect(div.getAttribute('role')).toBe('progressbar')
+    const progress = el.querySelector('progress')!
+    expect(progress).toBeInstanceOf(HTMLProgressElement)
+    expect(div.hasAttribute('role')).toBe(false)
 
     const svg = el.querySelector('.progress-circle-track')
     expect(svg).toBeTruthy()
@@ -72,7 +74,7 @@ describe('UmProgressCircle', () => {
 
     const div = el.querySelector('.progress-circle') as HTMLDivElement
     expect('indeterminate' in div.dataset).toBe(true)
-    expect(div.getAttribute('aria-valuenow')).toBeNull()
+    expect(el.querySelector('progress')!.hasAttribute('value')).toBe(false)
 
     el.remove()
   })
@@ -119,3 +121,15 @@ describe('UmProgressCircle', () => {
     el.remove()
   })
 })
+
+ it('preserves authored content without nesting old circles across updates or reconnection', () => {
+    const el = document.createElement('um-progress-circle') as UmProgressCircle
+    const label = document.createElement('span'); label.textContent = 'Half complete'
+    el.append(label); document.body.append(el)
+    for (const value of ['25', '75', '100']) el.setAttribute('value', value)
+    el.remove(); document.body.append(el)
+    expect(el.querySelectorAll('.progress-circle')).toHaveLength(1)
+    expect(el.querySelectorAll('progress')).toHaveLength(1)
+    expect(el.querySelector('.progress-circle-content')!.firstChild).toBe(label)
+    el.remove()
+  })

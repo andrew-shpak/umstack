@@ -1,5 +1,5 @@
 import '@umstack/core/css/progress-circle'
-import { cls } from '@umstack/core'
+import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
 import { splitProps, Show, type ParentProps } from 'solid-js'
 
@@ -7,6 +7,7 @@ const RADIUS = 16
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 export interface ProgressCircleProps extends ParentProps {
+  label?: string
   value?: number
   minValue?: number
   maxValue?: number
@@ -30,29 +31,28 @@ export function ProgressCircle(props: ProgressCircleProps) {
     'disableAnimation',
     'class',
     'children',
+    'label',
   ])
 
   const value = () => local.value ?? 0
   const min = () => local.minValue ?? 0
   const max = () => local.maxValue ?? 100
   const sw = () => local.strokeWidth ?? 3
-  const pct = () => ((value() - min()) / (max() - min())) * 100
+  const pct = () => progressPercent(value(), min(), max())
   const offset = () => local.indeterminate ? 0 : CIRCUMFERENCE - (pct() / 100) * CIRCUMFERENCE
 
   return (
     <div
       class={cls('progress-circle', local.class)}
-      role="progressbar"
-      aria-valuenow={local.indeterminate ? undefined : value()}
-      aria-valuemin={min()}
-      aria-valuemax={max()}
       data-color={local.color}
       data-size={local.size}
       {...(local.indeterminate ? { 'data-indeterminate': '' } : {})}
       {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
       {...others}
     >
-      <svg class="progress-circle-track" viewBox="0 0 36 36" fill="none">
+      <progress class="progress-native" max={100} value={local.indeterminate ? undefined : pct()}
+        aria-label={local.label ?? 'Progress'} aria-valuetext={local.indeterminate ? undefined : pct() + '%'} />
+      <svg aria-hidden="true" class="progress-circle-track" viewBox="0 0 36 36" fill="none">
         <circle class="progress-circle-bg" cx="18" cy="18" r={RADIUS} stroke-width={sw()} />
         <circle
           class="progress-circle-fill"

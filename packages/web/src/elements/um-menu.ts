@@ -16,7 +16,7 @@ export class UmMenuSection extends CollectionSectionElement {
 export class UmMenuDivider extends HTMLElement {
   connectedCallback() {
     if (this.firstElementChild?.classList.contains('menu-divider')) return
-    const divider = document.createElement('div')
+    const divider = document.createElement('hr')
     divider.className = 'menu-divider'
     divider.setAttribute('role', 'separator')
     this.replaceChildren(divider)

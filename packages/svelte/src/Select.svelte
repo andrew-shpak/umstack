@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import '@umstack/core/css/select'
-  import { xIcon } from '@umstack/core'
+  import { NativeSelectController } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 
   interface Props {
@@ -35,7 +35,7 @@
     placeholder,
     description,
     errorMessage,
-    value = $bindable(''),
+    value = $bindable(),
     defaultValue,
     options = [],
     disabled = false,
@@ -44,216 +44,47 @@
     onSelectionChange,
   }: Props = $props()
 
-  let wrapperRef: HTMLElement | undefined = $state(undefined)
-  let fieldRef: HTMLElement | undefined = $state(undefined)
-  let listboxRef: HTMLElement | undefined = $state(undefined)
-  let isOpen = $state(false)
-  let activeIndex = $state(-1)
 
-  const id = `select-${crypto.randomUUID().slice(0, 8)}`
-  const listboxId = `${id}-listbox`
-  const anchorName = `--select-anchor-${id}`
-
-  // Initialize from defaultValue
-  untrack(() => {
-    if (defaultValue && !value) value = defaultValue
+  untrack(() => { if (value === undefined && defaultValue !== undefined) value = defaultValue })
+  const id = $props.id()
+  const helperId = `${id}-helper`
+  let revision = $state(0)
+  let field: HTMLSelectElement
+  const controller = new NativeSelectController({
+    defaultValue: untrack(() => defaultValue),
+    getValue: () => value,
+    getOptions: () => options,
+    isDisabled: () => disabled,
+    onValueRequest: next => { value = next },
+    onSelectionChange: (next, label) => onSelectionChange?.(next, label),
+    onUpdate: () => { revision++ },
   })
-
-  let resolvedLabel = $derived(options.find((o) => o.value === value)?.label ?? '')
-  let isInvalid = $derived(errorMessage != null && errorMessage !== '')
-  let isInside = $derived(labelPlacement === 'inside')
-
-  function syncPopover(show: boolean) {
-    if (!listboxRef) return
-    try {
-      if (show && !listboxRef.matches(':popover-open')) listboxRef.showPopover()
-      else if (!show && listboxRef.matches(':popover-open')) listboxRef.hidePopover()
-    } catch {}
-  }
-
-  function open() {
-    if (isOpen) return
-    isOpen = true
-    activeIndex = options.findIndex((o) => o.value === value)
-    syncPopover(true)
-  }
-
-  function close() {
-    if (!isOpen) return
-    isOpen = false
-    activeIndex = -1
-    syncPopover(false)
-  }
-
-  function selectOption(index: number) {
-    const option = options[index]
-    if (!option || option.disabled) return
-    value = option.value
-    onSelectionChange?.(option.value, option.label)
-    close()
-  }
-
-  function clearSelection() {
-    value = ''
-    onSelectionChange?.('', '')
-    close()
-    fieldRef?.focus()
-  }
-
-  function handleFieldClick() {
-    if (disabled) return
-    if (isOpen) close()
-    else open()
-  }
-
-  function handleFocusOut() {
-    requestAnimationFrame(() => {
-      if (wrapperRef && !wrapperRef.contains(document.activeElement)) {
-        close()
-      }
-    })
-  }
-
-  function handleKeyDown(e: KeyboardEvent) {
-    if (disabled) return
-    switch (e.key) {
-      case 'Enter':
-      case ' ':
-        e.preventDefault()
-        if (isOpen && activeIndex >= 0) selectOption(activeIndex)
-        else { if (isOpen) close(); else open() }
-        break
-      case 'ArrowDown':
-        e.preventDefault()
-        if (!isOpen) { open(); return }
-        for (let i = activeIndex + 1; i < options.length; i++) {
-          if (!options[i].disabled) { activeIndex = i; return }
-        }
-        break
-      case 'ArrowUp':
-        e.preventDefault()
-        if (!isOpen) { open(); return }
-        for (let i = activeIndex - 1; i >= 0; i--) {
-          if (!options[i].disabled) { activeIndex = i; return }
-        }
-        break
-      case 'Escape':
-        if (isOpen) { e.preventDefault(); close() }
-        break
-      case 'Home':
-        if (isOpen) {
-          e.preventDefault()
-          for (let i = 0; i < options.length; i++) {
-            if (!options[i].disabled) { activeIndex = i; return }
-          }
-        }
-        break
-      case 'End':
-        if (isOpen) {
-          e.preventDefault()
-          for (let i = options.length - 1; i >= 0; i--) {
-            if (!options[i].disabled) { activeIndex = i; return }
-          }
-        }
-        break
-    }
-  }
+  let resolvedValue = $derived.by(() => { revision; return controller.value })
+  $effect(() => controller.connect(field))
+  $effect(() => { resolvedValue; options; controller.sync() })
 </script>
 
-<div
-  bind:this={wrapperRef}
-  class="select-wrapper"
-  data-variant={variant}
-  data-color={color}
-  data-size={size}
-  data-radius={radius}
-  data-label-placement={labelPlacement}
-  data-disabled={disabled ? 'true' : undefined}
-  data-required={required ? 'true' : undefined}
-  data-invalid={isInvalid ? 'true' : undefined}
-  data-has-value={value ? 'true' : undefined}
-  onfocusout={handleFocusOut}
->
-  {#if label && !isInside}
-    <span id="{id}-label" class="select-label">{label}</span>
-  {/if}
-  <div class="select-main-wrapper">
-    <input type="hidden" {name} {value} />
-    <div
-      bind:this={fieldRef}
-      class="select-field-wrapper"
-      style="anchor-name: {anchorName}"
-      role="combobox"
-      aria-labelledby={label ? `${id}-label` : undefined}
-      tabindex={disabled ? -1 : 0}
-      data-open={isOpen ? 'true' : undefined}
-      aria-expanded={isOpen}
-      aria-haspopup="listbox"
-      aria-controls={listboxId}
-      aria-invalid={isInvalid || undefined}
-      aria-disabled={disabled || undefined}
-      onclick={handleFieldClick}
-      onkeydown={handleKeyDown}
-    >
-      {#if label && isInside}
-        <span id="{id}-label" class="select-label">{label}</span>
-      {/if}
-      <div class="select-control-row">
-        <span class={resolvedLabel ? 'select-value' : 'select-value select-placeholder'}>
-          {resolvedLabel || placeholder || ''}
-        </span>
-        {#if clearable && !disabled}
-          <span class="select-clear">
-            <button type="button" class="select-clear-btn" aria-label="Clear selection"
-              onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
-              onclick={(e) => { e.stopPropagation(); clearSelection() }}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d={xIcon} />
-              </svg>
-            </button>
-          </span>
-        {/if}
-        <span class="select-icon" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
-            <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
-          </svg>
-        </span>
-      </div>
+<div class="select-wrapper" data-variant={variant} data-color={color} data-size={size} data-radius={radius}
+  data-label-placement={labelPlacement} data-disabled={disabled ? 'true' : undefined}
+  data-required={required ? 'true' : undefined} data-invalid={errorMessage ? 'true' : undefined}
+  data-has-value={resolvedValue ? 'true' : undefined}>
+  {#if label && labelPlacement !== 'inside'}<label for={id} class="select-label">{label}</label>{/if}
+  <div class="select-main-wrapper"><div class="select-field-wrapper">
+    {#if label && labelPlacement === 'inside'}<label for={id} class="select-label">{label}</label>{/if}
+    <div class="select-control-row">
+      <select bind:this={field} {id} class="select-native" {name} value={resolvedValue} {disabled} {required}
+        aria-label={label ? undefined : placeholder} aria-invalid={errorMessage ? true : undefined}
+        aria-describedby={errorMessage || description ? helperId : undefined}>
+        <option value="">{placeholder ?? ''}</option>
+        {#if resolvedValue && !options.some(option => option.value === resolvedValue)}<option value={resolvedValue} hidden></option>{/if}
+        {#each options.filter(option => option.value !== '') as option (option.value)}
+          <option value={option.value} disabled={option.disabled}>{option.label}</option>
+        {/each}
+      </select>
+      {#if clearable && !disabled}<button type="button" class="select-clear-btn" aria-label="Clear selection" onclick={() => controller.clear()}>×</button>{/if}
     </div>
-    <div
-      bind:this={listboxRef}
-      id={listboxId}
-      class="select-listbox"
-      popover="manual"
-      role="listbox"
-      style="position-anchor: {anchorName}"
-    >
-      {#each options as option, index (option.value)}
-        <div
-          class="select-option"
-          role="option"
-          tabindex="-1"
-          id="{listboxId}-option-{index}"
-          data-value={option.value}
-          data-disabled={option.disabled ? 'true' : undefined}
-          data-selected={value === option.value ? 'true' : undefined}
-          data-active={activeIndex === index ? 'true' : undefined}
-          aria-selected={value === option.value || undefined}
-          onmousedown={(e) => { e.preventDefault(); selectOption(index) }}
-        >
-          {option.label}
-        </div>
-      {/each}
-    </div>
-    {#if errorMessage || description}
-      <div class="select-helper">
-        {#if errorMessage}
-          <span class="select-error">{errorMessage}</span>
-        {:else if description}
-          <span class="select-description">{description}</span>
-        {/if}
-      </div>
-    {/if}
   </div>
+  {#if errorMessage || description}<div class="select-helper" id={helperId}>
+    <span class={errorMessage ? 'select-error' : 'select-description'}>{errorMessage || description}</span>
+  </div>{/if}</div>
 </div>

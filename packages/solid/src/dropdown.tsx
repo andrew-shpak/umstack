@@ -82,7 +82,7 @@ export interface DropdownItemProps extends ParentProps {
   danger?: boolean
   class?: string
   ref?: (el: HTMLElement) => void
-  onClick?: JSX.EventHandler<HTMLDivElement, MouseEvent>
+  onClick?: JSX.EventHandler<HTMLButtonElement, MouseEvent>
 }
 
 const DROPDOWN_ITEM_LOCAL_KEYS = [
@@ -93,7 +93,7 @@ export function DropdownItem(props: DropdownItemProps) {
   const [local, rest] = splitProps(props, [...DROPDOWN_ITEM_LOCAL_KEYS])
 
   return (
-    <div
+    <button type="button" disabled={local.disabled}
       ref={local.ref}
       class={local.class ? `dropdown-item ${local.class}` : 'dropdown-item'}
       role="menuitem"
@@ -105,6 +105,6 @@ export function DropdownItem(props: DropdownItemProps) {
       {...rest}
     >
       {local.children}
-    </div>
+    </button>
   )
 }

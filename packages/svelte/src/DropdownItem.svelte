@@ -19,7 +19,7 @@
   }: Props = $props()
 </script>
 
-<div
+<button type="button" {disabled}
   class="dropdown-item"
   role="menuitem"
   tabindex={disabled ? -1 : 0}
@@ -36,4 +36,4 @@
   }}
 >
   {#if children}{@render children()}{/if}
-</div>
+</button>
