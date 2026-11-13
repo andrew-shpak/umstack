@@ -1,6 +1,6 @@
 # Development and verification
 
-Use Node 24 and native pnpm 12.3.4. pnpm 12 is a native executable; older Corepack launchers that assume `bin/pnpm.cjs` cannot invoke it. Install the native release using the [pnpm installation instructions](https://pnpm.io/installation); CI uses `pnpm/action-setup@v6`.
+Use Node 24 (minimum 24.15.0) or Node 26 and the native pnpm version pinned in the root `package.json` (currently 12.18.0). CI runs on both Node majors. pnpm 12 is a native executable; older Corepack launchers that assume `bin/pnpm.cjs` cannot invoke it. Install the native release using the [pnpm installation instructions](https://pnpm.io/installation); CI uses `pnpm/action-setup@v6`.
 
 ```sh
 pnpm install --frozen-lockfile --strict-peer-dependencies

@@ -14,7 +14,8 @@ already being updated by another task in the shared checkout.
 The verification action runs the release-tooling tests, workspace build (including
 export validation), typecheck, package tests, and Chromium tests in that order.
 Retain browser reports for seven days, including after failures. Setup uses the
-manifest's pnpm version and Node 24, with the lockfile as the cache key input.
+manifest's pnpm version and Node 24 by default, with the lockfile as the cache key
+input. CI also runs a Node 26 leg; see [Node 26 support](2026-11-13-node-26-support.md).
 
 Grant only read access to repository contents, disable checkout credential
 persistence, and pin external actions to the upstream release commit SHAs checked

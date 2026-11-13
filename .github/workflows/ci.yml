@@ -14,7 +14,13 @@ concurrency:
 
 jobs:
   ci:
+    name: ci (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 24 is the engine floor; 26 is the current LTS line.
+        node: ['24', '26']
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -22,9 +28,13 @@ jobs:
           persist-credentials: false
 
       - uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
 
       - run: pnpm install --frozen-lockfile --strict-peer-dependencies
 
       - run: pnpm peers check
 
       - uses: ./.github/actions/verify
+        with:
+          report-suffix: -node${{ matrix.node }}

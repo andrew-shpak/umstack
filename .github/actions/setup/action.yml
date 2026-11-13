@@ -1,6 +1,9 @@
 name: Set up workspace tools
 description: Install the manifest-pinned pnpm and a supported Node runtime with a shared cache policy.
 inputs:
+  node-version:
+    description: Supported Node major (24 or 26) to install.
+    default: '24'
   registry-url:
     description: Optional npm registry for publishing authentication.
     default: ''
@@ -10,7 +13,7 @@ runs:
     - uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
     - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
       with:
-        node-version: 24
+        node-version: ${{ inputs.node-version }}
         cache: pnpm
         cache-dependency-path: pnpm-lock.yaml
         registry-url: ${{ inputs.registry-url }}
