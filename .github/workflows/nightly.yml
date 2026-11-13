@@ -1,0 +1,69 @@
+name: Nightly builds
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Serialize with stable releases as well as other nightly runs.
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  nightly:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile --strict-peer-dependencies
+
+      - run: pnpm peers check
+
+      # Only the disposable checkout changes. Install against the committed lockfile first.
+      - name: Prepare nightly package versions
+        id: nightly
+        run: node scripts/prepare-nightly.mjs
+
+      - uses: ./.github/actions/verify
+
+      - name: Pack verified nightly builds
+        run: pnpm -r --filter './packages/**' pack --pack-destination "$RUNNER_TEMP/nightly-packages"
+
+      - name: Upload nightly packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: umstack-nightly-${{ steps.nightly.outputs.version }}
+          path: ${{ runner.temp }}/nightly-packages/*.tgz
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish verified nightly packages
+        run: |
+          test -n "$NODE_AUTH_TOKEN" || { echo 'Configure the NPM_TOKEN repository secret to publish nightly packages.' >&2; exit 1; }
+          pnpm -r --filter './packages/**' publish --no-git-checks --access public --tag nightly
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Summarize nightly release
+        env:
+          NIGHTLY_VERSION: ${{ steps.nightly.outputs.version }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          {
+            echo "Nightly version: \`$NIGHTLY_VERSION\`"
+            echo "Source commit: \`$SOURCE_SHA\`"
+            echo "Install: \`pnpm add @umstack/core@nightly @umstack/web@nightly\`"
+          } >> "$GITHUB_STEP_SUMMARY"

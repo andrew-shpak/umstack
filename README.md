@@ -75,6 +75,9 @@ After the packages are published to your configured registry, the equivalent is
 package instead of `@umstack/web`, along with its framework peers. These
 instructions do not establish that a registry release is available.
 
+For prerelease testing, see [nightly builds](docs/nightly-builds.md) for the daily
+build schedule, npm `@nightly` channel, and downloadable package artifacts.
+
 ### Web Components
 
 In an application's browser entry, with a bundler that supports CSS imports:
