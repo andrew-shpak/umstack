@@ -30,11 +30,7 @@ async function open(page: Page, slug: string) {
 }
 
 async function setTheme(page: Page, theme: 'light' | 'dark') {
-  await page.locator('html').evaluate((node, next) => {
-    node.classList.remove('dark', 'light')
-    node.classList.add(next)
-    node.setAttribute('data-theme', next)
-  }, theme)
+  await page.getByRole('combobox', { name: 'Theme', exact: true }).selectOption(theme)
 }
 
 const style = (locator: Locator, prop: string) =>
@@ -45,10 +41,11 @@ const style = (locator: Locator, prop: string) =>
 test.describe('Form composition', () => {
   test('keyboard-only submit: Enter in an invalid field blocks, Tab reaches Save, Enter submits, Reset clears', async ({ page }) => {
     const preview = await open(page, 'form')
-    const input = preview.preview.getByRole('textbox', { name: 'Email' })
-    const save = preview.preview.getByRole('button', { name: 'Save', exact: true })
-    const reset = preview.preview.getByRole('button', { name: 'Reset', exact: true })
-    const output = preview.preview.locator('output')
+    const form = preview.section('Native validation')
+    const input = form.getByRole('textbox', { name: 'Email' })
+    const save = form.getByRole('button', { name: 'Save', exact: true })
+    const reset = form.getByRole('button', { name: 'Reset', exact: true })
+    const output = form.locator('output')
 
     await input.focus()
     await page.keyboard.press('Enter')

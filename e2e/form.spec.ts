@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test'
+import { ComponentPreview } from './pages/component-preview.js'
 
 test('validates, submits without navigating, and resets native fields', async ({ page }) => {
-  await page.goto('/#form')
-  const preview = page.locator('.preview__mount')
+  const component = new ComponentPreview(page, 'form')
+  await component.goto()
+  const preview = component.section('Native validation')
   const input = preview.getByRole('textbox', { name: 'Email' })
   await preview.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(input).toBeFocused()

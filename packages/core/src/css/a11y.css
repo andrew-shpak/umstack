@@ -41,7 +41,8 @@
     :is(.checkbox-icon-wrapper, .switch-wrapper) {
       forced-color-adjust: auto;
     }
-    .switch-input {
+    /* Outrank component geometry even when its stylesheet loads later. */
+    .switch .switch-input {
       position: static;
       clip: auto;
       clip-path: none;
@@ -49,18 +50,18 @@
       block-size: 1.25rem;
       margin: 0;
     }
-    .switch-wrapper { display: none; }
+    .switch .switch-wrapper { display: none; }
     .checkbox-icon {
       visibility: hidden;
     }
-    .progress-native {
+    .progress .progress-native {
       position: static;
       width: 100%;
       height: 1em;
       overflow: visible;
       clip-path: none;
     }
-    :is(.progress-track, .progress-circle-track, .progress-circle-indicator) {
+    :is(.progress .progress-track, .progress-circle-track, .progress-circle-indicator) {
       display: none;
     }
     :is(.slider-input, .progress-native) {

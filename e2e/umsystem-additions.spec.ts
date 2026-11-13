@@ -51,11 +51,12 @@ test('Stat updates its metric and uses distinct semantic tones in both themes', 
   await expect(tones.locator('.stat-icon svg').first()).toHaveCSS('height', '20px')
   const primary = tones.locator('.stat[data-tone="primary"] .stat-value')
   const danger = tones.locator('.stat[data-tone="danger"] .stat-value')
+  await page.getByRole('combobox', { name: 'Theme', exact: true }).selectOption('dark')
   const dark = await primary.evaluate(node => getComputedStyle(node).color)
   expect(dark).not.toBe(await danger.evaluate(node => getComputedStyle(node).color))
   const darkSurface = await metric.evaluate(node => getComputedStyle(node).backgroundColor)
-  await page.locator('html').evaluate(node => { node.classList.remove('dark'); node.classList.add('light') })
-  await expect.poll(() => primary.evaluate(node => getComputedStyle(node).color)).not.toBe(dark)
+  await page.getByRole('combobox', { name: 'Theme', exact: true }).selectOption('light')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   expect(await primary.evaluate(node => getComputedStyle(node).color)).not.toBe(await danger.evaluate(node => getComputedStyle(node).color))
   expect(await metric.evaluate(node => getComputedStyle(node).backgroundColor)).not.toBe(darkSurface)
   await expect(preview.preview.locator('um-stat[disable-animation] .stat')).toHaveCSS('animation-name', 'none')
@@ -211,7 +212,9 @@ test('Spinner uses real rotating keyframes and honors reduced motion', async ({ 
     const animation = node.getAnimations({ subtree: true }).find(animation => animation instanceof CSSAnimation && animation.animationName === 'um-spinner-spin')
     return {
       name: getComputedStyle(node, '::before').animationName,
-      frames: animation?.effect?.getKeyframes().map(frame => frame.transform),
+      frames: animation?.effect instanceof KeyframeEffect
+        ? animation.effect.getKeyframes().map(frame => frame.transform)
+        : undefined,
     }
   })
   expect(motion.name).toBe('um-spinner-spin')

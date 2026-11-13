@@ -14,6 +14,9 @@ let navigationToggle = document.getElementById('navigation-toggle')!
 let mobileLayout = window.matchMedia('(max-width: 768px)')
 let navigationOpen = false
 let settingsEl = document.getElementById('playground-settings')!
+// A responsive display:none rule can blur the sidebar before matchMedia fires.
+let lastFocusedElement: EventTarget | null = document.activeElement
+document.addEventListener('focusin', event => { lastFocusedElement = event.target })
 setLocale(getLocale())
 
 function renderSettings() {
@@ -66,7 +69,7 @@ navigationToggle.addEventListener('click', () => {
   if (navigationOpen) sidebar.focusSearch()
 })
 mobileLayout.addEventListener('change', () => {
-  setNavigationOpen(false, sidebarEl.contains(document.activeElement))
+  setNavigationOpen(false, lastFocusedElement instanceof Node && sidebarEl.contains(lastFocusedElement))
 })
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && navigationOpen) {

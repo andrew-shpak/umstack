@@ -101,8 +101,8 @@ let nextId = 0
             [disabled]="p.disabled"
             [readOnly]="p.readOnly"
             [required]="p.required"
-            [minLength]="p.minLength"
-            [maxLength]="p.maxLength"
+            [attr.minlength]="p.minLength"
+            [attr.maxlength]="p.maxLength"
           />
           @if (p.clearable !== false && !p.disabled && !p.readOnly) {
             <button
