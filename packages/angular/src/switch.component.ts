@@ -4,8 +4,13 @@ import {
   ChangeDetectionStrategy,
   input,
   model,
-  output,
+  viewChild,
+  ElementRef,
+  afterNextRender,
+  DestroyRef,
+  inject,
 } from '@angular/core'
+import type { OnChanges, OnInit, SimpleChanges } from '@angular/core'
 import type { SemanticColor, Size } from '@umstack/core'
 
 @Component({
@@ -24,22 +29,22 @@ import type { SemanticColor, Size } from '@umstack/core'
       [attr.data-readonly]="readOnly() ? 'true' : null"
       [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
-      @if (readOnly() && checked()) {
-        <input type="hidden" [name]="name() ?? null" [value]="inputValue()" />
-      }
       <input
+        #inputEl
         class="switch-input"
         type="checkbox"
         role="switch"
         [id]="switchId() ?? null"
-        [name]="readOnly() ? null : name() ?? null"
+        [name]="name() ?? null"
         [value]="inputValue()"
-        [checked]="checked()"
-        [disabled]="disabled() || readOnly()"
+        [checked]="currentChecked()"
+        [disabled]="disabled()"
         [attr.aria-readonly]="readOnly() ? 'true' : null"
         [attr.aria-label]="ariaLabel() || null"
         [attr.aria-labelledby]="ariaLabelledby() || null"
-        [required]="required()"
+        [attr.aria-describedby]="ariaDescribedby() || null"
+        [required]="required() && !readOnly()"
+        (click)="onClick($event)"
         (change)="onChange($event)"
       />
       <span class="switch-wrapper" aria-hidden="true">
@@ -56,7 +61,7 @@ import type { SemanticColor, Size } from '@umstack/core'
     </label>
   `,
 })
-export class UmSwitch {
+export class UmSwitch implements OnChanges, OnInit {
   readonly color = input<SemanticColor>('primary')
   readonly size = input<Size>('md')
   readonly disableAnimation = input(false)
@@ -64,19 +69,64 @@ export class UmSwitch {
   readonly name = input<string | undefined>(undefined)
   readonly value = input<string | undefined>(undefined)
   readonly checked = model(false)
+  readonly defaultChecked = input(false)
   readonly disabled = input(false)
   readonly readOnly = input(false)
   readonly required = input(false)
   readonly ariaLabel = input<string | undefined>(undefined)
   readonly ariaLabelledby = input<string | undefined>(undefined)
+  readonly ariaDescribedby = input<string | undefined>(undefined)
 
-  readonly checkedChange = output<boolean>()
+  private readonly inputEl = viewChild.required<ElementRef<HTMLInputElement>>('inputEl')
+  private hasCheckedInput = false
+  private initialChecked = false
+  private initialized = false
 
   protected inputValue = () => this.value() ?? 'on'
+  protected currentChecked = () => {
+    const checked = this.checked()
+    return this.initialized ? checked : this.initialChecked
+  }
+
+  constructor() {
+    const destroy = inject(DestroyRef)
+    afterNextRender(() => {
+      const input = this.inputEl().nativeElement
+      input.defaultChecked = this.initialChecked
+      input.checked = this.initialChecked
+      this.initialized = true
+      // The native field is synchronized before model output subscribers run.
+      this.checked.set(this.initialChecked)
+      input.checked = this.checked()
+      const form = input.form
+      const onReset = (event: Event) => {
+        queueMicrotask(() => {
+          if (event.defaultPrevented || destroy.destroyed) return
+          input.checked = this.initialChecked
+          this.checked.set(this.initialChecked)
+          input.checked = this.checked()
+        })
+      }
+      form?.addEventListener('reset', onReset)
+      destroy.onDestroy(() => form?.removeEventListener('reset', onReset))
+    })
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['checked']) this.hasCheckedInput = true
+  }
+
+  ngOnInit(): void {
+    this.initialChecked = this.hasCheckedInput ? this.checked() : this.defaultChecked()
+  }
+
+  onClick(event: MouseEvent): void {
+    if (this.disabled() || this.readOnly()) event.preventDefault()
+  }
 
   onChange(event: Event): void {
-    const val = (event.target as HTMLInputElement).checked
-    this.checked.set(val)
-    this.checkedChange.emit(val)
+    const input = event.target as HTMLInputElement
+    if (!this.disabled() && !this.readOnly()) this.checked.set(input.checked)
+    input.checked = this.checked()
   }
 }

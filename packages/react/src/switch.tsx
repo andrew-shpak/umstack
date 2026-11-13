@@ -1,6 +1,7 @@
 import '@umstack/core/css/switch'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
+import { useLayoutEffect, useRef } from 'react'
 import type { ReactNode, Ref, ChangeEvent } from 'react'
 
 export interface SwitchProps {
@@ -20,6 +21,7 @@ export interface SwitchProps {
   thumbIcon?: ReactNode
   'aria-label'?: string
   'aria-labelledby'?: string
+  'aria-describedby'?: string
   className?: string
   ref?: Ref<HTMLLabelElement>
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
@@ -43,13 +45,27 @@ export function Switch({
   thumbIcon,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   className,
   ref,
   onChange,
   children,
 }: SwitchProps) {
-  const inputName = readOnly ? undefined : name
   const inputValue = value ?? 'on'
+  const inputRef = useRef<HTMLInputElement>(null)
+  const initialChecked = useRef(defaultChecked ?? false)
+
+  useLayoutEffect(() => {
+    const input = inputRef.current
+    const form = input?.form
+    if (!input || !form) return
+    let active = true
+    const reset = (event: Event) => queueMicrotask(() => {
+      if (active && !event.defaultPrevented && checked !== undefined) input.checked = checked
+    })
+    form.addEventListener('reset', reset)
+    return () => { active = false; form.removeEventListener('reset', reset) }
+  }, [checked])
 
   return (
     <label
@@ -61,24 +77,25 @@ export function Switch({
       data-readonly={readOnly ? 'true' : undefined}
       {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
     >
-      {readOnly && (checked ?? defaultChecked) && (
-        <input type="hidden" name={name} value={inputValue} />
-      )}
       <input
+        ref={inputRef}
         className="switch-input"
         type="checkbox"
         role="switch"
         id={id}
-        name={inputName}
+        name={name}
         value={inputValue}
         checked={checked}
-        defaultChecked={defaultChecked}
-        disabled={disabled || readOnly}
+        defaultChecked={checked === undefined ? initialChecked.current : undefined}
+        disabled={disabled}
+        readOnly={readOnly}
         aria-readonly={readOnly ? 'true' : undefined}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
-        required={required}
-        onChange={onChange}
+        aria-describedby={ariaDescribedby}
+        required={required && !readOnly}
+        onClick={event => { if (readOnly) event.preventDefault() }}
+        onChange={event => { if (!disabled && !readOnly) onChange?.(event) }}
       />
       <span className="switch-wrapper" aria-hidden="true">
         {startContent && <span className="switch-start-content">{startContent}</span>}

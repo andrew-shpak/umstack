@@ -336,3 +336,18 @@ See [component accessibility](components/accessibility.md) for shared keyboard
 focus/forced-colors styling, control-level naming and descriptions, tooltip
 bindings, adapter coverage, and browser/assistive-technology verification limits.
 These additions do not establish full HeroUI behavioral or WCAG parity.
+
+## Switch adapter behavior — 2026-11-13
+
+Angular, React, Solid, Vue, and Svelte now use a focusable native read-only
+switch without hidden form mirrors. Disabled switches do not submit values;
+Solid supports the initial `defaultChecked`, and Angular emits a single
+model-generated `checkedChange`. Framework reset ownership and helper-text
+associations are documented in [Switch](components/switch.md). Remix synchronizes
+accepted form state before value-request callbacks; Web remains the native
+reference. The playground includes an editable/read-only/disabled submit/reset
+example. Focused mounted tests cover these contracts across all seven adapters.
+This bounded change does not close the remaining Switch styling, compound
+content, or broader collection/date adapter gaps. See the
+[release review and decision](decisions/2026-11-13-adapter-switch-parity.md) for
+upstream sources and verification limits.

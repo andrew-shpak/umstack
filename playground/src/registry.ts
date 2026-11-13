@@ -250,9 +250,11 @@ form.addEventListener('submit', event => {
     description: 'Toggle switch for binary settings.',
     status: 'stable',
     props: [
-      { name: 'checked / defaultChecked', type: 'boolean', description: 'Remix controlled selection or initial uncontrolled selection restored by native form reset.' },
-      { name: 'onValueChange', type: '(checked: boolean) => void', description: 'Remix user selection request. Controlled owners accept changes by updating checked.' },
-      { name: 'disabled / readOnly', type: 'boolean', default: 'false', description: 'Prevent user changes. Readonly selected switches retain their submitted value.' },
+      { name: 'checked / defaultChecked', type: 'boolean', description: 'Selection and initial reset default. React/Solid/Remix support controlled checked; Angular uses [(checked)], Vue uses v-model, and Svelte supports bind:checked. See the Switch contract for reset ownership.' },
+      { name: 'onValueChange', type: '(checked: boolean) => void', description: 'Remix and Svelte user changes. React/Solid use native onChange; Vue emits update:modelValue; Angular model generates checkedChange.' },
+      { name: 'disabled / readOnly', type: 'boolean', default: 'false', description: 'Read-only switches remain focusable and submit if checked. Disabled switches never submit. Read-only switches are exempt from required validation.' },
+      { name: 'name / value', type: 'string', description: 'Native form entry name and checked value (default: on). Unchecked switches omit their entry.' },
+      { name: 'aria-describedby / ariaDescribedby', type: 'string', description: 'IDs of external helper text. Use ariaDescribedby in Angular/Vue/Svelte, aria-describedby in React/Solid/Remix/Web.' },
     ],
   },
   {

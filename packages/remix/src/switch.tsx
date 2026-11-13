@@ -25,6 +25,7 @@ export interface SwitchProps {
   thumbIcon?: RemixNode
   'aria-label'?: string
   'aria-labelledby'?: string
+  'aria-describedby'?: string
   class?: string
   children?: RemixNode
 }
@@ -55,6 +56,7 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
     thumbIcon,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     class: className,
     children,
   }: SwitchProps) => {
@@ -90,6 +92,7 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
           aria-readonly={readOnly ? 'true' : undefined}
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
           required={required && !readOnly}
           mix={[
             // Readonly stays focusable and submits natively, so block the toggle instead of disabling.
@@ -115,6 +118,8 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
                 selected = next
                 currentChecked = next
               }
+              // Callbacks may submit immediately, including when an owner rejects a request.
+              sync()
               onValueChange?.(next)
               sync()
               handle.update()

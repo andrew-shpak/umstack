@@ -281,7 +281,30 @@ function switchPreview(c: HTMLElement) {
       item('disabled off', '<um-switch color="primary" disabled>Disabled off</um-switch>'),
       item('readonly', '<um-switch color="primary" checked readonly>Readonly</um-switch>'),
     ].join('')),
+    section('Native form behavior', `
+      <form data-switch-form class="preview-stack">
+        <p id="switch-form-help">Submit to inspect checked values. Reset restores the initial selections.</p>
+        <um-switch name="notifications" value="email" checked aria-describedby="switch-form-help">Email notifications</um-switch>
+        <um-switch name="managed" value="enabled" checked readonly>Managed setting (read-only)</um-switch>
+        <um-switch name="unavailable" value="enabled" checked readonly disabled>Unavailable setting (disabled)</um-switch>
+        <div class="preview-row">
+          <button type="submit" class="btn" data-variant="solid" data-color="primary">Read form values</button>
+          <button type="reset" class="btn" data-variant="bordered">Reset settings</button>
+        </div>
+        <output data-switch-values aria-live="polite">Submit to read the form.</output>
+      </form>
+    `),
   )
+  const form = c.querySelector<HTMLFormElement>('[data-switch-form]')!
+  const result = form.querySelector<HTMLOutputElement>('[data-switch-values]')!
+  const showValues = () => { result.textContent = JSON.stringify(Object.fromEntries(new FormData(form))) }
+  const submit = (event: SubmitEvent) => { event.preventDefault(); showValues() }
+  const reset = (event: Event) => queueMicrotask(() => {
+    if (form.isConnected && !event.defaultPrevented) showValues()
+  })
+  form.addEventListener('submit', submit)
+  form.addEventListener('reset', reset)
+  return () => { form.removeEventListener('submit', submit); form.removeEventListener('reset', reset) }
 }
 
 /* ── Select ───────────────────────────────────── */

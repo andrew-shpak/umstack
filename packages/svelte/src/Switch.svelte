@@ -1,7 +1,7 @@
 <script lang="ts">
   import '@umstack/core/css/switch'
   import type { SemanticColor, Size } from '@umstack/core/types'
-  import type { Snippet } from 'svelte'
+  import { onMount, untrack, type Snippet } from 'svelte'
 
   interface Props {
     color?: SemanticColor
@@ -11,11 +11,14 @@
     name?: string
     value?: string
     checked?: boolean
+    defaultChecked?: boolean
+    onValueChange?: (checked: boolean) => void
     disabled?: boolean
     readOnly?: boolean
     required?: boolean
     ariaLabel?: string
     ariaLabelledby?: string
+    ariaDescribedby?: string
     startContent?: Snippet
     endContent?: Snippet
     thumbIcon?: Snippet
@@ -29,22 +32,51 @@
     id,
     name,
     value,
-    checked = $bindable(false),
+    checked = $bindable(undefined),
+    defaultChecked,
+    onValueChange,
     disabled = false,
     readOnly = false,
     required = false,
     ariaLabel,
     ariaLabelledby,
+    ariaDescribedby,
     startContent,
     endContent,
     thumbIcon,
     children,
   }: Props = $props()
 
+  const initial = untrack(() => defaultChecked ?? false)
+  let inputRef: HTMLInputElement | undefined = $state(undefined)
+  let resolvedChecked = $derived(checked ?? initial)
   let inputValue = $derived(value ?? 'on')
 
+  function sync() {
+    if (!inputRef) return
+    inputRef.defaultChecked = initial
+    inputRef.checked = resolvedChecked
+  }
+  $effect(sync)
+  onMount(() => {
+    if (checked === undefined) checked = initial
+    const form = inputRef?.form
+    if (!form) return
+    let active = true
+    const reset = (event: Event) => queueMicrotask(() => {
+      if (!active || event.defaultPrevented) return
+      checked = initial
+      sync()
+    })
+    form.addEventListener('reset', reset)
+    return () => { active = false; form.removeEventListener('reset', reset) }
+  })
+
   function onChange(event: Event) {
+    if (disabled || readOnly) { sync(); return }
     checked = (event.target as HTMLInputElement).checked
+    sync()
+    onValueChange?.(checked)
   }
 </script>
 
@@ -56,22 +88,23 @@
   data-readonly={readOnly ? 'true' : undefined}
   data-disable-animation={disableAnimation || undefined}
 >
-  {#if readOnly && checked}
-    <input type="hidden" {name} value={inputValue} />
-  {/if}
   <input
+    bind:this={inputRef}
     class="switch-input"
     type="checkbox"
     role="switch"
     {id}
-    name={readOnly ? undefined : name}
+    {name}
     value={inputValue}
-    {checked}
-    disabled={disabled || readOnly}
+    checked={resolvedChecked}
+    {disabled}
+    readonly={readOnly || undefined}
     aria-readonly={readOnly ? 'true' : undefined}
     aria-label={ariaLabel}
     aria-labelledby={ariaLabelledby}
-    required={required || undefined}
+    aria-describedby={ariaDescribedby}
+    required={(required && !readOnly) || undefined}
+    onclick={event => { if (readOnly) event.preventDefault() }}
     onchange={onChange}
   />
   <span class="switch-wrapper" aria-hidden="true">
