@@ -18,7 +18,9 @@ export interface DropdownProps {
   children?: RemixNode
 }
 
-export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
+export function Dropdown(handle: Handle<DropdownProps & { setup?: DropdownSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { disableAnimation } = setup
 
   let menuEl: HTMLElement | undefined
@@ -135,7 +137,9 @@ export function Dropdown(handle: Handle, setup: DropdownSetup = {}) {
     handle.queueTask(commitOpenState)
   })
 
-  return (props: DropdownProps) => {
+  return () => {
+    const props = handle.props
+
     current = props
     const { trigger, open, class: className, children } = props
     let controlled = open !== undefined
@@ -183,8 +187,12 @@ export interface DropdownItemProps {
   children?: RemixNode
 }
 
-export function DropdownItem(handle: Handle, _setup: {} = {}) {
-  return ({ active, disabled, danger, class: className, children }: DropdownItemProps) => (
+export function DropdownItem(handle: Handle<DropdownItemProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { active, disabled, danger, class: className, children } = handle.props
+    return (
     <button type="button" disabled={disabled}
       class={cls('dropdown-item', className)}
       role="menuitem"
@@ -197,4 +205,5 @@ export function DropdownItem(handle: Handle, _setup: {} = {}) {
       {children}
     </button>
   )
+  }
 }

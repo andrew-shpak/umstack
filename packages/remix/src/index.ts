@@ -239,3 +239,5 @@ export { Stepper, StepperItem } from './stepper'
 export type { StepperProps, StepperItemProps } from './stepper'
 export { NavLink } from './nav-link'
 export type { NavLinkSetup, NavLinkProps } from './nav-link'
+
+export type { NavigationProps, LinkNavigationProps } from './navigation.js'

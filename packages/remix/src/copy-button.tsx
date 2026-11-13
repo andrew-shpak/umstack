@@ -30,7 +30,9 @@ export interface CopyButtonProps {
   mix?: MixValue<HTMLButtonElement>
 }
 
-export function CopyButton(handle: Handle, setup: CopyButtonSetup = {}) {
+export function CopyButton(handle: Handle<CopyButtonProps & { setup?: CopyButtonSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let props: CopyButtonProps = { text: '' }
   const statusId = `${handle.id}-copy-status`
   const controller = new CopyController({
@@ -46,7 +48,9 @@ export function CopyButton(handle: Handle, setup: CopyButtonSetup = {}) {
     if (!event.defaultPrevented) controller.copy()
   })
 
-  return (next: CopyButtonProps) => {
+  return () => {
+    const next = handle.props
+
     props = next
     const state = controller.sync(false)
     const { label = 'Copy', pendingLabel = 'Copying…', copiedLabel = 'Copied', errorLabel = 'Copy failed', mix } = props

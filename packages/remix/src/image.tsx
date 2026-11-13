@@ -20,10 +20,14 @@ export interface ImageProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function Image(handle: Handle, setup: ImageSetup = {}) {
+export function Image(handle: Handle<ImageProps & { setup?: ImageSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { shadow, radius } = setup
 
-  return ({ src, alt = '', fallback, width, height, loading, class: className, mix }: ImageProps) => (
+  return () => {
+    const { src, alt = '', fallback, width, height, loading, class: className, mix } = handle.props
+    return (
     <div
       class={cls('img-frame', className)}
       data-shadow={shadow}
@@ -56,4 +60,5 @@ export function Image(handle: Handle, setup: ImageSetup = {}) {
       />
     </div>
   )
+  }
 }

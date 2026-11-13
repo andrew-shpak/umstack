@@ -15,7 +15,9 @@ export interface DatePickerProps extends DateInputProps {
   showMonthAndYearPickers?: boolean
 }
 
-export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
+export function DatePicker(handle: Handle<DatePickerProps & { setup?: DatePickerSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let props: DatePickerProps = {}
   let value = ''
   let initialized = false
@@ -71,7 +73,9 @@ export function DatePicker(handle: Handle, setup: DatePickerSetup = {}) {
     signal.addEventListener('abort', () => { trigger = undefined }, { once: true })
   })
 
-  return (next: DatePickerProps) => {
+  return () => {
+    const next = handle.props
+
     props = next
     if (!initialized) { value = props.defaultValue ?? ''; initialized = true }
     if ((props.disabled || props.readOnly) && open) handle.queueTask(() => close(false))

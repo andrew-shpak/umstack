@@ -39,7 +39,9 @@ export interface RadioGroupProps {
   children?: RemixNode
 }
 
-export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupSetup = {}) {
+export function RadioGroup(handle: Handle<RadioGroupProps & { setup?: RadioGroupSetup }, RadioGroupContext>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, size, orientation } = setup
   const context = new RadioGroupContext()
   let initialized = false
@@ -57,7 +59,8 @@ export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupS
     handle.update()
   }
 
-  return ({
+  return () => {
+    const {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     'aria-describedby': ariaDescribedby,
@@ -69,7 +72,8 @@ export function RadioGroup(handle: Handle<RadioGroupContext>, setup: RadioGroupS
     onValueChange,
     class: className,
     children,
-  }: RadioGroupProps) => {
+  } = handle.props
+
     context.props = {
       name,
       value,
@@ -135,12 +139,15 @@ export interface RadioProps {
   children?: RemixNode
 }
 
-export function Radio(handle: Handle, setup: RadioSetup = {}) {
+export function Radio(handle: Handle<RadioProps & { setup?: RadioSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let group = handle.context.get(RadioGroup)
   let { color, size } = setup
   group?.addEventListener('change', () => handle.update(), { signal: handle.signal })
 
-  return ({
+  return () => {
+    const {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     'aria-describedby': ariaDescribedby,
@@ -149,7 +156,8 @@ export function Radio(handle: Handle, setup: RadioSetup = {}) {
     disabled,
     class: className,
     children,
-  }: RadioProps) => {
+  } = handle.props
+
     let resolvedName = group?.props.name
     let resolvedColor = color ?? group?.color
     let resolvedSize = size ?? group?.size

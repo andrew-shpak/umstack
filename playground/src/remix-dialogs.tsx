@@ -5,7 +5,9 @@ import { Drawer, DrawerHeader, DrawerBody } from '@umstack/remix/drawer'
 import { AlertDialog, AlertDialogHeading, AlertDialogBody } from '@umstack/remix/alert-dialog'
 
 type DialogKind = 'modal' | 'drawer' | 'alert-dialog'
-function DialogExample(handle: Handle, setup: { kind: DialogKind }) {
+function DialogExample(handle: Handle<{ kind: DialogKind }>) {
+  const setup = handle.props
+
   const kind = setup.kind
   const Component = kind === 'modal' ? Modal : kind === 'drawer' ? Drawer : AlertDialog
   const Heading = kind === 'modal' ? ModalHeader : kind === 'drawer' ? DrawerHeader : AlertDialogHeading
@@ -59,7 +61,7 @@ function DialogExample(handle: Handle, setup: { kind: DialogKind }) {
 
 export function mountRemixDialog(container: HTMLElement, kind: DialogKind): () => void {
   const root = createRoot(container)
-  root.render(<DialogExample setup={{ kind }} />)
+  root.render(<DialogExample kind={kind} />)
   root.flush()
   return () => root.dispose()
 }

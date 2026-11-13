@@ -34,11 +34,15 @@ const directionLabels: Record<StatDirection, string> = {
 const directionSymbols: Record<StatDirection, string> = { up: '↑', down: '↓', neutral: '→' }
 
 /** A labeled metric with the surfaces and icon wells used by UMSystem StatTile. */
-export function Stat(handle: Handle, setup: StatSetup = {}) {
+export function Stat(handle: Handle<StatProps & { setup?: StatSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { tone = 'default', variant = 'card', accentValue, disableAnimation } = setup
   const id = `${handle.id}-stat`
 
-  return (props: StatProps) => {
+  return () => {
+    const props = handle.props
+
     const hasDescription = props.description != null
     const hasTrend = props.trend != null
     const describedBy = [hasDescription ? `${id}-description` : '', hasTrend ? `${id}-trend` : ''].filter(Boolean).join(' ')

@@ -28,7 +28,9 @@ class CheckboxGroupContext extends EventTarget {
   reportInvalid: () => void = () => {}
 }
 
-export function CheckboxGroup(handle: Handle<CheckboxGroupContext>, props: CheckboxGroupProps = {}) {
+export function CheckboxGroup(handle: Handle<CheckboxGroupProps & { setup?: CheckboxGroupProps }, CheckboxGroupContext>) {
+  const props = handle.props.setup ?? {}
+
   const context = new CheckboxGroupContext()
   let form: HTMLFormElement | null = null
   let formObserver: MutationObserver | undefined
@@ -41,8 +43,8 @@ export function CheckboxGroup(handle: Handle<CheckboxGroupContext>, props: Check
   }
   context.reportInvalid = () => { context.state.reportInvalid(); handle.update() }
 
-  return (current: CheckboxGroupProps) => {
-    current = { ...props, ...current }
+  return () => {
+    const current = { ...props, ...handle.props }
     const validationBehavior = current.validationBehavior ?? (form?.noValidate ? 'aria' : 'native')
     context.props = { ...current, validationBehavior }
     context.state.update(context.props)

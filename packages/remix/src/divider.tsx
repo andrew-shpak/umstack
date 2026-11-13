@@ -13,10 +13,14 @@ export interface DividerProps {
   mix?: MixValue<HTMLHRElement>
 }
 
-export function Divider(handle: Handle, setup: DividerSetup = {}) {
+export function Divider(handle: Handle<DividerProps & { setup?: DividerSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { orientation, color } = setup
 
-  return ({ class: className, mix }: DividerProps) => (
+  return () => {
+    const { class: className, mix } = handle.props
+    return (
     <hr
       class={cls('divider', className)}
       data-orientation={orientation}
@@ -26,4 +30,5 @@ export function Divider(handle: Handle, setup: DividerSetup = {}) {
       mix={mix}
     />
   )
+  }
 }

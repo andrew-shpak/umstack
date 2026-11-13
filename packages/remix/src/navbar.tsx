@@ -16,8 +16,12 @@ export interface NavbarProps extends NavbarSetup {
   children?: RemixNode
 }
 
-export function Navbar(handle: Handle, setup: NavbarSetup = {}) {
-  return (props: NavbarProps) => {
+export function Navbar(handle: Handle<NavbarProps & { setup?: NavbarSetup }>) {
+  const setup = handle.props.setup ?? {}
+
+  return () => {
+    const props = handle.props
+
     const { maxWidth, bordered, blurred, position, class: className, children } = { ...setup, ...props }
     return <header
       class={cls('navbar', className)}
@@ -40,12 +44,17 @@ export interface NavbarBrandProps {
   children?: RemixNode
 }
 
-export function NavbarBrand(handle: Handle, _setup: NavbarBrandSetup = {}) {
-  return ({ class: className, children }: NavbarBrandProps) => (
+export function NavbarBrand(handle: Handle<NavbarBrandProps & { setup?: NavbarBrandSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <div class={cls('navbar-brand', className)}>
       {children}
     </div>
   )
+  }
 }
 
 export interface NavbarContentSetup {
@@ -57,12 +66,17 @@ export interface NavbarContentProps extends NavbarContentSetup {
   children?: RemixNode
 }
 
-export function NavbarContent(handle: Handle, setup: NavbarContentSetup = {}) {
-  return ({ justify = setup.justify, class: className, children }: NavbarContentProps) => (
+export function NavbarContent(handle: Handle<NavbarContentProps & { setup?: NavbarContentSetup }>) {
+  const setup = handle.props.setup ?? {}
+
+  return () => {
+    const { justify = setup.justify, class: className, children } = handle.props
+    return (
     <div class={cls('navbar-content', className)} data-justify={justify}>
       {children}
     </div>
   )
+  }
 }
 
 export interface NavbarItemSetup {}
@@ -73,8 +87,12 @@ export interface NavbarItemProps {
   children?: RemixNode
 }
 
-export function NavbarItem(handle: Handle, _setup: NavbarItemSetup = {}) {
-  return ({ active, class: className, children }: NavbarItemProps) => (
+export function NavbarItem(handle: Handle<NavbarItemProps & { setup?: NavbarItemSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { active, class: className, children } = handle.props
+    return (
     <div
       class={cls('navbar-item', className)}
       data-active={active ? 'true' : undefined}
@@ -82,6 +100,7 @@ export function NavbarItem(handle: Handle, _setup: NavbarItemSetup = {}) {
       {children}
     </div>
   )
+  }
 }
 
 export interface NavbarMenuToggleSetup {}
@@ -95,8 +114,12 @@ export interface NavbarMenuToggleProps {
   children?: RemixNode
 }
 
-export function NavbarMenuToggle(handle: Handle, _setup: NavbarMenuToggleSetup = {}) {
-  return ({ isOpen, menuId, onChange, class: className, children }: NavbarMenuToggleProps) => (
+export function NavbarMenuToggle(handle: Handle<NavbarMenuToggleProps & { setup?: NavbarMenuToggleSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { isOpen, menuId, onChange, class: className, children } = handle.props
+    return (
     <button
       type="button"
       class={cls('navbar-toggle', className)}
@@ -108,6 +131,7 @@ export function NavbarMenuToggle(handle: Handle, _setup: NavbarMenuToggleSetup =
       {children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
     </button>
   )
+  }
 }
 
 export interface NavbarMenuSetup {}
@@ -119,8 +143,12 @@ export interface NavbarMenuProps {
   children?: RemixNode
 }
 
-export function NavbarMenu(handle: Handle, _setup: NavbarMenuSetup = {}) {
-  return ({ id, isOpen, class: className, children }: NavbarMenuProps) => (
+export function NavbarMenu(handle: Handle<NavbarMenuProps & { setup?: NavbarMenuSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { id, isOpen, class: className, children } = handle.props
+    return (
     <div
       id={id}
       class={cls('navbar-menu', className)}
@@ -131,4 +159,5 @@ export function NavbarMenu(handle: Handle, _setup: NavbarMenuSetup = {}) {
       {children}
     </div>
   )
+  }
 }

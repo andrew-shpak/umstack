@@ -1,5 +1,7 @@
 import { on } from '@remix-run/component'
-import type { Handle, RemixNode } from '@remix-run/component'
+import type { Handle, MixValue, RemixNode } from '@remix-run/component'
+import { navigationAttributes } from './navigation.js'
+import type { LinkNavigationProps } from './navigation.js'
 import { cls } from '@umstack/core'
 import type { Size } from '@umstack/core'
 import '@umstack/core/css/nav-link'
@@ -9,7 +11,8 @@ export interface NavLinkSetup {
   disableAnimation?: boolean
 }
 
-export interface NavLinkProps {
+export interface NavLinkProps extends LinkNavigationProps {
+  mix?: MixValue<HTMLAnchorElement>
   href?: string
   active?: boolean
   disabled?: boolean
@@ -24,11 +27,18 @@ export interface NavLinkProps {
 }
 
 /** A navigation destination with an explicit current-page state. */
-export function NavLink(handle: Handle, setup: NavLinkSetup = {}) {
+export function NavLink(handle: Handle<NavLinkProps & { setup?: NavLinkSetup }>) {
+  const setup = handle.props.setup ?? {}
+  const signal = handle.signal
+
   const { size, disableAnimation } = setup
 
-  return ({ href, active, disabled, title, ariaLabel, icon, startContent, endContent, class: className, children, onClick }: NavLinkProps) => (
+  return () => {
+    const { href, active, disabled, title, ariaLabel, icon, startContent, endContent, class: className, children, onClick } = handle.props
+    return (
     <a
+      {...(!disabled ? navigationAttributes(handle.props) : {})}
+      data-rmx-prefetch={!disabled && !handle.props.documentNavigation ? handle.props.prefetch : undefined}
       class={cls('nav-link', className)}
       href={disabled ? undefined : href}
       title={title}
@@ -41,7 +51,9 @@ export function NavLink(handle: Handle, setup: NavLinkSetup = {}) {
       data-size={size}
       {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
       mix={[
+        handle.props.mix,
         on('click', (event) => {
+          if (signal.aborted) return
           if (disabled) {
             event.preventDefault()
             event.stopImmediatePropagation()
@@ -67,4 +79,5 @@ export function NavLink(handle: Handle, setup: NavLinkSetup = {}) {
       {endContent != null && <span class="nav-link-end">{endContent}</span>}
     </a>
   )
+  }
 }

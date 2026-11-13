@@ -79,7 +79,7 @@ for (const id of frameworkIds) {
       ? "Import '@umstack/web' in client-side code to register um-* custom elements. The Web package imports shared styles automatically. Use documented attributes/properties and um-* DOM events; do not import this DOM runtime on the server."
       : `Import named components from '${manifest.name}', or use an explicit subpath from the exports list. Adapters differ in their props and implementation: use get_component for this framework before writing code.`,
     id === 'remix'
-      ? 'Remix 3 uses @remix-run/component, not React. Components receive a Handle and setup options, then return a render closure for dynamic props. Follow the actual Setup/Props interfaces; mutate local state and call handle.update(). Use mix/ref with abortable DOM listeners as shown by the source.'
+      ? 'Remix 3 uses @remix-run/component, not React. Components receive Handle<Props> and return a zero-argument render closure reading handle.props. Read initial setup options from handle.props.setup; context providers use Handle<Props, ContextValue>. Follow the actual Setup/Props interfaces; mutate local state and call handle.update(). Use mix/ref with abortable DOM listeners as shown by the source.'
       : 'Use the host framework\'s state and lifecycle model. The existence of an export does not establish feature parity across adapters.',
     'Use list_components with this framework to discover available exports. get_component returns the exact exported symbol, valid import path and source snapshot for this release.',
     'The catalog is bundled at build time. It never reads or changes the consuming project, installs dependencies, or fetches current package versions.',

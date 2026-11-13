@@ -1287,6 +1287,7 @@ function linkPreview(c: HTMLElement) {
       item('disabled', '<um-link href="#" color="primary" disabled>Disabled link</um-link>')
     ),
   )
+  return appendRemixNavigation(c, 'link')
 }
 
 /* ── Alert ────────────────────────────────────── */
@@ -2132,6 +2133,7 @@ function formPreview(c: HTMLElement) {
     const data = (event as CustomEvent<{ data: FormData }>).detail.data
     c.querySelector('output')!.textContent = `Saved ${data.get('email')}`
   })
+  return appendRemixNavigation(c, 'form')
 }
 
 function paginationPreview(c: HTMLElement) {
@@ -2290,4 +2292,21 @@ export function renderPreview(slug: string, container: HTMLElement): boolean {
 
 export function hasPreview(slug: string): boolean {
   return slug in previews
+}
+
+
+function appendRemixNavigation(container: HTMLElement, kind: 'link' | 'form'): () => void {
+  const section = document.createElement('section')
+  section.className = 'showcase__section'
+  const heading = document.createElement('h3')
+  heading.textContent = 'Remix 1.2'
+  const host = document.createElement('div')
+  section.append(heading, host)
+  container.append(section)
+  let disposed = false
+  let cleanup: (() => void) | undefined
+  void import('./remix-navigation').then(({ mountRemixNavigation }) => {
+    if (!disposed) cleanup = mountRemixNavigation(host, kind)
+  })
+  return () => { disposed = true; cleanup?.() }
 }

@@ -13,10 +13,14 @@ export interface SpacerProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function Spacer(handle: Handle, setup: SpacerSetup = {}) {
+export function Spacer(handle: Handle<SpacerProps & { setup?: SpacerSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { inline } = setup
 
-  return ({ x, y, class: className, mix }: SpacerProps) => (
+  return () => {
+    const { x, y, class: className, mix } = handle.props
+    return (
     <div
       class={cls('spacer', className)}
       style={{ '--spacer-x': cssLength(x), '--spacer-y': cssLength(y) } as any}
@@ -25,4 +29,5 @@ export function Spacer(handle: Handle, setup: SpacerSetup = {}) {
       mix={mix}
     />
   )
+  }
 }

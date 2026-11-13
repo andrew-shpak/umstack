@@ -93,13 +93,17 @@ class AccordionContext extends EventTarget {
   }
 }
 
-export function Accordion(handle: Handle<AccordionContext>, setup: AccordionSetup = {}) {
+export function Accordion(handle: Handle<AccordionProps & { setup?: AccordionSetup }, AccordionContext>) {
+  const setup = handle.props.setup ?? {}
+
   const context = new AccordionContext()
   handle.context.set(context)
   let selectionMode: SelectionMode | undefined
   let initialized = false
 
-  return (props: AccordionProps) => {
+  return () => {
+    const props = handle.props
+
     context.props = { ...setup, ...props }
     // Materialize iterable props once; generators must survive repeated selection reads.
     for (const key of ['selectedKeys', 'defaultSelectedKeys', 'disabledKeys'] as const) {
@@ -166,7 +170,9 @@ export interface AccordionItemProps extends AccordionItemSetup {
   children?: RemixNode
 }
 
-export function AccordionItem(handle: Handle, setup: AccordionItemSetup = {}) {
+export function AccordionItem(handle: Handle<AccordionItemProps & { setup?: AccordionItemSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const context = handle.context.get(Accordion)
   let current: AccordionItemProps
   let opened = false
@@ -200,7 +206,9 @@ export function AccordionItem(handle: Handle, setup: AccordionItemSetup = {}) {
   handle.signal.addEventListener('abort', () => { context?.items.delete(entry); element = undefined }, { once: true })
   const toggle = () => { if (!isDisabled()) setOpen(!isOpen()) }
 
-  return (props: AccordionItemProps) => {
+  return () => {
+    const props = handle.props
+
     const wasOpen = isOpen()
     const wasInitialized = initialized
     current = { ...setup, ...props }

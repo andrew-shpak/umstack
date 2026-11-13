@@ -15,10 +15,14 @@ export interface CodeProps {
   mix?: MixValue<HTMLElement>
 }
 
-export function Code(handle: Handle, setup: CodeSetup = {}) {
+export function Code(handle: Handle<CodeProps & { setup?: CodeSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, size, radius } = setup
 
-  return ({ class: className, children, mix }: CodeProps) => (
+  return () => {
+    const { class: className, children, mix } = handle.props
+    return (
     <code
       class={cls('code', className)}
       data-color={color}
@@ -29,4 +33,5 @@ export function Code(handle: Handle, setup: CodeSetup = {}) {
       {children}
     </code>
   )
+  }
 }

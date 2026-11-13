@@ -28,7 +28,9 @@ export interface DateInputProps extends DateFieldOptions {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function DateInput(handle: Handle, setup: DateInputSetup = {}) {
+export function DateInput(handle: Handle<DateInputProps & { setup?: DateInputSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let props: DateInputProps = {}
   let state: DateFieldState | undefined
   let root: HTMLDivElement | undefined
@@ -61,7 +63,9 @@ export function DateInput(handle: Handle, setup: DateInputSetup = {}) {
     signal.addEventListener('abort', () => { proxy = undefined }, { once: true })
   })
 
-  return (next: DateInputProps) => {
+  return () => {
+    const next = handle.props
+
     props = next
     if (!state) state = new DateFieldState(props)
     else state.sync(props)

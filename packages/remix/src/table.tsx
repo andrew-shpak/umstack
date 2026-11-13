@@ -18,13 +18,17 @@ export interface TableProps {
   children?: RemixNode
 }
 
-export function Table(handle: Handle, setup: TableSetup = {}) {
+export function Table(handle: Handle<TableProps & { setup?: TableSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { striped, compact, stickyHeader, layout } = setup
 
-  return ({
+  return () => {
+    const {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
-    'aria-describedby': ariaDescribedby, class: className, children }: TableProps) => (
+    'aria-describedby': ariaDescribedby, class: className, children } = handle.props
+    return (
     <div
       class={cls('table-root', className)}
       data-striped={striped ? 'true' : undefined}
@@ -41,6 +45,7 @@ export function Table(handle: Handle, setup: TableSetup = {}) {
       </div>
     </div>
   )
+  }
 }
 
 export interface TableSlotProps {
@@ -48,10 +53,15 @@ export interface TableSlotProps {
   children?: RemixNode
 }
 
-export function TableHeader(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, children }: TableSlotProps) => (
+export function TableHeader(handle: Handle<TableSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <thead class={cls('table-header', className)}>{children}</thead>
   )
+  }
 }
 
 export interface TableColumnSetup {
@@ -67,10 +77,14 @@ export interface TableColumnProps {
   children?: RemixNode
 }
 
-export function TableColumn(handle: Handle, setup: TableColumnSetup = {}) {
+export function TableColumn(handle: Handle<TableColumnProps & { setup?: TableColumnSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { pinned, sortable, width } = setup
 
-  return ({ class: className, sortDirection, colSpan, children }: TableColumnProps) => {
+  return () => {
+    const { class: className, sortDirection, colSpan, children } = handle.props
+
     const style = width !== undefined
       ? `width:${typeof width === 'number' ? `${width}px` : width}`
       : undefined
@@ -105,8 +119,12 @@ function hasRows(children: RemixNode): boolean {
   return children != null && children !== false && children !== true && children !== ''
 }
 
-export function TableBody(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, emptyContent, colSpan = 1, children }: TableBodyProps) => (
+export function TableBody(handle: Handle<TableBodyProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, emptyContent, colSpan = 1, children } = handle.props
+    return (
     <tbody class={cls('table-body', className)}>
       {hasRows(children) ? (
         children
@@ -119,6 +137,7 @@ export function TableBody(handle: Handle, _setup: {} = {}) {
       ) : null}
     </tbody>
   )
+  }
 }
 
 export interface TableRowProps {
@@ -128,8 +147,12 @@ export interface TableRowProps {
   children?: RemixNode
 }
 
-export function TableRow(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, selected, disabled, children }: TableRowProps) => (
+export function TableRow(handle: Handle<TableRowProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, selected, disabled, children } = handle.props
+    return (
     <tr
       class={cls('table-row', className)}
       data-selected={selected ? 'true' : undefined}
@@ -138,6 +161,7 @@ export function TableRow(handle: Handle, _setup: {} = {}) {
       {children}
     </tr>
   )
+  }
 }
 
 export interface TableCellProps {
@@ -147,8 +171,12 @@ export interface TableCellProps {
   children?: RemixNode
 }
 
-export function TableCell(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, pinned, colSpan, children }: TableCellProps) => (
+export function TableCell(handle: Handle<TableCellProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, pinned, colSpan, children } = handle.props
+    return (
     <td
       class={cls('table-cell', className)}
       colSpan={colSpan}
@@ -157,6 +185,7 @@ export function TableCell(handle: Handle, _setup: {} = {}) {
       {children}
     </td>
   )
+  }
 }
 
 export interface TableFooterProps {
@@ -164,8 +193,13 @@ export interface TableFooterProps {
   children?: RemixNode
 }
 
-export function TableFooter(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, children }: TableFooterProps) => (
+export function TableFooter(handle: Handle<TableFooterProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <div class={cls('table-footer', className)}>{children}</div>
   )
+  }
 }

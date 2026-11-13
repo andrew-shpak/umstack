@@ -16,10 +16,14 @@ export interface BreadcrumbsProps {
   children?: RemixNode
 }
 
-export function Breadcrumbs(handle: Handle, setup: BreadcrumbsSetup = {}) {
+export function Breadcrumbs(handle: Handle<BreadcrumbsProps & { setup?: BreadcrumbsSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { size, radius, color, underline } = setup
 
-  return ({ disabled, class: className, children }: BreadcrumbsProps) => (
+  return () => {
+    const { disabled, class: className, children } = handle.props
+    return (
     <nav aria-label="Breadcrumb">
       <ol
         class={cls('breadcrumbs', className)}
@@ -33,6 +37,7 @@ export function Breadcrumbs(handle: Handle, setup: BreadcrumbsSetup = {}) {
       </ol>
     </nav>
   )
+  }
 }
 
 export interface BreadcrumbItemSetup {}
@@ -47,8 +52,11 @@ export interface BreadcrumbItemProps {
   children?: RemixNode
 }
 
-export function BreadcrumbItem(handle: Handle, _setup: BreadcrumbItemSetup = {}) {
-  return ({
+export function BreadcrumbItem(handle: Handle<BreadcrumbItemProps & { setup?: BreadcrumbItemSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const {
     href,
     isCurrent,
     startContent,
@@ -56,7 +64,8 @@ export function BreadcrumbItem(handle: Handle, _setup: BreadcrumbItemSetup = {})
     separator,
     class: className,
     children,
-  }: BreadcrumbItemProps) => (
+  } = handle.props
+    return (
     <li
       class={cls('breadcrumb-item', className)}
       {...(isCurrent ? { 'data-current': '', 'aria-current': 'page' as const } : {})}
@@ -88,4 +97,5 @@ export function BreadcrumbItem(handle: Handle, _setup: BreadcrumbItemSetup = {})
       )}
     </li>
   )
+  }
 }

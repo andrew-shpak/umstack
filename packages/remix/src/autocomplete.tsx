@@ -38,15 +38,22 @@ export interface AutocompleteViewProps extends AutocompleteFieldProps {
   onSelectionChange?: (keys: string[]) => void
 }
 
-export function Autocomplete(handle: Handle, setup: AutocompleteSetup = {}) {
-  return (props: AutocompleteProps) => <AutocompleteView setup={setup} {...props}
+export function Autocomplete(handle: Handle<AutocompleteProps & { setup?: AutocompleteSetup }>) {
+  const setup = handle.props.setup ?? {}
+
+  return () => {
+    const props = handle.props
+    return <AutocompleteView setup={setup} {...props}
     selectedKeys={props.value === undefined ? undefined : props.value ? [props.value] : []}
     defaultSelectedKeys={props.defaultValue ? [props.defaultValue] : []}
     onSelectionChange={keys => props.onSelectionChange?.(keys[0] ?? '', props.items?.find(item => item.value === keys[0])?.label ?? '')} />
+  }
 }
 
 /** Shared renderer for the single and multiple selection components. */
-export function AutocompleteView(handle: Handle, setup: AutocompleteSetup & { multiple?: boolean } = {}) {
+export function AutocompleteView(handle: Handle<AutocompleteViewProps & { setup?: AutocompleteSetup & { multiple?: boolean } }>) {
+  const setup = handle.props.setup ?? {}
+
   let props: AutocompleteViewProps = {}
   let state: AutocompleteState | undefined
   let controller: AutocompleteController | undefined
@@ -62,7 +69,9 @@ export function AutocompleteView(handle: Handle, setup: AutocompleteSetup & { mu
     if (props.validationBehavior === undefined && controller.validationBehavior === 'aria') void handle.update()
   })
 
-  return (next: AutocompleteViewProps) => {
+  return () => {
+    const next = handle.props
+
     props = next
     const options: AutocompleteOptions = { ...props, selectionMode: setup.multiple ? 'multiple' : 'single', label: props['aria-label'] || props.label || 'Suggestions' }
     if (!state) state = new AutocompleteState(options)

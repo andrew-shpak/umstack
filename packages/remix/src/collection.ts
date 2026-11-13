@@ -1,14 +1,20 @@
-import { on, ref } from '@remix-run/component'
+import { createMixin, on, ref } from '@remix-run/component'
 import type { Handle } from '@remix-run/component'
 import { CollectionController } from '@umstack/core'
 import type { CollectionOptions } from '@umstack/core'
 
-type ActionTarget = HTMLElement & { __eventMap?: { collectionaction: CustomEvent<{ key: string }> } }
+/** Controller events are browser-only; keep the listener bound to the current callback. */
+export const collectionAction = createMixin<HTMLElement, [callback: ((key: string) => void) | undefined]>((handle) => {
+  let callback: ((key: string) => void) | undefined
+  handle.addEventListener('insert', ({ node }) => {
+    node.addEventListener('collectionaction', event => {
+      callback?.((event as CustomEvent<{ key: string }>).detail.key)
+    }, { signal: handle.signal })
+  })
+  return (next) => { callback = next }
+}, { ssr: false })
 
-export const collectionAction = (callback: ((key: string) => void) | undefined) =>
-  on<ActionTarget>('collectionaction', event => callback?.(event.detail.key))
-
-export function createCollectionBinding(handle: Handle, kind: 'listbox' | 'menu', options: () => CollectionOptions) {
+export function createCollectionBinding(handle: Pick<Handle, 'id' | 'update' | 'queueTask' | 'signal'>, kind: 'listbox' | 'menu', options: () => CollectionOptions) {
   let controller: CollectionController | undefined
   const sync = () => controller?.update({
     ...options(),

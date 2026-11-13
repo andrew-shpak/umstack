@@ -27,7 +27,9 @@ export interface AvatarProps extends AvatarSetup {
   mix?: MixValue<HTMLSpanElement>
 }
 
-export function Avatar(handle: Handle, setup: AvatarSetup = {}) {
+export function Avatar(handle: Handle<AvatarProps & { setup?: AvatarSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let current: AvatarProps = {}
   let controller: AvatarImageController | undefined
   let status: AvatarImageStatus = 'empty'
@@ -41,7 +43,9 @@ export function Avatar(handle: Handle, setup: AvatarSetup = {}) {
     signal.addEventListener('abort', () => { controller = undefined }, { once: true })
     update()
   })
-  return (props: AvatarProps) => {
+  return () => {
+    const props = handle.props
+
     current = props
     const { color, size, radius, bordered, disabled } = { ...setup, ...props }
     const initials = avatarInitials(props.name ?? '')
@@ -79,7 +83,9 @@ export interface AvatarGroupProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function AvatarGroup(handle: Handle, setup: AvatarGroupSetup = {}) {
+export function AvatarGroup(handle: Handle<AvatarGroupProps & { setup?: AvatarGroupSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let current: AvatarGroupProps = {}
   let controller: AvatarGroupController | undefined
   const update = () => controller?.update({ max: current.max ?? setup.max, total: current.total, countLabel: current.countLabel })
@@ -89,7 +95,9 @@ export function AvatarGroup(handle: Handle, setup: AvatarGroupSetup = {}) {
     signal.addEventListener('abort', () => { controller = undefined }, { once: true })
     update()
   })
-  return (props: AvatarGroupProps) => {
+  return () => {
+    const props = handle.props
+
     current = props
     handle.queueTask(update)
     return (

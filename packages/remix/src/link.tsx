@@ -1,4 +1,6 @@
-import type { Handle, RemixNode } from '@remix-run/component'
+import type { Handle, MixValue, RemixNode } from '@remix-run/component'
+import { navigationAttributes } from './navigation.js'
+import type { LinkNavigationProps } from './navigation.js'
 import { cls } from '@umstack/core'
 import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
 import '@umstack/core/css/link'
@@ -13,7 +15,8 @@ export interface LinkSetup {
   disableAnimation?: boolean
 }
 
-export interface LinkProps {
+export interface LinkProps extends LinkNavigationProps {
+  mix?: MixValue<HTMLAnchorElement>
   'aria-label'?: string
   'aria-labelledby'?: string
   'aria-describedby'?: string
@@ -23,17 +26,24 @@ export interface LinkProps {
   children?: RemixNode
 }
 
-export function Link(handle: Handle, setup: LinkSetup = {}) {
+export function Link(handle: Handle<LinkProps & { setup?: LinkSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, size, underline, block, external, showAnchorIcon, disableAnimation } = setup
 
-  return ({
+  return () => {
+    const {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
-    'aria-describedby': ariaDescribedby, href, disabled, class: className, children }: LinkProps) => (
+    'aria-describedby': ariaDescribedby, href, disabled, class: className, children } = handle.props
+    return (
     <a
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
-        aria-describedby={ariaDescribedby}
+      {...(!disabled ? navigationAttributes(handle.props) : {})}
+      data-rmx-prefetch={!disabled && !external && !handle.props.documentNavigation ? handle.props.prefetch : undefined}
+      mix={handle.props.mix}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       href={disabled ? undefined : href}
       class={cls('link', className)}
       data-color={color}
@@ -68,4 +78,5 @@ export function Link(handle: Handle, setup: LinkSetup = {}) {
       )}
     </a>
   )
+  }
 }

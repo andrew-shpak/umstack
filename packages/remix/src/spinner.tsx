@@ -16,10 +16,14 @@ export interface SpinnerProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function Spinner(handle: Handle, setup: SpinnerSetup = {}) {
+export function Spinner(handle: Handle<SpinnerProps & { setup?: SpinnerSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { variant = 'default', color, size, disableAnimation } = setup
 
-  return ({ label, class: className, mix }: SpinnerProps) => {
+  return () => {
+    const { label, class: className, mix } = handle.props
+
     const barClass = variant === 'wave' ? 'spinner-wave-bar' : 'spinner-dot'
 
     return (

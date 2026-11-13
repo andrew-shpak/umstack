@@ -9,7 +9,12 @@ export interface MultiAutocompleteProps extends AutocompleteFieldProps {
   onSelectionChange?: (keys: string[]) => void
 }
 
-export function MultiAutocomplete(handle: Handle, setup: MultiAutocompleteSetup = {}) {
-  return (props: MultiAutocompleteProps) => <AutocompleteView setup={{ ...setup, multiple: true }} {...props}
+export function MultiAutocomplete(handle: Handle<MultiAutocompleteProps & { setup?: MultiAutocompleteSetup }>) {
+  const setup = handle.props.setup ?? {}
+
+  return () => {
+    const props = handle.props
+    return <AutocompleteView {...props} setup={{ ...setup, multiple: true }}
     selectedKeys={props.value} defaultSelectedKeys={props.defaultValue} />
+  }
 }

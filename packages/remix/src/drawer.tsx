@@ -22,9 +22,13 @@ export interface DrawerSlotProps {
   children?: RemixNode
 }
 
-export function Drawer(handle: Handle, setup: DrawerSetup = {}) {
+export function Drawer(handle: Handle<DrawerProps & { setup?: DrawerSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const binding = createDialogBinding(handle, 'drawer')
-  return (props: DrawerProps) => {
+  return () => {
+    const props = handle.props
+
     const { placement = 'right', size = 'md', dismissable = true, keyboardDismissDisabled = !dismissable,
       hideCloseButton = false, disableAnimation = false } = { ...setup, ...props }
     binding.update(props, { dismissable, keyboardDismissDisabled })
@@ -41,26 +45,41 @@ export function Drawer(handle: Handle, setup: DrawerSetup = {}) {
   }
 }
 
-export function DrawerHeader(handle: Handle, _setup: {} = {}) {
-  return ({ id, class: className, children }: DrawerSlotProps) => (
+export function DrawerHeader(handle: Handle<DrawerSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { id, class: className, children } = handle.props
+    return (
     <header id={id} class={cls('drawer-header', className)}>
       {children}
     </header>
   )
+  }
 }
 
-export function DrawerBody(handle: Handle, _setup: {} = {}) {
-  return ({ id, class: className, children }: DrawerSlotProps) => (
+export function DrawerBody(handle: Handle<DrawerSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { id, class: className, children } = handle.props
+    return (
     <div id={id} class={cls('drawer-body', className)}>
       {children}
     </div>
   )
+  }
 }
 
-export function DrawerFooter(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, children }: Omit<DrawerSlotProps, 'id'>) => (
+export function DrawerFooter(handle: Handle<Omit<DrawerSlotProps, 'id'> & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <footer class={cls('drawer-footer', className)}>
       {children}
     </footer>
   )
+  }
 }

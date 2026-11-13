@@ -21,7 +21,9 @@ export interface ChipProps {
   class?: string
 }
 
-export function Chip(handle: Handle, setup: ChipSetup = {}) {
+export function Chip(handle: Handle<ChipProps & { setup?: ChipSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { variant, color, size, radius, disabled } = setup
 
   let currentOnClose: ChipProps['onClose']
@@ -31,14 +33,16 @@ export function Chip(handle: Handle, setup: ChipSetup = {}) {
     currentOnClose?.()
   }
 
-  return ({
+  return () => {
+    const {
     onClose,
     avatar,
     startContent,
     endContent,
     children,
     class: className,
-  }: ChipProps) => {
+  } = handle.props
+
     currentOnClose = onClose
     const isCloseable = !!onClose
     const isDot = variant === 'dot'

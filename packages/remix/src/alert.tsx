@@ -19,7 +19,9 @@ export interface AlertProps {
   class?: string
 }
 
-export function Alert(handle: Handle, setup: AlertSetup = {}) {
+export function Alert(handle: Handle<AlertProps & { setup?: AlertSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const {
     variant = 'flat',
     color = 'default',
@@ -35,13 +37,15 @@ export function Alert(handle: Handle, setup: AlertSetup = {}) {
     alertEl.dataset.dismissing = 'true'
   }
 
-  return ({
+  return () => {
+    const {
     title,
     icon,
     children,
     onDismiss,
     class: className,
-  }: AlertProps) => {
+  } = handle.props
+
     currentOnDismiss = onDismiss
 
     return (

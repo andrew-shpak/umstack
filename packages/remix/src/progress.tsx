@@ -23,10 +23,13 @@ export interface ProgressProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function Progress(handle: Handle, setup: ProgressSetup = {}) {
+export function Progress(handle: Handle<ProgressProps & { setup?: ProgressSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, size, radius, striped, indeterminate, disableAnimation } = setup
 
-  return ({
+  return () => {
+    const {
     value: valueProp = 0,
     min: minProp = 0,
     max: maxProp = 100,
@@ -35,7 +38,8 @@ export function Progress(handle: Handle, setup: ProgressSetup = {}) {
     showValueLabel,
     class: className,
     mix,
-  }: ProgressProps) => {
+  } = handle.props
+
     let pct = progressPercent(valueProp, minProp, maxProp)
     let displayValue = valueLabel || `${Math.round(pct)}%`
 

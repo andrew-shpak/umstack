@@ -15,10 +15,14 @@ export interface SkeletonProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function Skeleton(handle: Handle, setup: SkeletonSetup = {}) {
+export function Skeleton(handle: Handle<SkeletonProps & { setup?: SkeletonSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { radius, disableAnimation } = setup
 
-  return ({ loaded, class: className, children, mix }: SkeletonProps) => (
+  return () => {
+    const { loaded, class: className, children, mix } = handle.props
+    return (
     <div
       class={cls('skeleton', className)}
       data-loaded={loaded ? 'true' : undefined}
@@ -29,4 +33,5 @@ export function Skeleton(handle: Handle, setup: SkeletonSetup = {}) {
       {children}
     </div>
   )
+  }
 }

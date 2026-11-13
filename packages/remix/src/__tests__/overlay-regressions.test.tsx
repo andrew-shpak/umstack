@@ -19,6 +19,7 @@ function toggle(node: HTMLElement, open: boolean) {
   if (opened.has(node) === open) return
   if (open) opened.add(node)
   else opened.delete(node)
+  node.style.display = open ? 'block' : 'none'
   const event = new Event('toggle')
   Object.defineProperty(event, 'newState', { value: open ? 'open' : 'closed' })
   void Promise.resolve().then(() => node.dispatchEvent(event))

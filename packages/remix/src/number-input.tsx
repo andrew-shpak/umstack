@@ -65,7 +65,9 @@ function renderStepperIcon(direction: 'up' | 'down') {
   )
 }
 
-export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
+export function NumberInput(handle: Handle<NumberInputProps & { setup?: NumberInputSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let {
     variant = 'flat',
     color = 'default',
@@ -112,7 +114,8 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
     dispatchUpdateEvents()
   }
 
-  return ({
+  return () => {
+    const {
     name,
     value,
     defaultValue,
@@ -130,7 +133,8 @@ export function NumberInput(handle: Handle, setup: NumberInputSetup = {}) {
     endContent,
     onValueChange,
     class: className,
-  }: NumberInputProps) => {
+  } = handle.props
+
     controlledValue = value
     handle.queueTask(syncControlledValue)
     const isInvalid = !!errorMessage

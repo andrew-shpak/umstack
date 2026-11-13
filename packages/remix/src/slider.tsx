@@ -26,7 +26,9 @@ export interface SliderProps {
   class?: string
 }
 
-export function Slider(handle: Handle, setup: SliderSetup = {}) {
+export function Slider(handle: Handle<SliderProps & { setup?: SliderSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color = 'default', size = 'md', showValue } = setup
 
   let currentValue: number | undefined
@@ -34,7 +36,8 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
   let controlledValue: number | undefined
   let inputElement: HTMLInputElement | undefined
 
-  return ({
+  return () => {
+    const {
     id,
     name,
     value,
@@ -48,7 +51,8 @@ export function Slider(handle: Handle, setup: SliderSetup = {}) {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     class: className,
-  }: SliderProps) => {
+  } = handle.props
+
     controlledValue = value
     if (initialValue === undefined) initialValue = defaultValue ?? min
     if (value !== undefined) {

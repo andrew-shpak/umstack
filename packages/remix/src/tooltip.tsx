@@ -29,7 +29,9 @@ function getPlacementSide(placement: TooltipPlacement): string {
   return 'right'
 }
 
-export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
+export function Tooltip(handle: Handle<TooltipProps & { setup?: TooltipSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let {
     color,
     radius = 'sm',
@@ -132,12 +134,14 @@ export function Tooltip(handle: Handle, setup: TooltipSetup = {}) {
     closeTooltip()
   }
 
-  return ({
+  return () => {
+    const {
     content,
     isDisabled = false,
     class: className,
     children,
-  }: TooltipProps) => {
+  } = handle.props
+
     disabled = isDisabled
     handle.queueTask(() => {
       describe?.()

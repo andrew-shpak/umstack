@@ -27,9 +27,13 @@ export interface ModalSlotProps {
   children?: RemixNode
 }
 
-export function Modal(handle: Handle, setup: ModalSetup = {}) {
+export function Modal(handle: Handle<ModalProps & { setup?: ModalSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const binding = createDialogBinding(handle, 'modal')
-  return (props: ModalProps) => {
+  return () => {
+    const props = handle.props
+
     const { size = 'md', radius = 'lg', placement = 'auto', shadow = 'lg', backdrop = 'opaque', scrollBehavior = 'normal',
       dismissable = true, keyboardDismissDisabled = false, hideCloseButton = false, disableAnimation = false } = { ...setup, ...props }
     binding.update(props, { dismissable, keyboardDismissDisabled })
@@ -48,26 +52,41 @@ export function Modal(handle: Handle, setup: ModalSetup = {}) {
   }
 }
 
-export function ModalHeader(handle: Handle, _setup: {} = {}) {
-  return ({ id, class: className, children }: ModalSlotProps) => (
+export function ModalHeader(handle: Handle<ModalSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { id, class: className, children } = handle.props
+    return (
     <header id={id} class={cls('modal-header', className)}>
       {children}
     </header>
   )
+  }
 }
 
-export function ModalBody(handle: Handle, _setup: {} = {}) {
-  return ({ id, class: className, children }: ModalSlotProps) => (
+export function ModalBody(handle: Handle<ModalSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { id, class: className, children } = handle.props
+    return (
     <div id={id} class={cls('modal-body', className)}>
       {children}
     </div>
   )
+  }
 }
 
-export function ModalFooter(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, children }: Omit<ModalSlotProps, 'id'>) => (
+export function ModalFooter(handle: Handle<Omit<ModalSlotProps, 'id'> & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <footer class={cls('modal-footer', className)}>
       {children}
     </footer>
   )
+  }
 }

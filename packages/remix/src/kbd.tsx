@@ -58,10 +58,14 @@ export interface KbdProps {
   mix?: MixValue<HTMLElement>
 }
 
-export function Kbd(handle: Handle, setup: KbdSetup = {}) {
+export function Kbd(handle: Handle<KbdProps & { setup?: KbdSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { size } = setup
 
-  return ({ keys, class: className, children, mix }: KbdProps) => (
+  return () => {
+    const { keys, class: className, children, mix } = handle.props
+    return (
     <kbd class={cls('kbd', className)} data-size={size} mix={mix}>
       {keys?.map((key) => (
         <abbr key={key} class="kbd-abbr" title={labels[key]}>
@@ -71,4 +75,5 @@ export function Kbd(handle: Handle, setup: KbdSetup = {}) {
       {children && <span>{children}</span>}
     </kbd>
   )
+  }
 }

@@ -16,7 +16,7 @@ export interface CalendarProps extends CalendarOptions {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function Calendar(handle: Handle) {
+export function Calendar(handle: Handle<CalendarProps>) {
   let state: CalendarState | undefined
   let props: CalendarProps = {}
   let root: HTMLDivElement | undefined
@@ -39,7 +39,9 @@ export function Calendar(handle: Handle) {
   const page = (direction: -1 | 1) => { state!.page(direction); notifyFocus(); update() }
   const pick = (month: number, year: number) => { state!.setMonthYear(month, year); notifyFocus(); update() }
 
-  return (next: CalendarProps) => {
+  return () => {
+    const next = handle.props
+
     props = next
     if (!state) state = new CalendarState(props)
     else state.sync(props)

@@ -18,8 +18,8 @@ Use the `@umstack/remix` adapter with `@remix-run/component`. Treat Remix 3 as i
 
 An umstack Remix component has two stages:
 
-- A function receives `handle: Handle` and setup options once for a mounted instance.
-- Its returned function receives changing render props and returns JSX.
+- A function receives `handle: Handle<Props>` once for a mounted instance. Initial setup options are available at `handle.props.setup`.
+- Its returned zero-argument function reads changing values from `handle.props` and returns JSX. Context providers use `Handle<Props, ContextValue>`; the first generic is always props.
 
 Pass setup-only values through the JSX `setup` prop. Pass changing values and callbacks as ordinary JSX props. Read the actual interfaces; some components intentionally also expose configuration through render props.
 

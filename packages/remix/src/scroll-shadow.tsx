@@ -16,10 +16,14 @@ export interface ScrollShadowProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function ScrollShadow(handle: Handle, setup: ScrollShadowSetup = {}) {
+export function ScrollShadow(handle: Handle<ScrollShadowProps & { setup?: ScrollShadowSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { size, orientation = 'vertical', hideScrollBar } = setup
 
-  return ({ class: className, children, mix }: ScrollShadowProps) => (
+  return () => {
+    const { class: className, children, mix } = handle.props
+    return (
     <div
       class={cls('scroll-shadow', className)}
       data-size={size}
@@ -34,4 +38,5 @@ export function ScrollShadow(handle: Handle, setup: ScrollShadowSetup = {}) {
       {children}
     </div>
   )
+  }
 }

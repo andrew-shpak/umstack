@@ -4,7 +4,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from 'vite
 import { Toast, ToastRegion } from '../toast.js'
 
 let root: ReturnType<typeof createRoot>
-beforeAll(() => Object.defineProperty(HTMLElement.prototype, 'showPopover', { configurable: true, value: vi.fn() }))
+beforeAll(() => Object.defineProperty(HTMLElement.prototype, 'showPopover', { configurable: true, value(this: HTMLElement) { this.style.display = 'block' } }))
 afterAll(() => Reflect.deleteProperty(HTMLElement.prototype, 'showPopover'))
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => { root?.dispose(); document.body.replaceChildren(); vi.useRealTimers() })

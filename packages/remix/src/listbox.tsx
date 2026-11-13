@@ -16,11 +16,15 @@ export interface ListboxProps extends CollectionOptions {
   children?: RemixNode
 }
 
-export function Listbox(handle: Handle, setup: ListboxSetup = {}) {
+export function Listbox(handle: Handle<ListboxProps & { setup?: ListboxSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let current: ListboxProps = {}
   const binding = createCollectionBinding(handle, 'listbox', () => ({ selectionMode: setup.selectionMode, ...current }))
 
-  return (props: ListboxProps) => {
+  return () => {
+    const props = handle.props
+
     current = props
     handle.queueTask(binding.sync)
     return (
@@ -52,8 +56,11 @@ export interface ListboxItemProps {
   children?: RemixNode
 }
 
-export function ListboxItem(handle: Handle, _setup: {} = {}) {
-  return ({
+export function ListboxItem(handle: Handle<ListboxItemProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const {
     value,
     textValue,
     onAction,
@@ -65,7 +72,8 @@ export function ListboxItem(handle: Handle, _setup: {} = {}) {
     disabled,
     class: className,
     children,
-  }: ListboxItemProps) => (
+  } = handle.props
+    return (
     <div
       class={cls('listbox-item', className)}
       role="option"
@@ -90,6 +98,7 @@ export function ListboxItem(handle: Handle, _setup: {} = {}) {
       {endContent && <span class="listbox-item-end">{endContent}</span>}
     </div>
   )
+  }
 }
 
 export interface ListboxSectionProps {
@@ -99,11 +108,16 @@ export interface ListboxSectionProps {
   children?: RemixNode
 }
 
-export function ListboxSection(handle: Handle, _setup: {} = {}) {
-  return ({ title, 'aria-label': label, class: className, children }: ListboxSectionProps) => (
+export function ListboxSection(handle: Handle<ListboxSectionProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { title, 'aria-label': label, class: className, children } = handle.props
+    return (
     <div class={cls('listbox-section', className)} role="group" aria-label={label ?? title}>
       {title && <div class="listbox-section-title">{title}</div>}
       {children}
     </div>
   )
+  }
 }

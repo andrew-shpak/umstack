@@ -21,7 +21,9 @@ export interface BadgeProps {
   class?: string
 }
 
-export function Badge(handle: Handle, setup: BadgeSetup = {}) {
+export function Badge(handle: Handle<BadgeProps & { setup?: BadgeSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const {
     variant,
     color,
@@ -32,7 +34,9 @@ export function Badge(handle: Handle, setup: BadgeSetup = {}) {
     disableAnimation,
   } = setup
 
-  return ({ content, invisible, dot, children, class: className }: BadgeProps) => {
+  return () => {
+    const { content, invisible, dot, children, class: className } = handle.props
+
     const contentStr = content != null ? String(content) : ''
     const isOneChar = contentStr.length === 1
 

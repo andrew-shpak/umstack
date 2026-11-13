@@ -26,9 +26,13 @@ export interface UserProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function User(handle: Handle, setup: UserSetup = {}) {
+export function User(handle: Handle<UserProps & { setup?: UserSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { avatarColor, avatarSize = 'sm', avatarRadius } = setup
-  return (props: UserProps) => (
+  return () => {
+    const props = handle.props
+    return (
     <div class={cls('user', props.class)} tabIndex={props.focusable && !props.disabled ? 0 : undefined} aria-disabled={props.disabled ? 'true' : undefined} mix={props.mix}>
       {props.avatar ?? <Avatar setup={{ color: avatarColor, size: avatarSize, radius: avatarRadius }}
         src={props.avatarSrc} name={props.avatarName ?? (typeof props.name === 'string' ? props.name : '')} alt={props.avatarAlt}
@@ -40,4 +44,5 @@ export function User(handle: Handle, setup: UserSetup = {}) {
       {props.children}
     </div>
   )
+  }
 }

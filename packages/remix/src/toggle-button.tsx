@@ -21,13 +21,17 @@ export interface ToggleButtonProps {
   children?: RemixNode
 }
 
-export function ToggleButton(handle: Handle, setup: ToggleButtonSetup = {}) {
+export function ToggleButton(handle: Handle<ToggleButtonProps & { setup?: ToggleButtonSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { variant = 'default', color = 'default', size = 'md', iconOnly, disableAnimation } = setup
 
-  return ({
+  return () => {
+    const {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
-    'aria-describedby': ariaDescribedby, isSelected, disabled, class: className, children }: ToggleButtonProps) => (
+    'aria-describedby': ariaDescribedby, isSelected, disabled, class: className, children } = handle.props
+    return (
     <button
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
@@ -47,6 +51,7 @@ export function ToggleButton(handle: Handle, setup: ToggleButtonSetup = {}) {
       {children}
     </button>
   )
+  }
 }
 
 export interface ToggleButtonGroupSetup {
@@ -58,10 +63,14 @@ export interface ToggleButtonGroupProps {
   children?: RemixNode
 }
 
-export function ToggleButtonGroup(handle: Handle, setup: ToggleButtonGroupSetup = {}) {
+export function ToggleButtonGroup(handle: Handle<ToggleButtonGroupProps & { setup?: ToggleButtonGroupSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { orientation = 'horizontal' } = setup
 
-  return ({ class: className, children }: ToggleButtonGroupProps) => (
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <div
       class={cls('toggle-btn-group', className)}
       role="group"
@@ -70,4 +79,5 @@ export function ToggleButtonGroup(handle: Handle, setup: ToggleButtonGroupSetup 
       {children}
     </div>
   )
+  }
 }

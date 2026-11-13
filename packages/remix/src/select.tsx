@@ -29,11 +29,15 @@ export interface SelectProps {
 }
 
 
-export function Select(handle: Handle, setup: SelectSetup = {}) {
+export function Select(handle: Handle<SelectProps & { setup?: SelectSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { variant, color, size, radius, labelPlacement = 'outside', clearable = false } = setup
   let current: SelectProps = {}
   let controller: NativeSelectController
-  return (props: SelectProps) => {
+  return () => {
+    const props = handle.props
+
     current = props
     controller ??= new NativeSelectController({
       defaultValue: props.defaultValue,

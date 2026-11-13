@@ -19,7 +19,9 @@ export interface InputOTPProps {
   class?: string
 }
 
-export function InputOTP(handle: Handle, setup: InputOTPSetup = {}) {
+export function InputOTP(handle: Handle<InputOTPProps & { setup?: InputOTPSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, size } = setup
   let props: InputOTPProps = {}
   let length = 6
@@ -48,7 +50,9 @@ export function InputOTP(handle: Handle, setup: InputOTPSetup = {}) {
     handle.update()
   }
 
-  return (current: InputOTPProps) => {
+  return () => {
+    const current = handle.props
+
     props = current
     const requestedLength = current.length ?? 6
     length = Number.isFinite(requestedLength) ? Math.max(1, Math.floor(requestedLength)) : 6

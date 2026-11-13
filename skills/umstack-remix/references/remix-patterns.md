@@ -9,7 +9,7 @@ import { Button } from '@umstack/remix/button'
 import { Input } from '@umstack/remix/input'
 import '@umstack/core/css'
 
-export function NameEditor(handle: Handle, _setup: {}) {
+export function NameEditor(handle: Handle) {
   let name = ''
   let savedName = ''
 

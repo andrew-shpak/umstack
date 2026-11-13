@@ -44,7 +44,9 @@ export interface InputProps {
   class?: string
 }
 
-export function Input(handle: Handle, setup: InputSetup = {}) {
+export function Input(handle: Handle<InputProps & { setup?: InputSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let {
     type = 'text',
     variant,
@@ -70,7 +72,8 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
     inputEl.dispatchEvent(new Event('input', { bubbles: true }))
   }
 
-  return ({
+  return () => {
+    const {
     name,
     value,
     defaultValue,
@@ -90,7 +93,8 @@ export function Input(handle: Handle, setup: InputSetup = {}) {
     pattern,
     onValueChange,
     class: className,
-  }: InputProps) => {
+  } = handle.props
+
     controlledValue = value
     handle.queueTask(syncControlledValue)
     let isInside = labelPlacement === 'inside'

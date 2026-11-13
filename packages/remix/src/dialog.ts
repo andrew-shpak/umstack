@@ -23,7 +23,7 @@ export interface DialogProps {
 
 let nextDialog = 0
 /** One stable binding; current props and controller options are committed after rendering. */
-export function createDialogBinding(handle: Handle, kind: 'modal' | 'drawer' | 'alert-dialog') {
+export function createDialogBinding(handle: Pick<Handle, 'id' | 'update' | 'queueTask' | 'signal'>, kind: 'modal' | 'drawer' | 'alert-dialog') {
   const id = `um-remix-dialog-${++nextDialog}`
   let current: DialogProps = {}
   let behavior: Pick<DialogOptions, 'dismissable' | 'keyboardDismissDisabled'> = {}

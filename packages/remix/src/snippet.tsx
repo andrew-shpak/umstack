@@ -20,7 +20,9 @@ export interface SnippetProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function Snippet(handle: Handle, setup: SnippetSetup = {}) {
+export function Snippet(handle: Handle<SnippetProps & { setup?: SnippetSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let {
     variant,
     color,
@@ -61,7 +63,9 @@ export function Snippet(handle: Handle, setup: SnippetSetup = {}) {
     }
   }
 
-  return ({ class: className, children, mix }: SnippetProps) => (
+  return () => {
+    const { class: className, children, mix } = handle.props
+    return (
     <div
       class={cls('snippet', className)}
       data-variant={variant}
@@ -99,4 +103,5 @@ export function Snippet(handle: Handle, setup: SnippetSetup = {}) {
       )}
     </div>
   )
+  }
 }

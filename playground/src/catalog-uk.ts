@@ -273,5 +273,20 @@ export const catalogUk: Readonly<Record<string, string>> = {
   "Contextual text popup on hover or focus.": "Контекстна текстова підказка під час наведення або фокуса.",
   "Dropdown menu triggered by a button click.": "Розкривне меню, яке відкривається кнопкою.",
   "Dropdown selection with search and custom rendering.": "Вибір із випадного списку з пошуком і власним відображенням.",
-  "Native single-choice select with platform keyboard, touch, validation, and form behavior.": "Нативний список одиничного вибору з платформною клавіатурою, дотиками, перевіркою та поведінкою форми."
+  "Native single-choice select with platform keyboard, touch, validation, and form behavior.": "Нативний список одиничного вибору з платформною клавіатурою, дотиками, перевіркою та поведінкою форми.",
+  "Name the native action and attach supplementary descriptions; required for icon-only actions without visible text.": "Надайте нативній дії доступну назву та додаткові описи; це обов’язково для дій лише з піктограмою без видимого тексту.",
+  "Native form submission, reset, and constraint validation. Remix also supports frame navigation.": "Нативне надсилання форми, скидання та перевірка обмежень. Remix також підтримує навігацію фреймами.",
+  "Remix: target a named frame and optionally override its content URL.": "Remix: вкажіть іменований фрейм і за потреби перевизначте URL його вмісту.",
+  "Remix: choose whether intercepted navigation resets focus and scroll.": "Remix: визначте, чи перехоплена навігація скидає фокус і прокручування.",
+  "Remix: browser history behavior for intercepted navigation.": "Remix: поведінка історії браузера для перехопленої навігації.",
+  "Remix: bypass frame interception for native document navigation.": "Remix: вимкніть перехоплення фреймами для нативної навігації документа.",
+  "Remix: destination, submission method, encoding and browsing context; native validation and submitter values remain intact.": "Remix: адреса, метод надсилання, кодування та контекст перегляду; нативна перевірка й значення кнопки надсилання зберігаються.",
+  "Selection and initial reset default. React/Solid/Remix support controlled checked; Angular uses [(checked)], Vue uses v-model, and Svelte supports bind:checked. See the Switch contract for reset ownership.": "Вибір і початкове значення для скидання. React/Solid/Remix підтримують керований checked; Angular використовує [(checked)], Vue — v-model, а Svelte підтримує bind:checked. Правила керування скиданням описані в контракті Switch.",
+  "Remix and Svelte user changes. React/Solid use native onChange; Vue emits update:modelValue; Angular model generates checkedChange.": "Зміни користувача в Remix і Svelte. React/Solid використовують нативний onChange; Vue надсилає update:modelValue; модель Angular генерує checkedChange.",
+  "Read-only switches remain focusable and submit if checked. Disabled switches never submit. Read-only switches are exempt from required validation.": "Перемикачі лише для читання залишаються доступними для фокуса й надсилають значення, якщо вибрані. Вимкнені перемикачі не надсилають значень. Перемикачі лише для читання не перевіряються як обов’язкові.",
+  "Native form entry name and checked value (default: on). Unchecked switches omit their entry.": "Ім’я нативного поля форми та значення вибраного перемикача (типово on). Невибрані перемикачі не додають поля.",
+  "IDs of external helper text. Use ariaDescribedby in Angular/Vue/Svelte, aria-describedby in React/Solid/Remix/Web.": "Ідентифікатори зовнішнього допоміжного тексту. Використовуйте ariaDescribedby в Angular/Vue/Svelte та aria-describedby в React/Solid/Remix/Web.",
+  "Remix: opt-in frame prefetching when the host application runs the Remix navigation runtime.": "Remix: попереднє завантаження фреймів за вибором, коли застосунок запускає середовище навігації Remix.",
+  "Remix: opt-in prefetching; omitted for disabled links.": "Remix: попереднє завантаження за вибором; не застосовується до вимкнених посилань.",
+
 }

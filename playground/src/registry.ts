@@ -50,6 +50,13 @@ const collectionProps: PropEntry[] = [
   { name: 'um-action', type: 'CustomEvent<{ key: string }>', description: 'Activation via click, Enter, or Space. Remix: onAction(key).' },
 ]
 
+const remixNavigationProps: PropEntry[] = [
+  { name: 'frameTarget / frameSrc', type: 'string', description: 'Remix: target a named frame and optionally override its content URL.' },
+  { name: 'resetFocus / resetScroll', type: "'after-transition' | 'manual'", description: 'Remix: choose whether intercepted navigation resets focus and scroll.' },
+  { name: 'history', type: "'push' | 'replace'", description: 'Remix: browser history behavior for intercepted navigation.' },
+  { name: 'documentNavigation', type: 'boolean', description: 'Remix: bypass frame interception for native document navigation.' },
+]
+
 export const registry: ComponentEntry[] = [
   {
     name: 'UMSystem Workflow',
@@ -154,8 +161,10 @@ form.addEventListener('submit', event => {
 
   {
     name: 'Form', slug: 'form', category: 'Forms', status: 'stable',
-    description: 'Native form submission, reset, and constraint validation.',
+    description: 'Native form submission, reset, and constraint validation. Remix also supports frame navigation.',
     props: [
+      ...remixNavigationProps,
+      { name: 'action / method / encType / target', type: 'native form attributes', description: 'Remix: destination, submission method, encoding and browsing context; native validation and submitter values remain intact.' },
       { name: 'validation-behavior', type: "'native' | 'aria'", default: "'native'", description: 'Use native validation or application-managed ARIA validation.' },
       { name: 'inline', type: 'boolean', default: 'false', description: 'Arrange the fields horizontally.' },
       { name: 'um-submit', type: 'CustomEvent<{ event: SubmitEvent; data: FormData }>', description: 'Cancel this event to prevent native navigation. Includes the submit button value.' },
@@ -743,6 +752,9 @@ form.addEventListener('submit', event => {
     category: 'Navigation',
     description: 'Styled anchor link with color, underline, and external support.',
     status: 'stable',
+    props: [...remixNavigationProps,
+      { name: 'prefetch', type: "'intent' | 'viewport'", description: 'Remix: opt-in frame prefetching when the host application runs the Remix navigation runtime.' },
+    ],
   },
   {
     name: 'Menu',
@@ -816,9 +828,11 @@ form.addEventListener('submit', event => {
     name: 'NavLink',
     slug: 'nav-link',
     category: 'Navigation',
-    description: 'UMSystem sidebar link with an explicit active state, primary indicator, and hover animations.',
+    description: 'UMSystem sidebar link with an explicit active state, primary indicator, and hover animations. Available in all seven adapters; use the framework selector below.',
     status: 'stable',
     props: [
+      ...remixNavigationProps,
+      { name: 'prefetch', type: "'intent' | 'viewport'", description: 'Remix: opt-in prefetching; omitted for disabled links.' },
       { name: 'href', type: 'string', description: 'Native anchor destination. Routing and active matching remain with the application.' },
       { name: 'active', type: 'boolean', default: 'false', description: 'Apply the primary active surface and aria-current="page".' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Prevent navigation and remove the link from keyboard tab order.' },

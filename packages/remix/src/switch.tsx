@@ -30,7 +30,9 @@ export interface SwitchProps {
   children?: RemixNode
 }
 
-export function Switch(handle: Handle, setup: SwitchSetup = {}) {
+export function Switch(handle: Handle<SwitchProps & { setup?: SwitchSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color = 'primary', size = 'md', disableAnimation } = setup
   let inputElement: HTMLInputElement | undefined
   let selected: boolean | undefined
@@ -41,7 +43,8 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
     if (inputElement) inputElement.checked = currentChecked
   }
 
-  return ({
+  return () => {
+    const {
     id,
     name,
     value,
@@ -59,7 +62,8 @@ export function Switch(handle: Handle, setup: SwitchSetup = {}) {
     'aria-describedby': ariaDescribedby,
     class: className,
     children,
-  }: SwitchProps) => {
+  } = handle.props
+
     if (selected === undefined) {
       selected = defaultChecked ?? false
       initialChecked = selected

@@ -20,7 +20,9 @@ export interface UploadProps extends UploadOptions {
   onFilesRejected?: (rejected: RejectedFile[]) => void
 }
 
-export function Upload(handle: Handle, setup: UploadSetup = {}) {
+export function Upload(handle: Handle<UploadProps & { setup?: UploadSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let props: UploadProps = {}
   let controller: UploadController | undefined
   let input: HTMLInputElement | undefined
@@ -46,7 +48,9 @@ export function Upload(handle: Handle, setup: UploadSetup = {}) {
     })
   }
 
-  return (next: UploadProps) => {
+  return () => {
+    const next = handle.props
+
     props = next
     const { name, label, description, hint, disabled, required, class: className, placeholder = 'Drop files here or click to browse' } = props
     const { accept, multiple, maxSize } = getOptions()

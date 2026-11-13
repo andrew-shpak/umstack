@@ -4,7 +4,9 @@ import { Autocomplete } from '@umstack/remix/autocomplete'
 import { MultiAutocomplete } from '@umstack/remix/multi-autocomplete'
 import type { AutocompleteItem } from '@umstack/remix'
 
-function AutoSaveExample(handle: Handle, setup: { multiple: boolean; items: readonly AutocompleteItem[] }) {
+function AutoSaveExample(handle: Handle<{ multiple: boolean; items: readonly AutocompleteItem[] }>) {
+  const setup = handle.props
+
   let form: HTMLFormElement | undefined
   let saved = 'No submission'
   let submissions = 0
@@ -30,7 +32,7 @@ function AutoSaveExample(handle: Handle, setup: { multiple: boolean; items: read
 
 export function mountRemixAutocomplete(container: HTMLElement, multiple: boolean, items: readonly AutocompleteItem[]): () => void {
   const root = createRoot(container)
-  root.render(<AutoSaveExample setup={{ multiple, items }} />)
+  root.render(<AutoSaveExample multiple={multiple} items={items} />)
   root.flush()
   return () => root.dispose()
 }

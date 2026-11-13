@@ -13,7 +13,9 @@ export interface ToastRegionProps {
   children?: RemixNode
 }
 
-export function ToastRegion(handle: Handle, setup: ToastRegionSetup = {}) {
+export function ToastRegion(handle: Handle<ToastRegionProps & { setup?: ToastRegionSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { placement } = setup
   const bind = ref((node: HTMLDivElement, signal) => {
     node.showPopover()
@@ -22,7 +24,9 @@ export function ToastRegion(handle: Handle, setup: ToastRegionSetup = {}) {
     }, { once: true })
   })
 
-  return ({ class: className, children, label = 'Notifications' }: ToastRegionProps) => (
+  return () => {
+    const { class: className, children, label = 'Notifications' } = handle.props
+    return (
     <div
       class={cls('toast-region', className)}
       popover="manual"
@@ -35,6 +39,7 @@ export function ToastRegion(handle: Handle, setup: ToastRegionSetup = {}) {
       {children}
     </div>
   )
+  }
 }
 
 export interface ToastSetup {
@@ -53,7 +58,9 @@ export interface ToastProps {
   children?: RemixNode
 }
 
-export function Toast(handle: Handle, setup: ToastSetup = {}) {
+export function Toast(handle: Handle<ToastProps & { setup?: ToastSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, variant, closeable } = setup
 
   let props: ToastProps = {}
@@ -74,7 +81,9 @@ export function Toast(handle: Handle, setup: ToastSetup = {}) {
     signal.addEventListener('abort', () => { cleanup(); timer.stop(); node = undefined }, { once: true })
   })
 
-  return (next: ToastProps) => {
+  return () => {
+    const next = handle.props
+
     props = next
     const { title, icon, class: className, children, duration = 5000 } = props
     handle.queueTask(syncDuration)

@@ -24,10 +24,13 @@ export interface ProgressCircleProps {
   mix?: MixValue<HTMLDivElement>
 }
 
-export function ProgressCircle(handle: Handle, setup: ProgressCircleSetup = {}) {
+export function ProgressCircle(handle: Handle<ProgressCircleProps & { setup?: ProgressCircleSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, size, strokeWidth = 3, indeterminate, disableAnimation } = setup
 
-  return ({
+  return () => {
+    const {
     value: valueProp = 0,
     min: minProp = 0,
     max: maxProp = 100,
@@ -35,7 +38,8 @@ export function ProgressCircle(handle: Handle, setup: ProgressCircleSetup = {}) 
     children,
     label,
     mix,
-  }: ProgressCircleProps) => {
+  } = handle.props
+
     let pct = progressPercent(valueProp, minProp, maxProp)
     let offset = indeterminate ? 0 : CIRCUMFERENCE - (pct / 100) * CIRCUMFERENCE
 

@@ -31,13 +31,16 @@ export interface CheckboxProps {
   children?: RemixNode
 }
 
-export function Checkbox(handle: Handle, setup: CheckboxSetup = {}) {
+export function Checkbox(handle: Handle<CheckboxProps & { setup?: CheckboxSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { color, size, radius, lineThrough, disableAnimation } = setup
   const group = handle.context.get(CheckboxGroup)
   group?.addEventListener('change', () => handle.update(), { signal: handle.signal })
   let inputElement: HTMLInputElement | undefined
 
-  return ({
+  return () => {
+    const {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     'aria-describedby': ariaDescribedby,
@@ -52,7 +55,8 @@ export function Checkbox(handle: Handle, setup: CheckboxSetup = {}) {
     onValueChange,
     class: className,
     children,
-  }: CheckboxProps) => {
+  } = handle.props
+
     const groupProps = group?.props
     const resolvedDisabled = disabled || groupProps?.disabled
     const resolvedReadOnly = readOnly || groupProps?.readOnly

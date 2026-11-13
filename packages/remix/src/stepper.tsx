@@ -19,7 +19,9 @@ export interface StepperProps {
 }
 
 /** Value-based wizard progress, with the circles and finite ping from UMSystem WizardStepper. */
-export function Stepper(handle: Handle, setup: StepperProps = {}) {
+export function Stepper(handle: Handle<StepperProps & { setup?: StepperProps }>) {
+  const setup = handle.props.setup ?? {}
+
   let current: StepperProps = {}
   let element: HTMLElement | undefined
   let activeStep: string | undefined
@@ -112,7 +114,9 @@ export function Stepper(handle: Handle, setup: StepperProps = {}) {
       select(enabled[next])
     }),
   ]
-  return (props: StepperProps) => {
+  return () => {
+    const props = handle.props
+
     current = { ...setup, ...props }
     handle.queueTask(sync)
     return <nav class={cls('stepper', current.class)} aria-label={current.label ?? 'Progress'}
@@ -138,8 +142,12 @@ export interface StepperItemProps {
   children?: RemixNode
 }
 
-export function StepperItem(handle: Handle, _setup: Partial<StepperItemProps> = {}) {
-  return (props: StepperItemProps) => {
+export function StepperItem(handle: Handle<StepperItemProps & { setup?: Partial<StepperItemProps> }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const props = handle.props
+
     const descriptionId = `${handle.id}-description`
     const errorId = `${handle.id}-error`
     const describedBy = [props.description != null ? descriptionId : '', props.errorMessage != null ? errorId : ''].filter(Boolean).join(' ')

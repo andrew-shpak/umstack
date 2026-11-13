@@ -21,13 +21,17 @@ export interface EmptyStateProps {
 }
 
 /** A labelled empty collection with a decorative icon and optional next actions. */
-export function EmptyState(handle: Handle, setup: EmptyStateSetup = {}) {
+export function EmptyState(handle: Handle<EmptyStateProps & { setup?: EmptyStateSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const { size = 'default', variant = 'framed', headingLevel = 3, shadow, disableAnimation } = setup
   const Title = `h${headingLevel}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   const titleId = `${handle.id}-empty-state-title`
   const descriptionId = `${handle.id}-empty-state-description`
 
-  return ({ title, description, icon, action, children, class: className }: EmptyStateProps) => (
+  return () => {
+    const { title, description, icon, action, children, class: className } = handle.props
+    return (
     <section
       class={cls('empty-state', className)}
       data-size={size}
@@ -45,4 +49,5 @@ export function EmptyState(handle: Handle, setup: EmptyStateSetup = {}) {
       {(action != null || children != null) && <div class="empty-state-actions">{action}{children}</div>}
     </section>
   )
+  }
 }

@@ -33,7 +33,9 @@ export interface TextareaProps {
   class?: string
 }
 
-export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
+export function Textarea(handle: Handle<TextareaProps & { setup?: TextareaSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let {
     variant,
     color,
@@ -57,7 +59,8 @@ export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
     textareaEl.dispatchEvent(new Event('input', { bubbles: true }))
   }
 
-  return ({
+  return () => {
+    const {
     name,
     value,
     defaultValue,
@@ -75,7 +78,8 @@ export function Textarea(handle: Handle, setup: TextareaSetup = {}) {
     endContent,
     onValueChange,
     class: className,
-  }: TextareaProps) => {
+  } = handle.props
+
     controlledValue = value
     handle.queueTask(syncControlledValue)
     let isInside = labelPlacement === 'inside'

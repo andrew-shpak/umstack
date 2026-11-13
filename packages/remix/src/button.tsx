@@ -46,7 +46,9 @@ function combineMix<T extends HTMLElement>(
   return [...base, rippleRef] as MixValue<T>
 }
 
-export function Button(handle: Handle, setup: ButtonSetup = {}) {
+export function Button(handle: Handle<ButtonProps & { setup?: ButtonSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   // Group appearance fills in whatever this button leaves unset, like the reference ButtonGroup context.
   const group = handle.context.get(ButtonGroup)
   group?.addEventListener('change', () => handle.update(), { signal: handle.signal })
@@ -71,7 +73,8 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
   let rippleAnchor = ref((node: HTMLAnchorElement, signal: AbortSignal) => attachRippleHandler(node, signal))
   let rippleButton = ref((node: HTMLButtonElement, signal: AbortSignal) => attachRippleHandler(node, signal))
 
-  return ({
+  return () => {
+    const {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     'aria-describedby': ariaDescribedby,
@@ -88,7 +91,8 @@ export function Button(handle: Handle, setup: ButtonSetup = {}) {
     class: className,
     children,
     mix,
-  }: ButtonProps) => {
+  } = handle.props
+
     let groupSetup = group?.setup
     let isDisabled = disabled || loading || group?.disabled
 
@@ -174,13 +178,17 @@ class ButtonGroupContext extends EventTarget {
   disabled = false
 }
 
-export function ButtonGroup(handle: Handle<ButtonGroupContext>, setup: ButtonGroupSetup = {}) {
+export function ButtonGroup(handle: Handle<ButtonGroupProps & { setup?: ButtonGroupSetup }, ButtonGroupContext>) {
+  const setup = handle.props.setup ?? {}
+
   let { variant, color, size, fullWidth } = setup
   const context = new ButtonGroupContext()
   context.setup = setup
   handle.context.set(context)
 
-  return ({ disabled, class: className, children }: ButtonGroupProps) => {
+  return () => {
+    const { disabled, class: className, children } = handle.props
+
     if (context.disabled !== Boolean(disabled)) {
       context.disabled = Boolean(disabled)
       // Notify after reconciliation so removed buttons cannot schedule stale renders.

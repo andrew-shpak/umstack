@@ -354,3 +354,8 @@ This bounded change does not close the remaining Switch styling, compound
 content, or broader collection/date adapter gaps. See the
 [release review and decision](decisions/2026-11-13-adapter-switch-parity.md) for
 upstream sources and verification limits.
+
+
+## Remix runtime baseline
+
+The Remix adapter targets `@remix-run/component` 1.2.0. Link/NavLink prefetch and frame navigation, Form submission attributes, and current `handle.props` authoring are documented in [Remix integration](components/remix.md). These options are specific to Remix and do not imply routing parity in the other adapters.

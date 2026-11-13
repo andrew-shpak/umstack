@@ -20,7 +20,9 @@ export interface CardProps {
   children?: RemixNode
 }
 
-export function Card(handle: Handle, setup: CardSetup = {}) {
+export function Card(handle: Handle<CardProps & { setup?: CardSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const {
     radius,
     shadow,
@@ -33,7 +35,9 @@ export function Card(handle: Handle, setup: CardSetup = {}) {
     disabled,
   } = setup
 
-  return ({ class: className, children }: CardProps) => (
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <div
       class={cls('card', className)}
       data-radius={radius}
@@ -49,6 +53,7 @@ export function Card(handle: Handle, setup: CardSetup = {}) {
       {children}
     </div>
   )
+  }
 }
 
 export interface CardSlotProps {
@@ -56,20 +61,35 @@ export interface CardSlotProps {
   children?: RemixNode
 }
 
-export function CardHeader(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, children }: CardSlotProps) => (
+export function CardHeader(handle: Handle<CardSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <header class={cls('card-header', className)}>{children}</header>
   )
+  }
 }
 
-export function CardBody(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, children }: CardSlotProps) => (
+export function CardBody(handle: Handle<CardSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <div class={cls('card-body', className)}>{children}</div>
   )
+  }
 }
 
-export function CardFooter(handle: Handle, _setup: {} = {}) {
-  return ({ class: className, children }: CardSlotProps) => (
+export function CardFooter(handle: Handle<CardSlotProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { class: className, children } = handle.props
+    return (
     <footer class={cls('card-footer', className)}>{children}</footer>
   )
+  }
 }

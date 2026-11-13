@@ -10,6 +10,7 @@ beforeAll(() => {
   // jsdom lacks top-layer APIs. Actual visibility and dismissal are tested in Chromium.
   for (const [method, state] of [['showPopover', 'open'], ['hidePopover', 'closed']] as const) {
     Object.defineProperty(HTMLElement.prototype, method, { configurable: true, value: function(this: HTMLElement) {
+      this.style.display = state === 'open' ? 'block' : 'none'
       const event = new Event('toggle')
       Object.defineProperty(event, 'newState', { value: state })
       this.dispatchEvent(event)

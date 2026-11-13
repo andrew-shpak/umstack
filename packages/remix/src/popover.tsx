@@ -48,7 +48,9 @@ export function controlledDismiss(inside: () => Array<Element | undefined>, requ
   }
 }
 
-export function Popover(handle: Handle, setup: PopoverSetup = {}) {
+export function Popover(handle: Handle<PopoverProps & { setup?: PopoverSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   let { placement = 'bottom', showArrow, role = 'dialog', disableAnimation } = setup
 
   let popoverEl: HTMLElement | undefined
@@ -114,7 +116,9 @@ export function Popover(handle: Handle, setup: PopoverSetup = {}) {
     handle.queueTask(commitOpenState)
   })
 
-  return (props: PopoverProps) => {
+  return () => {
+    const props = handle.props
+
     current = props
     const { id: propsId, open, trigger, class: className, children } = props
     if (!initialized) {

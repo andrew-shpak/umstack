@@ -5,8 +5,8 @@ Applies to this package and every component in `src/`. Also read the [root guida
 ## Runtime and component structure
 
 - This is the Remix 3 adapter. Import rendering APIs and types from `@remix-run/component`; never use React hooks or import `react`/`react-dom` here.
-- Components receive `handle: Handle` first. Most receive a typed `*Setup` object second and return a render function that receives current `*Props`. Follow the target component's existing split: several newer components expose only a props interface.
-- Keep construction-time configuration in setup and read changing values and callbacks from the current render props. Do not capture the first render's handler or treat setup as reactive.
+- Components receive one `handle: Handle<Props>` and return a zero-argument render function that reads `handle.props`. Context providers use `Handle<Props, ContextValue>`; the first generic is props. Most components accept a typed `setup` property, read once from `handle.props.setup`, alongside their changing `*Props`. Several newer components expose only a props interface.
+- Keep construction-time configuration in setup and read changing values and callbacks from `handle.props` in the render closure. Do not capture the first render's handler or treat setup as reactive.
 - Keep local state in the component closure and call `handle.update()` after mutations that affect rendering. Use `handle.queueTask()` for work that requires the reconciled DOM.
 - Bind events with `mix={[on(...)]}` and obtain DOM nodes with `ref(...)`. Preserve caller-provided mixins when combining internal behavior.
 - Tie listeners, observers, subscriptions, and delayed work to the `ref` abort signal or `handle.signal`; clear retained nodes on disposal. Use existing context patterns for compound components.

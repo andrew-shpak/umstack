@@ -22,7 +22,9 @@ export interface TabsProps extends TabsSetup {
   children?: RemixNode
 }
 
-export function Tabs(handle: Handle, setup: TabsSetup = {}) {
+export function Tabs(handle: Handle<TabsProps & { setup?: TabsSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const id = `tabs-${handle.id}`
   let current: TabsProps = {}
   let element: HTMLElement | undefined
@@ -143,7 +145,9 @@ export function Tabs(handle: Handle, setup: TabsSetup = {}) {
     }),
   ]
 
-  return (props: TabsProps) => {
+  return () => {
+    const props = handle.props
+
     current = { ...setup, ...props }
     const { variant, color, size, radius, fullWidth, class: className, children } = current
     handle.queueTask(sync)
@@ -173,8 +177,12 @@ export interface TabListProps extends TabListSetup {
   children?: RemixNode
 }
 
-export function TabList(handle: Handle, setup: TabListSetup = {}) {
-  return ({ vertical = setup.vertical, ariaLabel, class: className, children }: TabListProps) => (
+export function TabList(handle: Handle<TabListProps & { setup?: TabListSetup }>) {
+  const setup = handle.props.setup ?? {}
+
+  return () => {
+    const { vertical = setup.vertical, ariaLabel, class: className, children } = handle.props
+    return (
     <div
       class={cls('tabs-list', className)}
       role="tablist"
@@ -186,6 +194,7 @@ export function TabList(handle: Handle, setup: TabListSetup = {}) {
       {children}
     </div>
   )
+  }
 }
 
 export interface TabSetup {}
@@ -198,8 +207,12 @@ export interface TabProps {
   children?: RemixNode
 }
 
-export function Tab(handle: Handle, _setup: TabSetup = {}) {
-  return ({ id, selected, disabled, class: className, children }: TabProps) => (
+export function Tab(handle: Handle<TabProps & { setup?: TabSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { id, selected, disabled, class: className, children } = handle.props
+    return (
     <button
       type="button"
       class={cls('tab', className)}
@@ -217,6 +230,7 @@ export function Tab(handle: Handle, _setup: TabSetup = {}) {
       {children}
     </button>
   )
+  }
 }
 
 export interface TabPanelSetup {}
@@ -228,8 +242,12 @@ export interface TabPanelProps {
   children?: RemixNode
 }
 
-export function TabPanel(handle: Handle, _setup: TabPanelSetup = {}) {
-  return ({ id, hidden, class: className, children }: TabPanelProps) => (
+export function TabPanel(handle: Handle<TabPanelProps & { setup?: TabPanelSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { id, hidden, class: className, children } = handle.props
+    return (
     <div
       class={cls('tab-panel', className)}
       role="tabpanel"
@@ -242,4 +260,5 @@ export function TabPanel(handle: Handle, _setup: TabPanelSetup = {}) {
       {children}
     </div>
   )
+  }
 }

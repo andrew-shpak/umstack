@@ -42,7 +42,9 @@ export interface SearchInputProps {
 }
 
 /** Search field with immediate value changes and a cancellable debounced search. */
-export function SearchInput(handle: Handle, setup: SearchInputSetup = {}) {
+export function SearchInput(handle: Handle<SearchInputProps & { setup?: SearchInputSetup }>) {
+  const setup = handle.props.setup ?? {}
+
   const {
     variant = 'bordered', color = 'default', size = 'md', radius,
     labelPlacement = 'outside', clearable = true, disableAnimation = false,
@@ -120,7 +122,9 @@ export function SearchInput(handle: Handle, setup: SearchInputSetup = {}) {
     }, { once: true })
   })
 
-  return (next: SearchInputProps) => {
+  return () => {
+    const next = handle.props
+
     if (!initialized) { draft = next.defaultValue ?? ''; initialized = true }
     // A controlled owner accepting the pending query must retain its debounce.
     // Replacing that query externally still invalidates the queued search.

@@ -14,10 +14,14 @@ export interface MenuProps extends CollectionOptions {
   children?: RemixNode
 }
 
-export function Menu(handle: Handle, _setup: MenuSetup = {}) {
+export function Menu(handle: Handle<MenuProps & { setup?: MenuSetup }>) {
+  const _setup = handle.props.setup ?? {}
+
   let current: MenuProps = {}
   const binding = createCollectionBinding(handle, 'menu', () => current)
-  return (props: MenuProps) => {
+  return () => {
+    const props = handle.props
+
     current = props
     handle.queueTask(binding.sync)
     return (
@@ -50,8 +54,11 @@ export interface MenuItemProps {
   children?: RemixNode
 }
 
-export function MenuItem(handle: Handle, _setup: {} = {}) {
-  return ({
+export function MenuItem(handle: Handle<MenuItemProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const {
     value,
     textValue,
     onAction,
@@ -64,7 +71,8 @@ export function MenuItem(handle: Handle, _setup: {} = {}) {
     danger,
     class: className,
     children,
-  }: MenuItemProps) => (
+  } = handle.props
+    return (
     <div
       class={cls('menu-item', className)}
       role="menuitem"
@@ -89,6 +97,7 @@ export function MenuItem(handle: Handle, _setup: {} = {}) {
       {shortcut && <span class="menu-item-shortcut">{shortcut}</span>}
     </div>
   )
+  }
 }
 
 export interface MenuSectionProps {
@@ -98,15 +107,22 @@ export interface MenuSectionProps {
   children?: RemixNode
 }
 
-export function MenuSection(handle: Handle, _setup: {} = {}) {
-  return ({ title, 'aria-label': label, class: className, children }: MenuSectionProps) => (
+export function MenuSection(handle: Handle<MenuSectionProps & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
+  return () => {
+    const { title, 'aria-label': label, class: className, children } = handle.props
+    return (
     <div class={cls('menu-section', className)} role="group" aria-label={label ?? title}>
       {title && <div class="menu-section-title">{title}</div>}
       {children}
     </div>
   )
+  }
 }
 
-export function MenuDivider(handle: Handle, _setup: {} = {}) {
+export function MenuDivider(handle: Handle<{} & { setup?: {} }>) {
+  const _setup = handle.props.setup ?? {}
+
   return () => <hr class="menu-divider" />
 }

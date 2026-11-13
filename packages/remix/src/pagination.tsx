@@ -11,7 +11,9 @@ export interface PaginationProps extends PaginationOptions {
   renderSummary?: (page: number, total: number) => RemixNode
 }
 
-export function Pagination(handle: Handle, props: Partial<PaginationProps> = {}) {
+export function Pagination(handle: Handle<PaginationProps & { setup?: Partial<PaginationProps> }>) {
+  const props = handle.props.setup ?? {}
+
   let value = props.defaultPage ?? 1
   let initialized = false
   let nav: HTMLElement | undefined
@@ -21,7 +23,9 @@ export function Pagination(handle: Handle, props: Partial<PaginationProps> = {})
       ?? nav.querySelector<HTMLButtonElement>('button:not(:disabled)')
     target?.focus()
   }
-  return (current: PaginationProps) => {
+  return () => {
+    const current = handle.props
+
     if (!initialized) { value = current.defaultPage ?? value; initialized = true }
     const total = pageCount(current.total)
     const page = clampPage(current.page ?? value, total)
