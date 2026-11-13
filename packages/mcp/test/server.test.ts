@@ -1,0 +1,164 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { test } from 'node:test'
+import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
+import { createServer } from '../dist/server.js'
+import { frameworkIds } from '../src/catalog-types.ts'
+import type { Catalog } from '../src/catalog-types.ts'
+
+const source = 'export function Pagination() { return "pagination" }'
+const catalog: Catalog = {
+  version: '0.1.0',
+  frameworks: frameworkIds.map(id => ({
+    id, packageName: `@umstack/${id}`, version: '0.1.0',
+    peerDependencies: {}, exports: ['.', './pagination'], setup: `Install @umstack/${id}`,
+  })),
+  components: [{
+    slug: 'pagination', name: 'Pagination', description: 'Navigate result pages', category: 'Navigation',
+    implementations: {
+      web: { exportName: 'UmPagination', importPath: '@umstack/web', files: [{ path: 'packages/web/src/components/pagination.ts', content: source }] },
+      remix: { exportName: 'Pagination', importPath: '@umstack/remix/pagination', files: [{ path: 'packages/remix/src/pagination.tsx', content: source }] },
+    },
+  }],
+  guides: [{ slug: 'pagination', title: 'Pagination contract', content: '# Pagination\nAccessible page navigation.' }],
+}
+
+async function withClient(run: (client: Client) => Promise<void>) {
+  const server = createServer(catalog)
+  const client = new Client({ name: 'umstack-mcp-test', version: '0.1.0' })
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
+  try {
+    await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
+    await run(client)
+  } finally {
+    await client.close()
+    await server.close()
+  }
+}
+
+function textContent(result: { content?: unknown }) {
+  assert.ok(Array.isArray(result.content))
+  const first = result.content[0] as { type: string; text: string }
+  assert.equal(first.type, 'text')
+  return first.text
+}
+
+test('all tools are discoverable, read-only, and require an explicit framework for source', async () => {
+  await withClient(async client => {
+    const { tools } = await client.listTools()
+    assert.deepEqual(tools.map(tool => tool.name).sort(), ['get_component', 'get_guide', 'get_setup', 'list_components', 'list_guides'])
+    for (const tool of tools) {
+      assert.equal(tool.annotations?.readOnlyHint, true)
+      assert.equal(tool.annotations?.destructiveHint, false)
+      assert.equal(tool.annotations?.openWorldHint, false)
+    }
+    const component = tools.find(tool => tool.name === 'get_component')!
+    assert.deepEqual(component.inputSchema.required, ['slug', 'framework'])
+    assert.equal(component.inputSchema.additionalProperties, false)
+  })
+})
+
+test('component discovery filters actual availability and never includes implementation source', async () => {
+  await withClient(async client => {
+    const found = await client.callTool({ name: 'list_components', arguments: { query: 'PAGES', category: 'navigation', framework: 'web' } })
+    const entries = JSON.parse(textContent(found))
+    assert.equal(entries.length, 1)
+    assert.deepEqual(entries[0].frameworks, ['web', 'remix'])
+    assert.ok(!('implementations' in entries[0]))
+    assert.ok(!textContent(found).includes(source))
+    for (const framework of ['angular', 'react']) {
+      const unavailable = await client.callTool({ name: 'list_components', arguments: { framework } })
+      assert.deepEqual(JSON.parse(textContent(unavailable)), [])
+    }
+  })
+})
+
+test('component retrieval returns exact source and errors for unavailable or unknown components', async () => {
+  await withClient(async client => {
+    const found = await client.callTool({ name: 'get_component', arguments: { slug: 'pagination', framework: 'remix' } })
+    const component = JSON.parse(textContent(found))
+    assert.equal(component.implementation.importPath, '@umstack/remix/pagination')
+    assert.equal(component.implementation.files[0].content, source)
+    for (const args of [{ slug: 'pagination', framework: 'angular' }, { slug: 'missing', framework: 'web' }]) {
+      const failed = await client.callTool({ name: 'get_component', arguments: args })
+      assert.equal(failed.isError, true)
+    }
+  })
+})
+
+test('strict schemas reject malformed input and unknown framework values', async () => {
+  await withClient(async client => {
+    for (const args of [
+      { slug: 'pagination' },
+      { slug: 'pagination', framework: 'unknown' },
+      { slug: 'pagination', framework: 'web', path: '/etc/passwd' },
+      { slug: '', framework: 'web' },
+    ]) {
+      const failed = await client.callTool({ name: 'get_component', arguments: args })
+      assert.equal(failed.isError, true)
+    }
+  })
+})
+
+test('guides, setup, and resources return catalog content through MCP', async () => {
+  await withClient(async client => {
+    const setup = await client.callTool({ name: 'get_setup', arguments: { framework: 'remix' } })
+    assert.equal(JSON.parse(textContent(setup)).setup, 'Install @umstack/remix')
+    const guides = await client.callTool({ name: 'list_guides', arguments: { query: 'accessible' } })
+    assert.deepEqual(JSON.parse(textContent(guides)), [{ slug: 'pagination', title: 'Pagination contract' }])
+    const guide = await client.callTool({ name: 'get_guide', arguments: { slug: 'pagination' } })
+    assert.equal(JSON.parse(textContent(guide)).content, catalog.guides[0].content)
+    const missing = await client.callTool({ name: 'get_guide', arguments: { slug: '../../etc/passwd' } })
+    assert.equal(missing.isError, true)
+
+    const listed = await client.listResources()
+    assert.equal(listed.resources.length, 1 + frameworkIds.length + catalog.guides.length)
+    const summary = await client.readResource({ uri: 'umstack://catalog' })
+    const summaryText = summary.contents[0]
+    assert.ok('text' in summaryText)
+    assert.ok(!summaryText.text.includes(source))
+    assert.equal(JSON.parse(summaryText.text).components[0].slug, 'pagination')
+    const setupResource = await client.readResource({ uri: 'umstack://setup/remix' })
+    assert.ok('text' in setupResource.contents[0])
+    assert.equal(JSON.parse(setupResource.contents[0].text).setup, 'Install @umstack/remix')
+    const guideResource = await client.readResource({ uri: 'umstack://guide/pagination' })
+    assert.ok('text' in guideResource.contents[0])
+    assert.equal(guideResource.contents[0].text, catalog.guides[0].content)
+    await assert.rejects(() => client.readResource({ uri: 'umstack://guide/missing' }))
+  })
+})
+
+test('built stdio executable serves the bundled catalog from an unrelated working directory', async () => {
+  const cwd = await mkdtemp(join(tmpdir(), 'umstack-mcp-'))
+  const client = new Client({ name: 'umstack-stdio-test', version: '0.1.0' })
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    args: [fileURLToPath(new URL('../dist/index.js', import.meta.url))],
+    cwd,
+    stderr: 'pipe',
+  })
+  let stderr = ''
+  transport.stderr?.on('data', chunk => { stderr += String(chunk) })
+  try {
+    await client.connect(transport)
+    const found = await client.callTool({ name: 'get_component', arguments: { slug: 'pagination', framework: 'remix' } })
+    assert.notEqual(found.isError, true, textContent(found))
+    assert.equal(JSON.parse(textContent(found)).implementation.importPath, '@umstack/remix/pagination')
+    for (const framework of ['react', 'angular']) {
+      const unavailable = await client.callTool({ name: 'get_component', arguments: { slug: 'pagination', framework } })
+      assert.equal(unavailable.isError, true)
+    }
+    const setup = await client.callTool({ name: 'get_setup', arguments: { framework: 'web' } })
+    assert.equal(JSON.parse(textContent(setup)).packageName, '@umstack/web')
+    const guides = await client.callTool({ name: 'list_guides', arguments: {} })
+    assert.ok(JSON.parse(textContent(guides)).length > 0)
+  } finally {
+    await client.close()
+    await rm(cwd, { recursive: true, force: true })
+  }
+  assert.equal(stderr, '')
+})
