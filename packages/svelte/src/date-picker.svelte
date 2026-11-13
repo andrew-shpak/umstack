@@ -107,6 +107,7 @@
 
   let wrapperRef: HTMLElement | undefined = $state(undefined)
   let popoverRef: HTMLElement | undefined = $state(undefined)
+  let inputRef: HTMLInputElement | undefined = $state(undefined)
   let isOpen = $state(false)
   let displayedMonth = $state(getMonthStart(parseDateValue(value) ?? new Date()))
 
@@ -154,6 +155,7 @@
     displayedMonth = getMonthStart(date)
     isOpen = false
     syncPopover(false)
+    inputRef?.focus({ preventScroll: true })
     onValueChange?.(val)
   }
 
@@ -205,6 +207,7 @@
       <div class="date-picker-field">
         <input type="hidden" {name} {value} />
         <input
+          bind:this={inputRef}
           class="date-picker-input"
           {id}
           type="text"
@@ -280,7 +283,7 @@
                 data-disabled={day.disabled ? 'true' : undefined}
                 disabled={day.disabled || disabled}
                 aria-label={day.key}
-                onmousedown={(e) => { e.preventDefault(); selectDate(day.date) }}
+                onclick={() => selectDate(day.date)}
               >
                 {day.label}
               </button>

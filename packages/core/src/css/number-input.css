@@ -324,4 +324,24 @@
 		width: 0.625rem;
 		height: 0.625rem;
 	}
+
+  .number-input-wrapper, .number-input-field-wrapper, .number-input-inner-wrapper, .number-input {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  .number-input-wrapper { overflow-wrap: anywhere; }
+
+  @media (max-width: 639px) {
+    .number-input-wrapper[data-label-placement="outside-left"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .number-input { font-size: max(1rem, 16px); }
+    .number-input-stepper-wrapper { flex-direction: row; }
+    .number-input-stepper { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

@@ -248,4 +248,23 @@
 		pointer-events: auto;
 	}
 
+
+  .textarea-wrapper, .textarea-main-wrapper, .textarea-field-wrapper, .textarea-inner-wrapper, .textarea {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  .textarea-wrapper { overflow-wrap: anywhere; }
+
+  @media (max-width: 639px) {
+    .textarea-wrapper[data-label-placement="outside-left"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .textarea { font-size: max(1rem, 16px); }
+    .textarea-inner-wrapper > .clear-button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

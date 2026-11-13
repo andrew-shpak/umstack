@@ -1,5 +1,8 @@
 @layer components {
 	.menu {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		box-sizing: border-box;
 		width: 100%;
 		padding: 0.25rem;
 		outline: none;
@@ -7,6 +10,7 @@
 		&[aria-orientation="horizontal"] {
 			display: flex;
 			flex-direction: row;
+			overflow-x: auto;
 		}
 	}
 
@@ -64,6 +68,8 @@
 		flex-shrink: 0;
 	}
 	.menu-item-content {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 		flex: 1;
 	}
 	.menu-item-shortcut {
@@ -81,8 +87,16 @@
 		font-weight: 500;
 	}
 	.menu-divider {
+		border: 0;
 		height: 1px;
 		background-color: var(--um-divider);
 		margin: 0.25rem 0;
 	}
+}
+
+@layer components {
+  .menu[aria-orientation="horizontal"] > * { flex-shrink: 0; max-inline-size: 100%; }
+  @media (pointer: coarse) {
+    .menu-item { min-block-size: 2.75rem; box-sizing: border-box; }
+  }
 }

@@ -1,5 +1,8 @@
 @layer components {
 	.listbox {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		box-sizing: border-box;
 		width: 100%;
 		padding: 0.25rem;
 		outline: none;
@@ -7,6 +10,7 @@
 		&[aria-orientation="horizontal"] {
 			display: flex;
 			flex-direction: row;
+			overflow-x: auto;
 		}
 	}
 
@@ -69,6 +73,8 @@
 	}
 
 	.listbox-item-content {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 		flex: 1;
 	}
 	.listbox-item-description {
@@ -86,4 +92,11 @@
 		background-color: var(--um-divider);
 		margin: 0.25rem 0;
 	}
+}
+
+@layer components {
+  .listbox[aria-orientation="horizontal"] > * { flex-shrink: 0; max-inline-size: 100%; }
+  @media (pointer: coarse) {
+    .listbox-item { min-block-size: 2.75rem; box-sizing: border-box; }
+  }
 }

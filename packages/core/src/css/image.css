@@ -1,5 +1,7 @@
 @layer components {
 	.img-frame {
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		position: relative;
 		&[data-shadow="sm"] {
 			box-shadow: var(--um-shadow-small);
@@ -34,6 +36,8 @@
 	}
 
 	.img {
+		max-inline-size: 100%;
+		block-size: auto;
 		position: relative;
 		z-index: 1;
 		opacity: 0;

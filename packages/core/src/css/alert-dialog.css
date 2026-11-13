@@ -36,6 +36,7 @@
     display: flex;
     flex-direction: column;
     position: relative;
+    overflow-wrap: anywhere;
 
     /* ── Entry / exit animation ──────────────── */
 
@@ -229,9 +230,30 @@
   .alert-dialog-footer {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
     gap: 0.5rem;
     padding: 1rem 1.5rem 1.5rem;
     justify-content: center;
+  }
+
+  @media (max-width: 639px), (max-height: 479px) {
+    .alert-dialog {
+      width: calc(100% - 2rem);
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .alert-dialog-header,
+    .alert-dialog-body {
+      flex-shrink: 0;
+      min-inline-size: 0;
+    }
+
+    .alert-dialog-footer {
+      padding-block-end: max(1.5rem, env(safe-area-inset-bottom));
+    }
   }
 
   /* ── Scroll lock ─────────────────────────────── */

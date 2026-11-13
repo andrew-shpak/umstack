@@ -1,5 +1,5 @@
 import { categories, registry, type ComponentEntry } from '../registry'
-import { el, clear, chevron } from '../ui'
+import { el, chevron } from '../ui'
 
 export function renderSidebar(
   container: HTMLElement,
@@ -9,6 +9,7 @@ export function renderSidebar(
     className: 'sidebar__search',
     type: 'text',
     placeholder: 'Search components...',
+    'aria-label': 'Search components',
     autocomplete: 'off',
     spellcheck: 'false',
   }) as HTMLInputElement
@@ -30,7 +31,7 @@ export function renderSidebar(
     let components = registry.filter((c) => c.category === cat)
     if (components.length === 0) continue
 
-    let itemsContainer = el('div', { className: 'sidebar__items' })
+    let itemsContainer = el('div', { className: 'sidebar__items', id: `category-${categoryGroups.length}` })
     let items: { entry: ComponentEntry; li: HTMLElement }[] = []
 
     for (let entry of components) {
@@ -57,8 +58,12 @@ export function renderSidebar(
       'button',
       {
         className: 'sidebar__category',
+        type: 'button',
+        'aria-expanded': 'true',
+        'aria-controls': itemsContainer.id,
         onClick() {
           header.classList.toggle('collapsed')
+          header.setAttribute('aria-expanded', String(!header.classList.contains('collapsed')))
         },
       },
       chev,
@@ -84,16 +89,15 @@ export function renderSidebar(
       group.header.style.display = visibleCount > 0 ? '' : 'none'
       group.items.style.display = visibleCount > 0 ? '' : 'none'
       // Expand categories while searching
-      if (query) group.header.classList.remove('collapsed')
+      if (query) {
+        group.header.classList.remove('collapsed')
+        group.header.setAttribute('aria-expanded', 'true')
+      }
     }
   })
 
-  // Keyboard shortcut: / to focus search
+  // Escape clears search; the page owns opening/closing mobile navigation.
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== searchInput) {
-      e.preventDefault()
-      searchInput.focus()
-    }
     if (e.key === 'Escape' && document.activeElement === searchInput) {
       searchInput.value = ''
       searchInput.dispatchEvent(new Event('input'))
@@ -102,10 +106,15 @@ export function renderSidebar(
   })
 
   return {
+    focusSearch() {
+      searchInput.focus()
+    },
     setActive(slug: string | null) {
       for (let group of categoryGroups) {
         for (let { entry, li } of group.components) {
           li.classList.toggle('active', entry.slug === slug)
+          if (entry.slug === slug) li.setAttribute('aria-current', 'page')
+          else li.removeAttribute('aria-current')
         }
       }
     },

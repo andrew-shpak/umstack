@@ -78,4 +78,8 @@
     .search-input-wrapper :is(.input-field-wrapper, .search-input-icon, .search-input-clear) { transition: none; }
     .search-input-clear, .search-input-clear:active { transform: none; }
   }
+
+  @media (pointer: coarse) {
+    .search-input-clear { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

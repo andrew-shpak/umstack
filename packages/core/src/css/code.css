@@ -13,6 +13,10 @@
       var(--code-surface);
     color: var(--code-ink);
     white-space: nowrap;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
     box-shadow: inset 0 1px 0 color-mix(in oklch, var(--um-white) 50%, transparent);
 
     &:not([data-size]),

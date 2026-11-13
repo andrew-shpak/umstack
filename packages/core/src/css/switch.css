@@ -225,4 +225,11 @@
 			transition: none;
 		}
 	}
+
+  .switch { min-inline-size: 0; max-inline-size: 100%; }
+  .switch-label { min-inline-size: 0; overflow-wrap: anywhere; }
+
+  @media (pointer: coarse) {
+    .switch { min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+  }
 }

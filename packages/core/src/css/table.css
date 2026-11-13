@@ -1,4 +1,10 @@
 @layer components {
+	:where(um-table) {
+		display: block;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+
 	.table-root {
 		--table-radius: var(--um-radius-large);
 		--table-border: var(--um-divider);
@@ -12,7 +18,10 @@
 
 		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		width: 100%;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		overflow: clip;
 		border-radius: var(--table-radius);
 		background: var(--table-surface-muted);
@@ -24,6 +33,8 @@
 
 	.table-wrapper {
 		width: 100%;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		overflow: auto;
 		overscroll-behavior-x: contain;
 		scrollbar-gutter: stable both-edges;
@@ -128,6 +139,7 @@
 		background: inherit;
 		font-size: var(--um-font-size-small);
 		vertical-align: middle;
+		overflow-wrap: anywhere;
 	}
 
 	.table-root[data-compact="true"] .table-cell {
@@ -157,10 +169,14 @@
 
 	.table-footer {
 		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		min-inline-size: 0;
 		align-items: center;
 		padding: 0.875rem 1rem 1rem;
 		border-top: 1px solid var(--table-border);
 		background: inherit;
+		overflow-wrap: anywhere;
 	}
 
 	.table-empty {

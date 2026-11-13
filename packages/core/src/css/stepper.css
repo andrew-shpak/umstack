@@ -86,3 +86,9 @@
   @keyframes um-stepper-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .stepper, .stepper * { animation: none; transition: none; } }
 }
+
+@layer components {
+  .stepper { min-inline-size: 0; max-inline-size: 100%; }
+  .stepper:not([data-orientation="vertical"]) .stepper-list { overflow-x: auto; padding-block: 0.5rem; }
+  .stepper:not([data-orientation="vertical"]) .stepper-item { flex: 1 0 4.5rem; }
+}

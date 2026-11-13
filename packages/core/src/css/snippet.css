@@ -7,6 +7,9 @@
 		align-items: center;
 		justify-content: space-between;
 		height: fit-content;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		box-sizing: border-box;
 		gap: 0.5rem;
 
 		&[data-color="primary"] {
@@ -88,6 +91,8 @@
 	}
 
 	.snippet-pre {
+		min-inline-size: 0;
+		overflow-x: auto;
 		background-color: transparent;
 		color: inherit;
 		font-family:
@@ -98,10 +103,12 @@
 		white-space: nowrap;
 	}
 	.snippet-content {
+		min-inline-size: 0;
 		display: flex;
 		flex-direction: column;
 	}
 	.snippet-symbol {
+		flex-shrink: 0;
 		user-select: none;
 	}
 
@@ -161,4 +168,10 @@
 			scale: 1;
 		}
 	}
+}
+
+@layer components {
+  @media (pointer: coarse) {
+    .snippet-copy { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

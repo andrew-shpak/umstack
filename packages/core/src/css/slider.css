@@ -117,4 +117,20 @@
 			outline-offset: 2px;
 		}
 	}
+
+  .slider, .slider-input { min-inline-size: 0; max-inline-size: 100%; }
+  .slider-label-wrapper { flex-wrap: wrap; gap: 0.25rem 0.75rem; overflow-wrap: anywhere; }
+  .slider-input { touch-action: pan-y; }
+
+  @media (pointer: coarse) {
+    /* Grow the input's hit area while keeping the painted track thin. */
+    .slider-input {
+      min-block-size: 2.75rem;
+      background-size: 100% var(--slider-track-height);
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .slider-input::-webkit-slider-thumb { margin-block-start: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2); }
+    .slider-input::-moz-range-track { block-size: var(--slider-track-height); background: transparent; }
+  }
 }

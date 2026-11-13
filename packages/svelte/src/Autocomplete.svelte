@@ -96,13 +96,23 @@
     syncPopover(false)
   }
 
+  function toggleFromButton() {
+    if (disabled || readOnly) return
+    const shouldOpen = !isOpen
+    inputRef?.focus({ preventScroll: true })
+    if (shouldOpen) open()
+    else close()
+  }
+
   function selectItem(index: number) {
+    if (disabled || readOnly) return
     const item = filteredItems[index]
     if (!item || item.disabled) return
     value = item.label
     selectedValue = item.value
     onSelectionChange?.(item.value, item.label)
     onInputChange?.(item.label)
+    inputRef?.focus({ preventScroll: true })
     close()
   }
 
@@ -229,21 +239,21 @@
           </span>
         {/if}
         {#if !readOnly}
-          <span
+          <button
+            type="button"
             class="autocomplete-icon"
-            aria-hidden="true"
-            onmousedown={(e) => {
-              e.preventDefault()
-              if (disabled || readOnly) return
-              if (isOpen) close()
-              else open()
-              inputRef?.focus()
-            }}
+            aria-label="Toggle suggestions"
+            aria-haspopup="listbox"
+            aria-expanded={isOpen}
+            aria-controls={listboxId}
+            {disabled}
+            onmousedown={(e) => e.preventDefault()}
+            onclick={toggleFromButton}
           >
-            <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
+            <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em" aria-hidden="true">
               <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
             </svg>
-          </span>
+          </button>
         {/if}
       </div>
     </div>
@@ -268,7 +278,14 @@
               data-selected={selectedValue === item.value ? 'true' : undefined}
               data-active={activeIndex === index ? 'true' : undefined}
               aria-selected={selectedValue === item.value || undefined}
-              onmousedown={(e) => { e.preventDefault(); selectItem(index) }}
+              onmousedown={(e) => e.preventDefault()}
+              onclick={() => selectItem(index)}
+              onkeydown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  selectItem(index)
+                }
+              }}
             >
               <span class="autocomplete-item-content">
                 {item.label}

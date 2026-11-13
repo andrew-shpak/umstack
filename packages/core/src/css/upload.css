@@ -197,4 +197,12 @@
 			color: var(--um-danger);
 		}
 	}
+
+  .upload-wrapper, .upload-dropzone, .upload-file-list, .upload-file-item { min-inline-size: 0; max-inline-size: 100%; box-sizing: border-box; }
+  .upload-dropzone-text, .upload-dropzone-hint, .upload-description, .upload-error-message { overflow-wrap: anywhere; }
+  .upload-dropzone input[type="file"] { inline-size: 100%; max-inline-size: 100%; }
+
+  @media (pointer: coarse) {
+    .upload-file-remove { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

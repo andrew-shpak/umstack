@@ -85,8 +85,8 @@
   .stat-metric { display: flex; flex-direction: column; margin: 0; }
   .stat-label { color: var(--um-default-600); font-size: 0.75rem; line-height: 1.5; overflow-wrap: anywhere; }
   .stat-value { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-  .stat-description { margin: 0.25rem 0 0; color: var(--um-default-500); font-size: 0.75rem; line-height: 1.5; }
-  .stat-trend { display: flex; align-items: center; gap: 0.25rem; margin: 0.25rem 0 0; color: var(--stat-tone); font-size: 0.75rem; line-height: 1.5; }
+  .stat-description { overflow-wrap: anywhere; margin: 0.25rem 0 0; color: var(--um-default-500); font-size: 0.75rem; line-height: 1.5; }
+  .stat-trend { display: flex; flex-wrap: wrap; overflow-wrap: anywhere; align-items: center; gap: 0.25rem; margin: 0.25rem 0 0; color: var(--stat-tone); font-size: 0.75rem; line-height: 1.5; }
   .stat-trend-direction { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .stat-extra { margin-top: 0.5rem; }
 

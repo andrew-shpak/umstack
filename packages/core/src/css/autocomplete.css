@@ -389,12 +389,10 @@
 		font-size: var(--um-font-size-tiny);
 		color: var(--um-danger-700);
 	}
-}
 
-@layer components {
   um-autocomplete, um-multi-autocomplete { display: block; }
   .autocomplete-wrapper [hidden] { display: none; }
-  .autocomplete-icon { border: 0; background: transparent; font: inherit; padding: 0.125rem 0.25rem; }
+  .autocomplete-icon { appearance: none; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; font: inherit; padding: 0.125rem 0.25rem; }
   .autocomplete-icon:focus-visible, .autocomplete-clear-btn:focus-visible, .autocomplete-tag button:focus-visible { outline: 2px solid var(--um-focus); outline-offset: 2px; }
   .autocomplete-wrapper[data-multiple="true"] .autocomplete-inner-wrapper { flex-wrap: wrap; }
   .autocomplete-wrapper[data-multiple="true"] .autocomplete-input { flex-basis: 8ch; min-inline-size: 8ch; }
@@ -407,4 +405,38 @@
   .autocomplete-listbox[data-virtualized] .autocomplete-item, .autocomplete-listbox[data-virtualized] .autocomplete-section-title { height: var(--autocomplete-item-height); box-sizing: border-box; overflow: hidden; flex-shrink: 0; }
   .autocomplete-item-content { overflow: hidden; }
   .autocomplete-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .autocomplete-wrapper, .autocomplete-main-wrapper, .autocomplete-input-wrapper, .autocomplete-input {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  .autocomplete-wrapper { overflow-wrap: anywhere; }
+
+  @media (max-width: 639px) {
+    .autocomplete-wrapper[data-label-placement="outside-left"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .autocomplete-listbox {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: calc(100dvw - 1rem);
+    max-block-size: min(16rem, 50dvb);
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  .autocomplete-tag { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+  .autocomplete-tag button { flex-shrink: 0; }
+
+  @media (pointer: coarse) {
+    .autocomplete-input { font-size: max(1rem, 16px); }
+    .autocomplete-wrapper:is([data-size], :not([data-size])) .autocomplete-input-wrapper,
+    .autocomplete-listbox:not([data-virtualized]) .autocomplete-item { min-block-size: 2.75rem; }
+    .autocomplete-clear-btn, .autocomplete-icon, .autocomplete-tag button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+    .autocomplete-clear-btn svg { max-inline-size: 1rem; max-block-size: 1rem; }
+  }
 }

@@ -82,6 +82,18 @@ The original missing component-family checkpoint (Calendar, DateInput, MultiAuto
 
 ## Highest-Priority Gaps
 
+### Mobile presentation
+
+Shared component styles now constrain narrow containers and viewport-bound
+overlays, wrap or locally scroll dense content, and enlarge compact controls for
+coarse pointers. Vue, Svelte, and Angular autocomplete/date-picker activation
+uses click events so touch and keyboard activation do not depend on mouse-down.
+The playground has collapsible mobile navigation and a narrow Button example.
+See [mobile layout guidance](components/mobile.md) for consumer constraints and
+the verification boundary. Source and DOM regressions do not establish browser
+layout, virtual-keyboard, safe-area, or native top-layer behavior; cross-adapter
+behavioral gaps below remain open.
+
 ### Missing component families
 
 The originally identified missing families are implemented in Web and Remix. Finish the remaining framework adapters and their runtime tests; this is still required for the original cross-framework scope.

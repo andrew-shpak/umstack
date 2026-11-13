@@ -215,7 +215,7 @@ export class UmAutocompleteBase extends HTMLElement {
     this.selector!.hidden = !!state.options.readOnly
     this.selector!.disabled = !!state.options.disabled
     this.selector!.setAttribute('aria-expanded', String(state.isOpen))
-    this.popup!.style.maxHeight = `${state.maxListboxHeight}px`
+    this.popup!.style.maxHeight = `min(${state.maxListboxHeight}px, 50dvb)`
     this.popup!.style.setProperty('--autocomplete-item-height', `${state.itemHeight}px`)
     this.popup!.toggleAttribute('data-virtualized', state.virtualized)
     const view = state.window(controller.scrollTop)

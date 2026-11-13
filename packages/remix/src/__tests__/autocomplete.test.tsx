@@ -21,6 +21,16 @@ function mount(node: RemixNode) {
 function key(input: HTMLElement, key: string) { input.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); root.flush() }
 function type(input: HTMLInputElement, value: string) { input.value = value; input.dispatchEvent(new Event('input', { bubbles: true })); root.flush() }
 
+it('caps configured popup height to the viewport without changing virtual row sizes', () => {
+  const { container } = mount(<Autocomplete items={items} maxListboxHeight={600} itemHeight={40} virtualized />)
+  const popup = container.querySelector<HTMLElement>('.autocomplete-listbox')!
+  expect(popup.style.maxHeight).toBe('min(600px, 50dvb)')
+  expect(popup.style.getPropertyValue('--autocomplete-item-height')).toBe('40px')
+  root.render(<Autocomplete items={items} maxListboxHeight={180} itemHeight={40} virtualized />)
+  root.flush()
+  expect(popup.style.maxHeight).toBe('min(180px, 50dvb)')
+})
+
 it('uses live items and callbacks, keeps the input focused, and submits selected keys', () => {
   const old = vi.fn(), current = vi.fn()
   const { container, input } = mount(<form><Autocomplete items={items} label="Food" name="food" onSelectionChange={old} /></form>)

@@ -1,5 +1,8 @@
 @layer components {
 	.link {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 		position: relative;
 		display: inline-flex;
 		align-items: center;
@@ -138,9 +141,16 @@
 	}
 
 	.link-icon {
+		flex-shrink: 0;
 		display: flex;
 		margin-inline: 0.25rem;
 		color: currentColor;
 		align-self: center;
 	}
+}
+
+@layer components {
+  @media (pointer: coarse) {
+    .link[data-block] { min-block-size: 2.75rem; box-sizing: border-box; }
+  }
 }

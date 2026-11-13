@@ -33,6 +33,7 @@ it('scrolls virtualized options inside the actual padded viewport', () => {
   const { node, input } = mount(false, { virtualized: '', 'item-height': '40', 'max-listbox-height': '240' })
   node.items = Array.from({ length: 60 }, (_, index) => ({ value: String(index), label: `Item ${index}` }))
   const popup = node.querySelector<HTMLElement>('.autocomplete-listbox')!
+  expect(popup.style.maxHeight).toBe('min(240px, 50dvb)')
   popup.style.paddingTop = '6px'
   popup.style.paddingBottom = '10px'
   Object.defineProperty(popup, 'clientHeight', { configurable: true, value: 120 })

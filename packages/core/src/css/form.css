@@ -10,4 +10,12 @@
     align-items: flex-start;
     gap: 0.75rem;
   }
+
+  .form { min-inline-size: 0; max-inline-size: 100%; }
+  .form[data-inline="true"] { flex-wrap: wrap; }
+  .form > * { min-inline-size: 0; max-inline-size: 100%; }
+
+  @media (max-width: 639px) {
+    .form[data-inline="true"] { flex-direction: column; align-items: stretch; }
+  }
 }

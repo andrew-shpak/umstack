@@ -12,6 +12,8 @@
     max-height: 100dvh;
     max-width: 100dvw;
     padding: 0;
+    box-sizing: border-box;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
 
@@ -138,8 +140,8 @@
 
   .drawer-close {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
+    top: max(0.75rem, env(safe-area-inset-top));
+    inset-inline-end: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
     z-index: 1;
     display: inline-flex;
     align-items: center;
@@ -178,6 +180,9 @@
     align-items: center;
     justify-content: space-between;
     padding: 1rem 1.5rem;
+    flex: 0 0 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     padding-inline-end: 4rem;
     font-size: var(--um-font-size-large);
     font-weight: 600;
@@ -192,15 +197,48 @@
     flex: 1;
     overflow-y: auto;
     min-height: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
   }
 
   .drawer-footer {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
     gap: 0.5rem;
     padding: 1rem 1.5rem;
+    flex: 0 0 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
     border-top: 1px solid color-mix(in oklch, var(--um-foreground) 8%, transparent);
+  }
+
+  @media (max-width: 639px), (max-height: 479px) {
+    .drawer-header {
+      padding-block-start: max(1rem, env(safe-area-inset-top));
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+      padding-inline-end: max(4rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    }
+
+    .drawer-body,
+    .drawer-footer {
+      padding-left: max(1.5rem, env(safe-area-inset-left));
+      padding-right: max(1.5rem, env(safe-area-inset-right));
+    }
+
+    .drawer-footer {
+      padding-block-end: max(1rem, env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (pointer: coarse) {
+    .drawer-close {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
   }
 
   /* ── Scroll lock ─────────────────────────────── */

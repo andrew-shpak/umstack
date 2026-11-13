@@ -78,4 +78,11 @@
 			transition: none;
 		}
 	}
+
+  .input-otp { min-inline-size: 0; max-inline-size: 100%; }
+  .input-otp-cell { min-inline-size: 0; flex-shrink: 1; box-sizing: border-box; }
+
+  @media (pointer: coarse) {
+    .input-otp-cell { min-block-size: 2.75rem; font-size: max(1rem, 16px); }
+  }
 }

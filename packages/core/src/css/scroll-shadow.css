@@ -8,6 +8,8 @@
 	.scroll-shadow {
 		--scroll-shadow-size: 2.5rem;
 		position: relative;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		overflow: auto;
 
 		&[data-size="sm"] {

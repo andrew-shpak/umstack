@@ -1,5 +1,7 @@
 @layer components {
 	.tabs {
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		/* Underlined selected text and underline color. */
 		--tabs-color: var(--um-foreground);
 		/* Solid, bordered and light selected cursor background. */
@@ -35,6 +37,9 @@
 	}
 
 	.tabs-list {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		box-sizing: border-box;
 		display: inline-flex;
 		align-items: center;
 		position: relative;
@@ -82,6 +87,7 @@
 	}
 
 	.tab {
+		flex-shrink: 0;
 		appearance: none;
 		background: transparent;
 		border: 0 solid;
@@ -229,4 +235,13 @@
 			display: none;
 		}
 	}
+}
+
+@layer components {
+  um-tab-list { display: block; min-inline-size: 0; max-inline-size: 100%; }
+  .tabs-list > um-tab { flex-shrink: 0; }
+  .tab-panel { min-inline-size: 0; overflow-wrap: anywhere; }
+  @media (pointer: coarse) {
+    .tab { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

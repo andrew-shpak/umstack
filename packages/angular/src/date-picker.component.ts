@@ -105,6 +105,7 @@ function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefi
           <div class="date-picker-field">
             <input type="hidden" [name]="name()" [value]="value()" />
             <input
+              #inputEl
               class="date-picker-input"
               type="text"
               [value]="value()"
@@ -184,7 +185,7 @@ function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefi
                     [attr.data-disabled]="day.disabled ? 'true' : null"
                     [disabled]="day.disabled || disabled()"
                     [attr.aria-label]="day.key"
-                    (mousedown)="$event.preventDefault(); selectDate(day.date)"
+                    (click)="selectDate(day.date)"
                   >
                     {{ day.label }}
                   </button>
@@ -230,6 +231,7 @@ export class UmDatePicker {
   valueChange = output<string>()
 
   private popoverElRef = viewChild<ElementRef<HTMLElement>>('popoverEl')
+  private inputElRef = viewChild<ElementRef<HTMLInputElement>>('inputEl')
 
   isOpen = signal(false)
   displayedMonth = signal(getMonthStart(new Date()))
@@ -280,6 +282,7 @@ export class UmDatePicker {
     this.displayedMonth.set(getMonthStart(date))
     this.isOpen.set(false)
     this.syncPopover(false)
+    this.inputElRef()?.nativeElement?.focus({ preventScroll: true })
     this.valueChange.emit(val)
   }
 

@@ -8,6 +8,8 @@
 		gap: 0.75rem;
 		padding: 0.75rem 1rem;
 		width: 100%;
+		min-inline-size: 0;
+		box-sizing: border-box;
 
 		&[data-color="primary"] {
 			--alert-color: var(--um-primary);
@@ -72,7 +74,7 @@
 		}
 
 		&[data-dismissible="true"] {
-			padding-right: 2.5rem;
+			padding-inline-end: 2.5rem;
 			position: relative;
 		}
 		&[data-dismissing="true"] {
@@ -87,6 +89,8 @@
 		flex-shrink: 0;
 	}
 	.alert-body {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 		flex: 1;
 		display: flex;
 		flex-direction: column;
@@ -103,8 +107,8 @@
 
 	.alert-close {
 		position: absolute;
-		top: 0.5rem;
-		right: 0.5rem;
+		inset-block-start: 0.5rem;
+		inset-inline-end: 0.5rem;
 		appearance: none;
 		border: none;
 		background: transparent;
@@ -129,4 +133,11 @@
 			transform: translateX(100%);
 		}
 	}
+}
+
+@layer components {
+  @media (pointer: coarse) {
+    .alert[data-dismissible="true"] { padding-inline-end: 3.75rem; }
+    .alert-close { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

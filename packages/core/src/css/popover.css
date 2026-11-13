@@ -14,6 +14,10 @@
 		margin: 0;
 		margin-block-start: 0.25rem;
 		overflow: visible;
+		box-sizing: border-box;
+		max-inline-size: calc(100dvi - 2rem);
+		overflow-wrap: anywhere;
+		position-try-fallbacks: flip-block, flip-inline;
 		position-area: block-end center;
 
 		&[data-placement="top"] {
@@ -38,6 +42,14 @@
 		}
 		@media (prefers-reduced-motion: reduce) {
 			animation: none;
+		}
+	}
+
+	@media (max-width: 639px), (max-height: 479px) {
+		.popover {
+			max-block-size: calc(100dvb - 2rem);
+			overflow: auto;
+			overscroll-behavior: contain;
 		}
 	}
 

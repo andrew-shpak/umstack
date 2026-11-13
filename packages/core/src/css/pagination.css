@@ -2,7 +2,8 @@
   .pagination {
     --pagination-color: var(--um-primary, #006fee);
     --pagination-foreground: var(--um-primary-foreground, white);
-    display: flex; align-items: center; gap: .25rem;
+    display: flex; align-items: center; flex-wrap: wrap; gap: .25rem;
+    min-inline-size: 0; max-inline-size: 100%;
   }
   .pagination[data-color="default"] { --pagination-color: var(--um-default, #d4d4d8); --pagination-foreground: var(--um-default-foreground, #18181b); }
   .pagination[data-color="secondary"] { --pagination-color: var(--um-secondary, #7828c8); --pagination-foreground: var(--um-secondary-foreground, white); }
@@ -10,7 +11,7 @@
   .pagination[data-color="warning"] { --pagination-color: var(--um-warning, #f5a524); --pagination-foreground: var(--um-warning-foreground, #000); }
   .pagination[data-color="danger"] { --pagination-color: var(--um-danger, #f31260); --pagination-foreground: var(--um-danger-foreground, white); }
   .pagination-item {
-    display: inline-flex; align-items: center; justify-content: center;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     min-width: 2.5rem; height: 2.5rem; padding: 0 .5rem; border: 0;
     border-radius: var(--um-radius-medium, .5rem); background: var(--um-default-100, #f4f4f5);
     color: inherit; font: inherit; cursor: pointer;
@@ -27,5 +28,11 @@
   .pagination[data-radius="full"] .pagination-item { border-radius: 9999px; }
   .pagination-chevron { display: inline-block; }
   .pagination:dir(rtl) .pagination-chevron { transform: scaleX(-1); }
-  .pagination-summary { padding: 0 .5rem; font-variant-numeric: tabular-nums; }
+  .pagination-summary { padding: 0 .5rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+}
+
+@layer components {
+  @media (pointer: coarse) {
+    .pagination-item, .pagination[data-size] .pagination-item { min-width: 2.75rem; min-height: 2.75rem; }
+  }
 }

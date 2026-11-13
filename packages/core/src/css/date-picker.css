@@ -506,4 +506,38 @@
 		font-size: var(--um-font-size-tiny);
 		color: var(--um-danger-700);
 	}
+
+  .date-picker-wrapper, .date-picker-field-wrapper, .date-picker-field, .date-picker-input {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  .date-picker-wrapper { overflow-wrap: anywhere; }
+
+  @media (max-width: 639px) {
+    .date-picker-wrapper[data-label-placement="outside-left"] {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  .date-picker-popover {
+    box-sizing: border-box;
+    min-inline-size: min(17rem, calc(100dvw - 1rem));
+    max-inline-size: calc(100dvw - 1rem);
+    max-block-size: calc(100dvb - 1rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  .date-picker-calendar-title { min-inline-size: 0; overflow-wrap: anywhere; }
+  .date-picker-calendar-nav { flex-shrink: 0; }
+
+  @media (pointer: coarse) {
+    .date-picker-wrapper:is([data-size], :not([data-size])) .date-picker-input { font-size: max(1rem, 16px); }
+    .date-picker-wrapper:is([data-size], :not([data-size])) .date-picker-field-wrapper,
+    .date-picker-calendar-day { min-block-size: 2.75rem; }
+    .date-picker-selector-button, .date-picker-clear-btn, .date-picker-calendar-nav-button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+    .date-picker-clear-btn svg { max-inline-size: 1rem; max-block-size: 1rem; }
+  }
 }

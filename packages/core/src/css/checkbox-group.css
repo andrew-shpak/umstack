@@ -43,4 +43,7 @@
   .checkbox-group[data-invalid] > .checkbox-group-label {
     color: var(--um-danger-700);
   }
+
+  .checkbox-group-options { min-inline-size: 0; max-inline-size: 100%; }
+  .checkbox-group-label, .checkbox-group-helper { overflow-wrap: anywhere; }
 }

@@ -14,4 +14,13 @@
   .date-input [hidden] { display: none; }
   .date-picker-popover:has(um-calendar), .date-picker-popover:has(> .calendar) { inline-size: max-content; max-inline-size: calc(100vw - 2rem); border-radius: var(--um-radius-large); background: var(--um-content1); color: var(--um-foreground); box-shadow: var(--um-shadow-medium); }
   .date-picker-close-calendar { display: block; margin: 0.25rem auto 0.5rem; padding: 0.25rem 0.75rem; background: transparent; color: inherit; border: 1px solid var(--um-default-300); border-radius: var(--um-radius-small); cursor: pointer; font: inherit; }
+
+/* Keep every segment editable when a date-time plus zone is wider than the field. */
+  .date-input-segments { overflow-x: auto; overscroll-behavior-inline: contain; }
+  .date-input-segment { flex-shrink: 0; }
+
+  @media (pointer: coarse) {
+    .date-input-segment { min-block-size: 2.75rem; font-size: max(1rem, 16px); }
+    .date-picker-close-calendar { min-block-size: 2.75rem; }
+  }
 }

@@ -12,8 +12,15 @@
 		box-shadow: var(--um-shadow-medium);
 		inset: unset;
 		margin: 0;
-		min-width: 12rem;
-		overflow: visible;
+		box-sizing: border-box;
+		min-width: min(12rem, calc(100dvi - 2rem));
+		max-inline-size: calc(100dvi - 2rem);
+		max-block-size: calc(100dvb - 2rem);
+		overflow: auto;
+		overscroll-behavior: contain;
+		overflow-wrap: anywhere;
+		position-area: block-end span-inline-end;
+		position-try-fallbacks: flip-block, flip-inline;
 
 		&:popover-open {
 			animation: var(--um-animation-appearance-in);
@@ -63,6 +70,13 @@
 		}
 	}
 
+	@media (pointer: coarse) {
+		.dropdown-item {
+			min-block-size: 2.75rem;
+			box-sizing: border-box;
+		}
+	}
+
 	.dropdown-section-title {
 		padding: 0.25rem 0.75rem;
 		font-size: var(--um-font-size-tiny);
@@ -76,5 +90,16 @@
 		height: 1px;
 		background-color: var(--um-divider);
 		margin: 0.25rem 0;
+	}
+}
+
+@layer components {
+	button.dropdown-item {
+		width: 100%;
+		border: 0;
+		font: inherit;
+		color: inherit;
+		text-align: start;
+		background-color: transparent;
 	}
 }

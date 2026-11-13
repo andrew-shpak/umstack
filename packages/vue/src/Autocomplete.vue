@@ -85,13 +85,23 @@ function close() {
   syncPopover(false)
 }
 
+function toggleFromButton() {
+  if (props.disabled || props.readOnly) return
+  const shouldOpen = !isOpen.value
+  inputRef.value?.focus({ preventScroll: true })
+  if (shouldOpen) open()
+  else close()
+}
+
 function selectItem(index: number) {
+  if (props.disabled || props.readOnly) return
   const item = filteredItems.value[index]
   if (!item || item.disabled) return
   inputValue.value = item.label
   selectedValue.value = item.value
   emit('selectionChange', item.value, item.label)
   emit('inputChange', item.label)
+  inputRef.value?.focus({ preventScroll: true })
   close()
 }
 
@@ -214,21 +224,22 @@ function handleKeyDown(e: KeyboardEvent) {
               </svg>
             </button>
           </span>
-          <span
+          <button
             v-if="!readOnly"
+            type="button"
             class="autocomplete-icon"
-            aria-hidden="true"
-            @mousedown.prevent="() => {
-              if (disabled || readOnly) return
-              if (isOpen) close()
-              else open()
-              inputRef?.focus()
-            }"
+            aria-label="Toggle suggestions"
+            aria-haspopup="listbox"
+            :aria-expanded="isOpen"
+            :aria-controls="listboxId"
+            :disabled="disabled"
+            @mousedown.prevent
+            @click="toggleFromButton"
           >
-            <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
+            <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em" aria-hidden="true">
               <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
             </svg>
-          </span>
+          </button>
         </div>
       </div>
       <div
@@ -251,7 +262,8 @@ function handleKeyDown(e: KeyboardEvent) {
             :data-selected="selectedValue === item.value ? 'true' : undefined"
             :data-active="activeIndex === index ? 'true' : undefined"
             :aria-selected="selectedValue === item.value || undefined"
-            @mousedown.prevent="selectItem(index)"
+            @mousedown.prevent
+            @click="selectItem(index)"
           >
             <span class="autocomplete-item-content">
               {{ item.label }}

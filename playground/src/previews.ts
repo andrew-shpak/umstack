@@ -70,6 +70,9 @@ function buttonPreview(c: HTMLElement) {
     section('Full width',
       '<um-button variant="solid" color="primary" full-width>Full width button</um-button>'
     ),
+    section('Narrow container and long labels',
+      '<div style="inline-size:20rem;max-inline-size:100%;min-inline-size:0"><um-button variant="solid" color="primary" full-width>Save changes and continue to the next section</um-button></div>'
+    ),
     section('As anchor (href)', [
       item('anchor', '<um-button variant="flat" color="primary" href="#">Go to section</um-button>'),
     ].join('')),

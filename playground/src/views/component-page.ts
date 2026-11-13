@@ -48,7 +48,7 @@ export function renderComponentPage(container: HTMLElement, entry: ComponentEntr
   // Code example
   if (entry.example) {
     let code = el('code', null, entry.example)
-    let pre = el('pre', { className: 'code__block' }, code)
+    let pre = el('pre', { className: 'code__block', tabindex: '0', 'aria-label': `${entry.name} code example` }, code)
     let codeSection = el(
       'section',
       { className: 'page__section' },
@@ -92,7 +92,7 @@ export function renderComponentPage(container: HTMLElement, entry: ComponentEntr
       'section',
       { className: 'page__section' },
       el('h2', { className: 'section__title' }, 'Props'),
-      el('div', { className: 'props__wrapper' }, table),
+      el('div', { className: 'props__wrapper', tabindex: '0', role: 'region', 'aria-label': `${entry.name} properties` }, table),
     )
     container.appendChild(propsSection)
   }

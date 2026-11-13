@@ -3,6 +3,8 @@
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		list-style: none;
 		gap: 0.25rem;
 
@@ -78,6 +80,8 @@
 	/* ── Item ───────────────────────────────── */
 
 	.breadcrumb-item {
+		min-inline-size: 0;
+		max-inline-size: 100%;
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
@@ -96,6 +100,8 @@
 	/* ── Link ───────────────────────────────── */
 
 	.breadcrumb-link {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
 		display: inline-flex;
 		align-items: center;
 		cursor: pointer;
@@ -122,4 +128,11 @@
 		user-select: none;
 		padding-inline: 0.125rem;
 	}
+}
+
+@layer components {
+  .breadcrumb-separator { flex-shrink: 0; }
+  @media (pointer: coarse) {
+    .breadcrumb-link { min-block-size: 2.75rem; }
+  }
 }

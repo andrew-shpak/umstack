@@ -88,15 +88,21 @@ let autocompleteCounter = 0
               </span>
             }
             @if (!readOnly()) {
-              <span
+              <button
+                type="button"
                 class="autocomplete-icon"
-                aria-hidden="true"
-                (mousedown)="handleChevronMouseDown($event)"
+                aria-label="Toggle suggestions"
+                aria-haspopup="listbox"
+                [attr.aria-expanded]="isOpen()"
+                [attr.aria-controls]="listboxId"
+                [disabled]="disabled()"
+                (mousedown)="$event.preventDefault()"
+                (click)="toggleFromButton()"
               >
                 <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
                   <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
                 </svg>
-              </span>
+              </button>
             }
           </div>
         </div>
@@ -120,7 +126,8 @@ let autocompleteCounter = 0
                   [attr.data-selected]="selectedValue() === item.value ? 'true' : null"
                   [attr.data-active]="activeIndex() === i ? 'true' : null"
                   [attr.aria-selected]="selectedValue() === item.value || null"
-                  (mousedown)="$event.preventDefault(); selectItem(i)"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="selectItem(i)"
                 >
                   <span class="autocomplete-item-content">
                     {{ item.label }}
@@ -224,12 +231,12 @@ export class UmAutocomplete {
     })
   }
 
-  handleChevronMouseDown(e: MouseEvent) {
-    e.preventDefault()
+  toggleFromButton() {
     if (this.disabled() || this.readOnly()) return
-    if (this.isOpen()) this.close()
-    else this.open()
-    this.inputElRef()?.nativeElement?.focus()
+    const shouldOpen = !this.isOpen()
+    this.inputElRef()?.nativeElement?.focus({ preventScroll: true })
+    if (shouldOpen) this.open()
+    else this.close()
   }
 
   open() {
@@ -247,6 +254,7 @@ export class UmAutocomplete {
   }
 
   selectItem(index: number) {
+    if (this.disabled() || this.readOnly()) return
     const items = this.filteredItems()
     const item = items[index]
     if (!item || item.disabled) return
@@ -254,6 +262,7 @@ export class UmAutocomplete {
     this.selectedValue.set(item.value)
     this.selectionChange.emit({ value: item.value, label: item.label })
     this.inputChange.emit({ value: item.label })
+    this.inputElRef()?.nativeElement?.focus({ preventScroll: true })
     this.close()
   }
 

@@ -176,4 +176,11 @@
 			transition: none;
 		}
 	}
+
+  .checkbox { min-inline-size: 0; max-inline-size: 100%; }
+  .checkbox-label { min-inline-size: 0; overflow-wrap: anywhere; }
+
+  @media (pointer: coarse) {
+    .checkbox { min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+  }
 }

@@ -66,4 +66,7 @@
     .copy-button:is(:active, [data-pressed="true"]):not(:disabled) { scale: 1; }
     .copy-button[data-state="pending"] .copy-button-pending-icon { animation: none; }
   }
+
+  .copy-button-group { min-inline-size: 0; max-inline-size: 100%; }
+  .copy-button-label { min-inline-size: 0; overflow-wrap: anywhere; }
 }

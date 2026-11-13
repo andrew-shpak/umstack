@@ -113,7 +113,7 @@ export function AutocompleteView(handle: Handle, setup: AutocompleteSetup & { mu
               </button>
             </div>
           </div>
-          <div class="autocomplete-listbox" popover="auto" style={{ 'position-anchor': `--${id}`, maxHeight: `${state.maxListboxHeight}px`, '--autocomplete-item-height': `${state.itemHeight}px` }}
+          <div class="autocomplete-listbox" popover="auto" style={{ 'position-anchor': `--${id}`, maxHeight: `min(${state.maxListboxHeight}px, 50dvb)`, '--autocomplete-item-height': `${state.itemHeight}px` }}
             data-virtualized={state.virtualized ? '' : undefined}>
             <div id={`${id}-listbox`} class="autocomplete-items" role="listbox" aria-label={options.label} style={{ paddingBlockStart: `${view.before}px`, paddingBlockEnd: `${view.after}px` }}>
               {[...groups].map(([section, rows]) => <div key={section ?? ''} role={section ? 'group' : undefined} aria-label={section}>

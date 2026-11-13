@@ -137,6 +137,8 @@
 		justify-content: center;
 		height: auto;
 		width: max-content;
+		max-inline-size: 100%;
+		flex-wrap: wrap;
 
 		&:not([data-grid]) > :is(.avatar, um-avatar):not(:nth-child(1 of :not([hidden], [data-avatar-overflow]))) {
 			margin-inline-start: -0.5rem;

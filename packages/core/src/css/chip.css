@@ -1,8 +1,8 @@
 @layer components {
 	.chip {
 		position: relative;
-		max-width: fit-content;
-		min-width: min-content;
+		max-width: 100%;
+		min-width: 0;
 		display: inline-flex;
 		align-items: center;
 		justify-content: space-between;
@@ -159,6 +159,9 @@
 	}
 
 	.chip-content {
+		min-inline-size: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
 		flex: 1;
 		color: inherit;
 		font-weight: 400;
@@ -205,6 +208,7 @@
 	}
 
 	.chip-close {
+		flex-shrink: 0;
 		z-index: 10;
 		appearance: none;
 		outline: 2px solid transparent;
@@ -235,4 +239,11 @@
 			font-size: 1.25rem;
 		}
 	}
+}
+
+@layer components {
+  @media (pointer: coarse) {
+    .chip[data-closeable] { min-block-size: 2.75rem; }
+    .chip-close { display: inline-flex; align-items: center; justify-content: center; min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
 }

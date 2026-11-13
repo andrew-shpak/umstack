@@ -47,6 +47,7 @@ const anchorName = `--date-picker-anchor-${autoId}`
 
 const wrapperRef = ref<HTMLElement | null>(null)
 const popoverRef = ref<HTMLElement | null>(null)
+const inputRef = ref<HTMLInputElement | null>(null)
 const isOpen = ref(false)
 
 function padDatePart(v: number) { return String(v).padStart(2, '0') }
@@ -139,6 +140,7 @@ function selectDate(date: Date) {
   displayedMonth.value = getMonthStart(date)
   isOpen.value = false
   syncPopover(false)
+  inputRef.value?.focus({ preventScroll: true })
   emit('valueChange', val)
 }
 
@@ -186,6 +188,7 @@ function nextMonth() { displayedMonth.value = addMonths(displayedMonth.value, 1)
         <div class="date-picker-field">
           <input type="hidden" :name="name" :value="value" />
           <input
+            ref="inputRef"
             class="date-picker-input"
             type="text"
             :value="value"
@@ -261,7 +264,7 @@ function nextMonth() { displayedMonth.value = addMonths(displayedMonth.value, 1)
                 :data-disabled="day.disabled ? 'true' : undefined"
                 :disabled="day.disabled || disabled"
                 :aria-label="formatDateValue(day.date)"
-                @mousedown.prevent="selectDate(day.date)"
+                @click="selectDate(day.date)"
               >
                 {{ day.label }}
               </button>

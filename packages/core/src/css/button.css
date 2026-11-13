@@ -286,6 +286,13 @@
       margin-inline-start: calc(var(--um-border-width-medium) * -1);
     }
   }
+
+  .btn { max-inline-size: 100%; overflow-wrap: anywhere; }
+
+  @media (pointer: coarse) {
+    .btn, .btn[data-size] { min-block-size: 2.75rem; }
+    .btn[data-icon-only], .btn[data-icon-only][data-size] { min-inline-size: 2.75rem; }
+  }
 }
 
 @keyframes btn-spinner-spin {
