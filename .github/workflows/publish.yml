@@ -5,33 +5,39 @@ on:
     tags:
       - "v*"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          node-version: 24
-          cache: pnpm
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
           registry-url: https://registry.npmjs.org
+
+      - name: Validate release versions
+        id: release
+        run: node scripts/check-release.mjs
 
       - run: pnpm install --frozen-lockfile --strict-peer-dependencies
 
       - run: pnpm peers check
 
-      - run: pnpm build
+      - uses: ./.github/actions/verify
 
-      - run: pnpm typecheck
-
-      - run: pnpm test
-
-      - run: pnpm -r --filter './packages/**' publish --no-git-checks --access public
+      - name: Publish verified packages
+        run: pnpm -r --filter './packages/**' publish --no-git-checks --access public --tag "$NPM_DIST_TAG"
         env:
+          NPM_DIST_TAG: ${{ steps.release.outputs.dist-tag }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,10 +1,9 @@
-import { readdir, readFile, access } from 'node:fs/promises'
+import { access } from 'node:fs/promises'
+import { workspacePackages } from './workspace-packages.mjs'
 
 const failures = []
 let checked = 0
-for (const name of await readdir(new URL('../packages/', import.meta.url))) {
-  const dir = new URL(`../packages/${name}/`, import.meta.url)
-  const manifest = JSON.parse(await readFile(new URL('package.json', dir), 'utf8'))
+for (const { directory: dir, manifest } of await workspacePackages()) {
   async function check(value, path) {
     if (typeof value === 'string' && value.startsWith('./')) {
       checked++

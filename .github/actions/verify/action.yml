@@ -1,0 +1,33 @@
+name: Verify workspace
+description: Run the same script, package, type, unit, and browser gates before merging or publishing.
+runs:
+  using: composite
+  steps:
+    - name: Test build and release tooling
+      shell: bash
+      run: node --test scripts/tests/*.test.mjs
+    - name: Build packages and verify exports
+      shell: bash
+      run: pnpm build
+    - name: Typecheck workspace
+      shell: bash
+      run: pnpm typecheck
+    - name: Test packages
+      shell: bash
+      run: pnpm test
+    - name: Install Chromium
+      shell: bash
+      run: pnpm exec playwright install --with-deps chromium
+    - name: Test browser behavior
+      shell: bash
+      run: pnpm test:e2e
+    - name: Upload browser reports
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: browser-reports-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          playwright-report/
+          test-results/
+        if-no-files-found: ignore
+        retention-days: 7
