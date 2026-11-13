@@ -2,7 +2,7 @@ import '@umstack/web'
 import { workflowPreview } from './workflow-example'
 import { mountRemixDialog } from './remix-dialogs'
 import { copyButtonPreview, emptyStatePreview, navLinkPreview, searchInputPreview, statPreview, stepperPreview } from './umsystem-examples'
-import type { UmToastOptions, UmToastRegion } from '@umstack/web'
+import type { UmAccordion, UmPagination, UmToastOptions, UmToastRegion } from '@umstack/web'
 
 /* ── Helpers ───────────────────────────────────── */
 
@@ -978,6 +978,28 @@ function tabsPreview(c: HTMLElement) {
         </um-tab-list>
       </um-tabs>`
     ),
+    section('Manual activation',
+      `<p>Use arrow keys to move focus, then Enter or Space to show a panel.</p>
+      <um-tabs keyboard-activation="manual" color="primary" default-selected-key="manual-overview">
+        <um-tab-list aria-label="Manual activation example">
+          <um-tab tab-id="manual-overview">Overview</um-tab>
+          <um-tab tab-id="manual-settings">Settings</um-tab>
+        </um-tab-list>
+        <um-tab-panel tab-id="manual-overview">Overview remains visible while you move focus.</um-tab-panel>
+        <um-tab-panel tab-id="manual-settings"><label>Saved draft <input value="This draft survives switching tabs"></label></um-tab-panel>
+      </um-tabs>`
+    ),
+    section('Right-to-left navigation',
+      `<div dir="rtl"><um-tabs color="secondary" default-selected-key="rtl-first">
+        <um-tab-list aria-label="Right-to-left example">
+          <um-tab tab-id="rtl-first">First</um-tab>
+          <um-tab tab-id="rtl-disabled" disabled>Unavailable</um-tab>
+          <um-tab tab-id="rtl-last">Last</um-tab>
+        </um-tab-list>
+        <um-tab-panel tab-id="rtl-first">Horizontal arrows follow the writing direction and skip disabled tabs.</um-tab-panel>
+        <um-tab-panel tab-id="rtl-last">Home and End move to the first and last available tabs.</um-tab-panel>
+      </um-tabs></div>`
+    ),
     section('Disabled tab',
       `<um-tabs color="primary" default-selected-key="a">
         <um-tab-list>
@@ -1026,6 +1048,21 @@ function accordionPreview(c: HTMLElement) {
         <um-accordion-item title="Three">Yet another.</um-accordion-item>
       </um-accordion>`
     ),
+    section('Initial expansion and disabled keys',
+      `<um-accordion selection-mode="multiple" default-selected-keys='["getting-started"]' disabled-keys='["unavailable"]'>
+        <um-accordion-item item-key="getting-started" title="Getting started">This section starts expanded.</um-accordion-item>
+        <um-accordion-item item-key="customization" title="Customization">Open several sections at once.</um-accordion-item>
+        <um-accordion-item item-key="unavailable" title="Unavailable">Disabled by the group.</um-accordion-item>
+      </um-accordion>`
+    ),
+    section('Controlled expansion',
+      `<div><label><input type="checkbox" data-accept-expansion checked> Accept expansion changes</label>
+      <um-accordion data-controlled-accordion selection-mode="single" selected-keys='["overview"]' disallow-empty-selection>
+        <um-accordion-item item-key="overview" title="Overview">One section remains open.</um-accordion-item>
+        <um-accordion-item item-key="details" title="Details">The owner decides whether to accept each request.</um-accordion-item>
+      </um-accordion>
+      <output data-expansion-output aria-live="polite">Expanded: overview</output></div>`
+    ),
     section('Disabled item',
       `<um-accordion>
         <um-accordion-item title="Enabled">You can open this one.</um-accordion-item>
@@ -1033,6 +1070,17 @@ function accordionPreview(c: HTMLElement) {
       </um-accordion>`
     ),
   )
+  const accordion = c.querySelector<UmAccordion>('[data-controlled-accordion]')!
+  const accept = c.querySelector<HTMLInputElement>('[data-accept-expansion]')!
+  const output = c.querySelector<HTMLOutputElement>('[data-expansion-output]')!
+  const listeners = new AbortController()
+  accordion.addEventListener('selection-change', event => {
+    if (event.target !== accordion) return
+    const { keys } = (event as CustomEvent<{ keys: string[] }>).detail
+    if (accept.checked) accordion.selectedKeys = keys
+    output.textContent = accept.checked ? `Expanded: ${keys.join(', ')}` : `Request declined: ${keys.join(', ')}`
+  }, { signal: listeners.signal })
+  return () => listeners.abort()
 }
 
 /* ── Breadcrumbs ──────────────────────────────── */
@@ -2047,6 +2095,8 @@ function formPreview(c: HTMLElement) {
 function paginationPreview(c: HTMLElement) {
   c.innerHTML = showcase(
     section('Pages', '<um-pagination total="20" show-controls label="Results pages"></um-pagination><output aria-live="polite">Page 1</output>'),
+    section('Styled pagination with three-page jumps', '<um-pagination total="30" page="10" show-controls color="secondary" radius="full" dots-jump="3" label="Chapter pages"></um-pagination>'),
+    section('Localized labels', '<um-pagination data-localized-pagination total="12" page="4" show-controls color="success" label="Сторінки результатів"></um-pagination>'),
     section('Compact', '<um-pagination total="5" compact loop label="Compact pages"></um-pagination>'),
     section('Disabled', '<um-pagination total="10" page="5" disabled show-controls label="Disabled pages"></um-pagination>'),
     section('Vue', '<div id="vue-pagination-demo"></div>'),
@@ -2056,6 +2106,10 @@ function paginationPreview(c: HTMLElement) {
   c.querySelector('um-pagination')!.addEventListener('um-change', (event) => {
     c.querySelector('output')!.textContent = `Page ${(event as CustomEvent<{ page: number }>).detail.page}`
   })
+  const localized = c.querySelector<UmPagination>('[data-localized-pagination]')!
+  localized.getItemAriaLabel = (value, page) => typeof value === 'number' ? `Сторінка ${page}`
+    : value === 'previous' ? 'Попередня сторінка' : value === 'next' ? 'Наступна сторінка'
+    : value === 'start-ellipsis' ? `Назад до сторінки ${page}` : `Вперед до сторінки ${page}`
   let disposed = false
   let disposeFrameworks: (() => void) | undefined
   void import('./framework-pagination').then(({ mountVuePagination, mountSveltePagination }) => {

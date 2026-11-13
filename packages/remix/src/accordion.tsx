@@ -1,6 +1,6 @@
 import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
+import { cls, CollectionState } from '@umstack/core'
 import type { AccordionVariant, SelectionMode } from '@umstack/core'
 import '@umstack/core/css/accordion'
 
@@ -10,6 +10,11 @@ export interface AccordionSetup {
   showDivider?: boolean
   compact?: boolean
   disableAnimation?: boolean
+  selectedKeys?: Iterable<string>
+  defaultSelectedKeys?: Iterable<string>
+  disabledKeys?: Iterable<string>
+  disallowEmptySelection?: boolean
+  onSelectionChange?: (keys: string[]) => void
 }
 
 export interface AccordionProps extends AccordionSetup {
@@ -18,6 +23,10 @@ export interface AccordionProps extends AccordionSetup {
 }
 
 interface AccordionEntry {
+  key: () => string
+  disabled: () => boolean
+  sync: () => void
+  notify: (open: boolean) => void
   isOpen: () => boolean
   close: (notify: boolean) => void
 }
@@ -25,9 +34,62 @@ interface AccordionEntry {
 class AccordionContext extends EventTarget {
   props: AccordionProps = {}
   items = new Set<AccordionEntry>()
+  private selection = new CollectionState()
+  private ownsSelection = false
+  private disabledKeys = new Set<string>()
+  private closingSiblings = false
+
+  get managesSelection() { return this.ownsSelection || this.props.selectedKeys !== undefined }
+  isDisabled(item: AccordionEntry) { return item.disabled() || this.disabledKeys.has(item.key()) }
+  isSelected(item: AccordionEntry) { return this.selection.selectedKeys.includes(item.key()) }
+
+  configure() {
+    if (this.props.defaultSelectedKeys !== undefined) this.ownsSelection = true
+    this.disabledKeys = new Set(this.props.disabledKeys)
+    this.selection.update({
+      selectionMode: this.props.selectionMode ?? 'multiple',
+      selectedKeys: this.props.selectedKeys,
+      defaultSelectedKeys: this.props.defaultSelectedKeys,
+      disabledKeys: this.disabledKeys,
+      disallowEmptySelection: this.props.disallowEmptySelection,
+    }, [...this.items].map(item => ({ key: item.key(), textValue: '', disabled: item.disabled() })))
+    if (this.props.selectedKeys !== undefined) {
+      const accepted = this.selection.selectedKeys
+      for (const item of this.items) this.selection.setSelected(item.key(), false)
+      for (const key of accepted) this.selection.setSelected(key, true)
+      this.ownsSelection = true
+    }
+  }
+
+  request(item: AccordionEntry, open: boolean) {
+    this.configure()
+    const before = new Set(this.selection.selectedKeys)
+    if (before.has(item.key()) === open) return
+    const next = this.selection.toggle(item.key())
+    for (const entry of this.items) entry.sync()
+    if (!next) return
+    const requested = new Set(next)
+    for (const entry of this.items) {
+      if (before.has(entry.key()) !== requested.has(entry.key())) entry.notify(requested.has(entry.key()))
+    }
+    this.props.onSelectionChange?.(next)
+  }
+
+  canClose(item: AccordionEntry) {
+    return !this.props.disallowEmptySelection || [...this.items].some(other => other !== item && other.isOpen())
+  }
+
+  changed() {
+    if (this.closingSiblings) return
+    this.props.onSelectionChange?.([...this.items].filter(item => item.isOpen()).map(item => item.key()))
+  }
+
   opened(item: AccordionEntry, notify = true) {
     if (this.props.selectionMode !== 'single') return
-    for (const other of this.items) if (other !== item && other.isOpen()) other.close(notify)
+    this.closingSiblings = true
+    try {
+      for (const other of this.items) if (other !== item && other.isOpen()) other.close(notify)
+    } finally { this.closingSiblings = false }
   }
 }
 
@@ -39,12 +101,18 @@ export function Accordion(handle: Handle<AccordionContext>, setup: AccordionSetu
 
   return (props: AccordionProps) => {
     context.props = { ...setup, ...props }
+    // Materialize iterable props once; generators must survive repeated selection reads.
+    for (const key of ['selectedKeys', 'defaultSelectedKeys', 'disabledKeys'] as const) {
+      const keys = context.props[key]
+      if (keys !== undefined) context.props[key] = [...keys]
+    }
     const { variant, showDivider, compact, disableAnimation, class: className, children } = context.props
     const normalize = !initialized || selectionMode !== context.props.selectionMode
     initialized = true
     selectionMode = context.props.selectionMode
     handle.queueTask(() => {
-      if (normalize && context.props.selectionMode === 'single') {
+      context.configure()
+      if (!context.managesSelection && normalize && context.props.selectionMode === 'single') {
         const first = [...context.items].find(item => item.isOpen())
         if (first) context.opened(first, false)
       }
@@ -104,20 +172,33 @@ export function AccordionItem(handle: Handle, setup: AccordionItemSetup = {}) {
   let opened = false
   let initialized = false
   let element: HTMLDetailsElement | undefined
-  const isOpen = () => current?.open ?? opened
+  const key = () => current?.itemKey ?? handle.id
+  const disabled = () => Boolean(current?.disabled)
+  const isDisabled = () => context?.isDisabled(entry) ?? disabled()
+  const isOpen = (): boolean => context?.managesSelection ? context.isSelected(entry) : current?.open ?? opened
+  const syncElement = () => {
+    if (!element) return
+    element.open = isOpen()
+    element.querySelector(':scope > summary')?.setAttribute('aria-expanded', String(isOpen()))
+  }
   const setOpen = (next: boolean, notify = true) => {
-    if (next === isOpen()) return
+    if (next === isOpen() || !next && notify && context && !context.canClose(entry)) return
+    if (context?.managesSelection) { context.request(entry, next); return }
     if (current.open === undefined) opened = next
+    syncElement()
     if (next && current.open === undefined) context?.opened(entry, notify)
     if (notify) current.onOpenChange?.(next)
-    if (element) element.open = isOpen()
+    if (notify) context?.changed()
     handle.update()
   }
-  const entry: AccordionEntry = { isOpen, close: notify => setOpen(false, notify) }
+  const entry: AccordionEntry = { key, disabled, isOpen, close: notify => setOpen(false, notify),
+    sync: () => { syncElement(); handle.update() },
+    notify: open => current.onOpenChange?.(open),
+  }
   context?.items.add(entry)
   context?.addEventListener('change', () => handle.update(), { signal: handle.signal })
   handle.signal.addEventListener('abort', () => { context?.items.delete(entry); element = undefined }, { once: true })
-  const toggle = () => { if (!current.disabled) setOpen(!isOpen()) }
+  const toggle = () => { if (!isDisabled()) setOpen(!isOpen()) }
 
   return (props: AccordionItemProps) => {
     const wasOpen = isOpen()
@@ -127,22 +208,21 @@ export function AccordionItem(handle: Handle, setup: AccordionItemSetup = {}) {
     const compact = current.compact ?? context?.props.compact
     const disableAnimation = current.disableAnimation ?? context?.props.disableAnimation
     const {
-      itemKey,
       title,
       subtitle,
-      disabled,
       class: className,
       children,
     } = current
+    const disabled = isDisabled()
     const contentId = `${handle.id}-content`
     handle.queueTask(() => {
-      if (wasInitialized && !wasOpen && isOpen()) context?.opened(entry, false)
+      if (!context?.managesSelection && wasInitialized && !wasOpen && isOpen()) context?.opened(entry, false)
       if (element) element.open = isOpen()
     })
     return (
       <details
         class={cls('accordion-item', className)}
-        data-key={itemKey}
+        data-key={key()}
         data-disabled={disabled ? 'true' : undefined}
         data-compact={compact ? 'true' : undefined}
         {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
@@ -151,7 +231,7 @@ export function AccordionItem(handle: Handle, setup: AccordionItemSetup = {}) {
           element = node
           node.addEventListener('toggle', () => {
             if (node.open === isOpen()) return
-            if (current.disabled) { node.open = isOpen(); return }
+            if (isDisabled()) { node.open = isOpen(); return }
             setOpen(node.open)
           }, { signal })
         })]}

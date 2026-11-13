@@ -4,6 +4,10 @@ This document compares the current Umstack library surface against the HeroUI co
 
 ## Baseline
 
+The original inventory below reflects the local HeroUI reference, not a claim
+that these names or counts match the current website. The 2026-11-13 follow-up
+also checks the current official documentation and records the API differences.
+
 Local sources inspected:
 - `packages/core/src/css`
 - `packages/web/src/elements`
@@ -71,7 +75,7 @@ Shared surface already present in Umstack and HeroUI:
 - `tooltip`
 - `user`
 
-Only in Umstack today:
+Names present only in Umstack relative to that local reference:
 - `alert-dialog`
 - `progress-circle`
 - `textarea`
@@ -109,7 +113,7 @@ The originally identified missing families are implemented in Web and Remix. Fin
 | `slider` | local preview has 2 sections vs HeroUI 27 examples | range mode, vertical mode, marks, tooltips, formatting, visible steps, hide thumb/value |
 | `input` | local preview has 6 sections vs HeroUI 22 examples | start/end content, richer validation states, built-in and server validation flows, password affordances |
 | `number-input` | local preview has 8 sections vs HeroUI 24 examples | clear button, formatted values, wheel behavior, validation lifecycle, start/end content parity |
-| `accordion` | local preview has 4 sections vs HeroUI 17 examples | compact mode, controlled/default expanded keys, custom indicators, subtitles, start content |
+| `accordion` | local preview has 4 sections vs HeroUI 17 examples | custom indicators and start content; Web/Remix now support controlled/default expanded keys, disabled keys, and empty-selection guards |
 | `breadcrumbs` | local preview has 6 sections vs HeroUI 15 examples | collapsing, ellipsis customization, menu type, routing helpers, start/end content |
 | `navbar` | local preview has 5 sections vs HeroUI 12 examples | controlled mobile menu, hide on scroll, active item customization, richer menu compositions |
 | `modal` | local preview has 1 section vs HeroUI 12 examples | backdrop variants, non-dismissable mode, overflow behavior, custom motion and style hooks |
@@ -185,7 +189,7 @@ Completed and verified in this checkpoint:
 Remaining work required by the active objective:
 - Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
 - Complete CheckboxGroup in Angular and React; core, Remix, Web, Vue, Svelte, and Solid now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
-- Complete Pagination in Angular and React. Vue/Svelte/Solid now have runtime coverage, content customization, semantic colors/radii, labels, and configurable jumps; propagate those options to Web/Remix and finish variants/cursor animation.
+- Complete Pagination in Angular and React. Vue/Svelte/Solid now have runtime coverage, content customization, semantic colors/radii, labels, and configurable jumps; Web/Remix now share labels, configurable jumps, colors/radii, and focus recovery; finish variants/cursor animation and Web custom content.
 - Deepen interaction assertions in the existing smoke-heavy specs; the formerly missing User and AlertDialog families now have dedicated Web workflows. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
@@ -291,3 +295,37 @@ Added a User playground page, interactive AvatarGroup and recovery examples, a l
 Read local HeroUI modal state and dismissal handling. Remix Modal, Drawer, and AlertDialog now use the shared native dialog controller with stable bindings, controlled/default-open state, current callback and appearance props, cancelable close guards, automatic accessible labels, dialog form actions, and nested focus restoration. The controller retains request details across deferred owner commits and delivers native close requests before actual-close callbacks so controlled owners can reopen safely.
 
 Added actual Remix playground examples and their disposal on route changes, a Web/Remix AlertDialog docs page, and direct native browser workflows. The playground now declares its Remix workspace/runtime dependencies at the existing current versions. Remaining adapters still need dialog lifecycle convergence; the other component, field, collection, and styling gaps remain active.
+
+## HeroUI behavior follow-up — 2026-11-13
+
+Three parallel agents compared Accordion, Tabs, and Pagination against the local
+HeroUI checkout at `4308b031c` (2026-06-19), reading implementations, stories, and
+tests. The coordinator also checked the current official
+[Accordion](https://heroui.com/en/docs/react/components/accordion),
+[Tabs](https://heroui.com/en/docs/react/components/tabs), and
+[Pagination](https://heroui.com/en/docs/react/components/pagination) documentation.
+Current HeroUI uses a newer compound API; this pass adapts useful behavior to
+Umstack's native Web/Remix structure rather than duplicating that API.
+
+| Family | Delivered in Web and Remix | Remaining boundary |
+| --- | --- | --- |
+| Accordion | Controlled/default expanded keys, stable item identity, disabled keys, optional nonempty selection, nested ownership, preserved native details/content | Other adapter behavior, custom indicators/start content and broader styling parity |
+| Tabs | Optional manual keyboard activation, RTL arrows, dynamic disabled/removed focus recovery, scoped tab/panel IDs, controlled request handling and preserved inactive content | Other adapter parity, overflow controls, richer placement and rendering options |
+| Pagination | Shared core descriptors, configurable ellipsis jumps, localized labels, colors/radii, compact focus recovery and stable controls; Remix custom item/summary rendering | React/Angular family, Web custom content, variants and cursor animation |
+
+Updated playground examples show controlled Accordion acceptance/rejection,
+initial/disabled keys, manual and RTL Tabs, and styled/localized Pagination.
+See [navigation contracts](components/navigation.md),
+[Pagination contracts](components/pagination.md), and the
+[decision record](decisions/2026-11-13-heroui-navigation-parity.md).
+
+This is a bounded behavior improvement, not full HeroUI parity. Browser/E2E
+verification was not requested; runtime evidence is limited to jsdom and the
+checks recorded in the decision record. The broader collection, date, input,
+layout, and cross-adapter backlog remains open.
+
+## Shared application adapters — 2026-11-13
+
+EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink now have native React, Vue, Svelte, Solid, and Angular implementations, public subpaths/types, and lazy playground examples in addition to Web/Remix. Shared SearchInput/Stepper behavior replaces duplicate Remix logic. All five additions use the same runtime contract suite; Angular tests consume compiled package exports. See [application component APIs](components/application-components.md).
+
+This completes the six shared application families, not the older Calendar/DateInput/MultiAutocomplete/Pagination/CheckboxGroup backlog above. Rich content APIs follow each framework, and actual browser layout/clipboard behavior remains outside this checkpoint.

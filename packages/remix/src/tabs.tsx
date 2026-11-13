@@ -10,6 +10,8 @@ export interface TabsSetup {
   size?: Size
   radius?: Radius
   fullWidth?: boolean
+  /** Arrow keys focus tabs; automatic activation also selects them. */
+  keyboardActivation?: 'automatic' | 'manual'
 }
 
 export interface TabsProps extends TabsSetup {
@@ -21,9 +23,11 @@ export interface TabsProps extends TabsSetup {
 }
 
 export function Tabs(handle: Handle, setup: TabsSetup = {}) {
+  const id = `tabs-${handle.id}`
   let current: TabsProps = {}
   let element: HTMLElement | undefined
   let selectedKey: string | undefined
+  let focusedTab: HTMLButtonElement | undefined
   let initialized = false
   const tabs = () => Array.from(element?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [])
     .filter(tab => tab.closest('.tabs') === element)
@@ -40,18 +44,29 @@ export function Tabs(handle: Handle, setup: TabsSetup = {}) {
     }
     const key = current.selectedKey ?? selectedKey
     const selected = enabled.find(tab => tab.dataset.key === key)
+    if (current.selectedKey !== undefined) selectedKey = current.selectedKey
+    const recoverFocus = focusedTab !== undefined && !enabled.includes(focusedTab)
+      && (document.activeElement === focusedTab || document.activeElement === document.body)
+    const focusTarget = focusedTab && enabled.includes(focusedTab) ? focusedTab : selected ?? enabled[0]
+    if (focusedTab && !enabled.includes(focusedTab)) focusedTab = undefined
     for (const tab of items) {
       const active = tab === selected
+      const encodedKey = encodeURIComponent(tab.dataset.key ?? '')
+      tab.id = `${id}-tab-${encodedKey}`
+      tab.setAttribute('aria-controls', `${id}-panel-${encodedKey}`)
       tab.setAttribute('aria-selected', String(active))
       if (active) tab.dataset.selected = 'true'
       else delete tab.dataset.selected
-      tab.tabIndex = active || !selected && tab === enabled[0] ? 0 : -1
+      tab.tabIndex = tab === focusTarget ? 0 : -1
     }
     for (const panel of element.querySelectorAll<HTMLElement>('[role="tabpanel"]')) {
       if (panel.closest('.tabs') !== element) continue
       panel.hidden = !selected || panel.dataset.key !== key
       if (panel.hidden) panel.dataset.hidden = 'true'
       else delete panel.dataset.hidden
+      const encodedKey = encodeURIComponent(panel.dataset.key ?? '')
+      panel.id = `${id}-panel-${encodedKey}`
+      panel.setAttribute('aria-labelledby', `${id}-tab-${encodedKey}`)
     }
     for (const cursor of element.querySelectorAll<HTMLElement>('.tab-cursor')) {
       if (cursor.closest('.tabs') !== element) continue
@@ -65,17 +80,18 @@ export function Tabs(handle: Handle, setup: TabsSetup = {}) {
       cursor.style.height = `${selected.offsetHeight}px`
       cursor.dataset.animated = 'true'
     }
+    if (recoverFocus) focusTarget?.focus()
   }
   const select = (tab: HTMLButtonElement) => {
     const key = tab.dataset.key
     if (tab.disabled || key === undefined || key === (current.selectedKey ?? selectedKey)) return
     if (current.selectedKey === undefined) selectedKey = key
-    current.onSelectionChange?.(key)
     sync()
+    current.onSelectionChange?.(key)
     handle.update()
   }
   const targetTab = (event: Event) => {
-    const tab = (event.target as Element).closest<HTMLButtonElement>('[role="tab"]')
+    const tab = (event.target as Element | null)?.closest?.<HTMLButtonElement>('[role="tab"]')
     return tab?.closest('.tabs') === element ? tab : undefined
   }
   const mix = [
@@ -87,28 +103,43 @@ export function Tabs(handle: Handle, setup: TabsSetup = {}) {
         attributeFilter: ['data-key', 'disabled', 'data-selected-prop'] })
       const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(sync)
       resize?.observe(node)
-      signal.addEventListener('abort', () => { observer.disconnect(); resize?.disconnect(); element = undefined }, { once: true })
+      signal.addEventListener('abort', () => { observer.disconnect(); resize?.disconnect(); element = undefined; focusedTab = undefined }, { once: true })
+    }),
+    on<HTMLElement, 'focusin'>('focusin', event => {
+      const tab = targetTab(event)
+      if (!tab || tab.disabled) return
+      focusedTab = tab
+      sync()
+    }),
+    on<HTMLElement, 'focusout'>('focusout', event => {
+      if (!(event.relatedTarget instanceof Node) || !element?.contains(event.relatedTarget)) {
+        focusedTab = undefined
+        handle.queueTask(sync)
+      }
     }),
     on<HTMLElement, 'click'>('click', event => {
+      if (event.defaultPrevented) return
       const tab = targetTab(event)
       if (tab) select(tab)
     }),
     on<HTMLElement, 'keydown'>('keydown', event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
       const tab = targetTab(event)
       if (!tab || tab.disabled) return
       const list = tab.closest<HTMLElement>('[role="tablist"]')
       const items = tabs().filter(item => !item.disabled && item.closest('[role="tablist"]') === list)
       const index = items.indexOf(tab)
       const vertical = list?.getAttribute('aria-orientation') === 'vertical'
+      const rtl = !vertical && list && getComputedStyle(list).direction === 'rtl'
       let next: number | undefined
-      if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % items.length
-      else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = (index + items.length - 1) % items.length
+      if (event.key === (vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight')) next = (index + 1) % items.length
+      else if (event.key === (vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft')) next = (index + items.length - 1) % items.length
       else if (event.key === 'Home') next = 0
       else if (event.key === 'End') next = items.length - 1
       if (next === undefined || !items[next]) return
       event.preventDefault()
       items[next].focus()
-      select(items[next])
+      if (current.keyboardActivation !== 'manual') select(items[next])
     }),
   ]
 

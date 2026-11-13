@@ -1,5 +1,7 @@
 import '@umstack/core/css/tabs'
 
+let nextTabsId = 0
+
 /** Moves the host's authored children into `target`, skipping a wrapper rendered earlier. */
 function adoptChildren(host: HTMLElement, target: HTMLElement) {
   for (const child of Array.from(host.childNodes)) {
@@ -10,18 +12,32 @@ function adoptChildren(host: HTMLElement, target: HTMLElement) {
 export class UmTabs extends HTMLElement {
   static observedAttributes = [
     'variant', 'color', 'size', 'radius', 'full-width',
-    'selected-key', 'default-selected-key',
+    'selected-key', 'default-selected-key', 'keyboard-activation',
   ]
 
   private _el: HTMLElement | null = null
+  private readonly _id = `um-tabs-${++nextTabsId}`
   private _cursorEl: HTMLElement | null = null
   private _selectedKey: string | undefined
+  private _focusedTab: HTMLElement | null = null
   private _initialized = false
   private _syncQueued = false
   private _observer: MutationObserver | null = null
   private _resizeObserver: ResizeObserver | null = null
   private readonly _onClick = (e: Event) => this._handleClick(e)
   private readonly _onKeyDown = (e: KeyboardEvent) => this._handleKeyDown(e)
+  private readonly _onFocusIn = (e: FocusEvent) => {
+    const tab = this._targetTab(e)
+    if (!tab || this._isDisabled(tab)) return
+    this._focusedTab = tab
+    this._sync()
+  }
+  private readonly _onFocusOut = (e: FocusEvent) => {
+    if (!(e.relatedTarget instanceof Node) || !this._el?.contains(e.relatedTarget)) {
+      this._focusedTab = null
+      this._queueSync()
+    }
+  }
 
   connectedCallback() {
     if (!this._el) this._buildDom()
@@ -32,11 +48,13 @@ export class UmTabs extends HTMLElement {
     const el = this._el!
     el.addEventListener('click', this._onClick)
     el.addEventListener('keydown', this._onKeyDown)
+    el.addEventListener('focusin', this._onFocusIn)
+    el.addEventListener('focusout', this._onFocusOut)
     // Child tabs upgrade after this element connects (and may stream in later),
     // so selection is re-synchronized whenever the subtree changes.
     this._observer = new MutationObserver(() => this._queueSync())
     this._observer.observe(el, {
-      childList: true, subtree: true, attributes: true, attributeFilter: ['data-key', 'data-disabled'],
+      childList: true, subtree: true, attributes: true, attributeFilter: ['data-key', 'data-disabled', 'disabled', 'selected'],
     })
     if (typeof ResizeObserver !== 'undefined') {
       this._resizeObserver = new ResizeObserver(() => this._updateCursor())
@@ -48,6 +66,9 @@ export class UmTabs extends HTMLElement {
   disconnectedCallback() {
     this._el?.removeEventListener('click', this._onClick)
     this._el?.removeEventListener('keydown', this._onKeyDown)
+    this._el?.removeEventListener('focusin', this._onFocusIn)
+    this._el?.removeEventListener('focusout', this._onFocusOut)
+    this._focusedTab = null
     this._observer?.disconnect()
     this._observer = null
     this._resizeObserver?.disconnect()
@@ -121,13 +142,20 @@ export class UmTabs extends HTMLElement {
 
   private _sync() {
     const tabs = this._tabs()
-    if (!tabs.length) return
     const enabled = tabs.filter(tab => !this._isDisabled(tab))
     const key = this._effectiveKey(enabled)
     const selected = enabled.find(tab => tab.dataset.key === key)
+    if (!this._isControlled()) this._selectedKey = selected?.dataset.key
+    const recoverFocus = this._focusedTab !== null && !enabled.includes(this._focusedTab)
+      && (document.activeElement === this._focusedTab || document.activeElement === document.body)
+    const focusTarget = enabled.includes(this._focusedTab!) ? this._focusedTab : selected ?? enabled[0]
+    if (this._focusedTab && !enabled.includes(this._focusedTab)) this._focusedTab = null
 
     for (const tab of tabs) {
       const active = tab === selected
+      const encodedKey = encodeURIComponent(tab.dataset.key ?? '')
+      tab.id = `${this._id}-tab-${encodedKey}`
+      tab.setAttribute('aria-controls', `${this._id}-panel-${encodedKey}`)
       if (active) {
         tab.setAttribute('aria-selected', 'true')
         tab.dataset.selected = 'true'
@@ -135,7 +163,7 @@ export class UmTabs extends HTMLElement {
         tab.setAttribute('aria-selected', 'false')
         delete tab.dataset.selected
       }
-      tab.tabIndex = active || (!selected && tab === enabled[0]) ? 0 : -1
+      tab.tabIndex = tab === focusTarget ? 0 : -1
     }
 
     const panels = Array.from(this._el!.querySelectorAll<HTMLElement>('.tab-panel'))
@@ -147,9 +175,13 @@ export class UmTabs extends HTMLElement {
       else delete panel.dataset.hidden
       // Authors may mark inactive <um-tab-panel> hosts as hidden; the host mirrors selection.
       panel.closest('um-tab-panel')?.toggleAttribute('hidden', hide)
+      const encodedKey = encodeURIComponent(panel.dataset.key ?? '')
+      panel.id = `${this._id}-panel-${encodedKey}`
+      panel.setAttribute('aria-labelledby', `${this._id}-tab-${encodedKey}`)
     }
 
     this._updateCursor()
+    if (recoverFocus) focusTarget?.focus()
   }
 
   private _updateCursor() {
@@ -199,11 +231,13 @@ export class UmTabs extends HTMLElement {
   }
 
   private _handleClick(e: Event) {
+    if (e.defaultPrevented) return
     const tab = this._targetTab(e)
     if (tab) this._select(tab)
   }
 
   private _handleKeyDown(e: KeyboardEvent) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return
     const tab = this._targetTab(e)
     if (!tab) return
 
@@ -214,10 +248,11 @@ export class UmTabs extends HTMLElement {
     if (currentIndex < 0) return
 
     const vertical = list?.getAttribute('aria-orientation') === 'vertical'
+    const rtl = !vertical && list && getComputedStyle(list).direction === 'rtl'
     let newIndex: number | undefined
-    if (e.key === (vertical ? 'ArrowDown' : 'ArrowRight')) {
+    if (e.key === (vertical ? 'ArrowDown' : rtl ? 'ArrowLeft' : 'ArrowRight')) {
       newIndex = (currentIndex + 1) % tabs.length
-    } else if (e.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) {
+    } else if (e.key === (vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft')) {
       newIndex = (currentIndex - 1 + tabs.length) % tabs.length
     } else if (e.key === 'Home') {
       newIndex = 0
@@ -229,7 +264,7 @@ export class UmTabs extends HTMLElement {
     e.preventDefault()
     const newTab = tabs[newIndex]
     newTab.focus()
-    this._select(newTab)
+    if (this.getAttribute('keyboard-activation') !== 'manual') this._select(newTab)
   }
 }
 
