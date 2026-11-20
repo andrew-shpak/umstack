@@ -2300,7 +2300,7 @@ function appendRemixNavigation(container: HTMLElement, kind: 'link' | 'form'): (
   const section = document.createElement('section')
   section.className = 'showcase__section'
   const heading = document.createElement('h3')
-  heading.textContent = 'Remix 1.2'
+  heading.textContent = 'Remix 1.3'
   const host = document.createElement('div')
   section.append(heading, host)
   container.append(section)

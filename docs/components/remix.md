@@ -1,6 +1,6 @@
-# Remix 1.2 integration
+# Remix 1.3 integration
 
-`@umstack/remix` requires `@remix-run/component ^1.2.0`. It uses Remix 3's component runtime, independently of React and React Router. Install the individual package, configure JSX with `jsxImportSource: '@remix-run/component'`, and import `@umstack/core/css` at the application entry.
+`@umstack/remix` requires `@remix-run/component ^1.3.0`. It uses Remix 3's component runtime, independently of React and React Router. Install the individual package, configure JSX with `jsxImportSource: '@remix-run/component'`, and import `@umstack/core/css` at the application entry.
 
 ## Component lifecycle
 
@@ -51,9 +51,15 @@ These map directly to Remix's `data-rmx-*` attributes. Frame interception and pr
 
 For imperative submissions without a history change, use the upstream frame API in an application handler: `handle.frames.get('profile')?.reload({ src: '/profile', method: 'post', body: new FormData(form) })`. An application owns its endpoint, pending state, errors, and cancellation.
 
+## Runtime 1.3 behavior
+
+Link, NavLink, and Form forward `mix`, so an application can attach `on('rmx:navigation', handler)` to show pending UI for the navigation they start. Viewport prefetch waits until scrolling has paused for 150 ms and pauses while the page is hidden.
+
+During hydration, the runtime replays text, checkbox, and radio edits made before hydration as untrusted `input`/`change` events. `onValueChange`/`onChange` callbacks may therefore run once at hydration, including for values the browser restored into a form. Server-rendered `Select` markup now marks the selected `<option>`.
+
 ## Server rendering and CSP
 
-Render through `@remix-run/component/server` and pass the request's nonce using `renderToString(node, { nonce })` or `renderToStream(node, { nonce, signal: request.signal })`. Remix 1.2 applies this to its generated styles, import maps, and preloads. Propagate the nonce into nested renderers and use the same value in the response's CSP header. The application generates a fresh nonce per response; the component library does not create or weaken a policy.
+Render through `@remix-run/component/server` and pass the request's nonce using `renderToString(node, { nonce })` or `renderToStream(node, { nonce, signal: request.signal })`. The runtime applies this to its generated styles, import maps, and preloads. Propagate the nonce into nested renderers and use the same value in the response's CSP header. The application generates a fresh nonce per response; the component library does not create or weaken a policy.
 
 Boolean ARIA attributes now serialize consistently between the server and browser. Keep boolean props as booleans rather than encoding presence-only ARIA attributes. Static CSS imports remain the application's responsibility.
 

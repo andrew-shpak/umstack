@@ -1,6 +1,6 @@
 # Framework support
 
-The supported minimums are the current stable releases reviewed on 2026-11-13.
+The supported minimums are the current stable releases reviewed on 2026-11-20.
 These are support baselines, not the earliest versions on which individual
 components might run. Older releases and future framework majors are outside
 the supported range.
@@ -8,16 +8,18 @@ the supported range.
 | Adapter | Required runtime | Minimum version | Supported range |
 | --- | --- | --- | --- |
 | `@umstack/web` | Native browser APIs; no framework peer | — | — |
-| `@umstack/remix` | `@remix-run/component` | 1.2.0 | `^1.2.0` |
+| `@umstack/remix` | `@remix-run/component` | 1.3.0 | `^1.3.0` |
 | `@umstack/react` | `react` and `react-dom` | 19.3.1 | `^19.3.1` |
-| `@umstack/vue` | `vue` | 3.5.45 | `^3.5.45` |
-| `@umstack/svelte` | `svelte` | 5.57.3 | `^5.57.3` |
-| `@umstack/solid` | `solid-js` | 1.9.19 | `^1.9.19` |
-| `@umstack/angular` | `@angular/core` and `@angular/common` | 22.2.6 | `^22.2.6` |
+| `@umstack/vue` | `vue` | 3.5.46 | `^3.5.46` |
+| `@umstack/svelte` | `svelte` | 5.58.1 | `^5.58.1` |
+| `@umstack/solid` | `solid-js` | 1.9.20 | `^1.9.20` |
+| `@umstack/angular` | `@angular/core` and `@angular/common` | 22.3.0 | `^22.3.0` |
 
 Each adapter's `peerDependencies` is the authoritative installation contract.
 A caret range accepts subsequent minor and patch releases in the same major;
-it does not claim compatibility with the next major. Keep React and React DOM
+it does not claim compatibility with the next major. Solid 2 is outside the
+Solid adapter's range until its separate migration; see the
+[2026-11-20 refresh](decisions/2026-11-20-dependency-refresh.md). Keep React and React DOM
 on matching releases, and keep the application's Angular packages aligned.
 Angular applications should use a compiler at least as new as the library's
 compiler; see [Angular's library compatibility guidance](https://angular.dev/tools/libraries/creating-libraries#ensuring-library-version-compatibility).
