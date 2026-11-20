@@ -80,7 +80,15 @@ depends on runtime helpers, one build cannot serve both majors, so a
   (no issues), and `pnpm outdated -r` (only `solid-js` 2.0.3, deferred above).
 - Each adapter's package-scoped build, typecheck, and test passed with test
   counts unchanged except React (22 → 29).
-- The workspace checks and the frozen strict-peer install of the committed tree
-  are listed in the commit message.
+- In a clean worktree of the committed tree: `pnpm install --frozen-lockfile
+  --strict-peer-dependencies` and `pnpm peers check` passed; `pnpm build`
+  (885 entry points), `pnpm typecheck`, and `pnpm test` passed (core 219, web
+  704, remix 310, svelte 60, vue 59, solid 57, react 29, angular 16, mcp 14,
+  cli 11, playground 10).
+- `pnpm audit` and `pnpm audit --prod` report no known vulnerabilities; the
+  development-only `deepmerge` advisory recorded on 2026-11-13 no longer appears.
+- pnpm 12.22.0 (tagged `next-12`, not `latest`) fixes a case where changing the
+  default or a scoped registry could skip `minimumReleaseAge` checks. This
+  workspace uses no custom registry, so 12.21.0 is kept under the `latest` policy.
 - No browser or E2E run was requested. Remix hydration replay, prefetch timing,
   and Playwright 1.65.1 (which bundles a newer Chromium) are not exercised.
