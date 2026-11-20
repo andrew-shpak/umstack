@@ -34,6 +34,24 @@ test('all generated public imports exist and source payloads are exact repositor
   }
 })
 
+test('setup instructions use published adapter, core, and peer versions', async () => {
+  const core = JSON.parse(await readFile(new URL('packages/core/package.json', root), 'utf8'))
+  for (const framework of catalog.frameworks) {
+    const manifest = JSON.parse(await readFile(new URL(`packages/${framework.id}/package.json`, root), 'utf8'))
+    assert.equal(framework.packageName, manifest.name)
+    assert.equal(framework.version, manifest.version)
+    assert.deepEqual(framework.peerDependencies, manifest.peerDependencies ?? {})
+
+    const install = framework.setup.split('\n').find(line => line.includes('pnpm add '))
+    assert.ok(install, `${framework.id} needs a copyable install command`)
+    assert.ok(install.includes(`'${manifest.name}@${manifest.version}'`), install)
+    assert.ok(install.includes(`'${core.name}@${core.version}'`), install)
+    for (const [peer, range] of Object.entries(framework.peerDependencies)) {
+      assert.ok(install.includes(`'${peer}@${range}'`), install)
+    }
+  }
+})
+
 test('Vue and Svelte re-export files include their real component implementation', () => {
   const button = catalog.components.find(component => component.slug === 'button')!
   for (const framework of ['vue', 'svelte'] as const) {

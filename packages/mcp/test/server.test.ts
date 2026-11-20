@@ -131,6 +131,45 @@ test('repeated guide searches reuse normalized catalog text', async () => {
   }
 })
 
+test('independent servers keep search metadata and implementation source scoped to their catalogs', async () => {
+  const component = catalog.components[0]
+  const { slug, implementations: { remix } } = component
+  assert.ok(remix)
+  const replacementSource = 'export function Pagination() { return "replacement pagination" }'
+  const replacement: Catalog = {
+    ...catalog,
+    components: [{
+      ...component,
+      description: 'Replacement adapter documentation',
+      implementations: {
+        remix: {
+          ...remix,
+          files: [{ ...remix.files[0], content: replacementSource }],
+        },
+      },
+    }],
+  }
+
+  await withClient(async original => {
+    await withClient(async current => {
+      const search = (client: Client) => client.callTool({
+        name: 'list_components', arguments: { query: 'replacement', framework: 'remix' },
+      })
+      const getComponent = (client: Client) => client.callTool({
+        name: 'get_component', arguments: { slug, framework: 'remix' },
+      })
+
+      const [originalSearch, currentSearch, originalComponent, currentComponent] = await Promise.all([
+        search(original), search(current), getComponent(original), getComponent(current),
+      ])
+      assert.deepEqual(JSON.parse(textContent(originalSearch)), [])
+      assert.deepEqual(JSON.parse(textContent(currentSearch)).map((entry: { slug: string }) => entry.slug), [slug])
+      assert.equal(JSON.parse(textContent(originalComponent)).implementation.files[0].content, source)
+      assert.equal(JSON.parse(textContent(currentComponent)).implementation.files[0].content, replacementSource)
+    }, replacement)
+  })
+})
+
 test('component retrieval returns exact source and errors for unavailable or unknown components', async () => {
   await withClient(async client => {
     const found = await client.callTool({ name: 'get_component', arguments: { slug: 'pagination', framework: 'remix' } })

@@ -25,6 +25,20 @@ function run(directory, ...args) {
   return result
 }
 
+test('shows usage without writing files when invoked with no command or --help', (t) => {
+  const directory = project(t)
+
+  for (const args of [[], ['--help']]) {
+    const result = run(directory, ...args)
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(result.stdout, /add <component\.\.\.> \[-o dir\]/)
+    assert.match(result.stdout, /list\s+Show available components/)
+    assert.match(result.stdout, /--output <dir>\s+Output directory \(default: components\)/)
+    assert.equal(result.stderr, '')
+  }
+  assert.deepEqual(readdirSync(directory), [])
+})
+
 test('listing components succeeds without creating project files', (t) => {
   const directory = project(t)
   const result = run(directory, 'list')

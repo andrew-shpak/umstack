@@ -21,6 +21,23 @@ Unit tests cover core helpers, actual Remix rendering through `@remix-run/compon
 
 The HeroUI parity audit is intentionally unfinished. See [heroui-parity.md](heroui-parity.md) for the remaining component, adapter, and behavioral work.
 
+## Application test coverage checkpoint: 2026-11-20
+
+Added 11 cases for CLI help in an isolated filesystem, playground locale fallback and catalog
+translation, MCP setup metadata and independent server catalogs, SearchInput lifecycle and native
+form values, and Stepper cancellation and keyboard handling. Workspace typecheck, all 1,482
+workspace tests, and 16 release-helper tests passed on Node 26.10.0. Browser layout, native
+interactions, and the unfinished adapter features in the parity audit remain outside these checks.
+
+**Open MCP catalog regression.** The Angular, React, Solid, Svelte, and Vue application components
+use wildcard barrel re-exports, and the catalog generator reads named re-exports. The built catalog
+therefore lists only Web and Remix for EmptyState, Stat, CopyButton, SearchInput, Stepper,
+StepperItem, and NavLink. A request to `list_components` with
+`{"query":"search-input","framework":"angular"}` returned an empty array through the built stdio
+executable. The adapter still exports the component. A regression test for the catalog fix can pair
+that request with a `get_component` check for the advertised adapter's public import path and
+source. [Catalog generator](../packages/mcp/scripts/generate-catalog.ts)
+
 ## Verified checkpoint: 2026-09-06
 
 - Frozen strict-peer installation: passed.

@@ -133,6 +133,31 @@ describe('Stepper', () => {
     expect(document.activeElement).toBe(button(container, 'documents'))
   })
 
+  it('keeps the current step when a consumer prevents activation or handles a shortcut', () => {
+    const changed = vi.fn<(value: string) => void>()
+    const container = mount(view({ onActiveStepChange: changed }))
+    const details = button(container, 'details')
+    const review = button(container, 'review')
+    details.focus()
+
+    review.addEventListener('click', event => event.preventDefault(), { once: true })
+    review.click()
+    details.addEventListener('keydown', event => event.preventDefault(), { once: true })
+    key(details, 'End')
+    const shortcut = new KeyboardEvent('keydown', { key: 'End', ctrlKey: true, bubbles: true, cancelable: true })
+    details.dispatchEvent(shortcut)
+    root.flush()
+
+    expect(shortcut.defaultPrevented).toBe(false)
+    expect(document.activeElement).toBe(details)
+    expect(details.getAttribute('aria-current')).toBe('step')
+    expect(changed).not.toHaveBeenCalled()
+
+    key(details, 'End')
+    expect(document.activeElement).toBe(review)
+    expect(changed).toHaveBeenCalledExactlyOnceWith('review')
+  })
+
   it('blocks item and group disabled interactions, including synthetic events, and can reenable them', () => {
     const changed = vi.fn()
     const container = mount(view({ onActiveStepChange: changed }))

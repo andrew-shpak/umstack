@@ -34,6 +34,19 @@ test('saved language wins over browser language and updates page metadata', asyn
   assert.equal(locale.t('settings.language'), 'Мова')
 })
 
+test('an invalid stored locale falls back to the browser language', async () => {
+  const { locale, writes } = await loadLocale({ saved: 'de', language: 'UK-UA' })
+  const updates = []
+  locale.subscribeLocale(() => updates.push(locale.getLocale()))
+
+  locale.setLocale(locale.getLocale())
+
+  assert.equal(locale.getLocale(), 'uk')
+  assert.equal(document.documentElement.lang, 'uk')
+  assert.deepEqual(writes, [])
+  assert.deepEqual(updates, [])
+})
+
 test('language changes persist, notify subscribers, and release subscriptions', async () => {
   const { locale, writes } = await loadLocale()
   let updates = 0
@@ -56,6 +69,23 @@ test('blocked storage falls back to browser language and permits in-memory chang
   assert.equal(locale.getLocale(), 'uk')
   assert.doesNotThrow(() => locale.setLocale('en'))
   assert.equal(locale.getLocale(), 'en')
+})
+
+test('catalog prose changes with the language and preserves untranslated source text', async () => {
+  const { locale } = await loadLocale({ saved: 'uk' })
+  const { registry } = await import(moduleUrl('../src/registry.ts'))
+  const searchInput = registry.find(entry => entry.slug === 'search-input')
+  assert.ok(searchInput)
+  const untranslated = 'A newly added description with no catalog translation.'
+
+  assert.equal(locale.categoryLabel(searchInput.category), 'Форми')
+  assert.equal(locale.translateDescription(searchInput.description), catalogUk[searchInput.description])
+  assert.equal(locale.categoryLabel('Custom category'), 'Custom category')
+  assert.equal(locale.translateDescription(untranslated), untranslated)
+
+  locale.setLocale('en')
+  assert.equal(locale.categoryLabel(searchInput.category), 'Forms')
+  assert.equal(locale.translateDescription(searchInput.description), searchInput.description)
 })
 
 test('every current catalog and prop description has a Ukrainian translation', async () => {
