@@ -9,6 +9,7 @@ import type {
   Shadow,
 } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface ModalProps {
   'aria-label'?: string
@@ -53,14 +54,7 @@ export function Modal({
 }: ModalProps) {
   const internalRef = useRef<HTMLElement>(null)
 
-  const setRef = (el: HTMLElement | null) => {
-    (internalRef as React.MutableRefObject<HTMLElement | null>).current = el
-    if (typeof ref === 'function') {
-      ref(el)
-    } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLElement | null>).current = el
-    }
-  }
+  const setRef = mergeRefs(internalRef, ref)
 
   useEffect(() => {
     const el = internalRef.current

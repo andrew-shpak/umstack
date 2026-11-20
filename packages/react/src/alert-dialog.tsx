@@ -2,6 +2,7 @@ import '@umstack/core/css/alert-dialog'
 import { cls } from '@umstack/core'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface AlertDialogProps {
   'aria-label'?: string
@@ -38,14 +39,7 @@ export function AlertDialog({
 }: AlertDialogProps) {
   const internalRef = useRef<HTMLDialogElement>(null)
 
-  const setRef = (el: HTMLDialogElement | null) => {
-    (internalRef as React.MutableRefObject<HTMLDialogElement | null>).current = el
-    if (typeof ref === 'function') {
-      ref(el)
-    } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLDialogElement | null>).current = el
-    }
-  }
+  const setRef = mergeRefs(internalRef, ref)
 
   useEffect(() => {
     const el = internalRef.current

@@ -52,7 +52,7 @@ export function RadioGroup({
   children,
 }: RadioGroupProps) {
   return (
-    <RadioGroupContext.Provider
+    <RadioGroupContext
       value={{ name, value, defaultValue, color, size, disabled, required, onChange }}
     >
       <div
@@ -67,7 +67,7 @@ export function RadioGroup({
       >
         {children}
       </div>
-    </RadioGroupContext.Provider>
+    </RadioGroupContext>
   )
 }
 

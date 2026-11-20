@@ -2,6 +2,7 @@ import '@umstack/core/css/popover'
 import type { PopoverPlacement } from '@umstack/core'
 import { cls } from '@umstack/core'
 import { useEffect, useId, useRef, type ReactNode, type Ref } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface PopoverProps {
   'aria-label'?: string
@@ -80,14 +81,7 @@ export function Popover({
     return () => el.removeEventListener('toggle', handleToggle)
   }, [onOpenChange])
 
-  const setRef = (el: HTMLDivElement | null) => {
-    (popoverRef as React.MutableRefObject<HTMLDivElement | null>).current = el
-    if (typeof ref === 'function') {
-      ref(el)
-    } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLElement | null>).current = el
-    }
-  }
+  const setRef = mergeRefs(popoverRef, ref)
 
   return (
     <>

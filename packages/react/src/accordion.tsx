@@ -2,6 +2,7 @@ import '@umstack/core/css/accordion'
 import { cls } from '@umstack/core'
 import type { AccordionVariant, SelectionMode } from '@umstack/core'
 import { createContext, useContext, useCallback, useRef, useEffect, type ReactNode, type Ref } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 interface AccordionContextValue {
   compact?: boolean
@@ -50,13 +51,9 @@ export function Accordion({
   )
 
   return (
-    <AccordionContext.Provider value={{ compact, disableAnimation, selectionMode, toggleItem }}>
+    <AccordionContext value={{ compact, disableAnimation, selectionMode, toggleItem }}>
       <div
-        ref={(el) => {
-          (rootRef as any).current = el
-          if (typeof ref === 'function') ref(el)
-          else if (ref) (ref as any).current = el
-        }}
+        ref={mergeRefs(rootRef, ref)}
         className={cls('accordion', className)}
         data-variant={variant}
         data-show-divider={showDivider ? 'true' : undefined}
@@ -65,7 +62,7 @@ export function Accordion({
       >
         {children}
       </div>
-    </AccordionContext.Provider>
+    </AccordionContext>
   )
 }
 

@@ -2,6 +2,7 @@ import '@umstack/core/css/autocomplete'
 import { cls, xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 import { useState, useRef, useCallback, useEffect, useId, type Ref, type ReactNode } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface AutocompleteProps {
   variant?: InputVariant
@@ -185,11 +186,7 @@ export function Autocomplete({
 
   return (
     <div
-      ref={(node) => {
-        (wrapperRef as React.MutableRefObject<HTMLDivElement | null>).current = node
-        if (typeof ref === 'function') ref(node)
-        else if (ref && typeof ref === 'object') (ref as React.MutableRefObject<HTMLElement | null>).current = node
-      }}
+      ref={mergeRefs(wrapperRef, ref)}
       className={cls('autocomplete-wrapper', className)}
       data-variant={variant}
       data-color={color}

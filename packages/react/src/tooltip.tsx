@@ -3,6 +3,7 @@ import '@umstack/core/css/tooltip'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
 import { cls } from '@umstack/core'
 import { useCallback, useEffect, useId, useRef, type ReactNode, type Ref } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 function getPlacementSide(placement: TooltipPlacement): string {
   if (placement.startsWith('top')) return 'top'
@@ -99,14 +100,7 @@ export function Tooltip({
     if (triggerRef.current && !isDisabled) return describeTooltipTrigger(triggerRef.current, id)
   }, [isDisabled, id])
 
-  const setRef = (el: HTMLDivElement | null) => {
-    (tooltipRef as React.MutableRefObject<HTMLDivElement | null>).current = el
-    if (typeof ref === 'function') {
-      ref(el)
-    } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLElement | null>).current = el
-    }
-  }
+  const setRef = mergeRefs(tooltipRef, ref)
 
   return (
     <>

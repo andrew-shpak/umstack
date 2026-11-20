@@ -2,6 +2,7 @@ import '@umstack/core/css/date-picker'
 import { cls, xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 import { useState, useRef, useCallback, useEffect, useId, type Ref } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface DatePickerProps {
   variant?: InputVariant
@@ -199,11 +200,7 @@ export function DatePicker({
 
   return (
     <div
-      ref={(node) => {
-        (wrapperRef as React.MutableRefObject<HTMLDivElement | null>).current = node
-        if (typeof ref === 'function') ref(node)
-        else if (ref && typeof ref === 'object') (ref as React.MutableRefObject<HTMLElement | null>).current = node
-      }}
+      ref={mergeRefs(wrapperRef, ref)}
       className={cls('date-picker-wrapper', className)}
       data-variant={variant}
       data-color={color}

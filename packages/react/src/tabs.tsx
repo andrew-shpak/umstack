@@ -11,6 +11,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 interface TabsContextValue {
   selectedKey: string | undefined
@@ -87,13 +88,9 @@ export function Tabs({
   }, [selectedKey, variant])
 
   return (
-    <TabsContext.Provider value={{ selectedKey, selectTab, registerTab, unregisterTab, variant }}>
+    <TabsContext value={{ selectedKey, selectTab, registerTab, unregisterTab, variant }}>
       <div
-        ref={(el) => {
-          (rootRef as any).current = el
-          if (typeof ref === 'function') ref(el)
-          else if (ref) (ref as any).current = el
-        }}
+        ref={mergeRefs(rootRef, ref)}
         className={cls('tabs', className)}
         data-variant={variant}
         data-color={color}
@@ -103,7 +100,7 @@ export function Tabs({
       >
         {children}
       </div>
-    </TabsContext.Provider>
+    </TabsContext>
   )
 }
 

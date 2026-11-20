@@ -1,6 +1,7 @@
 import '@umstack/core/css/dropdown'
 import { cls } from '@umstack/core'
 import { useEffect, useId, useRef, type ReactNode, type Ref, type MouseEventHandler } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface DropdownProps {
   trigger?: ReactNode
@@ -65,14 +66,7 @@ export function Dropdown({
     return () => el.removeEventListener('toggle', handleToggle)
   }, [onOpenChange])
 
-  const setRef = (el: HTMLDivElement | null) => {
-    (menuRef as React.MutableRefObject<HTMLDivElement | null>).current = el
-    if (typeof ref === 'function') {
-      ref(el)
-    } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLElement | null>).current = el
-    }
-  }
+  const setRef = mergeRefs(menuRef, ref)
 
   return (
     <>

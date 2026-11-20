@@ -2,6 +2,7 @@ import '@umstack/core/css/input'
 import '@umstack/core/css/input'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, ValidationState } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface InputProps {
   'aria-label'?: string
@@ -75,14 +76,7 @@ export function Input({
   const internalRef = useRef<HTMLElement>(null)
 
   // Merge refs: keep internal ref in sync
-  const setRef = (el: HTMLElement | null) => {
-    (internalRef as React.MutableRefObject<HTMLElement | null>).current = el
-    if (typeof ref === 'function') {
-      ref(el)
-    } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLElement | null>).current = el
-    }
-  }
+  const setRef = mergeRefs(internalRef, ref)
 
   useEffect(() => {
     const el = internalRef.current

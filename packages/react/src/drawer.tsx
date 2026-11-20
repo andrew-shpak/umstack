@@ -2,6 +2,7 @@ import '@umstack/core/css/drawer'
 import { cls, xIcon } from '@umstack/core'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
+import { mergeRefs } from './merge-refs.js'
 
 export interface DrawerProps {
   open?: boolean
@@ -32,14 +33,7 @@ export function Drawer({
 }: DrawerProps) {
   const internalRef = useRef<HTMLDialogElement>(null)
 
-  const setRef = (el: HTMLDialogElement | null) => {
-    (internalRef as React.MutableRefObject<HTMLDialogElement | null>).current = el
-    if (typeof ref === 'function') {
-      ref(el)
-    } else if (ref && typeof ref === 'object') {
-      (ref as React.MutableRefObject<HTMLDialogElement | null>).current = el
-    }
-  }
+  const setRef = mergeRefs(internalRef, ref)
 
   useEffect(() => {
     const el = internalRef.current
