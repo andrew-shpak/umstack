@@ -1,45 +1,44 @@
 import '@umstack/core/css/alert-dialog'
 import { cls } from '@umstack/core'
-import { splitProps, createEffect, onCleanup } from 'solid-js'
+import { splitProps } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
+import { bindDialog, dialogPropKeys } from './dialog.js'
+import type { DialogProps } from './dialog.js'
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
-export interface AlertDialogProps extends ParentProps {
-  'aria-label'?: string
-  'aria-labelledby'?: string
-  'aria-describedby'?: string
-  open?: boolean
+export interface AlertDialogProps extends DialogProps {
   size?: AlertDialogSize
   placement?: ModalPlacement
   backdrop?: ModalBackdrop
   noDismiss?: boolean
   noKeyboardDismiss?: boolean
   disableAnimation?: boolean
-  class?: string
-  ref?: (el: HTMLDialogElement) => void
-  onOpenChange?: (open: boolean) => void
 }
 
 export interface AlertDialogHeaderProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
 
 export interface AlertDialogHeadingProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
 
 export interface AlertDialogBodyProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
 
 export interface AlertDialogFooterProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
@@ -54,66 +53,25 @@ export interface AlertDialogIconProps extends ParentProps {
 // Components
 // ---------------------------------------------------------------------------
 
-const ALERT_DIALOG_LOCAL_KEYS = [
-  'children', 'class', 'ref', 'open', 'size', 'placement',
-  'backdrop', 'noDismiss', 'noKeyboardDismiss', 'disableAnimation', 'onOpenChange',
-] as const
-
 export function AlertDialog(props: AlertDialogProps) {
-  const [local, rest] = splitProps(props, [...ALERT_DIALOG_LOCAL_KEYS])
-  let el!: HTMLDialogElement
-
-  createEffect(() => {
-    if (!el) return
-    if (local.open) {
-      if (!el.open) {
-        el.showModal()
-      }
-    } else {
-      if (el.open) {
-        el.close()
-      }
-    }
-  })
-
-  createEffect(() => {
-    if (!el) return
-
-    const handleCancel = (e: Event) => {
-      e.preventDefault()
-      if (!local.noKeyboardDismiss) {
-        local.onOpenChange?.(false)
-      }
-    }
-
-    const handleClick = (e: MouseEvent) => {
-      if (local.noDismiss) return
-      if (e.target === el) {
-        local.onOpenChange?.(false)
-      }
-    }
-
-    el.addEventListener('cancel', handleCancel)
-    el.addEventListener('click', handleClick)
-
-    onCleanup(() => {
-      el.removeEventListener('cancel', handleCancel)
-      el.removeEventListener('click', handleClick)
-    })
-  })
+  const [local, rest] = splitProps(props, [
+    ...dialogPropKeys, 'size', 'placement', 'backdrop', 'noDismiss', 'noKeyboardDismiss', 'disableAnimation',
+  ])
+  const dialogRef = bindDialog(local, 'alert-dialog', () => ({
+    dismissable: !local.noDismiss,
+    keyboardDismissDisabled: local.noKeyboardDismiss,
+  }))
 
   return (
     <dialog
-      ref={(node: HTMLDialogElement) => {
-        el = node
-        local.ref?.(node)
-      }}
+      id={local.id}
+      ref={dialogRef}
       class={cls('alert-dialog', local.class)}
       role="alertdialog"
       data-size={local.size}
       data-placement={local.placement}
       data-backdrop={local.backdrop}
-      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
+      data-disable-animation={local.disableAnimation ? '' : undefined}
       {...rest}
     >
       {local.children}

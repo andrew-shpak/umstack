@@ -1,37 +1,38 @@
 import '@umstack/core/css/drawer'
-import { cls, xIcon } from '@umstack/core'
-import { splitProps, createEffect, onCleanup } from 'solid-js'
+import { cls } from '@umstack/core'
+import { splitProps } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
+import { bindDialog, DialogCloseButton, dialogPropKeys } from './dialog.js'
+import type { DialogProps } from './dialog.js'
 
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
 
-export interface DrawerProps extends ParentProps {
-  open?: boolean
+export interface DrawerProps extends DialogProps {
   placement?: DrawerPlacement
   size?: DrawerSize
   noDismiss?: boolean
   hideCloseButton?: boolean
   disableAnimation?: boolean
-  class?: string
-  ref?: (el: HTMLDialogElement) => void
-  onOpenChange?: (open: boolean) => void
   onClose?: () => void
 }
 
 export interface DrawerHeaderProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
 
 export interface DrawerBodyProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
 
 export interface DrawerFooterProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
@@ -40,83 +41,26 @@ export interface DrawerFooterProps extends ParentProps {
 // Components
 // ---------------------------------------------------------------------------
 
-const DRAWER_LOCAL_KEYS = [
-  'children', 'class', 'ref', 'open', 'placement', 'size',
-  'noDismiss', 'hideCloseButton', 'disableAnimation', 'onOpenChange', 'onClose',
-] as const
-
 export function Drawer(props: DrawerProps) {
-  const [local, rest] = splitProps(props, [...DRAWER_LOCAL_KEYS])
-  let el!: HTMLDialogElement
-
-  createEffect(() => {
-    if (!el) return
-    if (local.open) {
-      if (!el.open) {
-        el.showModal()
-      }
-    } else {
-      if (el.open) {
-        el.close()
-      }
-    }
-  })
-
-  createEffect(() => {
-    if (!el) return
-
-    const handleCancel = (e: Event) => {
-      e.preventDefault()
-      if (!local.noDismiss) {
-        local.onOpenChange?.(false)
-        local.onClose?.()
-      }
-    }
-
-    const handleClick = (e: MouseEvent) => {
-      if (local.noDismiss) return
-      if (e.target === el) {
-        local.onOpenChange?.(false)
-        local.onClose?.()
-      }
-    }
-
-    el.addEventListener('cancel', handleCancel)
-    el.addEventListener('click', handleClick)
-
-    onCleanup(() => {
-      el.removeEventListener('cancel', handleCancel)
-      el.removeEventListener('click', handleClick)
-    })
-  })
+  const [local, rest] = splitProps(props, [
+    ...dialogPropKeys, 'placement', 'size', 'noDismiss', 'hideCloseButton', 'disableAnimation', 'onClose',
+  ])
+  const dialogRef = bindDialog(local, 'drawer', () => ({
+    dismissable: !local.noDismiss,
+    keyboardDismissDisabled: local.noDismiss,
+  }), () => local.onClose?.())
 
   return (
     <dialog
-      ref={(node: HTMLDialogElement) => {
-        el = node
-        local.ref?.(node)
-      }}
+      id={local.id}
+      ref={dialogRef}
       class={cls('drawer', local.class)}
       data-placement={local.placement}
       data-size={local.size}
-      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
+      data-disable-animation={local.disableAnimation ? '' : undefined}
       {...rest}
     >
-      {!local.hideCloseButton && (
-        <button
-          class="drawer-close"
-          type="button"
-          aria-label="Close"
-          onClick={() => {
-            local.onOpenChange?.(false)
-            local.onClose?.()
-          }}
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d={xIcon} />
-          </svg>
-        </button>
-      )}
+      <DialogCloseButton class="drawer-close" hidden={local.hideCloseButton} />
       {local.children}
     </dialog>
   )

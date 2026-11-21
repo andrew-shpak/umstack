@@ -1,24 +1,12 @@
 import '@umstack/core/css/modal'
-import { splitProps, onMount, onCleanup } from 'solid-js'
+import { cls } from '@umstack/core'
+import type { ModalBackdrop, ModalPlacement, ModalRadius, ModalScrollBehavior, ModalSize, Shadow } from '@umstack/core'
+import { splitProps } from 'solid-js'
 import type { JSX, ParentProps } from 'solid-js'
-import type {
-  ModalSize,
-  ModalRadius,
-  ModalPlacement,
-  ModalBackdrop,
-  ModalScrollBehavior,
-  Shadow,
-} from '@umstack/core'
+import { bindDialog, DialogCloseButton, dialogPropKeys } from './dialog.js'
+import type { DialogProps } from './dialog.js'
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-
-export interface ModalProps extends ParentProps {
-  'aria-label'?: string
-  'aria-labelledby'?: string
-  'aria-describedby'?: string
-  open?: boolean
+export interface ModalProps extends DialogProps {
   size?: ModalSize
   radius?: ModalRadius
   placement?: ModalPlacement
@@ -29,29 +17,16 @@ export interface ModalProps extends ParentProps {
   noKeyboardDismiss?: boolean
   hideCloseButton?: boolean
   disableAnimation?: boolean
-  class?: string
-  ref?: (el: HTMLElement) => void
-  onOpenChange?: (open: boolean) => void
 }
 
 export interface ModalHeaderProps extends ParentProps {
+  id?: string
   class?: string
   ref?: (el: HTMLElement) => void
 }
 
-export interface ModalBodyProps extends ParentProps {
-  class?: string
-  ref?: (el: HTMLElement) => void
-}
-
-export interface ModalFooterProps extends ParentProps {
-  class?: string
-  ref?: (el: HTMLElement) => void
-}
-
-// ---------------------------------------------------------------------------
-// JSX namespace augmentation
-// ---------------------------------------------------------------------------
+export type ModalBodyProps = ModalHeaderProps
+export type ModalFooterProps = ModalHeaderProps
 
 declare module 'solid-js' {
   namespace JSX {
@@ -76,90 +51,51 @@ declare module 'solid-js' {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Components
-// ---------------------------------------------------------------------------
-
-const MODAL_LOCAL_KEYS = [
-  'children', 'class', 'ref', 'open', 'size', 'radius', 'placement',
-  'shadow', 'backdrop', 'scrollBehavior', 'noDismiss', 'noKeyboardDismiss',
-  'hideCloseButton', 'disableAnimation', 'onOpenChange',
-] as const
-
 export function Modal(props: ModalProps) {
-  const [local, rest] = splitProps(props, [...MODAL_LOCAL_KEYS])
-  let el!: HTMLElement
-
-  onMount(() => {
-    const handleOpenChange = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      local.onOpenChange?.(detail.open)
-    }
-
-    el.addEventListener('um-open-change', handleOpenChange)
-
-    onCleanup(() => {
-      el.removeEventListener('um-open-change', handleOpenChange)
-    })
-  })
+  const [local, rest] = splitProps(props, [
+    ...dialogPropKeys, 'size', 'radius', 'placement', 'shadow', 'backdrop', 'scrollBehavior',
+    'noDismiss', 'noKeyboardDismiss', 'hideCloseButton', 'disableAnimation',
+  ])
+  const dialogRef = bindDialog(local, 'modal', () => ({
+    dismissable: !local.noDismiss,
+    keyboardDismissDisabled: local.noKeyboardDismiss,
+  }))
 
   return (
-    <um-modal
-      ref={(node: HTMLElement) => {
-        el = node
-        local.ref?.(node)
-      }}
-      class={local.class}
-      open={local.open || undefined}
-      size={local.size}
-      radius={local.radius}
-      placement={local.placement}
-      shadow={local.shadow}
-      backdrop={local.backdrop}
-      scroll-behavior={local.scrollBehavior}
-      no-dismiss={local.noDismiss || undefined}
-      no-keyboard-dismiss={local.noKeyboardDismiss || undefined}
-      hide-close-button={local.hideCloseButton || undefined}
-      disable-animation={local.disableAnimation || undefined}
+    <dialog
+      id={local.id}
+      ref={dialogRef}
+      class={cls('modal', local.class)}
+      data-size={local.size ?? 'md'}
+      data-radius={local.radius ?? 'lg'}
+      data-placement={local.placement ?? 'auto'}
+      data-shadow={local.shadow ?? 'lg'}
+      data-backdrop={local.backdrop ?? 'opaque'}
+      data-scroll-behavior={local.scrollBehavior ?? 'normal'}
+      data-dismissable={local.noDismiss ? undefined : ''}
+      data-has-close-button={local.hideCloseButton ? undefined : 'true'}
+      data-disable-animation={local.disableAnimation ? '' : undefined}
       {...rest}
     >
+      <DialogCloseButton class="modal-close-btn" hidden={local.hideCloseButton} />
       {local.children}
-    </um-modal>
+    </dialog>
   )
 }
 
-const MODAL_HEADER_LOCAL_KEYS = ['children', 'class', 'ref'] as const
+const MODAL_SLOT_KEYS = ['id', 'ref', 'class', 'children'] as const
 
 export function ModalHeader(props: ModalHeaderProps) {
-  const [local, rest] = splitProps(props, [...MODAL_HEADER_LOCAL_KEYS])
-
-  return (
-    <um-modal-header ref={local.ref} class={local.class} {...rest}>
-      {local.children}
-    </um-modal-header>
-  )
+  const [local, rest] = splitProps(props, MODAL_SLOT_KEYS)
+  return <header id={local.id} ref={local.ref} class={cls('modal-header', local.class)} {...rest}>{local.children}</header>
 }
-
-const MODAL_BODY_LOCAL_KEYS = ['children', 'class', 'ref'] as const
 
 export function ModalBody(props: ModalBodyProps) {
-  const [local, rest] = splitProps(props, [...MODAL_BODY_LOCAL_KEYS])
-
-  return (
-    <um-modal-body ref={local.ref} class={local.class} {...rest}>
-      {local.children}
-    </um-modal-body>
-  )
+  const [local, rest] = splitProps(props, MODAL_SLOT_KEYS)
+  return <div id={local.id} ref={local.ref} class={cls('modal-body', local.class)} {...rest}>{local.children}</div>
 }
 
-const MODAL_FOOTER_LOCAL_KEYS = ['children', 'class', 'ref'] as const
-
 export function ModalFooter(props: ModalFooterProps) {
-  const [local, rest] = splitProps(props, [...MODAL_FOOTER_LOCAL_KEYS])
-
-  return (
-    <um-modal-footer ref={local.ref} class={local.class} {...rest}>
-      {local.children}
-    </um-modal-footer>
-  )
+  const [local, rest] = splitProps(props, MODAL_SLOT_KEYS)
+  return <footer id={local.id} ref={local.ref} class={cls('modal-footer', local.class)} {...rest}>{local.children}</footer>
 }
