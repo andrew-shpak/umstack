@@ -26,10 +26,10 @@ export const categories = [
 ] as const
 
 const dialogLifecycleProps: PropEntry[] = [
-  { name: 'open / defaultOpen', type: 'boolean', description: 'Controlled visibility or an uncontrolled initial state in Remix. Web uses open.' },
+  { name: 'open / defaultOpen', type: 'boolean', description: 'Visibility state. React and Remix support defaultOpen for uncontrolled initialization. Web uses the open attribute.' },
   { name: 'onOpenChange / um-open-change', type: '(open, details) => void / CustomEvent', description: 'Close request with reason and returnValue. Controlled owners choose whether to close.' },
-  { name: 'onClose / um-close', type: '(details) => void / CustomEvent', description: 'One notification for each actual close.' },
-  { name: 'onBeforeClose', type: '(details) => boolean | void', description: 'Return false to reject a Remix request. Web requests support preventDefault().' },
+  { name: 'onClose / um-close', type: '(details) => void / CustomEvent', description: 'Reports completed closure in Web, Remix, React Modal and React AlertDialog. React Drawer uses onAfterClose. Vue emits the native close event.' },
+  { name: 'onBeforeClose', type: '(details) => boolean | void', description: 'Return false to reject a React or Remix request. Web requests support preventDefault().' },
   { name: 'initialFocus / initial-focus', type: 'string | (() => HTMLElement) / string', description: 'An initial focus target inside the dialog.' },
   { name: 'aria-label / aria-labelledby / aria-describedby', type: 'string', description: 'Explicit names and descriptions override the automatic heading/body associations.' },
 ]
@@ -882,7 +882,7 @@ form.addEventListener('submit', event => {
     name: 'Drawer',
     slug: 'drawer',
     category: 'Overlay',
-    description: 'Slide-in panel from screen edge.',
+    description: 'Modal panel that slides in from a screen edge.',
     status: 'stable',
     props: [
       ...dialogLifecycleProps,
@@ -894,11 +894,11 @@ form.addEventListener('submit', event => {
     name: 'AlertDialog',
     slug: 'alert-dialog',
     category: 'Overlay',
-    description: 'A modal confirmation requiring an explicit action by default.',
+    description: 'A modal confirmation with explicit actions and configurable dismissal.',
     status: 'stable',
     props: [
       ...dialogLifecycleProps,
-      { name: 'dismissable / keyboardDismissDisabled', type: 'boolean', default: 'false / true', description: 'Backdrop and Escape policies. Web opt-ins: dismissable / keyboard-dismiss.' },
+      { name: 'dismissable / keyboardDismissDisabled', type: 'boolean', description: 'Web and Remix require opt-in for backdrop and Escape dismissal. Framework defaults vary.' },
     ],
   },
   {

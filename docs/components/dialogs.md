@@ -1,10 +1,10 @@
 # Dialogs
 
-Web and Remix Modal, Drawer, and AlertDialog share a native dialog controller.
+Modal, Drawer, and AlertDialog use the same native dialog controller across all seven adapters. Use each framework's visibility binding and dismissal options. The playground includes runnable examples for every adapter on all three component pages.
 
 ## Web Components
 
-`um-modal`, `um-drawer`, and `um-alert-dialog` keep one native modal dialog and preserve their child nodes, form values, and event listeners when attributes change or the host reconnects.
+`um-modal`, `um-drawer`, and `um-alert-dialog` keep one native modal dialog and preserve their child nodes, form values, and event listeners when attributes change or the host reconnects. On browsers that support `Element.moveBefore()`, moving an open dialog host within the same connected tree also preserves its modal state, input focus, and opener.
 
 ```html
 <um-alert-dialog id="confirmation" initial-focus="#cancel">
@@ -80,4 +80,16 @@ All three accept `id`, `class`, root `mix`, `aria-label`, `aria-labelledby`, `ar
 
 Bindings are released on unmount, including nested dialogs. Caller children, form values, and focus survive prop updates. The playground includes actual Remix examples with controlled requests, required forms, current callbacks, native closing, nested `defaultOpen` dialogs, and route cleanup.
 
-Other adapters retain their existing implementations. Shared CSS hides closed native dialogs so their controls do not remain in the layout or tab order.
+## React, Vue, Svelte, Solid, and Angular
+
+Compose a header or heading and body to give the dialog an accessible name and description. Each adapter supports explicit ARIA associations. Use a native `form` with `method="dialog"` for a validated submit action, or add `data-dialog-close="value"` to a `type="button"` action. The controller carries the action value through to the native dialog's `returnValue`. Closed dialogs are hidden and removed from the tab order by shared CSS.
+
+| Adapter | Visibility and close events | AlertDialog dismissal default |
+| --- | --- | --- |
+| React | `open` or `defaultOpen`, `onOpenChange(open, details)` and optional `onBeforeClose(details)`. Modal and AlertDialog use `onClose(details)` for completed closure. Drawer uses `onClose()` for requests and `onAfterClose(details)` for completion. | Backdrop and Escape are enabled. Set `dismissable={false}` and `keyboardDismissDisabled` to require an action. |
+| Vue | `v-model:open` updates visibility. A one-way owner can accept or decline `update:open`. `close` exposes the native event and `event.target.returnValue`. | Backdrop and Escape are enabled. Set `noDismiss` and `noKeyboardDismiss` to require an action. |
+| Svelte | `bind:open` updates visibility and `onOpenChange(open, details)` reports requests. Drawer also has `onClose(details)` for dismissal. | Backdrop is enabled and Escape is disabled. Set `noDismiss` to require an action. |
+| Solid | `open` is controlled and `onOpenChange(open, details)` reports requests. Drawer's `onClose()` also reports requests. | Backdrop and Escape are enabled. Set `noDismiss` and `noKeyboardDismiss` to require an action. |
+| Angular | `[(open)]` updates the model. `(openChange)` reports the new Boolean value once. | Backdrop is enabled and Escape is disabled. Set `noDismiss` to require an action. |
+
+React, Vue, Svelte, and Solid support `initialFocus` for a target inside the dialog and `restoreFocus` to control the controller's extra focus restoration. Angular supports native `autofocus` in projected content. React and Solid Modal now forward refs to the native `<dialog>` element. Angular Modal retains the `um-mdl` selector and renders a native `<dialog>` in its template.

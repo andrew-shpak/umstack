@@ -359,3 +359,7 @@ upstream sources and verification limits.
 ## Remix runtime baseline
 
 The Remix adapter targets `@remix-run/component` 1.3.0. Link/NavLink prefetch and frame navigation, Form submission attributes, and current `handle.props` authoring are documented in [Remix integration](components/remix.md). These options are specific to Remix and do not imply routing parity in the other adapters.
+
+## Native dialogs across adapters — 2026-11-21
+
+Modal, Drawer, and AlertDialog now use the shared native lifecycle in all seven adapters. Common behavior includes heading/body associations, native dialog forms, distinct interior and backdrop clicks, and focus restoration. Each adapter keeps its visibility binding, callbacks, and dismissal defaults. The playground dialog pages provide live examples across the adapters. See the [dialog contracts](components/dialogs.md).

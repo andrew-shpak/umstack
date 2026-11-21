@@ -18,19 +18,19 @@
 		max-inline-size: calc(100dvi - 2rem);
 		overflow-wrap: anywhere;
 		position-try-fallbacks: flip-block, flip-inline;
-		position-area: block-end center;
+		position-area: block-end;
 
 		&[data-placement="top"] {
-			position-area: block-start center;
+			position-area: block-start;
 		}
 		&[data-placement="bottom"] {
-			position-area: block-end center;
+			position-area: block-end;
 		}
 		&[data-placement="left"] {
-			position-area: inline-start center;
+			position-area: inline-start;
 		}
 		&[data-placement="right"] {
-			position-area: inline-end center;
+			position-area: inline-end;
 		}
 
 		&:popover-open {

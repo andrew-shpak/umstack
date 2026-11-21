@@ -382,10 +382,10 @@ importers:
     devDependencies:
       '@sveltejs/package':
         specifier: ^3.0.3
-        version: 3.0.3(@typescript/typescript6@6.0.2)(svelte@5.58.1)
+        version: 3.0.3(@typescript/typescript6@6.0.2)(svelte@5.59.1)
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
-        version: 7.3.1(svelte@5.58.1)(vite@8.3.8(@types/node@26.6.6))
+        version: 7.3.1(svelte@5.59.1)(vite@8.3.8(@types/node@26.6.6))
       '@typescript/native-preview':
         specifier: 7.0.0-dev.20260707.2
         version: 7.0.0-dev.20260707.2
@@ -393,11 +393,11 @@ importers:
         specifier: ^31.0.1
         version: 31.0.1
       svelte:
-        specifier: ^5.58.1
-        version: 5.58.1
+        specifier: ^5.59.1
+        version: 5.59.1
       svelte-check:
         specifier: ^4.7.8
-        version: 4.7.8(@typescript/typescript6@6.0.2)(picomatch@4.0.7)(svelte@5.58.1)
+        version: 4.7.8(@typescript/typescript6@6.0.2)(picomatch@4.0.7)(svelte@5.59.1)
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -512,15 +512,15 @@ importers:
         specifier: ^1.9.20
         version: 1.9.20
       svelte:
-        specifier: ^5.58.1
-        version: 5.58.1
+        specifier: ^5.59.1
+        version: 5.59.1
       vue:
         specifier: ^3.5.46
         version: 3.5.46(@typescript/typescript6@6.0.2)
     devDependencies:
       '@sveltejs/vite-plugin-svelte':
         specifier: ^7.3.1
-        version: 7.3.1(svelte@5.58.1)(vite@8.3.8(@types/node@26.6.6))
+        version: 7.3.1(svelte@5.59.1)(vite@8.3.8(@types/node@26.6.6))
       '@types/react':
         specifier: ^19.3.0
         version: 19.3.0
@@ -532,7 +532,7 @@ importers:
         version: 7.0.0-dev.20260707.2
       svelte-check:
         specifier: ^4.7.8
-        version: 4.7.8(@typescript/typescript6@6.0.2)(picomatch@4.0.7)(svelte@5.58.1)
+        version: 4.7.8(@typescript/typescript6@6.0.2)(picomatch@4.0.7)(svelte@5.59.1)
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -1733,8 +1733,8 @@ packages:
       svelte: ^3.55 || ^4.0.0-next.0 || ^4.0 || ^5.0.0-next.0
       typescript: ^4.9.4 || ^5.0.0 || ^6.0.0
 
-  svelte@5.58.1:
-    resolution: {integrity: sha512-t15Odvd9HvV6Hbutah2rTeXQKgD+r2mUItlKPI+douy2pb/5U+XcFkHD++YY8mKdvAwqiyECewlMyHmVQ/84QA==}
+  svelte@5.59.1:
+    resolution: {integrity: sha512-ADG20W/jYSQut/79AavRRfbXQYebFKMVWT/xAbjVVZfZA4XzIoFfcpanEfYTyN+uWQUaPP+nstFx4qVKwEVnQQ==}
     engines: {node: '>=18'}
 
   tinybench@6.2.3:
@@ -2412,21 +2412,21 @@ snapshots:
 
   '@sveltejs/load-config@0.2.3': {}
 
-  '@sveltejs/package@3.0.3(@typescript/typescript6@6.0.2)(svelte@5.58.1)':
+  '@sveltejs/package@3.0.3(@typescript/typescript6@6.0.2)(svelte@5.59.1)':
     dependencies:
       '@sveltejs/load-config': 0.2.3
       chokidar: 6.0.0
-      svelte: 5.58.1
-      svelte2tsx: 0.7.63(@typescript/typescript6@6.0.2)(svelte@5.58.1)
+      svelte: 5.59.1
+      svelte2tsx: 0.7.63(@typescript/typescript6@6.0.2)(svelte@5.59.1)
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.58.1)(vite@8.3.8(@types/node@26.6.6))':
+  '@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.59.1)(vite@8.3.8(@types/node@26.6.6))':
     dependencies:
       deepmerge: 4.3.1
       magic-string: 1.4.5
       obug: 2.2.1
-      svelte: 5.58.1
+      svelte: 5.59.1
       vite: 8.3.8(@types/node@26.6.6)
       vitefu: 1.1.3(vite@8.3.8(@types/node@26.6.6))
 
@@ -3143,7 +3143,7 @@ snapshots:
     dependencies:
       ansi-regex: 6.6.0
 
-  svelte-check@4.7.8(@typescript/typescript6@6.0.2)(picomatch@4.0.7)(svelte@5.58.1):
+  svelte-check@4.7.8(@typescript/typescript6@6.0.2)(picomatch@4.0.7)(svelte@5.59.1):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@sveltejs/load-config': 0.2.3
@@ -3151,19 +3151,19 @@ snapshots:
       fdir: 6.5.0(picomatch@4.0.7)
       picocolors: 1.1.1
       sade: 1.8.1
-      svelte: 5.58.1
+      svelte: 5.59.1
       typescript: '@typescript/typescript6@6.0.2'
     transitivePeerDependencies:
       - picomatch
 
-  svelte2tsx@0.7.63(@typescript/typescript6@6.0.2)(svelte@5.58.1):
+  svelte2tsx@0.7.63(@typescript/typescript6@6.0.2)(svelte@5.59.1):
     dependencies:
       dedent-js: 1.0.1
       scule: 1.3.0
-      svelte: 5.58.1
+      svelte: 5.59.1
       typescript: '@typescript/typescript6@6.0.2'
 
-  svelte@5.58.1:
+  svelte@5.59.1:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0

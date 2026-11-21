@@ -50,6 +50,9 @@ test('React AlertDialog distinguishes interior padding from the backdrop and app
   await dialog.getByRole('checkbox', { name: 'Allow backdrop and Escape dismissal' }).check()
   await dialog.evaluate(element => { element.style.padding = '20px' })
   const bounds = (await dialog.boundingBox())!
+  const viewport = page.viewportSize()!
+  expect(bounds.x + bounds.width / 2).toBeCloseTo(viewport.width / 2, 0)
+  expect(bounds.y + bounds.height / 2).toBeCloseTo(viewport.height / 2, 0)
   await page.mouse.click(bounds.x + 6, bounds.y + 6)
   await expect(dialog).toBeVisible()
   await expect(demo.getByLabel('Close request')).toBeEmpty()

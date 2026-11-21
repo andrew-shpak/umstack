@@ -3,6 +3,7 @@
     --drawer-size: 24rem;
 
     position: fixed;
+    inset: auto;
     margin: 0;
     border: none;
     background-color: var(--um-content1);

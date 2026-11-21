@@ -1,6 +1,6 @@
 # Framework support
 
-The supported minimums are the current stable releases reviewed on 2026-11-20.
+The supported minimums are the current stable releases reviewed on 2026-11-21.
 These are support baselines, not the earliest versions on which individual
 components might run. Older releases and future framework majors are outside
 the supported range.
@@ -11,7 +11,7 @@ the supported range.
 | `@umstack/remix` | `@remix-run/component` | 1.3.0 | `^1.3.0` |
 | `@umstack/react` | `react` and `react-dom` | 19.3.1 | `^19.3.1` |
 | `@umstack/vue` | `vue` | 3.5.46 | `^3.5.46` |
-| `@umstack/svelte` | `svelte` | 5.58.1 | `^5.58.1` |
+| `@umstack/svelte` | `svelte` | 5.59.1 | `^5.59.1` |
 | `@umstack/solid` | `solid-js` | 1.9.20 | `^1.9.20` |
 | `@umstack/angular` | `@angular/core` and `@angular/common` | 22.3.0 | `^22.3.0` |
 

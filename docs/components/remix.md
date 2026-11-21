@@ -57,6 +57,8 @@ Link, NavLink, and Form forward `mix`, so an application can attach `on('rmx:nav
 
 During hydration, the runtime replays text, checkbox, and radio edits made before hydration as untrusted `input`/`change` events. `onValueChange`/`onChange` callbacks may therefore run once at hydration, including for values the browser restored into a form. Server-rendered `Select` markup now marks the selected `<option>`.
 
+SearchInput preserves text and selection already present in the browser while it attaches its controller. The replay then goes through its regular value and debounced search callbacks. Controlled owners still decide whether to accept the replayed value.
+
 ## Server rendering and CSP
 
 Render through `@remix-run/component/server` and pass the request's nonce using `renderToString(node, { nonce })` or `renderToStream(node, { nonce, signal: request.signal })`. The runtime applies this to its generated styles, import maps, and preloads. Propagate the nonce into nested renderers and use the same value in the response's CSP header. The application generates a fresh nonce per response; the component library does not create or weaken a policy.

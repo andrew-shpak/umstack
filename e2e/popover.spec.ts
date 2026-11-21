@@ -39,11 +39,16 @@ test.describe('Popover', () => {
   })
 
   test('closes on outside click and reopens from the same trigger', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     const host = popover.section('Placements').locator('um-popover').nth(1)
     const trigger = host.locator('.popover-trigger .btn')
     const panel = host.locator('.popover')
     await trigger.click()
     await expect(panel).toBeVisible()
+    const anchor = (await trigger.boundingBox())!
+    const popup = (await panel.boundingBox())!
+    expect(popup.y).toBeGreaterThanOrEqual(anchor.y + anchor.height)
+    expect(popup.width).toBeGreaterThan(anchor.width)
     await trigger.click()
     await expect(panel).toBeHidden()
     await trigger.click()

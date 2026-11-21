@@ -69,6 +69,7 @@ export class DialogController {
       }
     }, { signal })
     dialog.addEventListener('cancel', event => {
+      if (event.defaultPrevented) return
       event.preventDefault()
       if (!this.options.keyboardDismissDisabled) this.requestClose('escape')
     }, { signal })
@@ -116,6 +117,9 @@ export class DialogController {
     this.options = options
     this.label()
     if (options.open && !this.dialog.open && this.dialog.isConnected) {
+      // A native close removes `open` before its queued `close` event. Let the
+      // event report the original return value before the owner can reopen.
+      if (this.wasOpen) return
       this.previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : undefined
       this.dialog.returnValue = ''
       this.reason = 'programmatic'

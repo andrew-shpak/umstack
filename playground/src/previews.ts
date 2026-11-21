@@ -1,4 +1,5 @@
 import { withFrameworkPreview } from './framework-application-components'
+import { withDialogFrameworkPreview } from './framework-dialogs'
 import '@umstack/web'
 import { workflowPreview } from './workflow-example'
 import { mountRemixDialog } from './remix-dialogs'
@@ -2259,9 +2260,9 @@ const previews: Record<string, (container: HTMLElement) => void | (() => void)> 
   spinner: spinnerPreview,
   progress: progressPreview,
   'progress-circle': progressCirclePreview,
-  modal: modalPreview,
-  'alert-dialog': alertDialogPreview,
-  drawer: drawerPreview,
+  modal: withDialogFrameworkPreview(modalPreview, 'modal'),
+  'alert-dialog': withDialogFrameworkPreview(alertDialogPreview, 'alert-dialog'),
+  drawer: withDialogFrameworkPreview(drawerPreview, 'drawer'),
   popover: popoverPreview,
   tooltip: tooltipPreview,
   dropdown: dropdownPreview,

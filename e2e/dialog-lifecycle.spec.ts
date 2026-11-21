@@ -105,3 +105,23 @@ for (const kind of ['modal', 'drawer', 'alert-dialog']) {
     })
   })
 }
+
+test('an owner update before the native close event preserves the actual result', async ({ page }) => {
+  await page.goto('/#modal')
+  await page.evaluate(async () => {
+    await customElements.whenDefined('um-modal')
+    document.body.innerHTML = `<um-modal aria-label="Review draft" disable-animation open></um-modal>
+      <output aria-label="Close result"></output>`
+    const host = document.querySelector('um-modal')!
+    host.addEventListener('um-close', event => {
+      const { reason, returnValue } = (event as CustomEvent).detail
+      document.querySelector('output')!.textContent = `${reason}:${returnValue}`
+    })
+    host.querySelector('dialog')!.close('saved')
+    host.setAttribute('size', 'lg')
+  })
+
+  await expect(page.getByLabel('Close result')).toHaveText('native:saved')
+  await expect(page.locator('um-modal')).not.toHaveAttribute('open')
+  await expect(page.locator('um-modal > dialog')).toBeHidden()
+})

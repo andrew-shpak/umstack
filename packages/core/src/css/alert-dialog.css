@@ -75,6 +75,7 @@
 
     /* ── Placement ───────────────────────────── */
 
+    &:not([data-placement]),
     &[data-placement="center"],
     &[data-placement="auto"] {
       margin: auto;

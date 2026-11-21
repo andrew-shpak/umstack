@@ -1,8 +1,10 @@
 <script lang="ts">
-  import type { DialogCloseDetails } from '@umstack/core'
   import { AlertDialog, AlertDialogBody, AlertDialogHeading } from '@umstack/svelte/alert-dialog'
   import { Drawer, DrawerBody, DrawerHeader } from '@umstack/svelte/drawer'
   import { Modal, ModalBody, ModalHeader } from '@umstack/svelte/modal'
+  import type { ComponentProps } from 'svelte'
+
+  type CloseDetails = Parameters<NonNullable<ComponentProps<typeof Modal>['onOpenChange']>>[1]
 
   let { kind }: { kind: 'modal' | 'drawer' | 'alert-dialog' } = $props()
   let open = $state(false)
@@ -16,7 +18,7 @@
   }
   const variant = $derived(variants[kind])
 
-  function reportClose(_: boolean, { reason, returnValue }: DialogCloseDetails) {
+  function reportClose(_: boolean, { reason, returnValue }: CloseDetails) {
     count++
     result = `${count}: ${reason}${returnValue ? ` (${returnValue})` : ''}`
   }
