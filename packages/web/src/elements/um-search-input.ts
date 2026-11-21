@@ -77,13 +77,14 @@ export class UmSearchInput extends HTMLElement {
 
   private _schedule(value: string) {
     this._cancel()
+    if (!this.isConnected || this.hasAttribute('disabled') || this.hasAttribute('readonly')) return
     const delay = this.hasAttribute('debounce-ms') ? Number(this.getAttribute('debounce-ms')) : 300
     if (!Number.isFinite(delay) || delay <= 0) { this._search(value); return }
     this._pending = value
     this._timer = setTimeout(() => this._search(value), delay)
   }
 
-  private _change(value: string) {
+  private _change(value: string, shouldSearch = true) {
     if (!this.isConnected || this.hasAttribute('disabled') || this.hasAttribute('readonly')) {
       if (this._input) this._input.value = this._value
       return
@@ -91,7 +92,7 @@ export class UmSearchInput extends HTMLElement {
     this._value = value
     this._syncFilled()
     this.dispatchEvent(new CustomEvent('um-value-change', { detail: { value }, bubbles: true, composed: true }))
-    if (this.isConnected && !this.hasAttribute('disabled') && !this.hasAttribute('readonly')) this._schedule(value)
+    if (shouldSearch && this._value === value) this._schedule(value)
   }
 
   private _syncFilled() {
@@ -172,9 +173,21 @@ export class UmSearchInput extends HTMLElement {
     if (ariaLabel) input.setAttribute('aria-label', ariaLabel)
     if (errorMessage) input.setAttribute('aria-invalid', 'true')
     if (description || errorMessage) input.setAttribute('aria-describedby', helperId)
-    input.addEventListener('input', () => this._change(input.value), { signal })
+    let composing = false
+    input.addEventListener('compositionstart', () => {
+      composing = true
+      this._cancel()
+    }, { signal })
+    input.addEventListener('compositionend', () => {
+      if (!composing) return
+      composing = false
+      this._schedule(input.value)
+    }, { signal })
+    input.addEventListener('input', event => {
+      this._change(input.value, !composing && !(event instanceof InputEvent && event.isComposing))
+    }, { signal })
     input.addEventListener('keydown', event => {
-      if (event.key === 'Enter' && !event.isComposing) this._search(this._pending ?? input.value)
+      if (event.key === 'Enter' && !composing && !event.isComposing) this._search(this._pending ?? input.value)
     }, { signal })
     this._input = input
     inner.append(input)

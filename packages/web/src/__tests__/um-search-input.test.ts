@@ -85,6 +85,42 @@ describe('UmSearchInput', () => {
     expect(search).toHaveBeenCalledOnce()
   })
 
+  it('holds a search until IME composition finishes, including Enter used to commit it', () => {
+    vi.useFakeTimers()
+    const el = mount('debounce-ms="100"')
+    const search = vi.fn()
+    const change = vi.fn()
+    el.addEventListener('um-search', search)
+    el.addEventListener('um-value-change', change)
+    const input = el.querySelector('input')!
+    type(el, 'queued')
+    input.dispatchEvent(new CompositionEvent('compositionstart'))
+    type(el, 'に')
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
+    vi.advanceTimersByTime(100)
+    expect(values(change)).toEqual(['queued', 'に'])
+    expect(search).not.toHaveBeenCalled()
+
+    type(el, '日本')
+    input.dispatchEvent(new CompositionEvent('compositionend', { data: '日本' }))
+    vi.advanceTimersByTime(100)
+    expect(values(search)).toEqual(['日本'])
+  })
+
+  it('drops a stale query when the value listener replaces the draft synchronously', () => {
+    vi.useFakeTimers()
+    const el = mount('debounce-ms="100"')
+    const search = vi.fn()
+    el.addEventListener('um-search', search)
+    el.addEventListener('um-value-change', () => { el.value = 'Owner value' }, { once: true })
+    type(el, 'stale draft')
+    vi.advanceTimersByTime(100)
+    expect(el.value).toBe('Owner value')
+    expect(search).not.toHaveBeenCalled()
+    el.querySelector('input')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
+    expect(values(search)).toEqual(['Owner value'])
+  })
+
   it('clears through a non-submit action, restores focus and cancels the old query', () => {
     vi.useFakeTimers()
     const el = mount('name="q" debounce-ms="100" clear-label="Clear search query"', true)
