@@ -1,102 +1,50 @@
 import '@umstack/core/css/alert-dialog'
-import { cls } from '@umstack/core'
+import { cls, type DialogCloseDetails } from '@umstack/core'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
-import { useEffect, useRef, type Ref, type ReactNode } from 'react'
-import { mergeRefs } from './merge-refs.js'
+import type { Ref, ReactNode } from 'react'
+import { useDialog, type DialogProps } from './dialog.js'
 
-export interface AlertDialogProps {
-  'aria-label'?: string
-  'aria-labelledby'?: string
-  'aria-describedby'?: string
-  open?: boolean
+export interface AlertDialogProps extends DialogProps {
   size?: AlertDialogSize
   placement?: ModalPlacement
   backdrop?: ModalBackdrop
   noDismiss?: boolean
   noKeyboardDismiss?: boolean
-  disableAnimation?: boolean
-  className?: string
-  children?: ReactNode
   ref?: Ref<HTMLDialogElement>
-  onOpenChange?: (open: boolean) => void
+  onClose?: (details: DialogCloseDetails) => void
 }
 
 export function AlertDialog({
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledby,
-  'aria-describedby': ariaDescribedby,
-  open,
   size,
   placement,
-  backdrop,
+  backdrop = 'opaque',
   noDismiss,
   noKeyboardDismiss,
-  disableAnimation,
-  className,
-  children,
   ref,
-  onOpenChange,
+  onClose,
+  ...props
 }: AlertDialogProps) {
-  const internalRef = useRef<HTMLDialogElement>(null)
-
-  const setRef = mergeRefs(internalRef, ref)
-
-  useEffect(() => {
-    const el = internalRef.current
-    if (!el) return
-
-    if (open) {
-      if (!el.open) {
-        el.showModal()
-      }
-    } else {
-      if (el.open) {
-        el.close()
-      }
-    }
-  }, [open])
-
-  useEffect(() => {
-    const el = internalRef.current
-    if (!el) return
-
-    const handleCancel = (e: Event) => {
-      e.preventDefault()
-      if (!noKeyboardDismiss) {
-        onOpenChange?.(false)
-      }
-    }
-
-    const handleClick = (e: MouseEvent) => {
-      if (noDismiss) return
-      if (e.target === el) {
-        onOpenChange?.(false)
-      }
-    }
-
-    el.addEventListener('cancel', handleCancel)
-    el.addEventListener('click', handleClick)
-
-    return () => {
-      el.removeEventListener('cancel', handleCancel)
-      el.removeEventListener('click', handleClick)
-    }
-  }, [noDismiss, noKeyboardDismiss, onOpenChange])
+  const setRef = useDialog('alert-dialog', props, {
+    dismissable: props.dismissable ?? !noDismiss,
+    keyboardDismissDisabled: props.keyboardDismissDisabled ?? noKeyboardDismiss ?? false,
+  }, ref, onClose)
 
   return (
     <dialog
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
-        aria-describedby={ariaDescribedby}
+      id={props.id}
+      aria-label={props['aria-label']}
+      aria-labelledby={props['aria-labelledby']}
+      aria-describedby={props['aria-describedby']}
+      aria-modal="true"
       ref={setRef}
-      className={cls('alert-dialog', className)}
+      className={cls('alert-dialog', props.className)}
       role="alertdialog"
       data-size={size}
       data-placement={placement}
       data-backdrop={backdrop}
-      {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
+      data-disable-animation={props.disableAnimation ? '' : undefined}
     >
-      {children}
+      {props.children}
     </dialog>
   )
 }
@@ -116,28 +64,30 @@ export function AlertDialogHeader({ className, children, ref }: AlertDialogHeade
 }
 
 export interface AlertDialogHeadingProps {
+  id?: string
   className?: string
   children?: ReactNode
   ref?: Ref<HTMLHeadingElement>
 }
 
-export function AlertDialogHeading({ className, children, ref }: AlertDialogHeadingProps) {
+export function AlertDialogHeading({ id, className, children, ref }: AlertDialogHeadingProps) {
   return (
-    <h2 ref={ref} className={cls('alert-dialog-heading', className)}>
+    <h2 id={id} ref={ref} className={cls('alert-dialog-heading', className)}>
       {children}
     </h2>
   )
 }
 
 export interface AlertDialogBodyProps {
+  id?: string
   className?: string
   children?: ReactNode
   ref?: Ref<HTMLDivElement>
 }
 
-export function AlertDialogBody({ className, children, ref }: AlertDialogBodyProps) {
+export function AlertDialogBody({ id, className, children, ref }: AlertDialogBodyProps) {
   return (
-    <div ref={ref} className={cls('alert-dialog-body', className)}>
+    <div id={id} ref={ref} className={cls('alert-dialog-body', className)}>
       {children}
     </div>
   )

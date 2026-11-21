@@ -1,5 +1,5 @@
 import '@umstack/core/css/modal'
-import '@umstack/core/css/modal'
+import { cls, xIcon, type DialogCloseDetails } from '@umstack/core'
 import type {
   ModalSize,
   ModalRadius,
@@ -8,14 +8,10 @@ import type {
   ModalScrollBehavior,
   Shadow,
 } from '@umstack/core'
-import { useEffect, useRef, type Ref, type ReactNode } from 'react'
-import { mergeRefs } from './merge-refs.js'
+import type { Ref, ReactNode } from 'react'
+import { useDialog, type DialogProps } from './dialog.js'
 
-export interface ModalProps {
-  'aria-label'?: string
-  'aria-labelledby'?: string
-  'aria-describedby'?: string
-  open?: boolean
+export interface ModalProps extends DialogProps {
   size?: ModalSize
   radius?: ModalRadius
   placement?: ModalPlacement
@@ -25,106 +21,84 @@ export interface ModalProps {
   noDismiss?: boolean
   noKeyboardDismiss?: boolean
   hideCloseButton?: boolean
-  disableAnimation?: boolean
-  className?: string
-  children?: ReactNode
   ref?: Ref<HTMLElement>
-  onOpenChange?: (open: boolean) => void
+  onClose?: (details: DialogCloseDetails) => void
 }
 
 export function Modal({
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledby,
-  'aria-describedby': ariaDescribedby,
-  open,
-  size,
-  radius,
-  placement,
-  shadow,
-  backdrop,
-  scrollBehavior,
+  size = 'md',
+  radius = 'lg',
+  placement = 'auto',
+  shadow = 'lg',
+  backdrop = 'opaque',
+  scrollBehavior = 'normal',
   noDismiss,
   noKeyboardDismiss,
   hideCloseButton,
-  disableAnimation,
-  className,
-  children,
   ref,
-  onOpenChange,
+  onClose,
+  ...props
 }: ModalProps) {
-  const internalRef = useRef<HTMLElement>(null)
-
-  const setRef = mergeRefs(internalRef, ref)
-
-  useEffect(() => {
-    const el = internalRef.current
-    if (!el) return
-
-    const handleOpenChange = (e: Event) => {
-      const detail = (e as CustomEvent).detail
-      onOpenChange?.(detail.open)
-    }
-
-    if (onOpenChange) {
-      el.addEventListener('um-open-change', handleOpenChange)
-    }
-
-    return () => {
-      if (onOpenChange) {
-        el.removeEventListener('um-open-change', handleOpenChange)
-      }
-    }
-  }, [onOpenChange])
+  const setRef = useDialog('modal', props, {
+    dismissable: props.dismissable ?? !noDismiss,
+    keyboardDismissDisabled: props.keyboardDismissDisabled ?? noKeyboardDismiss ?? false,
+  }, ref, onClose)
 
   return (
-    <um-modal
-      aria-label={ariaLabel}
-      aria-labelledby={ariaLabelledby}
-      aria-describedby={ariaDescribedby}
+    <dialog
+      id={props.id}
+      aria-label={props['aria-label']}
+      aria-labelledby={props['aria-labelledby']}
+      aria-describedby={props['aria-describedby']}
+      aria-modal="true"
       ref={setRef}
-      open={open || undefined}
-      size={size}
-      radius={radius}
-      placement={placement}
-      shadow={shadow}
-      backdrop={backdrop}
-      scroll-behavior={scrollBehavior}
-      no-dismiss={noDismiss || undefined}
-      no-keyboard-dismiss={noKeyboardDismiss || undefined}
-      hide-close-button={hideCloseButton || undefined}
-      disable-animation={disableAnimation || undefined}
-      className={className}
+      className={cls('modal', props.className)}
+      data-size={size}
+      data-radius={radius}
+      data-placement={placement}
+      data-shadow={shadow}
+      data-backdrop={backdrop}
+      data-scroll-behavior={scrollBehavior}
+      data-has-close-button={!hideCloseButton ? 'true' : undefined}
+      data-disable-animation={props.disableAnimation ? '' : undefined}
     >
-      {children}
-    </um-modal>
+      <button type="button" className="modal-close-btn" aria-label="Close" data-dialog-close="" hidden={hideCloseButton}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d={xIcon} />
+        </svg>
+      </button>
+      {props.children}
+    </dialog>
   )
 }
 
 export interface ModalHeaderProps {
+  id?: string
   className?: string
   children?: ReactNode
   ref?: Ref<HTMLElement>
 }
 
-export function ModalHeader({ className, children, ref }: ModalHeaderProps) {
+export function ModalHeader({ id, className, children, ref }: ModalHeaderProps) {
   return (
-    <um-modal-header ref={ref} className={className}>
+    <header id={id} ref={ref} className={cls('modal-header', className)}>
       {children}
-    </um-modal-header>
+    </header>
   )
 }
 
 export interface ModalBodyProps {
+  id?: string
   className?: string
   children?: ReactNode
   ref?: Ref<HTMLElement>
 }
 
-export function ModalBody({ className, children, ref }: ModalBodyProps) {
+export function ModalBody({ id, className, children, ref }: ModalBodyProps) {
   return (
-    <um-modal-body ref={ref} className={className}>
+    <div id={id} ref={ref as Ref<HTMLDivElement> | undefined} className={cls('modal-body', className)}>
       {children}
-    </um-modal-body>
+    </div>
   )
 }
 
@@ -136,8 +110,8 @@ export interface ModalFooterProps {
 
 export function ModalFooter({ className, children, ref }: ModalFooterProps) {
   return (
-    <um-modal-footer ref={ref} className={className}>
+    <footer ref={ref} className={cls('modal-footer', className)}>
       {children}
-    </um-modal-footer>
+    </footer>
   )
 }

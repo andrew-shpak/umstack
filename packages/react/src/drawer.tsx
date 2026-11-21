@@ -1,135 +1,91 @@
 import '@umstack/core/css/drawer'
-import { cls, xIcon } from '@umstack/core'
+import { cls, xIcon, type DialogCloseDetails } from '@umstack/core'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
-import { useEffect, useRef, type Ref, type ReactNode } from 'react'
-import { mergeRefs } from './merge-refs.js'
+import type { Ref, ReactNode } from 'react'
+import { useDialog, type DialogProps } from './dialog.js'
 
-export interface DrawerProps {
-  open?: boolean
+export interface DrawerProps extends DialogProps {
   placement?: DrawerPlacement
   size?: DrawerSize
   noDismiss?: boolean
   hideCloseButton?: boolean
-  disableAnimation?: boolean
-  className?: string
-  children?: ReactNode
   ref?: Ref<HTMLDialogElement>
-  onOpenChange?: (open: boolean) => void
+  /** Called when the drawer requests to close. */
   onClose?: () => void
+  onAfterClose?: (details: DialogCloseDetails) => void
 }
 
 export function Drawer({
-  open,
-  placement,
-  size,
+  placement = 'right',
+  size = 'md',
   noDismiss,
   hideCloseButton,
-  disableAnimation,
-  className,
-  children,
   ref,
   onOpenChange,
   onClose,
+  onAfterClose,
+  ...props
 }: DrawerProps) {
-  const internalRef = useRef<HTMLDialogElement>(null)
-
-  const setRef = mergeRefs(internalRef, ref)
-
-  useEffect(() => {
-    const el = internalRef.current
-    if (!el) return
-
-    if (open) {
-      if (!el.open) {
-        el.showModal()
-      }
-    } else {
-      if (el.open) {
-        el.close()
-      }
-    }
-  }, [open])
-
-  useEffect(() => {
-    const el = internalRef.current
-    if (!el) return
-
-    const handleCancel = (e: Event) => {
-      e.preventDefault()
-      if (!noDismiss) {
-        onOpenChange?.(false)
-        onClose?.()
-      }
-    }
-
-    const handleClick = (e: MouseEvent) => {
-      if (noDismiss) return
-      if (e.target === el) {
-        onOpenChange?.(false)
-        onClose?.()
-      }
-    }
-
-    el.addEventListener('cancel', handleCancel)
-    el.addEventListener('click', handleClick)
-
-    return () => {
-      el.removeEventListener('cancel', handleCancel)
-      el.removeEventListener('click', handleClick)
-    }
-  }, [noDismiss, onOpenChange, onClose])
+  const dismissable = props.dismissable ?? !noDismiss
+  const setRef = useDialog('drawer', {
+    ...props,
+    onOpenChange: (open, details) => {
+      onOpenChange?.(open, details)
+      onClose?.()
+    },
+  }, {
+    dismissable,
+    keyboardDismissDisabled: props.keyboardDismissDisabled ?? !dismissable,
+  }, ref, onAfterClose)
 
   return (
     <dialog
+      id={props.id}
+      aria-label={props['aria-label']}
+      aria-labelledby={props['aria-labelledby']}
+      aria-describedby={props['aria-describedby']}
+      aria-modal="true"
       ref={setRef}
-      className={cls('drawer', className)}
+      className={cls('drawer', props.className)}
       data-placement={placement}
       data-size={size}
-      {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
+      data-disable-animation={props.disableAnimation ? '' : undefined}
     >
-      {!hideCloseButton && (
-        <button
-          className="drawer-close"
-          type="button"
-          aria-label="Close"
-          onClick={() => {
-            onOpenChange?.(false)
-            onClose?.()
-          }}
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d={xIcon} />
-          </svg>
-        </button>
-      )}
-      {children}
+      <button type="button" className="drawer-close" aria-label="Close" data-dialog-close="" hidden={hideCloseButton}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d={xIcon} />
+        </svg>
+      </button>
+      {props.children}
     </dialog>
   )
 }
 
 export interface DrawerHeaderProps {
+  id?: string
   className?: string
   children?: ReactNode
   ref?: Ref<HTMLElement>
 }
 
-export function DrawerHeader({ className, children, ref }: DrawerHeaderProps) {
+export function DrawerHeader({ id, className, children, ref }: DrawerHeaderProps) {
   return (
-    <header ref={ref} className={cls('drawer-header', className)}>
+    <header id={id} ref={ref} className={cls('drawer-header', className)}>
       {children}
     </header>
   )
 }
 
 export interface DrawerBodyProps {
+  id?: string
   className?: string
   children?: ReactNode
   ref?: Ref<HTMLDivElement>
 }
 
-export function DrawerBody({ className, children, ref }: DrawerBodyProps) {
+export function DrawerBody({ id, className, children, ref }: DrawerBodyProps) {
   return (
-    <div ref={ref} className={cls('drawer-body', className)}>
+    <div id={id} ref={ref} className={cls('drawer-body', className)}>
       {children}
     </div>
   )

@@ -153,6 +153,8 @@ export type {
 } from './drawer.js'
 
 export { AlertDialog, AlertDialogHeader, AlertDialogHeading, AlertDialogBody, AlertDialogFooter, AlertDialogIcon } from './alert-dialog.js'
+export type { DialogProps } from './dialog.js'
+export type { DialogCloseDetails } from '@umstack/core'
 export type {
   AlertDialogProps,
   AlertDialogHeaderProps,
