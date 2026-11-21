@@ -7,7 +7,7 @@ import {
 } from 'vue'
 import type { Ref } from 'vue'
 import { DialogController } from '@umstack/core'
-import type { DialogOptions } from '@umstack/core'
+import type { DialogCloseReason, DialogOptions } from '@umstack/core'
 
 export interface VueDialogProps {
   initialFocus?: string | (() => HTMLElement | null | undefined)
@@ -28,30 +28,45 @@ export function useDialogBinding(
   const id = useId()
   let controller: DialogController | undefined
   let events: AbortController | undefined
+  let pendingNativeClose = false
 
-  const sync = () => controller?.update({
-    ...getDismissal(),
-    open: !!open.value,
-    headingSelector: kind === 'alert-dialog' ? '.alert-dialog-heading' : `.${kind}-header`,
-    bodySelector: `.${kind}-body`,
-    label: props.ariaLabel,
-    labelledBy: props.ariaLabelledby,
-    describedBy: props.ariaDescribedby,
-    initialFocus: props.initialFocus,
-    restoreFocus: props.restoreFocus,
-    onRequestClose(reason) {
-      open.value = false
-      // A native close also delivers the component's close event. Let that
-      // handler update the owner before the next model synchronization.
-      if (reason === 'native') queueMicrotask(reconcile)
-      else reconcile()
-    },
-  })
+  function sync() {
+    const options = {
+      ...getDismissal(),
+      open: !!open.value,
+      headingSelector: kind === 'alert-dialog' ? '.alert-dialog-heading' : `.${kind}-header`,
+      bodySelector: `.${kind}-body`,
+      label: props.ariaLabel,
+      labelledBy: props.ariaLabelledby,
+      describedBy: props.ariaDescribedby,
+      initialFocus: props.initialFocus,
+      restoreFocus: props.restoreFocus,
+      onRequestClose,
+    }
+    if (!pendingNativeClose) controller?.update(options)
+  }
 
-  function reconcile() {
-    void nextTick(() => {
-      if (open.value) sync()
-    })
+  function onRequestClose(reason: DialogCloseReason) {
+    pendingNativeClose = reason === 'native'
+    open.value = false
+    if (!pendingNativeClose) {
+      void nextTick(() => {
+        if (open.value) sync()
+      })
+    }
+  }
+
+  function handleClose(event: Event) {
+    try {
+      onClose(event)
+    } finally {
+      // Chromium can flush Vue updates between the controller's native close
+      // listener and this one. Reopening would reset the event's return value.
+      if (pendingNativeClose) {
+        pendingNativeClose = false
+        void nextTick(sync)
+      }
+    }
   }
 
   watchPostEffect(() => {
@@ -60,7 +75,7 @@ export function useDialogBinding(
       events = new AbortController()
       controller = new DialogController(element.value, `um-vue-dialog-${id}`)
       controller.connect(events.signal)
-      element.value.addEventListener('close', onClose, { signal: events.signal })
+      element.value.addEventListener('close', handleClose, { signal: events.signal })
     }
     sync()
   })

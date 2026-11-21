@@ -59,7 +59,7 @@ async function mount({ Dialog, Heading, Body }: typeof variants[number], control
   const onRequestClose = vi.fn((open: boolean) => {
     if (state.accept) state.open = open
   })
-  const onClose = vi.fn()
+  const onClose = vi.fn<(event: Event) => void>()
   const app = createApp({
     render: () => h(Dialog as Component, {
       open: state.open,
@@ -115,12 +115,17 @@ describe.each(variants)('Vue $kind dialog', (variant) => {
 
   it('reopens after a rejected native close and honors a later accepted native close', async () => {
     const { dialog, state, onRequestClose, onClose } = await mount(variant)
+    const reportedValues: string[] = []
+    onClose.mockImplementation(event => {
+      expect(event.currentTarget).toBe(dialog)
+      reportedValues.push(dialog.returnValue)
+    })
     dialog.close('rejected')
     await flush()
     expect(dialog.open).toBe(true)
     expect(dialog.returnValue).toBe('')
     expect(onRequestClose).toHaveBeenCalledExactlyOnceWith(false)
-    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(reportedValues).toEqual(['rejected'])
 
     state.accept = true
     dialog.close('accepted')
@@ -129,7 +134,7 @@ describe.each(variants)('Vue $kind dialog', (variant) => {
     expect(dialog.open).toBe(false)
     expect(dialog.returnValue).toBe('accepted')
     expect(onRequestClose).toHaveBeenCalledTimes(2)
-    expect(onClose).toHaveBeenCalledTimes(2)
+    expect(reportedValues).toEqual(['rejected', 'accepted'])
   })
 
   it('allows a native close listener to accept closure during the same Vue update', async () => {

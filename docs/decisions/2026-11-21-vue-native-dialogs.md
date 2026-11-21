@@ -4,6 +4,8 @@ Modal, Drawer, and AlertDialog now connect one core `DialogController` to the mo
 
 Keep the existing `v-model:open` and native `close` event. A bound owner accepts a close by updating the model. If the model is still open after Vue's next tick, the binding clears the rejected action value and reopens a dialog that already closed natively. A prop-driven close does not request another model update. The dialog's native `returnValue` preserves accepted action values.
 
+Chromium can run Vue's queued updates between native event listeners. Pause synchronization during a native close until the component emits the original event, so its listener sees the native return value before a rejected close reopens the dialog.
+
 Keep Vue's current dismissal defaults and flags. Modal and Drawer treat `noDismiss` as a backdrop and Escape guard. AlertDialog's `noDismiss` guards the backdrop, and `noKeyboardDismiss` guards Escape. Modal also accepts `noKeyboardDismiss`. The three components accept `initialFocus` and `restoreFocus`; explicit ARIA attributes take precedence over associations derived from slots.
 
 Vue NavLink forwards native attributes such as `target` and `rel` to its anchor. The component still controls its disabled `href`, tab order, and activation.
