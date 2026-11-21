@@ -1,5 +1,6 @@
 import { createRoot } from '@remix-run/component'
 import type { RemixNode } from '@remix-run/component'
+import { renderToString } from '@remix-run/component/server'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Select } from '../select.js'
 
@@ -15,6 +16,20 @@ function choose(select: HTMLSelectElement, value: string) {
   select.value = value; select.dispatchEvent(new Event('change', { bubbles: true })); root.flush()
 }
 async function settle() { await Promise.resolve(); root.flush(); await Promise.resolve() }
+
+it.each([
+  { value: undefined, defaultValue: 'c', expected: 'c' },
+  { value: 'a', defaultValue: 'c', expected: 'a' },
+  { value: '', defaultValue: 'c', expected: '' },
+  { value: 'pending', defaultValue: 'c', expected: 'pending' },
+])('server-renders selection $expected for value $value and default $defaultValue', async ({ value, defaultValue, expected }) => {
+  const container = document.createElement('div')
+  container.innerHTML = await renderToString(<form><Select name="choice" options={options} value={value} defaultValue={defaultValue} /></form>)
+  const select = container.querySelector('select')!
+  expect(select.value).toBe(expected)
+  expect([...select.querySelectorAll<HTMLOptionElement>('option[selected]')].map(option => option.value)).toEqual([expected])
+  expect(new FormData(container.querySelector('form')!).get('choice')).toBe(expected)
+})
 
 it('uses a labelled native select with native disabled options and helper associations', () => {
   const { container, select } = mount(<Select label="Choice" description="Choose an option" options={options} required setup={{ labelPlacement: 'inside' }} />)

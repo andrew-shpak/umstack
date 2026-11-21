@@ -54,10 +54,17 @@ export function SearchInput(handle: Handle<SearchInputProps & { setup?: SearchIn
   let props: SearchInputProps = {}
   let controller: SearchInputController | undefined
   const bind = ref((node: HTMLInputElement, signal: AbortSignal) => {
+    const valueBeforeBinding = node.value
+    const { selectionStart, selectionEnd, selectionDirection } = node
     const binding = new SearchInputController(node, () => props, () => {
       draft = binding.value
       void handle.update()
     })
+    // Remix replays edits on this node after its mixins attach.
+    if (node.value !== valueBeforeBinding) {
+      node.value = valueBeforeBinding
+      node.setSelectionRange(selectionStart, selectionEnd, selectionDirection ?? undefined)
+    }
     controller = binding
     draft = binding.value
     signal.addEventListener('abort', () => { binding.dispose(); controller = undefined }, { once: true })

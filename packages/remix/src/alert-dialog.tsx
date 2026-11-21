@@ -43,6 +43,7 @@ export function AlertDialog(handle: Handle<AlertDialogProps & { setup?: AlertDia
     binding.update(props, { dismissable, keyboardDismissDisabled })
     return (
       <dialog id={props.id} class={cls('alert-dialog', props.class)} role="alertdialog" aria-modal="true"
+        aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']}
         data-size={size} data-placement={placement} data-backdrop={backdrop} {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
         mix={[binding.mix, ...(Array.isArray(props.mix) ? props.mix : props.mix ? [props.mix] : [])]}>
         {props.children}

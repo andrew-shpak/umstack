@@ -34,6 +34,7 @@ export function Drawer(handle: Handle<DrawerProps & { setup?: DrawerSetup }>) {
     binding.update(props, { dismissable, keyboardDismissDisabled })
     return (
       <dialog id={props.id} class={cls('drawer', props.class)} role="dialog" aria-modal="true" data-placement={placement} data-size={size}
+        aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']}
         {...(disableAnimation ? { 'data-disable-animation': '' } : {})}
         mix={[binding.mix, ...(Array.isArray(props.mix) ? props.mix : props.mix ? [props.mix] : [])]}>
         <button class="drawer-close" type="button" aria-label="Close" data-dialog-close="" hidden={hideCloseButton}>

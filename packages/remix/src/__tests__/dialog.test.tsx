@@ -1,5 +1,6 @@
 import { createRoot, on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
+import { renderToString } from '@remix-run/component/server'
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { Modal, ModalHeader, ModalBody } from '../modal.js'
 import { Drawer, DrawerHeader, DrawerBody } from '../drawer.js'
@@ -48,6 +49,19 @@ describe.each(cases)('$kind Remix lifecycle', ({ kind, Component, Heading, Body 
     </Component>
   }
 
+  it('server-renders explicit accessible associations before the native dialog opens', async () => {
+    const container = document.createElement('div')
+    container.innerHTML = await renderToString(view({
+      defaultOpen: true, 'aria-label': 'Draft review', 'aria-labelledby': 'title', 'aria-describedby': 'message',
+    }))
+    const dialog = container.querySelector('dialog')!
+    expect(dialog.getAttribute('aria-label')).toBe('Draft review')
+    expect(dialog.getAttribute('aria-labelledby')).toBe('title')
+    expect(dialog.getAttribute('aria-describedby')).toBe('message')
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
+    expect(dialog.open).toBe(false)
+  })
+
   it('synchronizes controlled prop updates without replacing content or caller mixins', async () => {
     const mounted = vi.fn()
     const mix = [ref(mounted)]
@@ -85,6 +99,11 @@ describe.each(cases)('$kind Remix lifecycle', ({ kind, Component, Heading, Body 
     expect(dialog.getAttribute('aria-label')).toBe('Custom name')
     expect(dialog.hasAttribute('aria-labelledby')).toBe(false)
     expect(dialog.getAttribute('aria-describedby')).toBe('external-description')
+    root.render(view())
+    await root.flush()
+    expect(dialog.hasAttribute('aria-label')).toBe(false)
+    expect(dialog.getAttribute('aria-labelledby')).toBe('title')
+    expect(dialog.getAttribute('aria-describedby')).toBe('message')
     root.render(<Component />)
     await root.flush()
     expect(dialog.hasAttribute('aria-describedby')).toBe(false)

@@ -1,5 +1,6 @@
 import { createRoot } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
+import { renderToString } from '@remix-run/component/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SearchInput } from '../search-input.js'
 
@@ -25,6 +26,29 @@ async function reset(form: HTMLFormElement) {
 }
 
 describe('SearchInput', () => {
+  it('adopts pre-hydration edits and searches the replayed value once', async () => {
+    const change = vi.fn()
+    const search = vi.fn()
+    const container = document.createElement('div')
+    container.innerHTML = await renderToString(<SearchInput defaultValue="Draft" label="Directory" />)
+    document.body.append(container)
+    const input = container.querySelector('input')!
+    input.value = 'Updated before hydration'
+    input.focus()
+    input.setSelectionRange(0, 7, 'backward')
+
+    root = createRoot(container)
+    root.render(<SearchInput defaultValue="Draft" label="Directory" debounceMs={0} onValueChange={change} onSearch={search} />)
+    root.flush()
+
+    expect(container.querySelector('input')).toBe(input)
+    expect(input.value).toBe('Updated before hydration')
+    expect(document.activeElement).toBe(input)
+    expect([input.selectionStart, input.selectionEnd, input.selectionDirection]).toEqual([0, 7, 'backward'])
+    expect(change).toHaveBeenCalledExactlyOnceWith('Updated before hydration')
+    expect(search).toHaveBeenCalledExactlyOnceWith('Updated before hydration')
+  })
+
   it('connects accessible labels and validation and exposes UMSystem styling and motion', () => {
     const container = mount(<SearchInput setup={{ size: 'lg', radius: 'full', disableAnimation: true }}
       id="directory-search" label="Directory" description="Search people" defaultValue="Ada" />)

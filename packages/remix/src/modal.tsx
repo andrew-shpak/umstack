@@ -39,6 +39,7 @@ export function Modal(handle: Handle<ModalProps & { setup?: ModalSetup }>) {
     binding.update(props, { dismissable, keyboardDismissDisabled })
     return (
       <dialog id={props.id} class={cls('modal', props.class)} role="dialog" aria-modal="true"
+        aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']}
         data-size={size} data-radius={radius} data-placement={placement} data-shadow={shadow} data-backdrop={backdrop} data-scroll-behavior={scrollBehavior}
         {...(disableAnimation ? { 'data-disable-animation': '' } : {})} {...(dismissable ? { 'data-dismissable': '' } : {})}
         data-has-close-button={!hideCloseButton ? 'true' : undefined}
