@@ -14,6 +14,7 @@ defineOptions({ inheritAttrs: false })
 type Props = NavLinkOptions & {
   onClick?: (event: MouseEvent) => void
   class?: string
+  tabindex?: number | string
 }
 const p = defineProps<Props>()
 const slots = defineSlots<{
@@ -39,13 +40,14 @@ function block(event: MouseEvent | KeyboardEvent) {
 </script>
 <template>
   <a
+    v-bind="$attrs"
     :class="cls('nav-link', p.class)"
     :href="p.disabled ? undefined : p.href"
     :title="p.title"
     :aria-label="p.ariaLabel"
     :aria-current="p.active ? 'page' : undefined"
     :aria-disabled="p.disabled || undefined"
-    :tabindex="p.disabled ? -1 : undefined"
+    :tabindex="p.disabled ? -1 : p.tabindex"
     :data-active="p.active ? 'true' : undefined"
     :data-disabled="p.disabled ? 'true' : undefined"
     :data-size="p.size"
