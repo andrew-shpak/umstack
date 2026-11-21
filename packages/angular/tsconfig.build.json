@@ -18,7 +18,13 @@
     "src/stepper.component.ts",
     "src/stepper-item.component.ts",
     "src/css.d.ts",
-    "src/switch.component.ts"
+    "src/switch.component.ts",
+    "src/modal.component.ts",
+    "src/modal-header.component.ts",
+    "src/modal-body.component.ts",
+    "src/modal-footer.component.ts",
+    "src/drawer.component.ts",
+    "src/alert-dialog.component.ts"
   ],
   "exclude": [
     "dist"

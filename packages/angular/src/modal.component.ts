@@ -1,15 +1,11 @@
 import '@umstack/core/css/modal'
-import '@umstack/core/css/modal'
 import {
   Component,
-  CUSTOM_ELEMENTS_SCHEMA,
   input,
   model,
-  output,
   viewChild,
-  afterNextRender,
-  ElementRef,
 } from '@angular/core'
+import type { ElementRef, OutputRef } from '@angular/core'
 import type {
   ModalSize,
   ModalRadius,
@@ -18,38 +14,40 @@ import type {
   ModalScrollBehavior,
   Shadow,
 } from '@umstack/core'
+import { bindDialog } from './dialog-binding.js'
 
 @Component({
   selector: 'um-mdl',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <um-modal
-      [attr.aria-label]="ariaLabel()"
-      [attr.aria-labelledby]="ariaLabelledby()"
-      [attr.aria-describedby]="ariaDescribedby()"
-      #umModal
-      [attr.open]="open() ? '' : null"
-      [attr.size]="size()"
-      [attr.radius]="radius()"
-      [attr.placement]="placement()"
-      [attr.shadow]="shadow()"
-      [attr.backdrop]="backdrop()"
-      [attr.scroll-behavior]="scrollBehavior()"
-      [attr.no-dismiss]="noDismiss() ? '' : null"
-      [attr.no-keyboard-dismiss]="noKeyboardDismiss() ? '' : null"
-      [attr.hide-close-button]="hideCloseButton() ? '' : null"
-      [attr.disable-animation]="disableAnimation() ? '' : null"
+    <dialog
+      #dialogEl
+      class="modal"
+      [attr.data-size]="size() ?? 'md'"
+      [attr.data-radius]="radius() ?? 'lg'"
+      [attr.data-placement]="placement() ?? 'auto'"
+      [attr.data-shadow]="shadow() ?? 'lg'"
+      [attr.data-backdrop]="backdrop() ?? 'opaque'"
+      [attr.data-scroll-behavior]="scrollBehavior() ?? 'normal'"
+      [attr.data-dismissable]="noDismiss() ? null : ''"
+      [attr.data-has-close-button]="hideCloseButton() ? null : 'true'"
+      [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
+      <button type="button" class="modal-close-btn" aria-label="Close" data-dialog-close [hidden]="hideCloseButton()">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
       <ng-content />
-    </um-modal>
+    </dialog>
   `,
 })
 export class UmModal {
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
   readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
   readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
-  open = model(false)
+  readonly open = model(false)
+  readonly openChange: OutputRef<boolean> = this.open
   size = input<ModalSize>()
   radius = input<ModalRadius>()
   placement = input<ModalPlacement>()
@@ -61,20 +59,17 @@ export class UmModal {
   hideCloseButton = input(false)
   disableAnimation = input(false)
 
-  openChange = output<boolean>()
-
-  private umModal = viewChild<ElementRef<HTMLElement>>('umModal')
+  private readonly dialogEl = viewChild.required<ElementRef<HTMLDialogElement>>('dialogEl')
 
   constructor() {
-    afterNextRender(() => {
-      const el = this.umModal()?.nativeElement
-      if (!el) return
-
-      el.addEventListener('um-open-change', (e: Event) => {
-        const detail = (e as CustomEvent).detail
-        this.open.set(detail.open)
-        this.openChange.emit(detail.open)
-      })
-    })
+    bindDialog(this.dialogEl, this.open, () => ({
+      dismissable: !this.noDismiss(),
+      keyboardDismissDisabled: this.noKeyboardDismiss(),
+      label: this.ariaLabel(),
+      labelledBy: this.ariaLabelledby(),
+      describedBy: this.ariaDescribedby(),
+      headingSelector: '.modal-header',
+      bodySelector: '.modal-body',
+    }))
   }
 }

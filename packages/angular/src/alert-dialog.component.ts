@@ -3,22 +3,17 @@ import {
   Component,
   input,
   model,
-  output,
   viewChild,
-  afterNextRender,
-  effect,
-  ElementRef,
 } from '@angular/core'
+import type { ElementRef, OutputRef } from '@angular/core'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
+import { bindDialog } from './dialog-binding.js'
 
 @Component({
   selector: 'um-alert-dlg',
   standalone: true,
   template: `
     <dialog
-      [attr.aria-label]="ariaLabel()"
-      [attr.aria-labelledby]="ariaLabelledby()"
-      [attr.aria-describedby]="ariaDescribedby()"
       #dialogEl
       class="alert-dialog"
       role="alertdialog"
@@ -35,7 +30,8 @@ export class UmAlertDialog {
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
   readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
   readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
-  open = model(false)
+  readonly open = model(false)
+  readonly openChange: OutputRef<boolean> = this.open
   size = input<AlertDialogSize>('sm')
   placement = input<ModalPlacement>('center')
   backdrop = input<ModalBackdrop>('opaque')
@@ -43,46 +39,18 @@ export class UmAlertDialog {
   noKeyboardDismiss = input(true)
   disableAnimation = input(false)
 
-  openChange = output<boolean>()
-
-  private dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl')
+  private readonly dialogEl = viewChild.required<ElementRef<HTMLDialogElement>>('dialogEl')
 
   constructor() {
-    afterNextRender(() => {
-      const el = this.dialogEl()?.nativeElement
-      if (!el) return
-
-      el.addEventListener('cancel', (e) => {
-        e.preventDefault()
-        if (!this.noKeyboardDismiss()) {
-          this.open.set(false)
-          this.openChange.emit(false)
-        }
-      })
-
-      el.addEventListener('click', (e) => {
-        if (this.noDismiss()) return
-        if (e.target === el) {
-          this.open.set(false)
-          this.openChange.emit(false)
-        }
-      })
-    })
-
-    effect(() => {
-      const el = this.dialogEl()?.nativeElement
-      if (!el) return
-
-      if (this.open()) {
-        if (!el.open) {
-          el.showModal()
-        }
-      } else {
-        if (el.open) {
-          el.close()
-        }
-      }
-    })
+    bindDialog(this.dialogEl, this.open, () => ({
+      dismissable: !this.noDismiss(),
+      keyboardDismissDisabled: this.noKeyboardDismiss(),
+      label: this.ariaLabel(),
+      labelledBy: this.ariaLabelledby(),
+      describedBy: this.ariaDescribedby(),
+      headingSelector: '.alert-dialog-heading',
+      bodySelector: '.alert-dialog-body',
+    }))
   }
 }
 

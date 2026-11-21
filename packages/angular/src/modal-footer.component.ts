@@ -1,13 +1,9 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 
 @Component({
   selector: 'um-mdl-footer',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `
-    <um-modal-footer>
-      <ng-content />
-    </um-modal-footer>
-  `,
+  host: { class: 'modal-footer' },
+  template: '<ng-content />',
 })
 export class UmModalFooter {}

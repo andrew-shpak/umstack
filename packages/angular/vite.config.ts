@@ -6,10 +6,10 @@ import dts from 'vite-plugin-dts'
 export default defineConfig({
   plugins: [
     {
-      name: 'compiled-application-components',
+      name: 'angular-partial-compilation',
       enforce: 'pre',
       load(id) {
-        const match = id.match(/\/src\/(empty-state|stat|nav-link|copy-button|search-input|stepper|stepper-item|switch)\.component\.ts$/)
+        const match = id.match(/\/src\/(empty-state|stat|nav-link|copy-button|search-input|stepper|stepper-item|switch|modal|modal-header|modal-body|modal-footer|drawer|alert-dialog)\.component\.ts$/)
         if (match) return readFileSync(resolve(import.meta.dirname, `.angular-build/${match[1]}.component.js`), 'utf8')
       },
     },

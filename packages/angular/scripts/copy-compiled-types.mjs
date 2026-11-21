@@ -8,6 +8,12 @@ for (const name of [
   'stepper',
   'stepper-item',
   'switch',
+  'modal',
+  'modal-header',
+  'modal-body',
+  'modal-footer',
+  'drawer',
+  'alert-dialog',
 ]) {
   copyFileSync(
     `.angular-build/${name}.component.d.ts`,

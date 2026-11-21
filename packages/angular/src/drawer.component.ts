@@ -3,13 +3,11 @@ import {
   Component,
   input,
   model,
-  output,
   viewChild,
-  afterNextRender,
-  effect,
-  ElementRef,
 } from '@angular/core'
+import type { ElementRef, OutputRef } from '@angular/core'
 import type { DrawerSize, DrawerPlacement } from '@umstack/core'
+import { bindDialog } from './dialog-binding.js'
 
 @Component({
   selector: 'um-drw',
@@ -27,7 +25,7 @@ import type { DrawerSize, DrawerPlacement } from '@umstack/core'
           type="button"
           class="drawer-close"
           aria-label="Close"
-          (click)="closeDrawer()"
+          data-dialog-close
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 6 6 18M6 6l12 12" />
@@ -39,58 +37,33 @@ import type { DrawerSize, DrawerPlacement } from '@umstack/core'
   `,
 })
 export class UmDrawer {
-  open = model(false)
+  readonly open = model(false)
+  readonly openChange: OutputRef<boolean> = this.open
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string | undefined>(undefined, { alias: 'aria-describedby' })
   placement = input<DrawerPlacement>('right')
   size = input<DrawerSize>()
   noDismiss = input(false)
   hideCloseButton = input(false)
   disableAnimation = input(false)
 
-  openChange = output<boolean>()
-
-  private dialogEl = viewChild<ElementRef<HTMLDialogElement>>('dialogEl')
+  private readonly dialogEl = viewChild.required<ElementRef<HTMLDialogElement>>('dialogEl')
 
   constructor() {
-    afterNextRender(() => {
-      const el = this.dialogEl()?.nativeElement
-      if (!el) return
-
-      el.addEventListener('cancel', (e) => {
-        e.preventDefault()
-        if (!this.noDismiss()) {
-          this.open.set(false)
-          this.openChange.emit(false)
-        }
-      })
-
-      el.addEventListener('click', (e) => {
-        if (this.noDismiss()) return
-        if (e.target === el) {
-          this.open.set(false)
-          this.openChange.emit(false)
-        }
-      })
-    })
-
-    effect(() => {
-      const el = this.dialogEl()?.nativeElement
-      if (!el) return
-
-      if (this.open()) {
-        if (!el.open) {
-          el.showModal()
-        }
-      } else {
-        if (el.open) {
-          el.close()
-        }
-      }
-    })
+    bindDialog(this.dialogEl, this.open, () => ({
+      dismissable: !this.noDismiss(),
+      keyboardDismissDisabled: this.noDismiss(),
+      label: this.ariaLabel(),
+      labelledBy: this.ariaLabelledby(),
+      describedBy: this.ariaDescribedby(),
+      headingSelector: '.drawer-header',
+      bodySelector: '.drawer-body',
+    }))
   }
 
   closeDrawer() {
     this.open.set(false)
-    this.openChange.emit(false)
   }
 }
 
