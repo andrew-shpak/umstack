@@ -1,7 +1,8 @@
 import '@umstack/core/css/link'
 import { cls } from '@umstack/core'
 import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
-import { splitProps, Show, type JSX, type ParentProps } from 'solid-js'
+import { omit, Show, type ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface LinkProps {
   'aria-label'?: string
@@ -21,7 +22,7 @@ export interface LinkProps {
 }
 
 export function Link(props: LinkProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'href',
     'color',
     'size',
@@ -32,27 +33,27 @@ export function Link(props: LinkProps) {
     'showAnchorIcon',
     'disableAnimation',
     'class',
-    'children',
-  ])
+    'children'
+  )
 
   return (
     <a
-      href={local.disabled ? undefined : local.href}
-      class={cls('link', local.class)}
-      data-color={local.color || 'primary'}
-      data-size={local.size}
-      data-underline={local.underline}
-      {...(local.block ? { 'data-block': '' } : {})}
-      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
-      data-disabled={local.disabled ? 'true' : undefined}
-      target={local.external ? '_blank' : undefined}
-      rel={local.external ? 'noreferrer' : undefined}
-      aria-disabled={local.disabled || undefined}
-      tabIndex={local.disabled ? -1 : undefined}
+      href={props.disabled ? undefined : props.href}
+      class={cls('link', props.class)}
+      data-color={props.color || 'primary'}
+      data-size={props.size}
+      data-underline={props.underline}
+      {...(props.block ? { 'data-block': '' } : {})}
+      {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
+      data-disabled={props.disabled ? 'true' : undefined}
+      target={props.external ? '_blank' : undefined}
+      rel={props.external ? 'noreferrer' : undefined}
+      aria-disabled={props.disabled ? 'true' : undefined}
+      tabindex={props.disabled ? -1 : undefined}
       {...others}
     >
-      {local.children}
-      <Show when={local.external && local.showAnchorIcon !== false}>
+      {props.children}
+      <Show when={props.external && props.showAnchorIcon !== false}>
         <span class="link-icon" aria-hidden="true">
           <svg
             width="1em"

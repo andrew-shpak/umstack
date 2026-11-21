@@ -1,4 +1,4 @@
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 /** Solid accepts either a handler or a [handler, data] binding. */
 export function callHandler<T, E extends Event>(handler: JSX.EventHandlerUnion<T, E> | undefined, event: Parameters<JSX.EventHandler<T, E>>[0]) {

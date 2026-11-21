@@ -1,4 +1,4 @@
-import { render } from 'solid-js/web'
+import { render } from '@solidjs/web'
 import { expect, it } from 'vitest'
 import { Textarea } from '../src/textarea.js'
 import { NumberInput } from '../src/number-input.js'

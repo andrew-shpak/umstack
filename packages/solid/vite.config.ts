@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import solid from 'vite-plugin-solid'
+import solid from '@solidjs/vite-plugin'
 import dts from 'vite-plugin-dts'
 
 export default defineConfig({
@@ -74,8 +74,7 @@ export default defineConfig({
     rolldownOptions: {
       external: [
         'solid-js',
-        'solid-js/web',
-        'solid-js/store',
+        /^@solidjs\/web(?:\/|$)/,
         /^@umstack\//,
       ],
       output: {

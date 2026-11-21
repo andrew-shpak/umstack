@@ -1,7 +1,7 @@
 import '@umstack/core/css/image'
 import { cls } from '@umstack/core'
 import type { Shadow, Radius } from '@umstack/core'
-import { splitProps, createSignal } from 'solid-js'
+import { omit, createSignal } from 'solid-js'
 
 export interface ImageProps {
   src: string
@@ -16,38 +16,38 @@ export interface ImageProps {
 }
 
 export function Image(props: ImageProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'src', 'alt', 'fallback', 'shadow', 'radius',
-    'width', 'height', 'loading', 'class',
-  ])
+    'width', 'height', 'loading', 'class'
+  )
 
   const [loaded, setLoaded] = createSignal(false)
   const [error, setError] = createSignal(false)
 
   return (
     <div
-      class={cls('img-frame', local.class)}
-      data-shadow={local.shadow}
-      data-radius={local.radius}
+      class={cls('img-frame', props.class)}
+      data-shadow={props.shadow}
+      data-radius={props.radius}
       data-loading={!loaded() && !error() ? 'true' : undefined}
       {...others}
     >
       {!error() && (
         <img
           class="img"
-          src={local.src}
-          alt={local.alt ?? ''}
-          width={local.width}
-          height={local.height}
-          loading={local.loading}
-          data-radius={local.radius}
+          src={props.src}
+          alt={props.alt ?? ''}
+          width={props.width}
+          height={props.height}
+          loading={props.loading}
+          data-radius={props.radius}
           data-loaded={loaded() ? 'true' : undefined}
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
         />
       )}
-      {error() && local.fallback && (
-        <span class="img-fallback">{local.fallback}</span>
+      {error() && props.fallback && (
+        <span class="img-fallback">{props.fallback}</span>
       )}
     </div>
   )

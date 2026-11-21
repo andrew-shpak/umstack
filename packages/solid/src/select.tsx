@@ -1,7 +1,7 @@
 import '@umstack/core/css/select'
 import { cls, NativeSelectController } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
-import { createSignal, createUniqueId, createEffect, onMount, onCleanup, For, Show } from 'solid-js'
+import { createSignal, createUniqueId, createEffect, onSettled, For, Show, untrack } from 'solid-js'
 
 export interface SelectProps {
   variant?: InputVariant
@@ -41,8 +41,8 @@ export function Select(props: SelectProps) {
   const id = createUniqueId()
   const helperId = `${id}-helper`
   let select!: HTMLSelectElement
-  onMount(() => onCleanup(controller.connect(select)))
-  createEffect(() => { value(); options(); controller.sync() })
+  onSettled(() => untrack(() => controller.connect(select)))
+  createEffect(() => [value(), options()], () => untrack(() => { controller.sync() }))
   const labelNode = () => <Show when={props.label}><label for={id} class="select-label">{props.label}</label></Show>
   return (
     <div ref={props.ref} class={cls('select-wrapper', props.class)} data-variant={props.variant} data-color={props.color}
@@ -54,7 +54,7 @@ export function Select(props: SelectProps) {
         <Show when={props.labelPlacement === 'inside'}>{labelNode()}</Show>
         <div class="select-control-row">
           <select ref={select} id={id} class="select-native" name={props.name} value={value()} disabled={props.disabled} required={props.required}
-            aria-label={props.label ? undefined : props.placeholder} aria-invalid={props.errorMessage ? true : undefined}
+            aria-label={props.label ? undefined : props.placeholder} aria-invalid={props.errorMessage ? 'true' : undefined}
             aria-describedby={props.errorMessage || props.description ? helperId : undefined}>
             <option value="">{props.placeholder ?? ''}</option>
             <Show when={value() && !options().some(option => option.value === value())}><option value={value()} hidden /></Show>

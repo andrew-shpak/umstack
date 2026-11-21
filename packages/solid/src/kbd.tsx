@@ -1,7 +1,7 @@
 import '@umstack/core/css/kbd'
 import { cls } from '@umstack/core'
 import type { Size, KbdKey } from '@umstack/core'
-import { splitProps, For, type ParentProps } from 'solid-js'
+import { omit, For, type ParentProps } from 'solid-js'
 
 const symbols: Record<KbdKey, string> = {
   command: '\u2318',
@@ -54,18 +54,18 @@ export interface KbdProps extends ParentProps {
 }
 
 export function Kbd(props: KbdProps) {
-  const [local, others] = splitProps(props, ['size', 'keys', 'class', 'children'])
+  const others = omit(props, 'size', 'keys', 'class', 'children')
 
   return (
-    <kbd class={cls('kbd', local.class)} data-size={local.size} {...others}>
-      <For each={local.keys}>
+    <kbd class={cls('kbd', props.class)} data-size={props.size} {...others}>
+      <For each={props.keys}>
         {(key) => (
           <abbr class="kbd-abbr" title={labels[key]}>
             {symbols[key]}
           </abbr>
         )}
       </For>
-      {local.children && <span>{local.children}</span>}
+      {props.children && <span>{props.children}</span>}
     </kbd>
   )
 }

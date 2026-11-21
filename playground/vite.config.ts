@@ -1,7 +1,7 @@
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
-import solid from 'vite-plugin-solid'
+import solid from '@solidjs/vite-plugin'
 
 const cssAlias = (name: string) => resolve(import.meta.dirname, `../packages/core/src/css/${name}.css`)
 

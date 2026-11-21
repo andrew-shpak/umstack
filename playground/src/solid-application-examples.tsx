@@ -1,6 +1,6 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 import { createSignal } from 'solid-js'
-import { render } from 'solid-js/web'
+import { render } from '@solidjs/web'
 import { EmptyState } from '@umstack/solid/empty-state'
 import { Stat } from '@umstack/solid/stat'
 import { NavLink } from '@umstack/solid/nav-link'

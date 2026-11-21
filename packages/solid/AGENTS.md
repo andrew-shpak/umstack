@@ -13,12 +13,13 @@ Applies to this package and all its components. Follow the [root guidance](../..
 
 ## Component authoring
 
-- Use Solid APIs from `solid-js`, JSX types, and the existing `jsxImportSource: "solid-js"` setup. Do not introduce React hooks or Remix handles.
-- Keep reactive props reactive: use `splitProps`, accessors, and memoized derivations instead of destructuring values once at setup time.
+- Use Solid 2 reactive APIs from `solid-js` and web rendering and JSX types from `@solidjs/web`. Set `jsxImportSource` to `@solidjs/web`.
+- Keep reactive props reactive. Read component props through accessors and use `omit` for DOM attribute passthrough.
+- Use split effects to track inputs separately from DOM updates. Use `onSettled` for DOM setup and return cleanup from it. Create reactive primitives in the component scope.
 - Follow the component's controlled/default-value contract. For example, Pagination changes its internal signal only when `page` is absent; Checkbox does the same when `checked` is absent.
 - Preserve callback cancellation and update ordering. Use `src/events.ts`'s `callHandler` where a public event accepts Solid's function-or-tuple `JSX.EventHandlerUnion`.
 - For element wrappers, retain the JSX intrinsic-element declarations, attribute spelling, slots, and ref forwarding. Existing presence booleans use `value || undefined`; do not serialize absent booleans as the string `"false"`.
-- Install DOM listeners inside the appropriate lifecycle scope and remove them with `onCleanup`. Cancel or guard deferred focus/reset work after disposal.
+- Solid 2 batches signal writes. Flush test writes before synchronous assertions. Synchronize browser form state before callbacks that can submit it. Process native reset after dispatch so a later listener can cancel it.
 - Prefer native controls for native implementations. Preserve form submission/reset, labels, ARIA state, keyboard handling, disabled/read-only behavior, and focus after reactive updates.
 
 ## Changing or adding a component

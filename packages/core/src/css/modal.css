@@ -6,6 +6,7 @@
     color: var(--um-content1-foreground);
     width: 100%;
     max-width: 28rem;
+    margin-inline: auto;
     box-sizing: border-box;
     border: 1px solid color-mix(in oklch, var(--um-foreground) 8%, transparent);
     border-radius: var(--um-radius-large);
@@ -48,6 +49,13 @@
     &[data-size="4xl"] { max-width: 56rem; }
     &[data-size="5xl"] { max-width: 64rem; }
 
+    /* ── Radius ──────────────────────────────── */
+
+    &[data-radius="none"] { border-radius: 0; }
+    &[data-radius="sm"] { border-radius: var(--um-radius-small); }
+    &[data-radius="md"] { border-radius: var(--um-radius-medium); }
+    &[data-radius="lg"] { border-radius: var(--um-radius-large); }
+
     &[data-size="full"] {
       width: 100dvw;
       height: 100dvh;
@@ -56,13 +64,6 @@
       margin: 0;
       border-radius: 0;
     }
-
-    /* ── Radius ──────────────────────────────── */
-
-    &[data-radius="none"] { border-radius: 0; }
-    &[data-radius="sm"] { border-radius: var(--um-radius-small); }
-    &[data-radius="md"] { border-radius: var(--um-radius-medium); }
-    &[data-radius="lg"] { border-radius: var(--um-radius-large); }
 
     /* ── Shadow ──────────────────────────────── */
 
@@ -73,19 +74,35 @@
 
     /* ── Placement ───────────────────────────── */
 
-    &[data-placement="center"],
-    &[data-placement="auto"] {
+    &[data-placement="center"] {
       margin: auto;
     }
 
-    &[data-placement="top"],
-    &[data-placement="top-center"] {
-      margin-block: 1rem auto;
+    &:not([data-size="full"]) {
+      &[data-placement="top"],
+      &[data-placement="top-center"] {
+        margin-block: 0.25rem auto;
+      }
+
+      &[data-placement="bottom"],
+      &[data-placement="bottom-center"] {
+        margin-block: auto 0.25rem;
+      }
     }
 
-    &[data-placement="bottom"],
-    &[data-placement="bottom-center"] {
-      margin-block: auto 1rem;
+    @media (min-width: 640px) {
+      &:not([data-size="full"]) {
+        width: calc(100% - 3rem);
+
+        &[data-placement="auto"],
+        &[data-placement="top-center"],
+        &[data-placement="bottom-center"] {
+          margin-block: auto;
+        }
+
+        &[data-placement="top"] { margin-block-start: 4rem; }
+        &[data-placement="bottom"] { margin-block-end: 4rem; }
+      }
     }
 
     /* ── Scroll behavior ─────────────────────── */

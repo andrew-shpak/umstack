@@ -1,11 +1,5 @@
-import {
-  createUniqueId,
-  createSignal,
-  createEffect,
-  onMount,
-  onCleanup,
-} from 'solid-js'
-import type { JSX } from 'solid-js'
+import { createUniqueId, createEffect, onSettled, untrack } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { cls, bindStepper } from '@umstack/core'
 import type { StepperOptions, StepperItemOptions } from '@umstack/core'
 import '@umstack/core/css/stepper'
@@ -25,17 +19,12 @@ export interface StepperItemProps extends StepperItemOptions {
 export function Stepper(p: StepperProps) {
   let root!: HTMLElement
   let binding: ReturnType<typeof bindStepper> | undefined
-  onMount(() => {
-    binding = bindStepper(root, () => p)
+  onSettled(() => {
+    const current = untrack(() => bindStepper(root, () => p))
+    binding = current
+    return () => current.dispose()
   })
-  createEffect(() => {
-    p.activeStep
-    p.disabled
-    p.error
-    p.orientation
-    binding?.sync()
-  })
-  onCleanup(() => binding?.dispose())
+  createEffect(() => [p.activeStep, p.disabled, p.error, p.orientation], () => untrack(() => { binding?.sync() }))
   return (
     <nav
       ref={(node) => {

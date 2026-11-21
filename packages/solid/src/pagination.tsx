@@ -1,5 +1,5 @@
-import { createComputed, createMemo, createSignal, For, onCleanup, Show, splitProps, untrack } from 'solid-js'
-import type { JSX } from 'solid-js'
+import { createEffect, createMemo, createSignal, For, merge, omit, onCleanup, Show, untrack } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { clampPage, cls, pageCount, paginationControls, paginationKeyTarget, paginationTarget } from '@umstack/core'
 import type { PaginationControl, PaginationOptions } from '@umstack/core'
 import { callHandler } from './events.js'
@@ -14,13 +14,12 @@ export interface PaginationProps extends PaginationOptions, Omit<JSX.HTMLAttribu
 export type { PaginationControl, PaginationControlValue } from '@umstack/core'
 
 export function Pagination(props: PaginationProps) {
-  const [options, local, rest] = splitProps(props,
-    ['total', 'page', 'defaultPage', 'siblings', 'boundaries', 'dotsJump', 'disabled', 'showControls', 'loop', 'compact', 'size', 'color', 'radius', 'label', 'getItemAriaLabel', 'classNames'],
-    ['class', 'ref', 'onPageChange', 'onKeyDown', 'renderItem', 'renderSummary', 'aria-label'])
-  const [value, setValue] = createSignal(untrack(() => options.defaultPage ?? 1))
-  const total = createMemo(() => pageCount(options.total))
-  const page = createMemo(() => clampPage(options.page ?? value(), total()))
-  const controls = createMemo(() => new Map(paginationControls({ ...options, page: page() }).map(item => [item.value, item])))
+  const rest = omit(props, 'total', 'page', 'defaultPage', 'siblings', 'boundaries', 'dotsJump', 'disabled', 'showControls', 'loop', 'compact', 'size', 'color', 'radius', 'label', 'getItemAriaLabel', 'classNames', 'class', 'ref', 'onPageChange', 'onKeyDown', 'renderItem', 'renderSummary', 'aria-label')
+  const [value, setValue] = createSignal(untrack(() => props.defaultPage ?? 1))
+  const total = createMemo(() => pageCount(props.total))
+  const page = createMemo(() => clampPage(props.page ?? value(), total()))
+  const options = merge(props, { get page() { return page() } })
+  const controls = createMemo(() => new Map(paginationControls(options).map(item => [item.value, item])))
   let nav: HTMLElement | undefined
   let disposed = false
   onCleanup(() => { disposed = true })
@@ -31,47 +30,48 @@ export function Pagination(props: PaginationProps) {
     target?.focus()
   }
   // Computations run before DOM render effects remove or disable a focused control.
-  createComputed(() => {
+  createEffect(() => {
     controls()
-    const focused = nav?.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+    return nav?.contains(document.activeElement) ? document.activeElement as HTMLElement : undefined
+  }, focused => {
     if (focused) queueMicrotask(() => {
       if ((!nav?.contains(focused) || focused.matches(':disabled'))
         && (document.activeElement === document.body || document.activeElement === focused)) focusCurrent()
     })
   })
   function select(target: number, focus = false) {
-    if (options.disabled) return
-    const next = paginationTarget(target, total(), options.loop)
+    if (props.disabled) return
+    const next = paginationTarget(target, total(), props.loop)
     if (next !== page()) {
-      if (options.page === undefined) setValue(next)
-      local.onPageChange?.(next)
+      if (props.page === undefined) setValue(next)
+      props.onPageChange?.(next)
     }
     if (focus) queueMicrotask(focusCurrent)
   }
   const keydown: JSX.EventHandler<HTMLElement, KeyboardEvent> = event => {
-    callHandler(local.onKeyDown, event)
-    if (options.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+    callHandler(props.onKeyDown, event)
+    if (props.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
     const target = paginationKeyTarget(event.key, page(), total(), getComputedStyle(nav!).direction === 'rtl')
     if (target === undefined) return
     event.preventDefault()
     select(target, true)
   }
   return (
-    <nav {...rest} ref={node => { nav = node; if (typeof local.ref === 'function') local.ref(node) }}
-      class={cls('pagination', options.classNames?.base, local.class)} aria-label={local['aria-label'] ?? options.label ?? 'Pagination'}
-      data-size={options.size} data-color={options.color} data-radius={options.radius} onKeyDown={keydown}>
+    <nav {...rest} ref={node => { nav = node; if (typeof props.ref === 'function') props.ref(node) }}
+      class={['pagination', props.classNames?.base, props.class]} aria-label={props['aria-label'] ?? props.label ?? 'Pagination'}
+      data-size={props.size} data-color={props.color} data-radius={props.radius} onKeyDown={keydown}>
       <For each={[...controls().keys()]}>{key => {
         // Keep the last model while a disappearing keyed control is being disposed.
-        const item = createMemo<PaginationControl>(previous => controls().get(key) ?? previous!, controls().get(key)!)
+        const item = createMemo<PaginationControl>(previous => controls().get(key) ?? previous!)
         return <>
-          <Show when={options.compact && key === 'next'}>
-            <span class={cls('pagination-summary', options.classNames?.summary)} aria-live="polite" aria-atomic="true">
-              {local.renderSummary ? local.renderSummary(page(), total()) : `${page()} / ${total()}`}
+          <Show when={props.compact && key === 'next'}>
+            <span class={cls('pagination-summary', props.classNames?.summary)} aria-live="polite" aria-atomic="true">
+              {props.renderSummary ? props.renderSummary(page(), total()) : `${page()} / ${total()}`}
             </span>
           </Show>
-          <button type="button" class={cls('pagination-item', options.classNames?.item, key === 'previous' ? options.classNames?.previous : key === 'next' ? options.classNames?.next : undefined)}
+          <button type="button" class={cls('pagination-item', props.classNames?.item, key === 'previous' ? props.classNames?.previous : key === 'next' ? props.classNames?.next : undefined)}
             data-control={key} aria-label={item().label} aria-current={item().selected ? 'page' : undefined} disabled={item().disabled} onClick={() => select(item().page)}>
-            {local.renderItem ? local.renderItem(item()) : <span classList={{ 'pagination-chevron': key === 'previous' || key === 'next' }}>{item().text}</span>}
+            {props.renderItem ? props.renderItem(item()) : <span class={{ 'pagination-chevron': key === 'previous' || key === 'next' }}>{item().text}</span>}
           </button>
         </>
       }}</For>

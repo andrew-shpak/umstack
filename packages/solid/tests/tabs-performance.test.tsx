@@ -1,5 +1,5 @@
-import { createSignal } from 'solid-js'
-import { render } from 'solid-js/web'
+import { createSignal, flush } from 'solid-js'
+import { render } from '@solidjs/web'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Tab, TabList, TabPanel, Tabs } from '../src/tabs.js'
 
@@ -19,7 +19,10 @@ function mount(initial: { selectedKey?: string; onSelectionChange?: (key: string
     <TabPanel id="first">First panel</TabPanel>
     <TabPanel id="last">Last panel</TabPanel>
   </Tabs>, container)
-  return { container, update: (next: typeof initial) => setOptions(previous => ({ ...previous, ...next })) }
+  return { container, update(next: typeof initial) {
+    setOptions(previous => ({ ...previous, ...next }))
+    flush()
+  } }
 }
 
 function keydown(target: HTMLElement, key: string) {
@@ -41,6 +44,7 @@ it('skips unrelated key scans and preserves enabled-tab navigation and wraparoun
   expect(scan).not.toHaveBeenCalled()
   expect(change).not.toHaveBeenCalled()
   expect(keydown(first, 'ArrowRight').defaultPrevented).toBe(true)
+  flush()
   expect(document.activeElement).toBe(last)
   expect(last.getAttribute('aria-selected')).toBe('true')
   expect(change).toHaveBeenLastCalledWith('last')

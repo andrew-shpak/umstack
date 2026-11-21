@@ -1,6 +1,7 @@
 import '@umstack/core/css/dropdown'
-import { splitProps, onMount, createUniqueId } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { omit, onSettled, createUniqueId } from 'solid-js'
+import type { ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface DropdownProps extends ParentProps {
   trigger?: JSX.Element
@@ -18,28 +19,28 @@ const DROPDOWN_LOCAL_KEYS = [
 ] as const
 
 export function Dropdown(props: DropdownProps) {
-  const [local, rest] = splitProps(props, [...DROPDOWN_LOCAL_KEYS])
+  const rest = omit(props, ...DROPDOWN_LOCAL_KEYS)
   const autoId = createUniqueId()
   const id = `dropdown-${autoId}`
   const triggerId = `dropdown-trigger-${autoId}`
-  const controlled = () => local.open !== undefined
+  const controlled = () => props.open !== undefined
   let menuEl!: HTMLDivElement
 
-  onMount(() => {
+  onSettled(() => {
     menuEl.addEventListener('toggle', (e) => {
       const toggleEvent = e as ToggleEvent
       const nextOpen = toggleEvent.newState === 'open'
-      local.onOpenChange?.(nextOpen)
+      props.onOpenChange?.(nextOpen)
     })
 
-    if (!controlled() && local.defaultOpen) {
+    if (!controlled() && props.defaultOpen) {
       try { menuEl.showPopover() } catch {}
     }
   })
 
   return (
     <>
-      {local.trigger && (
+      {props.trigger && (
         <button
           id={triggerId}
           type="button"
@@ -47,30 +48,30 @@ export function Dropdown(props: DropdownProps) {
           popovertarget={!controlled() ? id : undefined}
           aria-controls={id}
           aria-haspopup="menu"
-          aria-expanded={controlled() ? Boolean(local.open) : undefined}
+          aria-expanded={controlled() ? (props.open ? 'true' : 'false') : undefined}
           onClick={(e) => {
             if (!controlled()) return
             e.preventDefault()
-            local.onOpenChange?.(!local.open)
+            props.onOpenChange?.(!props.open)
           }}
         >
-          {local.trigger}
+          {props.trigger}
         </button>
       )}
       <div
         ref={(node: HTMLDivElement) => {
           menuEl = node
-          local.ref?.(node)
+          props.ref?.(node)
         }}
         id={id}
-        class={local.class ? `dropdown ${local.class}` : 'dropdown'}
+        class={props.class ? `dropdown ${props.class}` : 'dropdown'}
         popover={controlled() ? 'manual' : 'auto'}
         role="menu"
         aria-labelledby={triggerId}
-        data-disable-animation={local.disableAnimation || undefined}
+        data-disable-animation={props.disableAnimation || undefined}
         {...rest}
       >
-        {local.children}
+        {props.children}
       </div>
     </>
   )
@@ -90,21 +91,21 @@ const DROPDOWN_ITEM_LOCAL_KEYS = [
 ] as const
 
 export function DropdownItem(props: DropdownItemProps) {
-  const [local, rest] = splitProps(props, [...DROPDOWN_ITEM_LOCAL_KEYS])
+  const rest = omit(props, ...DROPDOWN_ITEM_LOCAL_KEYS)
 
   return (
-    <button type="button" disabled={local.disabled}
-      ref={local.ref}
-      class={local.class ? `dropdown-item ${local.class}` : 'dropdown-item'}
+    <button type="button" disabled={props.disabled}
+      ref={props.ref}
+      class={props.class ? `dropdown-item ${props.class}` : 'dropdown-item'}
       role="menuitem"
-      tabIndex={local.disabled ? -1 : 0}
-      data-active={local.active ? 'true' : undefined}
-      data-disabled={local.disabled ? 'true' : undefined}
-      data-danger={local.danger ? 'true' : undefined}
-      onClick={local.onClick}
+      tabindex={props.disabled ? -1 : 0}
+      data-active={props.active ? 'true' : undefined}
+      data-disabled={props.disabled ? 'true' : undefined}
+      data-danger={props.danger ? 'true' : undefined}
+      onClick={props.onClick}
       {...rest}
     >
-      {local.children}
+      {props.children}
     </button>
   )
 }

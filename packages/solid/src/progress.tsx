@@ -1,7 +1,7 @@
 import '@umstack/core/css/progress'
 import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
-import { splitProps, Show } from 'solid-js'
+import { omit, Show } from 'solid-js'
 
 export interface ProgressProps {
   value?: number
@@ -20,7 +20,7 @@ export interface ProgressProps {
 }
 
 export function Progress(props: ProgressProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'value',
     'minValue',
     'maxValue',
@@ -33,34 +33,34 @@ export function Progress(props: ProgressProps) {
     'valueLabel',
     'showValueLabel',
     'disableAnimation',
-    'class',
-  ])
+    'class'
+  )
 
-  const value = () => local.value ?? 0
-  const min = () => local.minValue ?? 0
-  const max = () => local.maxValue ?? 100
+  const value = () => props.value ?? 0
+  const min = () => props.minValue ?? 0
+  const max = () => props.maxValue ?? 100
   const pct = () => progressPercent(value(), min(), max())
-  const displayValue = () => local.valueLabel || `${Math.round(pct())}%`
+  const displayValue = () => props.valueLabel || `${Math.round(pct())}%`
 
   return (
     <div
-      class={cls('progress', local.class)}
-      data-color={local.color}
-      data-size={local.size}
-      data-radius={local.radius}
-      {...(local.striped ? { 'data-striped': '' } : {})}
-      {...(local.indeterminate ? { 'data-indeterminate': '' } : {})}
-      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
+      class={cls('progress', props.class)}
+      data-color={props.color}
+      data-size={props.size}
+      data-radius={props.radius}
+      {...(props.striped ? { 'data-striped': '' } : {})}
+      {...(props.indeterminate ? { 'data-indeterminate': '' } : {})}
+      {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
       {...others}
     >
-      <progress class="progress-native" max={100} value={local.indeterminate ? undefined : pct()}
-        aria-label={local.label} aria-valuetext={local.indeterminate ? undefined : displayValue()} />
-      <Show when={local.label || local.showValueLabel}>
+      <progress class="progress-native" max={100} value={props.indeterminate ? undefined : pct()}
+        aria-label={props.label} aria-valuetext={props.indeterminate ? undefined : displayValue()} />
+      <Show when={props.label || props.showValueLabel}>
         <div class="progress-label-wrapper">
-          <Show when={local.label}>
-            <span class="progress-label">{local.label}</span>
+          <Show when={props.label}>
+            <span class="progress-label">{props.label}</span>
           </Show>
-          <Show when={local.showValueLabel}>
+          <Show when={props.showValueLabel}>
             <span class="progress-value">{displayValue()}</span>
           </Show>
         </div>
@@ -68,7 +68,7 @@ export function Progress(props: ProgressProps) {
       <div aria-hidden="true" class="progress-track">
         <div
           class="progress-indicator"
-          style={local.indeterminate ? undefined : { '--progress-value': `${pct()}%` }}
+          style={props.indeterminate ? undefined : { '--progress-value': `${pct()}%` }}
         />
       </div>
     </div>

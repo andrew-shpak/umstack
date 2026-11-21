@@ -1,7 +1,7 @@
 import '@umstack/core/css/snippet'
 import { cls } from '@umstack/core'
 import type { SnippetVariant, SemanticColor, Size, Radius } from '@umstack/core'
-import { splitProps, createSignal, type ParentProps } from 'solid-js'
+import { omit, createSignal, type ParentProps } from 'solid-js'
 
 export interface SnippetProps extends ParentProps {
   variant?: SnippetVariant
@@ -15,10 +15,10 @@ export interface SnippetProps extends ParentProps {
 }
 
 export function Snippet(props: SnippetProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'variant', 'color', 'size', 'radius', 'symbol',
-    'hideCopyButton', 'hideSymbol', 'class', 'children',
-  ])
+    'hideCopyButton', 'hideSymbol', 'class', 'children'
+  )
 
   const [copied, setCopied] = createSignal(false)
   let contentRef: HTMLSpanElement | undefined
@@ -30,24 +30,24 @@ export function Snippet(props: SnippetProps) {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const symbol = () => local.symbol ?? '$'
+  const symbol = () => props.symbol ?? '$'
 
   return (
     <div
-      class={cls('snippet', local.class)}
-      data-variant={local.variant}
-      data-color={local.color}
-      data-size={local.size}
-      data-radius={local.radius}
+      class={cls('snippet', props.class)}
+      data-variant={props.variant}
+      data-color={props.color}
+      data-size={props.size}
+      data-radius={props.radius}
       {...others}
     >
-      {!local.hideSymbol && symbol() !== '' && (
+      {!props.hideSymbol && symbol() !== '' && (
         <span class="snippet-symbol">{symbol()}</span>
       )}
       <pre class="snippet-pre">
-        <span ref={contentRef} class="snippet-content">{local.children}</span>
+        <span ref={contentRef} class="snippet-content">{props.children}</span>
       </pre>
-      {!local.hideCopyButton && (
+      {!props.hideCopyButton && (
         <button
           type="button"
           class="snippet-copy"

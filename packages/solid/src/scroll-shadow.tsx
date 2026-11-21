@@ -1,7 +1,7 @@
 import '@umstack/core/css/scroll-shadow'
 import { cls } from '@umstack/core'
 import type { Orientation, Size } from '@umstack/core'
-import { splitProps, createSignal, onMount, type ParentProps } from 'solid-js'
+import { omit, createSignal, onSettled, type ParentProps } from 'solid-js'
 
 export interface ScrollShadowProps extends ParentProps {
   size?: Size
@@ -11,9 +11,9 @@ export interface ScrollShadowProps extends ParentProps {
 }
 
 export function ScrollShadow(props: ScrollShadowProps) {
-  const [local, others] = splitProps(props, [
-    'size', 'orientation', 'hideScrollBar', 'class', 'children',
-  ])
+  const others = omit(props,
+    'size', 'orientation', 'hideScrollBar', 'class', 'children'
+  )
 
   const [scroll, setScroll] = createSignal<string | undefined>(undefined)
   let containerRef: HTMLDivElement | undefined
@@ -22,7 +22,7 @@ export function ScrollShadow(props: ScrollShadowProps) {
     const el = containerRef
     if (!el) return
 
-    const isVertical = (local.orientation ?? 'vertical') === 'vertical'
+    const isVertical = (props.orientation ?? 'vertical') === 'vertical'
     let atStart: boolean
     let atEnd: boolean
 
@@ -45,20 +45,20 @@ export function ScrollShadow(props: ScrollShadowProps) {
     }
   }
 
-  onMount(() => updateScroll())
+  onSettled(() => updateScroll())
 
   return (
     <div
       ref={containerRef}
-      class={cls('scroll-shadow', local.class)}
-      data-size={local.size}
-      data-orientation={local.orientation ?? 'vertical'}
+      class={cls('scroll-shadow', props.class)}
+      data-size={props.size}
+      data-orientation={props.orientation ?? 'vertical'}
       data-scroll={scroll()}
-      {...(local.hideScrollBar ? { 'data-hide-scrollbar': '' } : {})}
+      {...(props.hideScrollBar ? { 'data-hide-scrollbar': '' } : {})}
       onScroll={updateScroll}
       {...others}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }

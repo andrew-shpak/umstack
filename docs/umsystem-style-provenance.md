@@ -1,5 +1,7 @@
 # UMSystem presentation sources
 
+See the [NextUI v2 style comparison](nextui-v2-styles.md) for the stylesheet inventory, differences, and browser checks.
+
 The shared theme and animation CSS adapts the UMSystem UI presentation sources
 at revision `dab976a54a1eba3bed8fa628ea7eb799cb531032`, inspected on 2026-10-06.
 UMSystem attributes these sources to HeroUI v2 revision

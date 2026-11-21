@@ -12,14 +12,15 @@ the supported range.
 | `@umstack/react` | `react` and `react-dom` | 19.3.1 | `^19.3.1` |
 | `@umstack/vue` | `vue` | 3.5.46 | `^3.5.46` |
 | `@umstack/svelte` | `svelte` | 5.59.1 | `^5.59.1` |
-| `@umstack/solid` | `solid-js` | 1.9.20 | `^1.9.20` |
+| `@umstack/solid` | `solid-js` and `@solidjs/web` | 2.0.3 | `^2.0.3` |
 | `@umstack/angular` | `@angular/core` and `@angular/common` | 22.3.0 | `^22.3.0` |
 
 Each adapter's `peerDependencies` is the authoritative installation contract.
 A caret range accepts subsequent minor and patch releases in the same major;
-it does not claim compatibility with the next major. Solid 2 is outside the
-Solid adapter's range until its separate migration; see the
-[2026-11-20 refresh](decisions/2026-11-20-dependency-refresh.md). Keep React and React DOM
+it does not claim compatibility with the next major. Solid consumers should keep
+`solid-js` and `@solidjs/web` aligned and use the Solid 2 compiler. Use
+`@solidjs/web` for the JSX import source and the `render` and `hydrate` APIs.
+Keep React and React DOM
 on matching releases, and keep the application's Angular packages aligned.
 Angular applications should use a compiler at least as new as the library's
 compiler; see [Angular's library compatibility guidance](https://angular.dev/tools/libraries/creating-libraries#ensuring-library-version-compatibility).

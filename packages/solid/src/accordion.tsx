@@ -1,7 +1,8 @@
 import '@umstack/core/css/accordion'
 import { cls } from '@umstack/core'
 import type { AccordionVariant, SelectionMode } from '@umstack/core'
-import { splitProps, createContext, useContext, type ParentProps, type JSX } from 'solid-js'
+import { omit, createContext, useContext, type ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 interface AccordionContextValue {
   compact?: boolean
@@ -9,7 +10,7 @@ interface AccordionContextValue {
   selectionMode?: SelectionMode
 }
 
-const AccordionContext = createContext<AccordionContextValue>()
+const AccordionContext = createContext<AccordionContextValue | null>(null)
 
 export interface AccordionProps extends ParentProps {
   variant?: AccordionVariant
@@ -22,15 +23,15 @@ export interface AccordionProps extends ParentProps {
 }
 
 export function Accordion(props: AccordionProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'variant', 'selectionMode', 'showDivider', 'compact',
-    'disableAnimation', 'class', 'children', 'ref',
-  ])
+    'disableAnimation', 'class', 'children', 'ref'
+  )
 
   const handleToggle = (e: Event) => {
     const item = e.target as HTMLDetailsElement
     if (!item.matches('.accordion-item')) return
-    if (local.selectionMode === 'single' && item.open) {
+    if (props.selectionMode === 'single' && item.open) {
       const root = item.parentElement
       if (!root) return
       const items = root.querySelectorAll<HTMLDetailsElement>('.accordion-item')
@@ -41,20 +42,20 @@ export function Accordion(props: AccordionProps) {
   }
 
   return (
-    <AccordionContext.Provider value={{ compact: local.compact, disableAnimation: local.disableAnimation, selectionMode: local.selectionMode }}>
+    <AccordionContext value={{ compact: props.compact, disableAnimation: props.disableAnimation, selectionMode: props.selectionMode }}>
       <div
-        ref={local.ref}
-        class={cls('accordion', local.class)}
-        data-variant={local.variant}
-        data-show-divider={local.showDivider ? 'true' : undefined}
-        data-compact={local.compact ? 'true' : undefined}
-        {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
+        ref={props.ref}
+        class={cls('accordion', props.class)}
+        data-variant={props.variant}
+        data-show-divider={props.showDivider ? 'true' : undefined}
+        data-compact={props.compact ? 'true' : undefined}
+        {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
         onToggle={handleToggle}
         {...others}
       >
-        {local.children}
+        {props.children}
       </div>
-    </AccordionContext.Provider>
+    </AccordionContext>
   )
 }
 
@@ -68,25 +69,25 @@ export interface AccordionItemProps extends ParentProps {
 }
 
 export function AccordionItem(props: AccordionItemProps) {
-  const [local, others] = splitProps(props, [
-    'itemKey', 'title', 'subtitle', 'disabled', 'defaultOpen', 'class', 'children',
-  ])
+  const others = omit(props,
+    'itemKey', 'title', 'subtitle', 'disabled', 'defaultOpen', 'class', 'children'
+  )
   const ctx = useContext(AccordionContext)
 
   return (
     <details
-      class={cls('accordion-item', local.class)}
-      data-disabled={local.disabled ? 'true' : undefined}
+      class={cls('accordion-item', props.class)}
+      data-disabled={props.disabled ? 'true' : undefined}
       data-compact={ctx?.compact ? 'true' : undefined}
       {...(ctx?.disableAnimation ? { 'data-disable-animation': '' } : {})}
-      open={local.defaultOpen || undefined}
+      open={props.defaultOpen || undefined}
       {...others}
     >
       <summary class="accordion-trigger">
         <h2 class="accordion-heading">
           <span class="accordion-title-wrapper">
-            <span class="accordion-title">{local.title}</span>
-            {local.subtitle && <span class="accordion-subtitle">{local.subtitle}</span>}
+            <span class="accordion-title">{props.title}</span>
+            {props.subtitle && <span class="accordion-subtitle">{props.subtitle}</span>}
           </span>
         </h2>
         <span class="accordion-trigger-icon" aria-hidden="true">
@@ -105,7 +106,7 @@ export function AccordionItem(props: AccordionItemProps) {
           </svg>
         </span>
       </summary>
-      <div class="accordion-content">{local.children}</div>
+      <div class="accordion-content">{props.children}</div>
     </details>
   )
 }

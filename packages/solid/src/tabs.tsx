@@ -2,25 +2,21 @@ import '@umstack/core/css/tabs'
 import { cls } from '@umstack/core'
 import type { TabsVariant, SemanticColor, Size, Radius } from '@umstack/core'
 import {
-  splitProps,
+  omit,
   createContext,
   useContext,
   createSignal,
-  onMount,
-  onCleanup,
+  untrack,
   type ParentProps,
-  type JSX,
 } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 interface TabsContextValue {
   selectedKey: () => string | undefined
   selectTab: (key: string) => void
-  variant?: TabsVariant
-  registerTab: (key: string, el: HTMLButtonElement) => void
-  unregisterTab: (key: string) => void
 }
 
-const TabsContext = createContext<TabsContextValue>()
+const TabsContext = createContext<TabsContextValue | null>(null)
 
 export interface TabsProps extends ParentProps {
   variant?: TabsVariant
@@ -35,40 +31,38 @@ export interface TabsProps extends ParentProps {
 }
 
 export function Tabs(props: TabsProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'variant', 'color', 'size', 'radius', 'fullWidth',
     'selectedKey', 'defaultSelectedKey', 'onSelectionChange',
-    'class', 'children',
-  ])
+    'class', 'children'
+  )
 
-  const [internalKey, setInternalKey] = createSignal<string | undefined>(local.defaultSelectedKey)
-  const tabs = new Map<string, HTMLButtonElement>()
+  const [internalKey, setInternalKey] = createSignal(untrack(() => props.defaultSelectedKey))
 
-  const isControlled = () => local.selectedKey !== undefined
-  const selectedKey = () => isControlled() ? local.selectedKey : internalKey()
+  const isControlled = () => props.selectedKey !== undefined
+  const selectedKey = () => isControlled() ? props.selectedKey : internalKey()
 
   const selectTab = (key: string) => {
     if (!isControlled()) setInternalKey(key)
-    local.onSelectionChange?.(key)
+    props.onSelectionChange?.(key)
   }
 
-  const registerTab = (key: string, el: HTMLButtonElement) => tabs.set(key, el)
-  const unregisterTab = (key: string) => tabs.delete(key)
+  const context = { selectedKey, selectTab }
 
   return (
-    <TabsContext.Provider value={{ selectedKey, selectTab, variant: local.variant, registerTab, unregisterTab }}>
+    <TabsContext value={context}>
       <div
-        class={cls('tabs', local.class)}
-        data-variant={local.variant}
-        data-color={local.color}
-        data-size={local.size}
-        data-radius={local.radius}
-        {...(local.fullWidth ? { 'data-full-width': '' } : {})}
+        class={cls('tabs', props.class)}
+        data-variant={props.variant}
+        data-color={props.color}
+        data-size={props.size}
+        data-radius={props.radius}
+        {...(props.fullWidth ? { 'data-full-width': '' } : {})}
         {...others}
       >
-        {local.children}
+        {props.children}
       </div>
-    </TabsContext.Provider>
+    </TabsContext>
   )
 }
 
@@ -78,11 +72,11 @@ export interface TabListProps extends ParentProps {
 }
 
 export function TabList(props: TabListProps) {
-  const [local, others] = splitProps(props, ['ariaLabel', 'class', 'children'])
+  const others = omit(props, 'ariaLabel', 'class', 'children')
 
   return (
-    <div class={cls('tabs-list', local.class)} role="tablist" aria-label={local.ariaLabel} {...others}>
-      {local.children}
+    <div class={cls('tabs-list', props.class)} role="tablist" aria-label={props.ariaLabel} {...others}>
+      {props.children}
     </div>
   )
 }
@@ -94,21 +88,14 @@ export interface TabProps extends ParentProps {
 }
 
 export function Tab(props: TabProps) {
-  const [local, others] = splitProps(props, ['id', 'disabled', 'class', 'children'])
+  const others = omit(props, 'id', 'disabled', 'class', 'children')
   const ctx = useContext(TabsContext)
   let btnRef!: HTMLButtonElement
 
-  onMount(() => {
-    ctx?.registerTab(local.id, btnRef)
-  })
-  onCleanup(() => {
-    ctx?.unregisterTab(local.id)
-  })
-
-  const isSelected = () => ctx?.selectedKey() === local.id
+  const isSelected = () => ctx?.selectedKey() === props.id
 
   const handleClick = () => {
-    if (!local.disabled) ctx?.selectTab(local.id)
+    if (!props.disabled) ctx?.selectTab(props.id)
   }
 
   const handleKeyDown: JSX.EventHandler<HTMLButtonElement, KeyboardEvent> = (e) => {
@@ -137,21 +124,21 @@ export function Tab(props: TabProps) {
   return (
     <button
       ref={btnRef}
-      class={cls('tab', local.class)}
+      class={cls('tab', props.class)}
       role="tab"
-      id={`tab-${local.id}`}
-      aria-selected={isSelected() || undefined}
-      aria-controls={`panel-${local.id}`}
-      data-key={local.id}
+      id={`tab-${props.id}`}
+      aria-selected={isSelected() ? 'true' : undefined}
+      aria-controls={`panel-${props.id}`}
+      data-key={props.id}
       data-selected={isSelected() ? 'true' : undefined}
-      data-disabled={local.disabled ? 'true' : undefined}
-      disabled={local.disabled}
-      tabIndex={isSelected() ? 0 : -1}
+      data-disabled={props.disabled ? 'true' : undefined}
+      disabled={props.disabled}
+      tabindex={isSelected() ? 0 : -1}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       {...others}
     >
-      {local.children}
+      {props.children}
     </button>
   )
 }
@@ -162,22 +149,22 @@ export interface TabPanelProps extends ParentProps {
 }
 
 export function TabPanel(props: TabPanelProps) {
-  const [local, others] = splitProps(props, ['id', 'class', 'children'])
+  const others = omit(props, 'id', 'class', 'children')
   const ctx = useContext(TabsContext)
 
-  const isHidden = () => ctx?.selectedKey() !== local.id
+  const isHidden = () => ctx?.selectedKey() !== props.id
 
   return (
     <div
-      class={cls('tab-panel', local.class)}
+      class={cls('tab-panel', props.class)}
       role="tabpanel"
-      id={`panel-${local.id}`}
-      aria-labelledby={`tab-${local.id}`}
-      data-key={local.id}
+      id={`panel-${props.id}`}
+      aria-labelledby={`tab-${props.id}`}
+      data-key={props.id}
       data-hidden={isHidden() ? 'true' : undefined}
       {...others}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }

@@ -1,12 +1,5 @@
-import { Dynamic } from 'solid-js/web'
-import {
-  createUniqueId,
-  createSignal,
-  createEffect,
-  onMount,
-  onCleanup,
-} from 'solid-js'
-import type { JSX } from 'solid-js'
+import { dynamic, type JSX } from '@solidjs/web'
+import { createUniqueId } from 'solid-js'
 import { cls } from '@umstack/core'
 import type { EmptyStateOptions } from '@umstack/core'
 import '@umstack/core/css/empty-state'
@@ -21,6 +14,7 @@ export interface EmptyStateProps extends EmptyStateOptions {
 
 export function EmptyState(p: EmptyStateProps) {
   const id = createUniqueId()
+  const Heading = dynamic(() => `h${p.headingLevel ?? 3}` as const)
   return (
     <section
       class={cls('empty-state', p.class)}
@@ -37,13 +31,12 @@ export function EmptyState(p: EmptyStateProps) {
         </div>
       )}
       <div class="empty-state-body">
-        <Dynamic
-          component={`h${p.headingLevel ?? 3}`}
+        <Heading
           class="empty-state-title"
           id={`${id}-title`}
         >
           {p.title}
-        </Dynamic>
+        </Heading>
         {p.description && (
           <p class="empty-state-description" id={`${id}-description`}>
             {p.description}

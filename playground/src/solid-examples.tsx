@@ -1,7 +1,6 @@
-/** @jsxImportSource solid-js */
-import { Show } from 'solid-js'
-import { createStore } from 'solid-js/store'
-import { render } from 'solid-js/web'
+/** @jsxImportSource @solidjs/web */
+import { createStore, Show } from 'solid-js'
+import { render } from '@solidjs/web'
 import { Pagination } from '@umstack/solid/pagination'
 import { Checkbox } from '@umstack/solid/checkbox'
 import { CheckboxGroup } from '@umstack/solid/checkbox-group'
@@ -10,18 +9,22 @@ import { Form } from '@umstack/solid/form'
 function PaginationExample() {
   const [state, setState] = createStore({ page: 5, total: 20, requests: 0, requested: 5, accept: true, disabled: false, compact: false, rtl: false })
   return <form data-pagination-demo="Solid" onSubmit={event => event.preventDefault()}>
-    <label><input type="checkbox" checked={state.accept} onChange={event => setState('accept', event.currentTarget.checked)} /> Accept page changes</label>
+    <label><input type="checkbox" checked={state.accept} onChange={event => setState(draft => { draft.accept = event.currentTarget.checked })} /> Accept page changes</label>
     <div class="showcase__row">
-      <button type="button" onClick={() => setState('total', state.total === 20 ? 3 : 20)}>Change page count</button>
-      <button type="button" onClick={() => setState('disabled', !state.disabled)}>Toggle disabled</button>
-      <button type="button" onClick={() => setState('compact', !state.compact)}>Toggle compact</button>
-      <button type="button" onClick={() => setState('rtl', !state.rtl)}>Toggle direction</button>
+      <button type="button" onClick={() => setState(draft => { draft.total = state.total === 20 ? 3 : 20 })}>Change page count</button>
+      <button type="button" onClick={() => setState(draft => { draft.disabled = !state.disabled })}>Toggle disabled</button>
+      <button type="button" onClick={() => setState(draft => { draft.compact = !state.compact })}>Toggle compact</button>
+      <button type="button" onClick={() => setState(draft => { draft.rtl = !state.rtl })}>Toggle direction</button>
     </div>
     <Pagination total={state.total} page={state.page} label="Solid pages" showControls loop dotsJump={3} size="lg" color="success" radius="full"
       disabled={state.disabled} compact={state.compact} dir={state.rtl ? 'rtl' : 'ltr'} onPageChange={page => {
-        setState('requests', state.requests + 1); setState('requested', page); if (state.accept) setState('page', page)
+        setState(draft => {
+          draft.requests++
+          draft.requested = page
+          if (draft.accept) draft.page = page
+        })
       }} renderItem={item => typeof item.value === 'number' ? <strong>Ch. {item.page}</strong>
-        : <span classList={{ 'pagination-chevron': item.value === 'previous' || item.value === 'next' }}>{item.text}</span>}
+        : <span class={{ 'pagination-chevron': item.value === 'previous' || item.value === 'next' }}>{item.text}</span>}
       renderSummary={(page, total) => `Chapter ${page} of ${total}`} />
     <output aria-live="polite">Requested {state.requested}; accepted {state.page}; changes {state.requests}</output>
   </form>
@@ -40,20 +43,24 @@ function CheckboxGroupExample() {
   const [state, setState] = createStore({ value: ['kyiv'], requests: 0, requested: ['kyiv'], accept: true, readOnly: false, disabled: false,
     aria: false, extra: false, cancelReset: false, saved: 'Not submitted' })
   return <div data-checkbox-group-demo="Solid">
-    <label><input type="checkbox" checked={state.accept} onChange={event => setState('accept', event.currentTarget.checked)} /> Accept selection changes</label>
+    <label><input type="checkbox" checked={state.accept} onChange={event => setState(draft => { draft.accept = event.currentTarget.checked })} /> Accept selection changes</label>
     <CheckboxGroup name="controlled" label="Solid controlled destinations" value={state.value} onValueChange={value => {
-      setState('requests', state.requests + 1); setState('requested', value); if (state.accept) setState('value', value)
+      setState(draft => {
+        draft.requests++
+        draft.requested = value
+        if (draft.accept) draft.value = value
+      })
     }}><Cities extra={state.extra} /></CheckboxGroup>
     <output class="selection-status" aria-live="polite">Requested {state.requested.join(',')}; accepted {state.value.join(',')}; changes {state.requests}</output>
     <div class="showcase__row">
-      <label><input type="checkbox" checked={state.readOnly} onChange={event => setState('readOnly', event.currentTarget.checked)} /> Readonly group</label>
-      <label><input type="checkbox" checked={state.disabled} onChange={event => setState('disabled', event.currentTarget.checked)} /> Disabled group</label>
-      <label><input type="checkbox" checked={state.aria} onChange={event => setState('aria', event.currentTarget.checked)} /> ARIA validation</label>
-      <label><input type="checkbox" checked={state.cancelReset} onChange={event => setState('cancelReset', event.currentTarget.checked)} /> Cancel reset</label>
-      <button type="button" onClick={() => setState('extra', !state.extra)}>Toggle Odesa</button>
+      <label><input type="checkbox" checked={state.readOnly} onChange={event => setState(draft => { draft.readOnly = event.currentTarget.checked })} /> Readonly group</label>
+      <label><input type="checkbox" checked={state.disabled} onChange={event => setState(draft => { draft.disabled = event.currentTarget.checked })} /> Disabled group</label>
+      <label><input type="checkbox" checked={state.aria} onChange={event => setState(draft => { draft.aria = event.currentTarget.checked })} /> ARIA validation</label>
+      <label><input type="checkbox" checked={state.cancelReset} onChange={event => setState(draft => { draft.cancelReset = event.currentTarget.checked })} /> Cancel reset</label>
+      <button type="button" onClick={() => setState(draft => { draft.extra = !state.extra })}>Toggle Odesa</button>
     </div>
     <Form validationBehavior={state.aria ? 'aria' : 'native'} onSubmit={event => {
-      event.preventDefault(); setState('saved', `Saved ${new FormData(event.currentTarget).getAll('destinations').join(',') || 'none'}`)
+      event.preventDefault(); setState(draft => { draft.saved = `Saved ${new FormData(event.currentTarget).getAll('destinations').join(',') || 'none'}` })
     }} onReset={event => { if (state.cancelReset) event.preventDefault() }}>
       <CheckboxGroup name="destinations" label="Solid required destinations" defaultValue={['kyiv']} required
         description="Choose at least one destination" readOnly={state.readOnly} disabled={state.disabled}

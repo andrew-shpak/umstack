@@ -1,7 +1,7 @@
 import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { cls } from '@umstack/core'
-import { createUniqueId, splitProps, createSignal, For, type ParentProps } from 'solid-js'
+import { createUniqueId, omit, createSignal, For, type ParentProps } from 'solid-js'
 
 function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 B'
@@ -33,11 +33,11 @@ export interface UploadProps {
 
 export function Upload(props: UploadProps) {
   const fieldId = createUniqueId()
-  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
+  const others = omit(props, 'aria-label', 'aria-labelledby', 'aria-describedby',
     'name', 'label', 'description', 'errorMessage', 'placeholder',
     'hint', 'accept', 'multiple', 'maxSize', 'maxFiles',
-    'disabled', 'required', 'onFilesChange', 'class',
-  ])
+    'disabled', 'required', 'onFilesChange', 'class'
+  )
 
   const [files, setFiles] = createSignal<File[]>([])
   const [isDragging, setIsDragging] = createSignal(false)
@@ -46,9 +46,9 @@ export function Upload(props: UploadProps) {
 
   function validateFiles(fileList: FileList | File[]): File[] {
     let arr = Array.from(fileList)
-    if (!local.multiple && arr.length > 1) arr = [arr[0]]
-    if (local.maxFiles && arr.length > local.maxFiles) arr = arr.slice(0, local.maxFiles)
-    if (local.maxSize) arr = arr.filter((f) => f.size <= local.maxSize!)
+    if (!props.multiple && arr.length > 1) arr = [arr[0]]
+    if (props.maxFiles && arr.length > props.maxFiles) arr = arr.slice(0, props.maxFiles)
+    if (props.maxSize) arr = arr.filter((f) => f.size <= props.maxSize!)
     return arr
   }
 
@@ -62,38 +62,38 @@ export function Upload(props: UploadProps) {
   function addFiles(fileList: FileList | File[]) {
     const valid = validateFiles(fileList)
     let newFiles: File[]
-    if (local.multiple) {
+    if (props.multiple) {
       newFiles = [...files(), ...valid]
-      if (local.maxFiles) newFiles = newFiles.slice(0, local.maxFiles)
+      if (props.maxFiles) newFiles = newFiles.slice(0, props.maxFiles)
     } else {
       newFiles = valid.length > 0 ? [valid[0]] : []
     }
     setFiles(newFiles)
     syncInput(newFiles)
-    local.onFilesChange?.(newFiles)
+    props.onFilesChange?.(newFiles)
   }
 
   function removeFile(index: number) {
     const newFiles = files().filter((_, i) => i !== index)
     setFiles(newFiles)
     syncInput(newFiles)
-    local.onFilesChange?.(newFiles)
+    props.onFilesChange?.(newFiles)
   }
 
   return (
     <div
-      class={cls('upload-wrapper', local.class)}
-      data-disabled={local.disabled ? 'true' : undefined}
-      data-required={local.required ? 'true' : undefined}
-      data-invalid={local.errorMessage ? 'true' : undefined}
+      class={cls('upload-wrapper', props.class)}
+      data-disabled={props.disabled ? 'true' : undefined}
+      data-required={props.required ? 'true' : undefined}
+      data-invalid={props.errorMessage ? 'true' : undefined}
       {...others}
     >
-      {local.label && <label for={fieldId} class="upload-label">{local.label}</label>}
+      {props.label && <label for={fieldId} class="upload-label">{props.label}</label>}
 
       <div
         class="upload-dropzone"
         data-dragging={isDragging() ? 'true' : undefined}
-        data-disabled={local.disabled ? 'true' : undefined}
+        data-disabled={props.disabled ? 'true' : undefined}
         onDragEnter={(e) => {
           e.preventDefault()
           e.stopPropagation()
@@ -115,24 +115,24 @@ export function Upload(props: UploadProps) {
           e.stopPropagation()
           setIsDragging(false)
           dragCounter = 0
-          if (local.disabled) return
+          if (props.disabled) return
           const dropped = e.dataTransfer?.files
           if (dropped && dropped.length > 0) addFiles(dropped)
         }}
       >
         <input
           id={fieldId}
-          aria-label={local['aria-label']}
-          aria-labelledby={local['aria-labelledby']}
-          aria-describedby={mergeAriaIds(local['aria-describedby'], local.description ? `${fieldId}-description` : undefined, local.errorMessage ? `${fieldId}-error` : undefined)}
+          aria-label={props['aria-label']}
+          aria-labelledby={props['aria-labelledby']}
+          aria-describedby={mergeAriaIds(props['aria-describedby'], props.description ? `${fieldId}-description` : undefined, props.errorMessage ? `${fieldId}-error` : undefined)}
           ref={inputRef}
           type="file"
-          name={local.name}
-          accept={local.accept}
-          multiple={local.multiple}
-          disabled={local.disabled}
-          required={local.required && files().length === 0}
-          aria-invalid={local.errorMessage ? true : undefined}
+          name={props.name}
+          accept={props.accept}
+          multiple={props.multiple}
+          disabled={props.disabled}
+          required={props.required && files().length === 0}
+          aria-invalid={props.errorMessage ? 'true' : undefined}
           onChange={(e) => {
             const selected = e.target.files
             if (selected && selected.length > 0) addFiles(selected)
@@ -151,9 +151,9 @@ export function Upload(props: UploadProps) {
             d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z"
           />
         </svg>
-        <p class="upload-dropzone-text">{local.placeholder || 'Drop files here or click to browse'}</p>
-        {(local.hint || local.accept) && <p class="upload-dropzone-hint">{local.hint ?? local.accept}</p>}
-        {local.maxSize && <p class="upload-dropzone-hint">Max size: {formatFileSize(local.maxSize)}</p>}
+        <p class="upload-dropzone-text">{props.placeholder || 'Drop files here or click to browse'}</p>
+        {(props.hint || props.accept) && <p class="upload-dropzone-hint">{props.hint ?? props.accept}</p>}
+        {props.maxSize && <p class="upload-dropzone-hint">Max size: {formatFileSize(props.maxSize)}</p>}
       </div>
 
       {files().length > 0 && (
@@ -183,7 +183,7 @@ export function Upload(props: UploadProps) {
                 <button
                   type="button"
                   class="upload-file-remove"
-                  disabled={local.disabled}
+                  disabled={props.disabled}
                   onClick={() => removeFile(index())}
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -196,8 +196,8 @@ export function Upload(props: UploadProps) {
         </div>
       )}
 
-      {local.description && <p class="upload-description" id={`${fieldId}-description`}>{local.description}</p>}
-      {local.errorMessage && <p class="upload-error-message" id={`${fieldId}-error`}>{local.errorMessage}</p>}
+      {props.description && <p class="upload-description" id={`${fieldId}-description`}>{props.description}</p>}
+      {props.errorMessage && <p class="upload-error-message" id={`${fieldId}-error`}>{props.errorMessage}</p>}
     </div>
   )
 }

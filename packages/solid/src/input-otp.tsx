@@ -1,7 +1,7 @@
 import '@umstack/core/css/input-otp'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
-import { splitProps, createSignal, Index } from 'solid-js'
+import { createSignal, For, untrack } from 'solid-js'
 
 export interface InputOTPProps {
   value?: string
@@ -16,22 +16,11 @@ export interface InputOTPProps {
 }
 
 export function InputOTP(props: InputOTPProps) {
-  const [local] = splitProps(props, [
-    'value',
-    'defaultValue',
-    'length',
-    'disabled',
-    'readOnly',
-    'color',
-    'size',
-    'class',
-    'onChange',
-  ])
 
-  const length = () => local.length ?? 6
-  const [internalValue, setInternalValue] = createSignal(local.defaultValue || '')
-  const isControlled = () => local.value !== undefined
-  const currentValue = () => (isControlled() ? local.value! : internalValue())
+  const length = () => props.length ?? 6
+  const [internalValue, setInternalValue] = createSignal(untrack(() => props.defaultValue || ''))
+  const isControlled = () => props.value !== undefined
+  const currentValue = () => (isControlled() ? props.value! : internalValue())
 
   let inputRefs: HTMLInputElement[] = []
 
@@ -39,7 +28,7 @@ export function InputOTP(props: InputOTPProps) {
     if (!isControlled()) {
       setInternalValue(newValue)
     }
-    local.onChange?.(newValue)
+    props.onChange?.(newValue)
   }
 
   function onInput(index: number, e: Event) {
@@ -92,14 +81,14 @@ export function InputOTP(props: InputOTPProps) {
 
   return (
     <div
-      class={cls('input-otp', local.class)}
+      class={cls('input-otp', props.class)}
       role="group"
       aria-label="One-time password"
-      data-color={local.color}
-      data-size={local.size}
-      data-disabled={local.disabled ? 'true' : undefined}
+      data-color={props.color}
+      data-size={props.size}
+      data-disabled={props.disabled ? 'true' : undefined}
     >
-      <Index each={Array.from({ length: length() })}>
+      <For each={Array.from({ length: length() })} keyed={false}>
         {(_, i) => (
           <input
             ref={(el) => {
@@ -107,21 +96,21 @@ export function InputOTP(props: InputOTPProps) {
             }}
             class="input-otp-cell"
             type="text"
-            inputMode="numeric"
-            maxLength={1}
+            inputmode="numeric"
+            maxlength={1}
             pattern="[0-9]"
             autocomplete={i === 0 ? 'one-time-code' : 'off'}
             aria-label={`Digit ${i + 1} of ${length()}`}
             value={currentValue()[i] || ''}
-            disabled={local.disabled}
-            readOnly={local.readOnly}
+            disabled={props.disabled}
+            readonly={props.readOnly}
             onInput={(e) => onInput(i, e)}
             onKeyDown={(e) => onKeydown(i, e)}
             onPaste={onPaste}
             onFocus={(e) => e.target.select()}
           />
         )}
-      </Index>
+      </For>
     </div>
   )
 }

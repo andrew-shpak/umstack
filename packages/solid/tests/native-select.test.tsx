@@ -1,4 +1,4 @@
-import { render } from 'solid-js/web'
+import { render } from '@solidjs/web'
 import { expect, it, vi } from 'vitest'
 import { Select } from '../src/select.js'
 import { Progress } from '../src/progress.js'

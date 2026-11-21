@@ -1,7 +1,7 @@
 import '@umstack/core/css/navbar'
 import { cls } from '@umstack/core'
 import type { NavbarMaxWidth } from '@umstack/core'
-import { splitProps, type ParentProps } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
 
 export interface NavbarProps extends ParentProps {
   maxWidth?: NavbarMaxWidth
@@ -12,21 +12,21 @@ export interface NavbarProps extends ParentProps {
 }
 
 export function Navbar(props: NavbarProps) {
-  const [local, others] = splitProps(props, [
-    'maxWidth', 'bordered', 'blurred', 'position', 'class', 'children',
-  ])
+  const others = omit(props,
+    'maxWidth', 'bordered', 'blurred', 'position', 'class', 'children'
+  )
 
   return (
     <header
-      class={cls('navbar', local.class)}
-      data-position={local.position}
-      data-max-width={local.maxWidth}
-      {...(local.bordered ? { 'data-bordered': '' } : {})}
-      {...(local.blurred ? { 'data-blurred': '' } : {})}
+      class={cls('navbar', props.class)}
+      data-position={props.position}
+      data-max-width={props.maxWidth}
+      {...(props.bordered ? { 'data-bordered': '' } : {})}
+      {...(props.blurred ? { 'data-blurred': '' } : {})}
       {...others}
     >
       <div class="navbar-container">
-        {local.children}
+        {props.children}
       </div>
     </header>
   )
@@ -37,11 +37,11 @@ export interface NavbarBrandProps extends ParentProps {
 }
 
 export function NavbarBrand(props: NavbarBrandProps) {
-  const [local, others] = splitProps(props, ['class', 'children'])
+  const others = omit(props, 'class', 'children')
 
   return (
-    <div class={cls('navbar-brand', local.class)} {...others}>
-      {local.children}
+    <div class={cls('navbar-brand', props.class)} {...others}>
+      {props.children}
     </div>
   )
 }
@@ -52,11 +52,11 @@ export interface NavbarContentProps extends ParentProps {
 }
 
 export function NavbarContent(props: NavbarContentProps) {
-  const [local, others] = splitProps(props, ['justify', 'class', 'children'])
+  const others = omit(props, 'justify', 'class', 'children')
 
   return (
-    <div class={cls('navbar-content', local.class)} data-justify={local.justify} {...others}>
-      {local.children}
+    <div class={cls('navbar-content', props.class)} data-justify={props.justify} {...others}>
+      {props.children}
     </div>
   )
 }
@@ -67,15 +67,15 @@ export interface NavbarItemProps extends ParentProps {
 }
 
 export function NavbarItem(props: NavbarItemProps) {
-  const [local, others] = splitProps(props, ['active', 'class', 'children'])
+  const others = omit(props, 'active', 'class', 'children')
 
   return (
     <div
-      class={cls('navbar-item', local.class)}
-      data-active={local.active ? 'true' : undefined}
+      class={cls('navbar-item', props.class)}
+      data-active={props.active ? 'true' : undefined}
       {...others}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }
@@ -87,22 +87,22 @@ export interface NavbarMenuToggleProps extends ParentProps {
 }
 
 export function NavbarMenuToggle(props: NavbarMenuToggleProps) {
-  const [local, others] = splitProps(props, ['isOpen', 'onChange', 'class', 'children'])
+  const others = omit(props, 'isOpen', 'onChange', 'class', 'children')
 
   const handleClick = () => {
-    local.onChange?.(!local.isOpen)
+    props.onChange?.(!props.isOpen)
   }
 
   return (
     <button
       type="button"
-      class={cls('navbar-toggle', local.class)}
+      class={cls('navbar-toggle', props.class)}
       aria-label="Toggle navigation"
-      aria-expanded={local.isOpen || undefined}
+      aria-expanded={props.isOpen ? 'true' : undefined}
       onClick={handleClick}
       {...others}
     >
-      {local.children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
+      {props.children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
     </button>
   )
 }
@@ -113,16 +113,16 @@ export interface NavbarMenuProps extends ParentProps {
 }
 
 export function NavbarMenu(props: NavbarMenuProps) {
-  const [local, others] = splitProps(props, ['isOpen', 'class', 'children'])
+  const others = omit(props, 'isOpen', 'class', 'children')
 
   return (
     <div
-      class={cls('navbar-menu', local.class)}
+      class={cls('navbar-menu', props.class)}
       role="menu"
-      data-open={local.isOpen ? 'true' : undefined}
+      data-open={props.isOpen ? 'true' : undefined}
       {...others}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }

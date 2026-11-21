@@ -1,6 +1,6 @@
-/** @jsxImportSource solid-js */
+/** @jsxImportSource @solidjs/web */
 import { createSignal } from 'solid-js'
-import { render } from 'solid-js/web'
+import { render } from '@solidjs/web'
 import { AlertDialog, AlertDialogBody, AlertDialogHeading } from '@umstack/solid/alert-dialog'
 import { Drawer, DrawerBody, DrawerHeader } from '@umstack/solid/drawer'
 import { Modal, ModalBody, ModalHeader } from '@umstack/solid/modal'

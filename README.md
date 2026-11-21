@@ -51,6 +51,11 @@ this workspace, depend on local packages with `workspace:*`.
 
 See [framework support](docs/framework-support.md) for the current stable
 minimum versions, supported major ranges, and toolchain requirements.
+The Solid adapter uses Solid 2. Install both `solid-js` and `@solidjs/web` and
+set `jsxImportSource` to `@solidjs/web` in the consuming application.
+
+The [NextUI v2 style comparison](docs/nextui-v2-styles.md) maps the shared
+styles to the upstream recipes and describes the visual browser coverage.
 
 For another project before registry publication, build and pack the packages.
 This example prepares Web Components and their core dependency:

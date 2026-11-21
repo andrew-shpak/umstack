@@ -1,7 +1,7 @@
 import '@umstack/core/css/code'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
-import { splitProps, type ParentProps } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
 
 export interface CodeProps extends ParentProps {
   color?: SemanticColor
@@ -11,23 +11,23 @@ export interface CodeProps extends ParentProps {
 }
 
 export function Code(props: CodeProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'color',
     'size',
     'radius',
     'class',
-    'children',
-  ])
+    'children'
+  )
 
   return (
     <code
-      class={cls('code', local.class)}
-      data-color={local.color}
-      data-size={local.size}
-      data-radius={local.radius}
+      class={cls('code', props.class)}
+      data-color={props.color}
+      data-size={props.size}
+      data-radius={props.radius}
       {...others}
     >
-      {local.children}
+      {props.children}
     </code>
   )
 }

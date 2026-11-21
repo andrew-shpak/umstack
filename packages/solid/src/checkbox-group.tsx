@@ -1,18 +1,17 @@
-import { createEffect, createMemo, createSignal, createUniqueId, onCleanup, onMount, Show, splitProps } from 'solid-js'
-import type { JSX } from 'solid-js'
-import { CheckboxGroupState, cls } from '@umstack/core'
+import { createEffect, createMemo, createSignal, createUniqueId, flush, onCleanup, onSettled, Show, omit, untrack } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { CheckboxGroupState } from '@umstack/core'
 import type { CheckboxGroupBinding, CheckboxGroupConfiguration, CheckboxGroupSnapshot } from '@umstack/core'
 import { CheckboxGroupContext } from './checkbox-group-context.js'
+import { observeFormReset } from './form-reset.js'
 import '@umstack/core/css/checkbox-group'
 
-export interface CheckboxGroupProps extends CheckboxGroupConfiguration, Omit<JSX.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'name' | 'color' | 'onChange'> {
+export interface CheckboxGroupProps extends CheckboxGroupConfiguration, Omit<JSX.FieldsetHTMLAttributes<HTMLFieldSetElement>, 'name' | 'color' | 'disabled' | 'onChange'> {
   onValueChange?: (value: string[]) => void
 }
 
 export function CheckboxGroup(props: CheckboxGroupProps) {
-  const [options, local, rest] = splitProps(props,
-    ['value', 'defaultValue', 'required', 'disabled', 'readOnly', 'validationBehavior', 'validationState', 'errorMessage', 'validate', 'name', 'label', 'description', 'orientation', 'color', 'size', 'radius', 'lineThrough', 'disableAnimation'],
-    ['children', 'class', 'ref', 'onValueChange', 'aria-describedby'])
+  const rest = omit(props, 'value', 'defaultValue', 'required', 'disabled', 'readOnly', 'validationBehavior', 'validationState', 'errorMessage', 'validate', 'name', 'label', 'description', 'orientation', 'color', 'size', 'radius', 'lineThrough', 'disableAnimation', 'children', 'class', 'ref', 'onValueChange', 'aria-describedby')
   const state = new CheckboxGroupState()
   const [version, setVersion] = createSignal(0)
   const [noValidate, setNoValidate] = createSignal(false)
@@ -21,15 +20,24 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
   let fieldset: HTMLFieldSetElement | undefined
   const snapshot = createMemo<CheckboxGroupSnapshot>(() => {
     version()
-    const current = { ...options, validationBehavior: options.validationBehavior ?? (noValidate() ? 'aria' : 'native') }
+    const current: CheckboxGroupConfiguration = {
+      value: props.value, defaultValue: props.defaultValue, required: props.required, disabled: props.disabled,
+      readOnly: props.readOnly, validationState: props.validationState, errorMessage: props.errorMessage, validate: props.validate,
+      validationBehavior: props.validationBehavior ?? (noValidate() ? 'aria' : 'native'), name: props.name,
+      color: props.color, size: props.size, radius: props.radius, lineThrough: props.lineThrough, disableAnimation: props.disableAnimation,
+    }
     state.update(current)
     const invalid = state.invalid
-    const helper = invalid ? state.error : options.description
+    const helper = invalid ? state.error : props.description
     return { value: state.value, defaultValue: state.defaultValue, invalid, nativeError: state.nativeError,
       helper, helperId: helper ? id : undefined, options: current }
   })
   const syncInputs = () => { for (const sync of inputs) sync() }
-  const refresh = () => { setVersion(value => value + 1); syncInputs() }
+  const refresh = () => {
+    setVersion(value => value + 1)
+    // A selection callback can synchronously submit the native form.
+    flush()
+  }
   const binding: CheckboxGroupBinding = {
     get snapshot() { return snapshot() },
     select(value, checked) {
@@ -37,36 +45,34 @@ export function CheckboxGroup(props: CheckboxGroupProps) {
       const next = state.select(value, checked)
       if (!next) return
       refresh()
-      local.onValueChange?.(next)
+      props.onValueChange?.(next)
     },
     reportInvalid() { state.reportInvalid(); refresh() },
     register(sync) { inputs.add(sync); sync(); return () => { inputs.delete(sync) } },
   }
-  createEffect(() => { snapshot(); syncInputs() })
-  onMount(() => {
+  createEffect(snapshot, () => untrack(syncInputs))
+  onSettled(() => {
     const form = fieldset?.form
     if (!form) return
-    let active = true
     const updateForm = () => setNoValidate(form.noValidate)
-    const reset = (event: Event) => queueMicrotask(() => {
-      if (!active || event.defaultPrevented) return
-      state.reset(); refresh()
+    const disconnectReset = observeFormReset(form, () => {
+      state.reset()
+      refresh()
     })
     updateForm()
-    form.addEventListener('reset', reset)
     const observer = new MutationObserver(updateForm)
     observer.observe(form, { attributes: true, attributeFilter: ['novalidate'] })
-    onCleanup(() => { active = false; form.removeEventListener('reset', reset); observer.disconnect() })
+    return () => { disconnectReset(); observer.disconnect() }
   })
   onCleanup(() => inputs.clear())
-  return <CheckboxGroupContext.Provider value={binding}>
-    <fieldset {...rest} ref={node => { fieldset = node; if (typeof local.ref === 'function') local.ref(node) }}
-      class={cls('checkbox-group', local.class)} disabled={options.disabled}
-      aria-describedby={[local['aria-describedby'], snapshot().helperId].filter(Boolean).join(' ') || undefined}
-      data-invalid={snapshot().invalid || undefined} data-required={options.required || undefined} data-orientation={options.orientation}>
-      <Show when={options.label}><legend class="checkbox-group-label">{options.label}</legend></Show>
-      <div class="checkbox-group-options">{local.children}</div>
+  return <CheckboxGroupContext value={binding}>
+    <fieldset {...rest} ref={node => { fieldset = node; untrack(() => { if (typeof props.ref === 'function') props.ref(node) }) }}
+      class={['checkbox-group', props.class]} disabled={props.disabled}
+      aria-describedby={[props['aria-describedby'], snapshot().helperId].filter(Boolean).join(' ') || undefined}
+      data-invalid={snapshot().invalid ? 'true' : undefined} data-required={props.required ? 'true' : undefined} data-orientation={props.orientation}>
+      <Show when={props.label}><legend class="checkbox-group-label">{props.label}</legend></Show>
+      <div class="checkbox-group-options">{props.children}</div>
       <Show when={snapshot().helper}><div id={id} class="checkbox-group-helper">{snapshot().helper}</div></Show>
     </fieldset>
-  </CheckboxGroupContext.Provider>
+  </CheckboxGroupContext>
 }

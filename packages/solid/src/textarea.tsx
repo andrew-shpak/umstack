@@ -8,7 +8,8 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { createUniqueId, splitProps, createSignal, type JSX } from 'solid-js'
+import { createUniqueId, omit, createSignal, untrack } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface TextareaProps {
   'aria-label'?: string
@@ -42,27 +43,27 @@ export interface TextareaProps {
 
 export function Textarea(props: TextareaProps) {
   const fieldId = createUniqueId()
-  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
+  const others = omit(props, 'aria-label', 'aria-labelledby', 'aria-describedby',
     'variant', 'color', 'size', 'radius', 'name', 'value',
     'placeholder', 'label', 'labelPlacement', 'description',
     'errorMessage', 'rows', 'disabled', 'readOnly', 'required',
     'clearable', 'minLength', 'maxLength', 'class', 'ref',
-    'onValueChange', 'onClear', 'startContent', 'endContent',
-  ])
+    'onValueChange', 'onClear', 'startContent', 'endContent'
+  )
 
-  const [internalValue, setInternalValue] = createSignal(local.value ?? '')
-  const currentValue = () => (local.value !== undefined ? local.value : internalValue())
-  const isInvalid = () => !!local.errorMessage
-  const placement = () => local.labelPlacement ?? 'inside'
+  const [internalValue, setInternalValue] = createSignal(untrack(() => props.value ?? ''))
+  const currentValue = () => (props.value !== undefined ? props.value : internalValue())
+  const isInvalid = () => !!props.errorMessage
+  const placement = () => props.labelPlacement ?? 'inside'
 
   const wrapperAttrs = () => {
     const attrs: Record<string, string | undefined> = {}
-    if (local.variant) attrs['data-variant'] = local.variant
-    if (local.color) attrs['data-color'] = local.color
-    if (local.size) attrs['data-size'] = local.size
-    if (local.radius) attrs['data-radius'] = local.radius
-    if (local.disabled) attrs['data-disabled'] = 'true'
-    if (local.required) attrs['data-required'] = 'true'
+    if (props.variant) attrs['data-variant'] = props.variant
+    if (props.color) attrs['data-color'] = props.color
+    if (props.size) attrs['data-size'] = props.size
+    if (props.radius) attrs['data-radius'] = props.radius
+    if (props.disabled) attrs['data-disabled'] = 'true'
+    if (props.required) attrs['data-required'] = 'true'
     if (isInvalid()) attrs['data-invalid'] = 'true'
     attrs['data-label-placement'] = placement()
     return attrs
@@ -71,30 +72,30 @@ export function Textarea(props: TextareaProps) {
   const handleInput: JSX.EventHandlerUnion<HTMLTextAreaElement, InputEvent> = (e) => {
     const val = e.currentTarget.value
     setInternalValue(val)
-    local.onValueChange?.(val)
+    props.onValueChange?.(val)
   }
 
   const handleClear = () => {
     setInternalValue('')
-    local.onValueChange?.('')
-    local.onClear?.()
+    props.onValueChange?.('')
+    props.onClear?.()
   }
 
   const labelEl = () =>
-    local.label ? <label for={fieldId} class="textarea-label">{local.label}</label> : null
+    props.label ? <label for={fieldId} class="textarea-label">{props.label}</label> : null
 
   const helperEl = () => {
-    if (local.errorMessage) {
+    if (props.errorMessage) {
       return (
         <div class="input-helper" id={`${fieldId}-helper`}>
-          <p class="input-error">{local.errorMessage}</p>
+          <p class="input-error">{props.errorMessage}</p>
         </div>
       )
     }
-    if (local.description) {
+    if (props.description) {
       return (
         <div class="input-helper" id={`${fieldId}-helper`}>
-          <p class="input-description">{local.description}</p>
+          <p class="input-description">{props.description}</p>
         </div>
       )
     }
@@ -102,7 +103,7 @@ export function Textarea(props: TextareaProps) {
   }
 
   const clearButton = () =>
-    local.clearable !== false ? (
+    props.clearable !== false ? (
       <button type="button" class="clear-button" onClick={handleClear} aria-label="Clear textarea">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d={xIcon} />
@@ -113,35 +114,35 @@ export function Textarea(props: TextareaProps) {
   const textareaEl = () => (
     <textarea
       id={fieldId}
-      aria-label={local['aria-label']}
-      aria-labelledby={local['aria-labelledby']}
-      aria-describedby={mergeAriaIds(local['aria-describedby'], (local.errorMessage || local.description) ? `${fieldId}-helper` : undefined)}
-      ref={local.ref}
+      aria-label={props['aria-label']}
+      aria-labelledby={props['aria-labelledby']}
+      aria-describedby={mergeAriaIds(props['aria-describedby'], (props.errorMessage || props.description) ? `${fieldId}-helper` : undefined)}
+      ref={props.ref}
       class="textarea"
-      name={local.name}
+      name={props.name}
       value={currentValue()}
-      placeholder={local.placeholder ?? ' '}
-      rows={local.rows}
-      disabled={local.disabled}
-      readonly={local.readOnly}
-      required={local.required}
-      minlength={local.minLength}
-      maxlength={local.maxLength}
-      aria-invalid={isInvalid() || undefined}
+      placeholder={props.placeholder ?? ' '}
+      rows={props.rows}
+      disabled={props.disabled}
+      readonly={props.readOnly}
+      required={props.required}
+      minlength={props.minLength}
+      maxlength={props.maxLength}
+      aria-invalid={isInvalid() ? 'true' : undefined}
       onInput={handleInput}
     />
   )
 
   return (
-    <div class={cls('textarea-wrapper', local.class)} {...wrapperAttrs()} {...others}>
+    <div class={cls('textarea-wrapper', props.class)} {...wrapperAttrs()} {...others}>
       {placement() !== 'inside' && labelEl()}
       <div class="textarea-field-wrapper">
         {placement() === 'inside' && labelEl()}
         <div class="textarea-inner-wrapper">
-          {local.startContent}
+          {props.startContent}
           {textareaEl()}
           {clearButton()}
-          {local.endContent}
+          {props.endContent}
         </div>
       </div>
       {helperEl()}

@@ -1,7 +1,8 @@
 import '@umstack/core/css/alert'
 import { cls, xIcon } from '@umstack/core'
 import type { AlertVariant, SemanticColor, Radius } from '@umstack/core'
-import { splitProps, createSignal, type JSX, type ParentProps } from 'solid-js'
+import { omit, createSignal, type ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface AlertProps extends ParentProps {
   variant?: AlertVariant
@@ -15,10 +16,10 @@ export interface AlertProps extends ParentProps {
 }
 
 export function Alert(props: AlertProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'variant', 'color', 'radius', 'title', 'icon',
-    'dismissible', 'class', 'children', 'onDismiss',
-  ])
+    'dismissible', 'class', 'children', 'onDismiss'
+  )
 
   const [dismissing, setDismissing] = createSignal(false)
   const [dismissed, setDismissed] = createSignal(false)
@@ -29,7 +30,7 @@ export function Alert(props: AlertProps) {
     if (dismissing()) {
       setDismissed(true)
       setDismissing(false)
-      local.onDismiss?.()
+      props.onDismiss?.()
     }
   }
 
@@ -37,22 +38,22 @@ export function Alert(props: AlertProps) {
     <>
       {!dismissed() && (
         <div
-          class={cls('alert', local.class)}
+          class={cls('alert', props.class)}
           role="alert"
-          data-variant={local.variant ?? 'flat'}
-          data-color={local.color ?? 'default'}
-          data-radius={local.radius}
-          data-dismissible={local.dismissible ? 'true' : undefined}
+          data-variant={props.variant ?? 'flat'}
+          data-color={props.color ?? 'default'}
+          data-radius={props.radius}
+          data-dismissible={props.dismissible ? 'true' : undefined}
           data-dismissing={dismissing() ? 'true' : undefined}
           onAnimationEnd={handleAnimationEnd}
           {...others}
         >
-          {local.icon && <span class="alert-icon">{local.icon}</span>}
+          {props.icon && <span class="alert-icon">{props.icon}</span>}
           <div class="alert-body">
-            {local.title && <div class="alert-title">{local.title}</div>}
-            {local.children && <div class="alert-description">{local.children}</div>}
+            {props.title && <div class="alert-title">{props.title}</div>}
+            {props.children && <div class="alert-description">{props.children}</div>}
           </div>
-          {local.dismissible && (
+          {props.dismissible && (
             <button type="button" class="alert-close" aria-label="Dismiss" onClick={handleDismiss}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d={xIcon} />

@@ -1,4 +1,4 @@
-import { render } from 'solid-js/web'
+import { render } from '@solidjs/web'
 import { createSignal } from 'solid-js'
 import { applicationComponentsContract } from '../../core/test-support/application-components-contract.js'
 import type { ApplicationOptions } from '../../core/test-support/application-components-contract.js'

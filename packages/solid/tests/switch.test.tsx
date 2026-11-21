@@ -1,5 +1,5 @@
-import { createSignal } from 'solid-js'
-import { render } from 'solid-js/web'
+import { createSignal, flush } from 'solid-js'
+import { render } from '@solidjs/web'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Switch, type SwitchProps } from '../src/switch.js'
 
@@ -14,7 +14,10 @@ function mount(initial: SwitchProps) {
   return {
     input: container.querySelector('input')!,
     form: container.querySelector('form')!,
-    update: (next: Partial<SwitchProps>) => setProps(previous => ({ ...previous, ...next })),
+    update(next: Partial<SwitchProps>) {
+      setProps(previous => ({ ...previous, ...next }))
+      flush()
+    },
   }
 }
 
@@ -27,7 +30,7 @@ it('applies defaultChecked and retains the initial reset default after prop upda
   expect(input.checked).toBe(false)
   update({ defaultChecked: false, color: 'success' })
   expect(input.checked).toBe(false)
-  form.reset(); await Promise.resolve()
+  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
   expect(input.checked).toBe(true)
   expect(change).toHaveBeenCalledOnce()
 })
@@ -68,7 +71,7 @@ it('delivers current native form data and restores rejected controlled requests'
   input.click()
   expect(input.checked).toBe(false)
   update({ checked: true })
-  form.reset(); await Promise.resolve()
+  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
   expect(input.checked).toBe(true)
 })
 
@@ -77,7 +80,7 @@ it('honors canceled resets and ignores synthetic disabled changes', async () => 
   const { input, form, update } = mount({ defaultChecked: true, name: 'notify', onChange: change })
   input.click()
   form.addEventListener('reset', event => event.preventDefault())
-  form.reset(); await Promise.resolve()
+  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
   expect(input.checked).toBe(false)
   update({ disabled: true })
   input.checked = true
@@ -99,6 +102,6 @@ it('supports current bound handlers, descriptions, and reset cleanup', async () 
   form.reset()
   cleanup(); cleanup = () => {}
   input.checked = false
-  await Promise.resolve()
+  await new Promise(resolve => setTimeout(resolve, 0))
   expect(input.checked).toBe(false)
 })

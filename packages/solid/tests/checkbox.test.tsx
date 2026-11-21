@@ -1,5 +1,5 @@
-import { createSignal, onCleanup } from 'solid-js'
-import { render } from 'solid-js/web'
+import { createSignal, flush, onCleanup } from 'solid-js'
+import { render } from '@solidjs/web'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Checkbox } from '../src/checkbox.js'
 import type { CheckboxProps } from '../src/checkbox.js'
@@ -10,7 +10,10 @@ function mount(initial: CheckboxProps) {
   const container = document.createElement('div'); document.body.append(container)
   const [props, setProps] = createSignal(initial)
   cleanup = render(() => <form><Checkbox {...props()} icon={<span>Custom icon</span>}>Accept</Checkbox></form>, container)
-  return { container, input: container.querySelector('input')!, form: container.querySelector('form')!, update: (next: Partial<CheckboxProps>) => setProps(previous => ({ ...previous, ...next })) }
+  return { container, input: container.querySelector('input')!, form: container.querySelector('form')!, update(next: Partial<CheckboxProps>) {
+    setProps(previous => ({ ...previous, ...next }))
+    flush()
+  } }
 }
 
 it('preserves uncontrolled state and initial reset defaults through updated props', async () => {
@@ -20,7 +23,7 @@ it('preserves uncontrolled state and initial reset defaults through updated prop
   input.click()
   expect(input.checked).toBe(false)
   update({ defaultChecked: false, color: 'success' })
-  form.reset(); await Promise.resolve()
+  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
   expect(input.checked).toBe(true)
   expect(change).toHaveBeenCalledExactlyOnceWith(false)
 })
@@ -35,7 +38,7 @@ it('restores rejected controlled toggles and uses the current owner callback', a
   input.click()
   expect(input.checked).toBe(false)
   update({ checked: true })
-  form.reset(); await Promise.resolve()
+  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
   expect(input.checked).toBe(true)
 })
 
@@ -78,7 +81,7 @@ it('honors cancelled resets and ignores synthetic changes while disabled', async
   const { input, form, update } = mount({ defaultChecked: true, name: 'accepted', onValueChange: change })
   input.click()
   form.addEventListener('reset', event => event.preventDefault())
-  form.reset(); await Promise.resolve()
+  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
   expect(input.checked).toBe(false)
   update({ disabled: true })
   input.checked = true

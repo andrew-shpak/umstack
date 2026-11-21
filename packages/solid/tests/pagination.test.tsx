@@ -1,5 +1,5 @@
-import { createSignal } from 'solid-js'
-import { render } from 'solid-js/web'
+import { createSignal, flush as flushSolid } from 'solid-js'
+import { render } from '@solidjs/web'
 import { afterEach, expect, it, vi } from 'vitest'
 import { paginationContract } from '../../core/test-support/pagination-contract.js'
 import { Pagination } from '../src/pagination.js'
@@ -40,6 +40,7 @@ it('uses current bound keyboard handlers and preserves native cancellation', asy
   expect(bound).toHaveBeenCalledOnce()
   expect(change).not.toHaveBeenCalled()
   setProps(previous => ({ ...previous, onKeyDown: [bound, false] }))
+  flushSolid()
   nav.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }))
   await Promise.resolve()
   expect(change).toHaveBeenCalledExactlyOnceWith(5)

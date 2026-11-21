@@ -1,7 +1,8 @@
 import '@umstack/core/css/table'
 import { cls } from '@umstack/core'
 import type { TableLayout } from '@umstack/core'
-import { splitProps, type ParentProps, type JSX } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface TableProps extends ParentProps {
   'aria-label'?: string
@@ -15,22 +16,22 @@ export interface TableProps extends ParentProps {
 }
 
 export function Table(props: TableProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'striped', 'compact', 'stickyHeader', 'layout', 'class', 'children',
-    'aria-label', 'aria-labelledby', 'aria-describedby',
-  ])
+    'aria-label', 'aria-labelledby', 'aria-describedby'
+  )
 
   return (
     <div
-      class={cls('table-root', local.class)}
-      data-striped={local.striped ? 'true' : undefined}
-      data-compact={local.compact ? 'true' : undefined}
-      data-sticky-header={local.stickyHeader ? 'true' : undefined}
+      class={cls('table-root', props.class)}
+      data-striped={props.striped ? 'true' : undefined}
+      data-compact={props.compact ? 'true' : undefined}
+      data-sticky-header={props.stickyHeader ? 'true' : undefined}
       {...others}
     >
       <div class="table-wrapper">
-        <table aria-label={local['aria-label']} aria-labelledby={local['aria-labelledby']} aria-describedby={local['aria-describedby']} class="table" data-layout={local.layout}>
-          {local.children}
+        <table aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby']} aria-describedby={props['aria-describedby']} class="table" data-layout={props.layout}>
+          {props.children}
         </table>
       </div>
     </div>
@@ -42,10 +43,10 @@ export interface TableHeaderProps extends ParentProps {
 }
 
 export function TableHeader(props: TableHeaderProps) {
-  const [local, others] = splitProps(props, ['class', 'children'])
+  const others = omit(props, 'class', 'children')
   return (
-    <thead class={cls('table-header', local.class)} {...others}>
-      {local.children}
+    <thead class={cls('table-header', props.class)} {...others}>
+      {props.children}
     </thead>
   )
 }
@@ -60,27 +61,27 @@ export interface TableColumnProps extends ParentProps {
 }
 
 export function TableColumn(props: TableColumnProps) {
-  const [local, others] = splitProps(props, [
-    'pinned', 'sortable', 'sortDirection', 'width', 'colSpan', 'class', 'children',
-  ])
+  const others = omit(props,
+    'pinned', 'sortable', 'sortDirection', 'width', 'colSpan', 'class', 'children'
+  )
 
   const style = (): JSX.CSSProperties | undefined => {
-    if (local.width === undefined) return undefined
-    return { width: typeof local.width === 'number' ? `${local.width}px` : local.width }
+    if (props.width === undefined) return undefined
+    return { width: typeof props.width === 'number' ? `${props.width}px` : props.width }
   }
 
   return (
     <th
-      class={cls('table-column-header', local.class)}
+      class={cls('table-column-header', props.class)}
       scope="col"
-      colSpan={local.colSpan}
+      colspan={props.colSpan}
       style={style()}
-      data-pinned={local.pinned}
-      data-sortable={local.sortable ? '' : undefined}
-      data-sort-direction={local.sortDirection}
+      data-pinned={props.pinned}
+      data-sortable={props.sortable ? '' : undefined}
+      data-sort-direction={props.sortDirection}
       {...others}
     >
-      {local.children}
+      {props.children}
     </th>
   )
 }
@@ -92,16 +93,16 @@ export interface TableBodyProps extends ParentProps {
 }
 
 export function TableBody(props: TableBodyProps) {
-  const [local, others] = splitProps(props, ['emptyContent', 'colSpan', 'class', 'children'])
+  const others = omit(props, 'emptyContent', 'colSpan', 'class', 'children')
 
   return (
-    <tbody class={cls('table-body', local.class)} {...others}>
-      {local.children ? (
-        local.children
-      ) : local.emptyContent ? (
+    <tbody class={cls('table-body', props.class)} {...others}>
+      {props.children ? (
+        props.children
+      ) : props.emptyContent ? (
         <tr class="table-row table-empty-row">
-          <td class="table-cell table-empty" colSpan={local.colSpan ?? 1}>
-            {local.emptyContent}
+          <td class="table-cell table-empty" colspan={props.colSpan ?? 1}>
+            {props.emptyContent}
           </td>
         </tr>
       ) : null}
@@ -116,16 +117,16 @@ export interface TableRowProps extends ParentProps {
 }
 
 export function TableRow(props: TableRowProps) {
-  const [local, others] = splitProps(props, ['selected', 'disabled', 'class', 'children'])
+  const others = omit(props, 'selected', 'disabled', 'class', 'children')
 
   return (
     <tr
-      class={cls('table-row', local.class)}
-      data-selected={local.selected ? 'true' : undefined}
-      data-disabled={local.disabled ? 'true' : undefined}
+      class={cls('table-row', props.class)}
+      data-selected={props.selected ? 'true' : undefined}
+      data-disabled={props.disabled ? 'true' : undefined}
       {...others}
     >
-      {local.children}
+      {props.children}
     </tr>
   )
 }
@@ -137,16 +138,16 @@ export interface TableCellProps extends ParentProps {
 }
 
 export function TableCell(props: TableCellProps) {
-  const [local, others] = splitProps(props, ['pinned', 'colSpan', 'class', 'children'])
+  const others = omit(props, 'pinned', 'colSpan', 'class', 'children')
 
   return (
     <td
-      class={cls('table-cell', local.class)}
-      colSpan={local.colSpan}
-      data-pinned={local.pinned}
+      class={cls('table-cell', props.class)}
+      colspan={props.colSpan}
+      data-pinned={props.pinned}
       {...others}
     >
-      {local.children}
+      {props.children}
     </td>
   )
 }
@@ -156,10 +157,10 @@ export interface TableFooterProps extends ParentProps {
 }
 
 export function TableFooter(props: TableFooterProps) {
-  const [local, others] = splitProps(props, ['class', 'children'])
+  const others = omit(props, 'class', 'children')
   return (
-    <div class={cls('table-footer', local.class)} {...others}>
-      {local.children}
+    <div class={cls('table-footer', props.class)} {...others}>
+      {props.children}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import '@umstack/core/css/date-picker'
-import { splitProps, createSignal, createUniqueId, onMount, createMemo } from 'solid-js'
-import type { JSX } from 'solid-js'
+import { createSignal, createUniqueId, onSettled, createMemo, untrack } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
@@ -93,15 +93,14 @@ function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefi
 }
 
 export function DatePicker(props: DatePickerProps) {
-  const [local] = splitProps(props, [...LOCAL_KEYS])
 
   const autoId = createUniqueId()
   const popoverId = `date-picker-popover-${autoId}`
   const anchorName = `--date-picker-anchor-${autoId}`
 
-  const isControlled = () => local.value !== undefined
-  const [internalValue, setInternalValue] = createSignal(local.defaultValue ?? '')
-  const resolvedValue = () => isControlled() ? (local.value ?? '') : internalValue()
+  const isControlled = () => props.value !== undefined
+  const [internalValue, setInternalValue] = createSignal(untrack(() => props.defaultValue ?? ''))
+  const resolvedValue = () => isControlled() ? (props.value ?? '') : internalValue()
 
   const [isOpen, setIsOpen] = createSignal(false)
   const [displayedMonth, setDisplayedMonth] = createSignal(
@@ -109,10 +108,10 @@ export function DatePicker(props: DatePickerProps) {
   )
 
   const selectedDate = createMemo(() => parseDateValue(resolvedValue()))
-  const minDate = createMemo(() => parseDateValue(local.min))
-  const maxDate = createMemo(() => parseDateValue(local.max))
-  const isInvalid = () => local.errorMessage != null && local.errorMessage !== ''
-  const isInside = () => local.labelPlacement === 'inside'
+  const minDate = createMemo(() => parseDateValue(props.min))
+  const maxDate = createMemo(() => parseDateValue(props.max))
+  const isInvalid = () => props.errorMessage != null && props.errorMessage !== ''
+  const isInside = () => props.labelPlacement === 'inside'
 
   let wrapperEl!: HTMLDivElement
   let popoverEl!: HTMLDivElement
@@ -126,7 +125,7 @@ export function DatePicker(props: DatePickerProps) {
   }
 
   function toggleOpen() {
-    if (local.disabled) return
+    if (props.disabled) return
     if (isOpen()) {
       setIsOpen(false)
       syncPopover(false)
@@ -144,17 +143,17 @@ export function DatePicker(props: DatePickerProps) {
     setDisplayedMonth(getMonthStart(date))
     setIsOpen(false)
     syncPopover(false)
-    local.onValueChange?.(val)
+    props.onValueChange?.(val)
   }
 
   function clearDate() {
     if (!isControlled()) setInternalValue('')
     setIsOpen(false)
     syncPopover(false)
-    local.onValueChange?.('')
+    props.onValueChange?.('')
   }
 
-  onMount(() => {
+  onSettled(() => {
     wrapperEl.addEventListener('focusout', () => {
       requestAnimationFrame(() => {
         if (wrapperEl && !wrapperEl.contains(document.activeElement)) {
@@ -171,49 +170,49 @@ export function DatePicker(props: DatePickerProps) {
   )
   const monthTitle = createMemo(() => getMonthTitle(displayedMonth()))
 
-  const labelEl = () => local.label ? <label class="date-picker-label">{local.label}</label> : null
+  const labelEl = () => props.label ? <label class="date-picker-label">{props.label}</label> : null
 
   return (
     <div
-      ref={(node: HTMLDivElement) => { wrapperEl = node; local.ref?.(node) }}
-      class={local.class ? `date-picker-wrapper ${local.class}` : 'date-picker-wrapper'}
-      data-variant={local.variant}
-      data-color={local.color}
-      data-size={local.size}
-      data-radius={local.radius}
-      data-label-placement={local.labelPlacement}
+      ref={(node: HTMLDivElement) => { wrapperEl = node; props.ref?.(node) }}
+      class={props.class ? `date-picker-wrapper ${props.class}` : 'date-picker-wrapper'}
+      data-variant={props.variant}
+      data-color={props.color}
+      data-size={props.size}
+      data-radius={props.radius}
+      data-label-placement={props.labelPlacement}
       data-open={isOpen() ? 'true' : undefined}
-      data-disabled={local.disabled ? 'true' : undefined}
-      data-required={local.required ? 'true' : undefined}
+      data-disabled={props.disabled ? 'true' : undefined}
+      data-required={props.required ? 'true' : undefined}
       data-invalid={isInvalid() ? 'true' : undefined}
       data-has-value={resolvedValue() ? 'true' : undefined}
-      data-full-width={local.fullWidth ? 'true' : undefined}
+      data-full-width={props.fullWidth ? 'true' : undefined}
     >
       {!isInside() && labelEl()}
       <div class="date-picker-main-wrapper">
         <div class="date-picker-field-wrapper" style={`anchor-name: ${anchorName}`}>
           {isInside() && labelEl()}
           <div class="date-picker-field">
-            <input type="hidden" name={local.name} value={resolvedValue()} />
+            <input type="hidden" name={props.name} value={resolvedValue()} />
             <input
               class="date-picker-input"
               type="text"
               value={resolvedValue()}
-              placeholder={local.placeholder ?? 'YYYY-MM-DD'}
-              disabled={local.disabled}
-              readOnly
-              required={local.required}
+              placeholder={props.placeholder ?? 'YYYY-MM-DD'}
+              disabled={props.disabled}
+              readonly
+              required={props.required}
               autocomplete="off"
-              aria-invalid={isInvalid() || undefined}
+              aria-invalid={isInvalid() ? 'true' : undefined}
               onClick={toggleOpen}
             />
-            {local.clearable && !local.disabled && (
+            {props.clearable && !props.disabled && (
               <span data-slot="clearButton">
                 <button
                   type="button"
                   class="date-picker-clear-btn"
                   aria-label="Clear date"
-                  tabIndex={-1}
+                  tabindex={-1}
                   onMouseDown={(e: MouseEvent) => { e.preventDefault(); e.stopPropagation() }}
                   onClick={(e: MouseEvent) => { e.stopPropagation(); clearDate() }}
                 >
@@ -229,8 +228,8 @@ export function DatePicker(props: DatePickerProps) {
               aria-label="Open calendar"
               aria-controls={popoverId}
               aria-haspopup="dialog"
-              tabIndex={-1}
-              disabled={local.disabled}
+              tabindex={-1}
+              disabled={props.disabled}
               onClick={toggleOpen}
             >
               <svg class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -286,7 +285,7 @@ export function DatePicker(props: DatePickerProps) {
                     data-today={day.today ? 'true' : undefined}
                     data-outside={day.outside ? 'true' : undefined}
                     data-disabled={day.disabled ? 'true' : undefined}
-                    disabled={day.disabled || local.disabled}
+                    disabled={day.disabled || props.disabled}
                     aria-label={day.key}
                     onMouseDown={(e: MouseEvent) => { e.preventDefault(); selectDate(day.date) }}
                   >
@@ -298,12 +297,12 @@ export function DatePicker(props: DatePickerProps) {
           </div>
         </div>
 
-        {(local.errorMessage || local.description) && (
+        {(props.errorMessage || props.description) && (
           <div class="date-picker-helper">
-            {local.errorMessage ? (
-              <span class="date-picker-error">{local.errorMessage}</span>
-            ) : local.description ? (
-              <span class="date-picker-description">{local.description}</span>
+            {props.errorMessage ? (
+              <span class="date-picker-error">{props.errorMessage}</span>
+            ) : props.description ? (
+              <span class="date-picker-description">{props.description}</span>
             ) : null}
           </div>
         )}

@@ -1,9 +1,10 @@
 import '@umstack/core/css/popover'
-import { splitProps, onMount, onCleanup, createUniqueId } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { omit, onSettled, onCleanup, createUniqueId } from 'solid-js'
+import type { ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { PopoverPlacement } from '@umstack/core'
 
-declare module 'solid-js' {
+declare module '@solidjs/web' {
   namespace JSX {
     interface IntrinsicElements {}
   }
@@ -32,60 +33,60 @@ const POPOVER_LOCAL_KEYS = [
 ] as const
 
 export function Popover(props: PopoverProps) {
-  const [local, rest] = splitProps(props, [...POPOVER_LOCAL_KEYS])
+  const rest = omit(props, ...POPOVER_LOCAL_KEYS)
   const autoId = createUniqueId()
-  const resolvedId = () => local.id || `popover-${autoId}`
-  const controlled = () => local.open !== undefined
+  const resolvedId = () => props.id || `popover-${autoId}`
+  const controlled = () => props.open !== undefined
   let popoverEl!: HTMLDivElement
   let triggerEl!: HTMLButtonElement
 
-  onMount(() => {
+  onSettled(() => {
     popoverEl.addEventListener('toggle', (e) => {
       const toggleEvent = e as ToggleEvent
       const nextOpen = toggleEvent.newState === 'open'
-      local.onOpenChange?.(nextOpen)
+      props.onOpenChange?.(nextOpen)
     })
 
-    if (!controlled() && local.defaultOpen) {
+    if (!controlled() && props.defaultOpen) {
       try { popoverEl.showPopover() } catch {}
     }
   })
 
   return (
     <>
-      {local.trigger && (
+      {props.trigger && (
         <button
           ref={triggerEl!}
           type="button"
           class="popover-trigger"
           popovertarget={!controlled() ? resolvedId() : undefined}
           aria-controls={resolvedId()}
-          aria-haspopup={(local.role || 'dialog') as 'dialog' | 'menu' | 'listbox' | 'tree' | 'true'}
-          aria-expanded={controlled() ? Boolean(local.open) : undefined}
+          aria-haspopup={(props.role || 'dialog') as 'dialog' | 'menu' | 'listbox' | 'tree' | 'true'}
+          aria-expanded={controlled() ? (props.open ? 'true' : 'false') : undefined}
           onClick={(e) => {
             if (!controlled()) return
             e.preventDefault()
-            local.onOpenChange?.(!local.open)
+            props.onOpenChange?.(!props.open)
           }}
         >
-          {local.trigger}
+          {props.trigger}
         </button>
       )}
       <div
         ref={(node: HTMLDivElement) => {
           popoverEl = node
-          local.ref?.(node)
+          props.ref?.(node)
         }}
         id={resolvedId()}
-        class={local.class ? `popover ${local.class}` : 'popover'}
+        class={props.class ? `popover ${props.class}` : 'popover'}
         popover={controlled() ? 'manual' : 'auto'}
-        role={local.role || 'dialog'}
-        data-placement={local.placement || 'bottom'}
-        data-disable-animation={local.disableAnimation || undefined}
+        role={props.role || 'dialog'}
+        data-placement={props.placement || 'bottom'}
+        data-disable-animation={props.disableAnimation || undefined}
         {...rest}
       >
-        {local.showArrow && <span class="popover-arrow" aria-hidden="true" />}
-        {local.children}
+        {props.showArrow && <span class="popover-arrow" aria-hidden="true" />}
+        {props.children}
       </div>
     </>
   )

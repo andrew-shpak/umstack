@@ -1,7 +1,8 @@
 import '@umstack/core/css/radio'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size, Orientation } from '@umstack/core'
-import { splitProps, createContext, useContext, Show, type JSX } from 'solid-js'
+import { omit, createContext, useContext, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 interface RadioGroupContextValue {
   name?: string
@@ -34,7 +35,7 @@ export interface RadioGroupProps {
 }
 
 export function RadioGroup(props: RadioGroupProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'name',
     'value',
     'defaultValue',
@@ -45,32 +46,32 @@ export function RadioGroup(props: RadioGroupProps) {
     'required',
     'class',
     'onChange',
-    'children',
-  ])
+    'children'
+  )
 
   return (
-    <RadioGroupContext.Provider
+    <RadioGroupContext
       value={{
-        get name() { return local.name },
-        get value() { return local.value },
-        get defaultValue() { return local.defaultValue },
-        get color() { return local.color },
-        get size() { return local.size },
-        get disabled() { return local.disabled },
-        get required() { return local.required },
-        get onChange() { return local.onChange },
+        get name() { return props.name },
+        get value() { return props.value },
+        get defaultValue() { return props.defaultValue },
+        get color() { return props.color },
+        get size() { return props.size },
+        get disabled() { return props.disabled },
+        get required() { return props.required },
+        get onChange() { return props.onChange },
       }}
     >
       <div
-        class={cls('radio-group', local.class)}
+        class={cls('radio-group', props.class)}
         role="radiogroup"
-        data-orientation={local.orientation}
-        data-disabled={local.disabled ? 'true' : undefined}
+        data-orientation={props.orientation}
+        data-disabled={props.disabled ? 'true' : undefined}
         {...others}
       >
-        {local.children}
+        {props.children}
       </div>
-    </RadioGroupContext.Provider>
+    </RadioGroupContext>
   )
 }
 
@@ -88,33 +89,33 @@ export interface RadioProps {
 }
 
 export function Radio(props: RadioProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'value',
     'color',
     'size',
     'disabled',
     'description',
     'class',
-    'children',
-  ])
+    'children'
+  )
 
   const group = useContext(RadioGroupContext)
 
-  const resolvedColor = () => local.color ?? group.color
-  const resolvedSize = () => local.size ?? group.size
-  const resolvedDisabled = () => Boolean(group.disabled || local.disabled)
+  const resolvedColor = () => props.color ?? group.color
+  const resolvedSize = () => props.size ?? group.size
+  const resolvedDisabled = () => Boolean(group.disabled || props.disabled)
   const resolvedRequired = () => Boolean(group.required)
   const resolvedName = () => group.name
   const resolvedChecked = () =>
-    group.value !== undefined ? group.value === local.value : undefined
+    group.value !== undefined ? group.value === props.value : undefined
   const resolvedDefaultChecked = () =>
     resolvedChecked() === undefined && group.defaultValue !== undefined
-      ? group.defaultValue === local.value
+      ? group.defaultValue === props.value
       : undefined
 
   return (
     <label
-      class={cls('radio', local.class)}
+      class={cls('radio', props.class)}
       data-color={resolvedColor()}
       data-size={resolvedSize()}
     >
@@ -125,16 +126,16 @@ export function Radio(props: RadioProps) {
         class="radio-input"
         type="radio"
         name={resolvedName()}
-        value={local.value}
+        value={props.value}
         checked={resolvedChecked()}
         disabled={resolvedDisabled()}
         required={resolvedRequired()}
-        onChange={() => group.onChange?.(local.value)}
+        onChange={() => group.onChange?.(props.value)}
       />
       <span class="radio-label-wrapper">
-        <span class="radio-label">{local.children}</span>
-        <Show when={local.description}>
-          <span class="radio-description">{local.description}</span>
+        <span class="radio-label">{props.children}</span>
+        <Show when={props.description}>
+          <span class="radio-description">{props.description}</span>
         </Show>
       </span>
     </label>

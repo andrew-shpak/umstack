@@ -1,7 +1,7 @@
 import '@umstack/core/css/progress-circle'
 import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
-import { splitProps, Show, type ParentProps } from 'solid-js'
+import { omit, Show, type ParentProps } from 'solid-js'
 
 const RADIUS = 16
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
@@ -20,7 +20,7 @@ export interface ProgressCircleProps extends ParentProps {
 }
 
 export function ProgressCircle(props: ProgressCircleProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'value',
     'minValue',
     'maxValue',
@@ -31,27 +31,27 @@ export function ProgressCircle(props: ProgressCircleProps) {
     'disableAnimation',
     'class',
     'children',
-    'label',
-  ])
+    'label'
+  )
 
-  const value = () => local.value ?? 0
-  const min = () => local.minValue ?? 0
-  const max = () => local.maxValue ?? 100
-  const sw = () => local.strokeWidth ?? 3
+  const value = () => props.value ?? 0
+  const min = () => props.minValue ?? 0
+  const max = () => props.maxValue ?? 100
+  const sw = () => props.strokeWidth ?? 3
   const pct = () => progressPercent(value(), min(), max())
-  const offset = () => local.indeterminate ? 0 : CIRCUMFERENCE - (pct() / 100) * CIRCUMFERENCE
+  const offset = () => props.indeterminate ? 0 : CIRCUMFERENCE - (pct() / 100) * CIRCUMFERENCE
 
   return (
     <div
-      class={cls('progress-circle', local.class)}
-      data-color={local.color}
-      data-size={local.size}
-      {...(local.indeterminate ? { 'data-indeterminate': '' } : {})}
-      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
+      class={cls('progress-circle', props.class)}
+      data-color={props.color}
+      data-size={props.size}
+      {...(props.indeterminate ? { 'data-indeterminate': '' } : {})}
+      {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
       {...others}
     >
-      <progress class="progress-native" max={100} value={local.indeterminate ? undefined : pct()}
-        aria-label={local.label ?? 'Progress'} aria-valuetext={local.indeterminate ? undefined : pct() + '%'} />
+      <progress class="progress-native" max={100} value={props.indeterminate ? undefined : pct()}
+        aria-label={props.label ?? 'Progress'} aria-valuetext={props.indeterminate ? undefined : pct() + '%'} />
       <svg aria-hidden="true" class="progress-circle-track" viewBox="0 0 36 36" fill="none">
         <circle class="progress-circle-bg" cx="18" cy="18" r={RADIUS} stroke-width={sw()} />
         <circle
@@ -66,8 +66,8 @@ export function ProgressCircle(props: ProgressCircleProps) {
           transform="rotate(-90 18 18)"
         />
       </svg>
-      <Show when={local.children}>
-        <div class="progress-circle-content">{local.children}</div>
+      <Show when={props.children}>
+        <div class="progress-circle-content">{props.children}</div>
       </Show>
     </div>
   )

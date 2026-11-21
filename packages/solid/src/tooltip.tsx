@@ -1,7 +1,8 @@
 import { describeTooltipTrigger } from '@umstack/core'
 import '@umstack/core/css/tooltip'
-import { splitProps, createEffect, onMount, onCleanup, createUniqueId } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { omit, createEffect, onCleanup, createUniqueId } from 'solid-js'
+import type { ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
 
 function getPlacementSide(placement: string): string {
@@ -31,7 +32,7 @@ const TOOLTIP_LOCAL_KEYS = [
 ] as const
 
 export function Tooltip(props: TooltipProps) {
-  const [local, rest] = splitProps(props, [...TOOLTIP_LOCAL_KEYS])
+  const rest = omit(props, ...TOOLTIP_LOCAL_KEYS)
   const autoId = createUniqueId()
   const id = `tooltip-${autoId}`
   const anchorName = `--tooltip-anchor-${autoId}`
@@ -40,9 +41,9 @@ export function Tooltip(props: TooltipProps) {
   let showTimeout: ReturnType<typeof setTimeout> | undefined
   let hideTimeout: ReturnType<typeof setTimeout> | undefined
 
-  const placement = () => local.placement || 'top'
+  const placement = () => props.placement || 'top'
   const side = () => getPlacementSide(placement())
-  const offset = () => local.showArrow ? 7 : 3
+  const offset = () => props.showArrow ? 7 : 3
 
   function clearTimeouts() {
     if (showTimeout) { clearTimeout(showTimeout); showTimeout = undefined }
@@ -50,7 +51,7 @@ export function Tooltip(props: TooltipProps) {
   }
 
   function showTooltip(delayMs: number) {
-    if (local.isDisabled) return
+    if (props.isDisabled) return
     clearTimeouts()
     showTimeout = setTimeout(() => {
       if (!tooltipEl) return
@@ -72,8 +73,8 @@ export function Tooltip(props: TooltipProps) {
     }, delayMs)
   }
 
-  createEffect(() => {
-    if (triggerEl && !local.isDisabled) onCleanup(describeTooltipTrigger(triggerEl, id))
+  createEffect(() => props.isDisabled, disabled => {
+    if (triggerEl && !disabled) return describeTooltipTrigger(triggerEl, id)
   })
 
   onCleanup(() => clearTimeouts())
@@ -84,15 +85,15 @@ export function Tooltip(props: TooltipProps) {
         ref={triggerEl!}
         class="tooltip-trigger"
         style={`anchor-name: ${anchorName}`}
-        aria-describedby={!local.isDisabled ? id : undefined}
-        data-disabled={local.isDisabled || undefined}
-        onPointerEnter={() => showTooltip(local.delay || 0)}
-        onPointerLeave={() => hideTooltip(local.closeDelay || 0)}
-        onFocusIn={() => showTooltip(local.delay || 0)}
+        aria-describedby={!props.isDisabled ? id : undefined}
+        data-disabled={props.isDisabled || undefined}
+        onPointerEnter={() => showTooltip(props.delay || 0)}
+        onPointerLeave={() => hideTooltip(props.closeDelay || 0)}
+        onFocusIn={() => showTooltip(props.delay || 0)}
         onFocusOut={() => {
           requestAnimationFrame(() => {
             if (!triggerEl?.contains(document.activeElement)) {
-              hideTooltip(local.closeDelay || 0)
+              hideTooltip(props.closeDelay || 0)
             }
           })
         }}
@@ -100,30 +101,30 @@ export function Tooltip(props: TooltipProps) {
           if (e.key === 'Escape') hideTooltip(0)
         }}
       >
-        {local.children}
+        {props.children}
       </span>
       <div
         ref={(node: HTMLDivElement) => {
           tooltipEl = node
-          local.ref?.(node)
+          props.ref?.(node)
         }}
         id={id}
-        class={local.class ? `tooltip ${local.class}` : 'tooltip'}
+        class={props.class ? `tooltip ${props.class}` : 'tooltip'}
         popover="manual"
-        data-color={local.color}
-        data-radius={local.radius || 'sm'}
+        data-color={props.color}
+        data-radius={props.radius || 'sm'}
         data-placement={placement()}
         data-side={side()}
         style={`position-anchor: ${anchorName}; --tooltip-offset: ${offset()}px`}
-        role={!local.isDisabled ? 'tooltip' : undefined}
-        aria-hidden={local.isDisabled ? 'true' : undefined}
-        data-disabled={local.isDisabled || undefined}
-        data-show-arrow={local.showArrow || undefined}
-        data-disable-animation={local.disableAnimation || undefined}
+        role={!props.isDisabled ? 'tooltip' : undefined}
+        aria-hidden={props.isDisabled ? 'true' : undefined}
+        data-disabled={props.isDisabled || undefined}
+        data-show-arrow={props.showArrow || undefined}
+        data-disable-animation={props.disableAnimation || undefined}
         {...rest}
       >
-        {local.showArrow && <span class="tooltip-arrow" aria-hidden="true" />}
-        <div class="tooltip-content">{local.content}</div>
+        {props.showArrow && <span class="tooltip-arrow" aria-hidden="true" />}
+        <div class="tooltip-content">{props.content}</div>
       </div>
     </>
   )

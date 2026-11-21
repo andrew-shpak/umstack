@@ -1,6 +1,6 @@
 import '@umstack/core/css/autocomplete'
-import { splitProps, createSignal, createUniqueId, onMount, createMemo } from 'solid-js'
-import type { JSX } from 'solid-js'
+import { createSignal, createUniqueId, onSettled, createMemo, untrack } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 
@@ -40,16 +40,15 @@ const AUTOCOMPLETE_LOCAL_KEYS = [
 ] as const
 
 export function Autocomplete(props: AutocompleteProps) {
-  const [local] = splitProps(props, [...AUTOCOMPLETE_LOCAL_KEYS])
 
   const autoId = createUniqueId()
   const listboxId = `autocomplete-listbox-${autoId}`
   const anchorName = `--autocomplete-anchor-${autoId}`
 
-  const isControlled = () => local.value !== undefined
-  const [internalValue, setInternalValue] = createSignal(local.defaultValue ?? '')
-  const resolvedInputValue = () => isControlled() ? (local.value ?? '') : internalValue()
-  const items = () => local.items ?? []
+  const isControlled = () => props.value !== undefined
+  const [internalValue, setInternalValue] = createSignal(untrack(() => props.defaultValue ?? ''))
+  const resolvedInputValue = () => isControlled() ? (props.value ?? '') : internalValue()
+  const items = () => props.items ?? []
 
   const filteredItems = createMemo(() => {
     const query = resolvedInputValue().toLowerCase()
@@ -66,9 +65,9 @@ export function Autocomplete(props: AutocompleteProps) {
   let inputEl!: HTMLInputElement
   let listboxEl!: HTMLDivElement
 
-  const isInvalid = () => local.errorMessage != null && local.errorMessage !== ''
-  const isInside = () => local.labelPlacement === 'inside'
-  const emptyContent = () => local.emptyContent ?? 'No results found'
+  const isInvalid = () => props.errorMessage != null && props.errorMessage !== ''
+  const isInside = () => props.labelPlacement === 'inside'
+  const emptyContent = () => props.emptyContent ?? 'No results found'
 
   function syncPopover(show: boolean) {
     if (!listboxEl) return
@@ -97,15 +96,15 @@ export function Autocomplete(props: AutocompleteProps) {
     if (!item || item.disabled) return
     if (!isControlled()) setInternalValue(item.label)
     setSelectedValue(item.value)
-    local.onSelectionChange?.(item.value, item.label)
-    local.onInputChange?.(item.label)
+    props.onSelectionChange?.(item.value, item.label)
+    props.onInputChange?.(item.label)
     close()
   }
 
   function clearInput() {
     if (!isControlled()) setInternalValue('')
     setSelectedValue('')
-    local.onInputChange?.('')
+    props.onInputChange?.('')
     inputEl?.focus()
   }
 
@@ -118,7 +117,7 @@ export function Autocomplete(props: AutocompleteProps) {
       setIsOpen(true)
       syncPopover(true)
     }
-    local.onInputChange?.(query)
+    props.onInputChange?.(query)
   }
 
   function handleKeyDown(e: KeyboardEvent) {
@@ -147,7 +146,7 @@ export function Autocomplete(props: AutocompleteProps) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     wrapperEl.addEventListener('focusout', () => {
       requestAnimationFrame(() => {
         if (wrapperEl && !wrapperEl.contains(document.activeElement)) {
@@ -157,23 +156,23 @@ export function Autocomplete(props: AutocompleteProps) {
     })
   })
 
-  const labelEl = () => local.label ? <label class="autocomplete-label">{local.label}</label> : null
+  const labelEl = () => props.label ? <label class="autocomplete-label">{props.label}</label> : null
 
   return (
     <div
       ref={(node: HTMLDivElement) => {
         wrapperEl = node
-        local.ref?.(node)
+        props.ref?.(node)
       }}
-      class={local.class ? `autocomplete-wrapper ${local.class}` : 'autocomplete-wrapper'}
-      data-variant={local.variant}
-      data-color={local.color}
-      data-size={local.size}
-      data-radius={local.radius}
-      data-label-placement={local.labelPlacement}
-      data-disabled={local.disabled ? 'true' : undefined}
-      data-readonly={local.readOnly ? 'true' : undefined}
-      data-required={local.required ? 'true' : undefined}
+      class={props.class ? `autocomplete-wrapper ${props.class}` : 'autocomplete-wrapper'}
+      data-variant={props.variant}
+      data-color={props.color}
+      data-size={props.size}
+      data-radius={props.radius}
+      data-label-placement={props.labelPlacement}
+      data-disabled={props.disabled ? 'true' : undefined}
+      data-readonly={props.readOnly ? 'true' : undefined}
+      data-required={props.required ? 'true' : undefined}
       data-invalid={isInvalid() ? 'true' : undefined}
       data-has-value={resolvedInputValue() ? 'true' : undefined}
     >
@@ -186,56 +185,56 @@ export function Autocomplete(props: AutocompleteProps) {
           {isInside() && labelEl()}
           <div class="autocomplete-control-row">
             <div class="autocomplete-inner-wrapper">
-              {local.startContent}
+              {props.startContent}
               <input
                 ref={inputEl!}
                 class="autocomplete-input"
                 type="text"
-                name={local.name}
+                name={props.name}
                 value={resolvedInputValue()}
-                placeholder={local.placeholder}
-                disabled={local.disabled}
-                readOnly={local.readOnly}
-                required={local.required}
+                placeholder={props.placeholder}
+                disabled={props.disabled}
+                readonly={props.readOnly}
+                required={props.required}
                 role="combobox"
                 aria-autocomplete="list"
-                aria-expanded={isOpen()}
+                aria-expanded={isOpen() ? 'true' : 'false'}
                 aria-haspopup="listbox"
                 aria-controls={listboxId}
-                aria-invalid={isInvalid() || undefined}
+                aria-invalid={isInvalid() ? 'true' : undefined}
                 aria-activedescendant={
                   activeIndex() >= 0 ? `${listboxId}-option-${activeIndex()}` : undefined
                 }
                 autocomplete="off"
                 onFocus={() => {
-                  if (local.disabled || local.readOnly) return
+                  if (props.disabled || props.readOnly) return
                   open()
                 }}
                 onInput={handleInput}
                 onKeyDown={handleKeyDown}
               />
-              {local.endContent}
+              {props.endContent}
             </div>
-            {local.clearable && !local.disabled && !local.readOnly && (
+            {props.clearable && !props.disabled && !props.readOnly && (
               <span
                 class="autocomplete-clear"
                 onMouseDown={(e: MouseEvent) => { e.preventDefault(); e.stopPropagation() }}
                 onClick={(e: MouseEvent) => { e.stopPropagation(); clearInput() }}
               >
-                <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabIndex={-1}>
+                <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabindex={-1}>
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d={xIcon} />
                   </svg>
                 </button>
               </span>
             )}
-            {!local.readOnly && (
+            {!props.readOnly && (
               <span
                 class="autocomplete-icon"
                 aria-hidden="true"
                 onMouseDown={(e: MouseEvent) => {
                   e.preventDefault()
-                  if (local.disabled || local.readOnly) return
+                  if (props.disabled || props.readOnly) return
                   if (isOpen()) close()
                   else open()
                   inputEl?.focus()
@@ -267,7 +266,7 @@ export function Autocomplete(props: AutocompleteProps) {
                   data-disabled={item.disabled ? 'true' : undefined}
                   data-selected={selectedValue() === item.value ? 'true' : undefined}
                   data-active={activeIndex() === index ? 'true' : undefined}
-                  aria-selected={selectedValue() === item.value || undefined}
+                  aria-selected={selectedValue() === item.value ? 'true' : undefined}
                   onMouseDown={(e: MouseEvent) => {
                     e.preventDefault()
                     selectItem(index)
@@ -286,12 +285,12 @@ export function Autocomplete(props: AutocompleteProps) {
             <div class="autocomplete-empty">{emptyContent()}</div>
           )}
         </div>
-        {(local.errorMessage || local.description) && (
+        {(props.errorMessage || props.description) && (
           <div class="autocomplete-helper">
-            {local.errorMessage ? (
-              <span class="autocomplete-error">{local.errorMessage}</span>
-            ) : local.description ? (
-              <span class="autocomplete-description">{local.description}</span>
+            {props.errorMessage ? (
+              <span class="autocomplete-error">{props.errorMessage}</span>
+            ) : props.description ? (
+              <span class="autocomplete-description">{props.description}</span>
             ) : null}
           </div>
         )}

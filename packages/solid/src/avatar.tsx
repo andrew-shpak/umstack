@@ -1,7 +1,8 @@
 import '@umstack/core/css/avatar'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
-import { splitProps, createSignal, type JSX, type ParentProps } from 'solid-js'
+import { omit, createSignal, type ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 function getInitials(name: string): string {
   return name
@@ -28,44 +29,44 @@ export interface AvatarProps {
 }
 
 export function Avatar(props: AvatarProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'src', 'alt', 'name', 'icon', 'fallback', 'color',
-    'size', 'radius', 'bordered', 'disabled', 'class',
-  ])
+    'size', 'radius', 'bordered', 'disabled', 'class'
+  )
 
   const [imgLoaded, setImgLoaded] = createSignal(false)
   const [imgError, setImgError] = createSignal(false)
 
-  const showFallback = () => !local.src || imgError()
+  const showFallback = () => !props.src || imgError()
 
   return (
     <span
-      class={cls('avatar', local.class)}
-      data-color={local.color}
-      data-size={local.size}
-      data-radius={local.radius}
-      {...(local.bordered ? { 'data-bordered': '' } : {})}
-      data-disabled={local.disabled ? 'true' : undefined}
+      class={cls('avatar', props.class)}
+      data-color={props.color}
+      data-size={props.size}
+      data-radius={props.radius}
+      {...(props.bordered ? { 'data-bordered': '' } : {})}
+      data-disabled={props.disabled ? 'true' : undefined}
       {...others}
     >
-      {local.src && !imgError() && (
+      {props.src && !imgError() && (
         <img
           class="avatar-img"
-          src={local.src}
-          alt={local.alt || local.name || ''}
+          src={props.src}
+          alt={props.alt || props.name || ''}
           data-loaded={imgLoaded() ? 'true' : undefined}
           onLoad={() => setImgLoaded(true)}
           onError={() => setImgError(true)}
         />
       )}
-      {showFallback() && local.name && (
-        <span class="avatar-name">{getInitials(local.name)}</span>
+      {showFallback() && props.name && (
+        <span class="avatar-name">{getInitials(props.name)}</span>
       )}
-      {showFallback() && !local.name && local.icon && (
-        <span class="avatar-icon">{local.icon}</span>
+      {showFallback() && !props.name && props.icon && (
+        <span class="avatar-icon">{props.icon}</span>
       )}
-      {showFallback() && !local.name && !local.icon && local.fallback && (
-        <span class="avatar-fallback">{local.fallback}</span>
+      {showFallback() && !props.name && !props.icon && props.fallback && (
+        <span class="avatar-fallback">{props.fallback}</span>
       )}
     </span>
   )
@@ -77,11 +78,11 @@ export interface AvatarGroupProps extends ParentProps {
 }
 
 export function AvatarGroup(props: AvatarGroupProps) {
-  const [local, others] = splitProps(props, ['max', 'class', 'children'])
+  const others = omit(props, 'max', 'class', 'children')
 
   return (
-    <div class={cls('avatar-group', local.class)} {...others}>
-      {local.children}
+    <div class={cls('avatar-group', props.class)} {...others}>
+      {props.children}
     </div>
   )
 }

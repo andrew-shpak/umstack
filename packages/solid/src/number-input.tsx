@@ -8,7 +8,8 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { createUniqueId, splitProps, type JSX } from 'solid-js'
+import { createUniqueId, omit } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface NumberInputProps {
   'aria-label'?: string
@@ -47,42 +48,42 @@ function getStepPrecision(step: number): number {
 
 export function NumberInput(props: NumberInputProps) {
   const fieldId = createUniqueId()
-  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
+  const others = omit(props, 'aria-label', 'aria-labelledby', 'aria-describedby',
     'variant', 'color', 'size', 'radius', 'labelPlacement',
     'name', 'value', 'min', 'max', 'step', 'placeholder',
     'label', 'description', 'errorMessage',
     'disabled', 'readOnly', 'required', 'hideStepper', 'fullWidth',
-    'class', 'startContent', 'endContent', 'onValueChange', 'ref',
-  ])
+    'class', 'startContent', 'endContent', 'onValueChange', 'ref'
+  )
 
   let inputEl: HTMLInputElement | undefined
 
-  const variant = () => local.variant ?? 'flat'
-  const color = () => local.color ?? 'default'
-  const size = () => local.size ?? 'md'
-  const labelPlacement = () => local.labelPlacement ?? 'outside'
-  const step = () => local.step ?? 1
-  const fullWidth = () => local.fullWidth ?? true
-  const isInvalid = () => !!local.errorMessage
+  const variant = () => props.variant ?? 'flat'
+  const color = () => props.color ?? 'default'
+  const size = () => props.size ?? 'md'
+  const labelPlacement = () => props.labelPlacement ?? 'outside'
+  const step = () => props.step ?? 1
+  const fullWidth = () => props.fullWidth ?? true
+  const isInvalid = () => !!props.errorMessage
 
   function onInput(e: Event) {
-    local.onValueChange?.((e.target as HTMLInputElement).value)
+    props.onValueChange?.((e.target as HTMLInputElement).value)
   }
 
   function handleStep(direction: 1 | -1) {
     if (!inputEl || inputEl.disabled || inputEl.readOnly) return
 
     const stepValue = step()
-    const currentValue = parseFloat(inputEl.value) || local.min || 0
+    const currentValue = parseFloat(inputEl.value) || props.min || 0
     const precision = getStepPrecision(stepValue)
     let nextValue = Number((currentValue + direction * stepValue).toFixed(precision))
 
-    if (local.min !== undefined) nextValue = Math.max(nextValue, local.min)
-    if (local.max !== undefined) nextValue = Math.min(nextValue, local.max)
+    if (props.min !== undefined) nextValue = Math.max(nextValue, props.min)
+    if (props.max !== undefined) nextValue = Math.min(nextValue, props.max)
 
     inputEl.value = String(nextValue)
     inputEl.focus()
-    local.onValueChange?.(String(nextValue))
+    props.onValueChange?.(String(nextValue))
   }
 
   const stepperIcon = (direction: 'up' | 'down') => (
@@ -100,21 +101,21 @@ export function NumberInput(props: NumberInputProps) {
     </svg>
   )
 
-  const labelEl = () => local.label ? (
-    <label for={fieldId} class="number-input-label">{local.label}</label>
+  const labelEl = () => props.label ? (
+    <label for={fieldId} class="number-input-label">{props.label}</label>
   ) : null
 
   return (
     <div
-      ref={local.ref}
-      class={cls('number-input-wrapper', local.class)}
+      ref={props.ref}
+      class={cls('number-input-wrapper', props.class)}
       data-variant={variant()}
       data-color={color()}
       data-size={size()}
-      data-radius={local.radius}
+      data-radius={props.radius}
       data-label-placement={labelPlacement()}
-      data-disabled={local.disabled ? 'true' : undefined}
-      data-required={local.required ? 'true' : undefined}
+      data-disabled={props.disabled ? 'true' : undefined}
+      data-required={props.required ? 'true' : undefined}
       data-invalid={isInvalid() ? 'true' : undefined}
       data-full-width={fullWidth() ? 'true' : undefined}
     >
@@ -122,37 +123,37 @@ export function NumberInput(props: NumberInputProps) {
       <div class="number-input-field-wrapper">
         {labelPlacement() === 'inside' && labelEl()}
         <div class="number-input-inner-wrapper">
-          {local.startContent}
+          {props.startContent}
           <input
             id={fieldId}
-            aria-label={local['aria-label']}
-            aria-labelledby={local['aria-labelledby']}
-            aria-describedby={mergeAriaIds(local['aria-describedby'], (local.errorMessage || local.description) ? `${fieldId}-helper` : undefined)}
+            aria-label={props['aria-label']}
+            aria-labelledby={props['aria-labelledby']}
+            aria-describedby={mergeAriaIds(props['aria-describedby'], (props.errorMessage || props.description) ? `${fieldId}-helper` : undefined)}
             ref={inputEl}
             class="number-input"
             type="text"
             inputmode="decimal"
-            name={local.name}
-            value={local.value}
-            placeholder={local.placeholder}
-            disabled={local.disabled}
-            readOnly={local.readOnly}
-            required={local.required}
+            name={props.name}
+            value={props.value}
+            placeholder={props.placeholder}
+            disabled={props.disabled}
+            readonly={props.readOnly}
+            required={props.required}
             autocomplete="off"
-            aria-invalid={isInvalid() || undefined}
-            min={local.min}
-            max={local.max}
+            aria-invalid={isInvalid() ? 'true' : undefined}
+            min={props.min}
+            max={props.max}
             step={step()}
             onInput={onInput}
           />
-          {local.endContent}
-          {!local.hideStepper && !local.readOnly && (
+          {props.endContent}
+          {!props.hideStepper && !props.readOnly && (
             <div class="number-input-stepper-wrapper">
               <button
                 type="button"
                 class="number-input-stepper"
                 aria-label="Increase value"
-                disabled={local.disabled}
+                disabled={props.disabled}
                 onClick={() => handleStep(1)}
               >
                 {stepperIcon('up')}
@@ -161,7 +162,7 @@ export function NumberInput(props: NumberInputProps) {
                 type="button"
                 class="number-input-stepper"
                 aria-label="Decrease value"
-                disabled={local.disabled}
+                disabled={props.disabled}
                 onClick={() => handleStep(-1)}
               >
                 {stepperIcon('down')}
@@ -170,12 +171,12 @@ export function NumberInput(props: NumberInputProps) {
           )}
         </div>
       </div>
-      {(local.errorMessage || local.description) && (
+      {(props.errorMessage || props.description) && (
         <div class="input-helper" id={`${fieldId}-helper`}>
-          {local.errorMessage ? (
-            <p class="input-error">{local.errorMessage}</p>
-          ) : local.description ? (
-            <p class="input-description">{local.description}</p>
+          {props.errorMessage ? (
+            <p class="input-error">{props.errorMessage}</p>
+          ) : props.description ? (
+            <p class="input-description">{props.description}</p>
           ) : null}
         </div>
       )}

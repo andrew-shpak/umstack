@@ -2,10 +2,9 @@ import {
   createUniqueId,
   createSignal,
   createEffect,
-  onMount,
-  onCleanup,
+  onSettled,
+  untrack,
 } from 'solid-js'
-import type { JSX } from 'solid-js'
 import { cls, SearchInputController } from '@umstack/core'
 import type { SearchInputConfiguration } from '@umstack/core'
 import '@umstack/core/css/input'
@@ -18,8 +17,8 @@ export function SearchInput(p: SearchInputProps) {
   const generated = createUniqueId()
   let input!: HTMLInputElement
   let controller: SearchInputController | undefined
-  const [value, setValue] = createSignal(p.value ?? p.defaultValue ?? '')
-  onMount(() => {
+  const [value, setValue] = createSignal(untrack(() => p.value ?? p.defaultValue ?? ''))
+  onSettled(() => untrack(() => {
     const c = new SearchInputController(
       input,
       () => p,
@@ -27,18 +26,16 @@ export function SearchInput(p: SearchInputProps) {
     )
     controller = c
     setValue(c.value)
-  })
-  createEffect(() => {
-    p.value
-    p.defaultValue
-    p.disabled
-    p.readOnly
-    p.debounceMs
-    p.form
-    controller?.sync()
-    setValue(controller?.value ?? p.value ?? p.defaultValue ?? '')
-  })
-  onCleanup(() => controller?.dispose())
+    return () => c.dispose()
+  }))
+  createEffect(
+    () => [p.value, p.defaultValue, p.disabled, p.readOnly, p.debounceMs, p.form],
+    () => untrack(() => {
+      if (!controller) return
+      controller.sync()
+      setValue(controller.value)
+    }),
+  )
   const clear = () => controller?.clear()
   const id = () => p.id ?? generated
   return (
@@ -97,7 +94,7 @@ export function SearchInput(p: SearchInputProps) {
             aria-describedby={
               p.description || p.errorMessage ? `${id()}-helper` : undefined
             }
-            aria-invalid={p.errorMessage ? true : undefined}
+            aria-invalid={p.errorMessage ? 'true' : undefined}
             disabled={p.disabled}
             readonly={p.readOnly}
             required={p.required}
@@ -112,7 +109,7 @@ export function SearchInput(p: SearchInputProps) {
                 p.clearLabel ?? `Clear ${p.label ?? p.ariaLabel ?? 'search'}`
               }
               disabled={!value()}
-              tabIndex={value() ? 0 : -1}
+              tabindex={value() ? 0 : -1}
               onClick={clear}
             >
               <svg

@@ -1,7 +1,7 @@
 import '@umstack/core/css/user'
 import { cls } from '@umstack/core'
 import { Avatar, type AvatarProps } from './avatar.js'
-import { splitProps, type ParentProps } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
 
 export interface UserProps extends ParentProps {
   name: string
@@ -11,24 +11,24 @@ export interface UserProps extends ParentProps {
 }
 
 export function User(props: UserProps) {
-  const [local, others] = splitProps(props, [
-    'name', 'description', 'avatarProps', 'class', 'children',
-  ])
+  const others = omit(props,
+    'name', 'description', 'avatarProps', 'class', 'children'
+  )
 
   return (
-    <div class={cls('user', local.class)} {...others}>
+    <div class={cls('user', props.class)} {...others}>
       <Avatar
         size="sm"
-        name={local.name}
-        {...local.avatarProps}
+        name={props.name}
+        {...props.avatarProps}
       />
       <div class="user-body">
-        <span class="user-name">{local.name}</span>
-        {local.description && (
-          <span class="user-description">{local.description}</span>
+        <span class="user-name">{props.name}</span>
+        {props.description && (
+          <span class="user-description">{props.description}</span>
         )}
       </div>
-      {local.children}
+      {props.children}
     </div>
   )
 }

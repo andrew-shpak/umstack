@@ -1,11 +1,4 @@
-import {
-  createUniqueId,
-  createSignal,
-  createEffect,
-  onMount,
-  onCleanup,
-} from 'solid-js'
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { cls } from '@umstack/core'
 import type { NavLinkOptions } from '@umstack/core'
 import '@umstack/core/css/nav-link'
@@ -26,8 +19,8 @@ export function NavLink(p: NavLinkProps) {
       title={p.title}
       aria-label={p.ariaLabel}
       aria-current={p.active ? 'page' : undefined}
-      aria-disabled={p.disabled || undefined}
-      tabIndex={p.disabled ? -1 : undefined}
+      aria-disabled={p.disabled ? 'true' : undefined}
+      tabindex={p.disabled ? -1 : undefined}
       data-active={p.active ? 'true' : undefined}
       data-disabled={p.disabled ? 'true' : undefined}
       data-size={p.size}

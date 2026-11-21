@@ -1,6 +1,6 @@
 import '@umstack/core/css/alert-dialog'
 import { cls } from '@umstack/core'
-import { splitProps } from 'solid-js'
+import { omit } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import type { AlertDialogSize, ModalPlacement, ModalBackdrop, SemanticColor } from '@umstack/core'
 import { bindDialog, dialogPropKeys } from './dialog.js'
@@ -54,27 +54,27 @@ export interface AlertDialogIconProps extends ParentProps {
 // ---------------------------------------------------------------------------
 
 export function AlertDialog(props: AlertDialogProps) {
-  const [local, rest] = splitProps(props, [
-    ...dialogPropKeys, 'size', 'placement', 'backdrop', 'noDismiss', 'noKeyboardDismiss', 'disableAnimation',
-  ])
-  const dialogRef = bindDialog(local, 'alert-dialog', () => ({
-    dismissable: !local.noDismiss,
-    keyboardDismissDisabled: local.noKeyboardDismiss,
+  const rest = omit(props,
+    ...dialogPropKeys, 'size', 'placement', 'backdrop', 'noDismiss', 'noKeyboardDismiss', 'disableAnimation'
+  )
+  const dialogRef = bindDialog(props, 'alert-dialog', () => ({
+    dismissable: !props.noDismiss,
+    keyboardDismissDisabled: props.noKeyboardDismiss,
   }))
 
   return (
     <dialog
-      id={local.id}
+      id={props.id}
       ref={dialogRef}
-      class={cls('alert-dialog', local.class)}
+      class={cls('alert-dialog', props.class)}
       role="alertdialog"
-      data-size={local.size}
-      data-placement={local.placement}
-      data-backdrop={local.backdrop}
-      data-disable-animation={local.disableAnimation ? '' : undefined}
+      data-size={props.size}
+      data-placement={props.placement}
+      data-backdrop={props.backdrop}
+      data-disable-animation={props.disableAnimation ? '' : undefined}
       {...rest}
     >
-      {local.children}
+      {props.children}
     </dialog>
   )
 }
@@ -82,11 +82,11 @@ export function AlertDialog(props: AlertDialogProps) {
 const ALERT_DIALOG_HEADER_LOCAL_KEYS = ['children', 'class', 'ref'] as const
 
 export function AlertDialogHeader(props: AlertDialogHeaderProps) {
-  const [local, rest] = splitProps(props, [...ALERT_DIALOG_HEADER_LOCAL_KEYS])
+  const rest = omit(props, ...ALERT_DIALOG_HEADER_LOCAL_KEYS)
 
   return (
-    <header ref={local.ref} class={cls('alert-dialog-header', local.class)} {...rest}>
-      {local.children}
+    <header ref={props.ref} class={cls('alert-dialog-header', props.class)} {...rest}>
+      {props.children}
     </header>
   )
 }
@@ -94,11 +94,11 @@ export function AlertDialogHeader(props: AlertDialogHeaderProps) {
 const ALERT_DIALOG_HEADING_LOCAL_KEYS = ['children', 'class', 'ref'] as const
 
 export function AlertDialogHeading(props: AlertDialogHeadingProps) {
-  const [local, rest] = splitProps(props, [...ALERT_DIALOG_HEADING_LOCAL_KEYS])
+  const rest = omit(props, ...ALERT_DIALOG_HEADING_LOCAL_KEYS)
 
   return (
-    <h2 ref={local.ref} class={cls('alert-dialog-heading', local.class)} {...rest}>
-      {local.children}
+    <h2 ref={props.ref} class={cls('alert-dialog-heading', props.class)} {...rest}>
+      {props.children}
     </h2>
   )
 }
@@ -106,11 +106,11 @@ export function AlertDialogHeading(props: AlertDialogHeadingProps) {
 const ALERT_DIALOG_BODY_LOCAL_KEYS = ['children', 'class', 'ref'] as const
 
 export function AlertDialogBody(props: AlertDialogBodyProps) {
-  const [local, rest] = splitProps(props, [...ALERT_DIALOG_BODY_LOCAL_KEYS])
+  const rest = omit(props, ...ALERT_DIALOG_BODY_LOCAL_KEYS)
 
   return (
-    <div ref={local.ref} class={cls('alert-dialog-body', local.class)} {...rest}>
-      {local.children}
+    <div ref={props.ref} class={cls('alert-dialog-body', props.class)} {...rest}>
+      {props.children}
     </div>
   )
 }
@@ -118,11 +118,11 @@ export function AlertDialogBody(props: AlertDialogBodyProps) {
 const ALERT_DIALOG_FOOTER_LOCAL_KEYS = ['children', 'class', 'ref'] as const
 
 export function AlertDialogFooter(props: AlertDialogFooterProps) {
-  const [local, rest] = splitProps(props, [...ALERT_DIALOG_FOOTER_LOCAL_KEYS])
+  const rest = omit(props, ...ALERT_DIALOG_FOOTER_LOCAL_KEYS)
 
   return (
-    <footer ref={local.ref} class={cls('alert-dialog-footer', local.class)} {...rest}>
-      {local.children}
+    <footer ref={props.ref} class={cls('alert-dialog-footer', props.class)} {...rest}>
+      {props.children}
     </footer>
   )
 }
@@ -130,11 +130,11 @@ export function AlertDialogFooter(props: AlertDialogFooterProps) {
 const ALERT_DIALOG_ICON_LOCAL_KEYS = ['children', 'class', 'ref', 'status'] as const
 
 export function AlertDialogIcon(props: AlertDialogIconProps) {
-  const [local, rest] = splitProps(props, [...ALERT_DIALOG_ICON_LOCAL_KEYS])
+  const rest = omit(props, ...ALERT_DIALOG_ICON_LOCAL_KEYS)
 
   return (
-    <div ref={local.ref} class={cls('alert-dialog-icon', local.class)} data-status={local.status} aria-hidden="true" {...rest}>
-      {local.children}
+    <div ref={props.ref} class={cls('alert-dialog-icon', props.class)} data-status={props.status} aria-hidden="true" {...rest}>
+      {props.children}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import '@umstack/core/css/skeleton'
 import { cls } from '@umstack/core'
 import type { Radius } from '@umstack/core'
-import { splitProps, type ParentProps } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
 
 export interface SkeletonProps extends ParentProps {
   isLoaded?: boolean
@@ -11,23 +11,23 @@ export interface SkeletonProps extends ParentProps {
 }
 
 export function Skeleton(props: SkeletonProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'isLoaded',
     'radius',
     'disableAnimation',
     'class',
-    'children',
-  ])
+    'children'
+  )
 
   return (
     <div
-      class={cls('skeleton', local.class)}
-      data-loaded={local.isLoaded ? 'true' : undefined}
-      data-radius={local.radius}
-      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
+      class={cls('skeleton', props.class)}
+      data-loaded={props.isLoaded ? 'true' : undefined}
+      data-radius={props.radius}
+      {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
       {...others}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }

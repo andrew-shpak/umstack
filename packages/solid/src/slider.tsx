@@ -2,7 +2,8 @@ import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/slider'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
-import { createUniqueId, splitProps, Show, createSignal, type JSX } from 'solid-js'
+import { createUniqueId, omit, Show, createSignal, untrack } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface SliderProps {
   'aria-label'?: string
@@ -25,7 +26,7 @@ export interface SliderProps {
 
 export function Slider(props: SliderProps) {
   const fieldId = createUniqueId()
-  const [local, others] = splitProps(props, ['aria-label', 'aria-labelledby', 'aria-describedby',
+  const others = omit(props, 'aria-label', 'aria-labelledby', 'aria-describedby',
     'color',
     'size',
     'min',
@@ -38,16 +39,16 @@ export function Slider(props: SliderProps) {
     'disabled',
     'name',
     'class',
-    'onChange',
-  ])
+    'onChange'
+  )
 
-  const min = () => local.min ?? 0
-  const max = () => local.max ?? 100
-  const step = () => local.step ?? 1
+  const min = () => props.min ?? 0
+  const max = () => props.max ?? 100
+  const step = () => props.step ?? 1
 
-  const [uncontrolledValue, setUncontrolledValue] = createSignal(local.defaultValue ?? min())
-  const isControlled = () => local.value !== undefined
-  const currentValue = () => isControlled() ? local.value! : uncontrolledValue()
+  const [uncontrolledValue, setUncontrolledValue] = createSignal(untrack(() => props.defaultValue ?? min()))
+  const isControlled = () => props.value !== undefined
+  const currentValue = () => isControlled() ? props.value! : uncontrolledValue()
 
   const resolvedValue = () => Math.min(max(), Math.max(min(), currentValue()))
   const pct = () => {
@@ -60,39 +61,39 @@ export function Slider(props: SliderProps) {
     if (!isControlled()) {
       setUncontrolledValue(val)
     }
-    local.onChange?.(val)
+    props.onChange?.(val)
   }
 
   return (
     <div
-      class={cls('slider', local.class)}
-      data-color={local.color || 'default'}
-      data-size={local.size || 'md'}
-      data-disabled={local.disabled ? 'true' : undefined}
+      class={cls('slider', props.class)}
+      data-color={props.color || 'default'}
+      data-size={props.size || 'md'}
+      data-disabled={props.disabled ? 'true' : undefined}
     >
-      <Show when={local.label || local.showValue}>
+      <Show when={props.label || props.showValue}>
         <div class="slider-label-wrapper">
-          <Show when={local.label}>
-            <label for={fieldId} class="slider-label">{local.label}</label>
+          <Show when={props.label}>
+            <label for={fieldId} class="slider-label">{props.label}</label>
           </Show>
-          <Show when={local.showValue}>
+          <Show when={props.showValue}>
             <span class="slider-value">{resolvedValue()}</span>
           </Show>
         </div>
       </Show>
       <input
         id={fieldId}
-        aria-label={local['aria-label']}
-        aria-labelledby={local['aria-labelledby']}
-        aria-describedby={mergeAriaIds(local['aria-describedby'])}
+        aria-label={props['aria-label']}
+        aria-labelledby={props['aria-labelledby']}
+        aria-describedby={mergeAriaIds(props['aria-describedby'])}
         class="slider-input"
         type="range"
-        name={local.name}
+        name={props.name}
         value={resolvedValue()}
         min={min()}
         max={max()}
         step={step()}
-        disabled={local.disabled}
+        disabled={props.disabled}
         style={{ '--slider-percent': `${pct()}%` }}
         onInput={handleInput}
       />

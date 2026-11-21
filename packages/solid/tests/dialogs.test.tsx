@@ -1,6 +1,6 @@
-import { createSignal, Show } from 'solid-js'
-import type { JSX } from 'solid-js'
-import { render } from 'solid-js/web'
+import { createSignal, flush, Show } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { render } from '@solidjs/web'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AlertDialog, AlertDialogBody, AlertDialogHeading } from '../src/alert-dialog.js'
 import { Drawer, DrawerBody, DrawerHeader } from '../src/drawer.js'
@@ -46,7 +46,7 @@ describe.each([
   it('retains the owner state and consumes the current callback and native form action', async () => {
     const [open, setOpen] = createSignal(true)
     const original = vi.fn()
-    const [callback, setCallback] = createSignal(original)
+    const [callback, setCallback] = createSignal(() => original)
     const dialog = renderDialog(ref => (
       <Dialog ref={ref} open={open()} onOpenChange={callback()}>
         <Heading id="heading">Review changes</Heading>
@@ -75,8 +75,10 @@ describe.each([
 
     const accept = vi.fn(() => setOpen(false))
     setCallback(() => accept)
+    flush()
     const submit = new SubmitEvent('submit', { bubbles: true, cancelable: true, submitter })
     form.dispatchEvent(submit)
+    flush()
     expect(submit.defaultPrevented).toBe(true)
     expect(accept).toHaveBeenCalledExactlyOnceWith(false, { reason: 'action', returnValue: 'saved' })
     expect(dialog.open).toBe(false)
@@ -85,6 +87,7 @@ describe.each([
     expect(accept).toHaveBeenCalledTimes(1)
 
     setOpen(true)
+    flush()
     expect(dialog.querySelector('input')).toBe(input)
     expect(input.value).toBe('Existing edit')
   })
@@ -102,12 +105,14 @@ it('updates accessible associations and dismissal settings without remounting th
 
   expect(dialog.hasAttribute('aria-labelledby')).toBe(false)
   setShowHeading(true)
+  flush()
   await Promise.resolve()
   expect(dialog.getAttribute('aria-labelledby')).toBe(dialog.querySelector('header')!.id)
   dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
   expect(request).not.toHaveBeenCalled()
 
   setNoDismiss(false)
+  flush()
   dialog.dispatchEvent(new Event('cancel', { cancelable: true }))
   expect(request).toHaveBeenCalledExactlyOnceWith(false, { reason: 'escape', returnValue: '' })
   expect(dialog.open).toBe(true)

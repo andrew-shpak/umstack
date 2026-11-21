@@ -1,6 +1,6 @@
 import '@umstack/core/css/spacer'
 import { cls } from '@umstack/core'
-import { splitProps } from 'solid-js'
+import { omit } from 'solid-js'
 
 export interface SpacerProps {
   x?: string
@@ -10,14 +10,14 @@ export interface SpacerProps {
 }
 
 export function Spacer(props: SpacerProps) {
-  const [local, others] = splitProps(props, ['x', 'y', 'inline', 'class'])
+  const others = omit(props, 'x', 'y', 'inline', 'class')
 
   return (
     <div
-      class={cls('spacer', local.class)}
-      style={{ '--spacer-x': local.x, '--spacer-y': local.y }}
+      class={cls('spacer', props.class)}
+      style={{ '--spacer-x': props.x, '--spacer-y': props.y }}
       aria-hidden="true"
-      {...(local.inline ? { 'data-inline': '' } : {})}
+      {...(props.inline ? { 'data-inline': '' } : {})}
       {...others}
     />
   )

@@ -1,6 +1,7 @@
 import '@umstack/core/css/input'
-import { splitProps, onMount, onCleanup } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { omit, onSettled, untrack } from 'solid-js'
+import type { ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
 // ---------------------------------------------------------------------------
@@ -44,7 +45,7 @@ export interface InputProps {
 // JSX namespace augmentation
 // ---------------------------------------------------------------------------
 
-declare module 'solid-js' {
+declare module '@solidjs/web' {
   namespace JSX {
     interface IntrinsicElements {
       'um-input': JSX.HTMLAttributes<HTMLElement> & {
@@ -89,58 +90,58 @@ const INPUT_LOCAL_KEYS = [
 ] as const
 
 export function Input(props: InputProps) {
-  const [local, rest] = splitProps(props, [...INPUT_LOCAL_KEYS])
+  const rest = omit(props, ...INPUT_LOCAL_KEYS)
   let el!: HTMLElement
 
-  onMount(() => {
+  onSettled(() => {
     const handleValueChange = (e: Event) => {
       const detail = (e as CustomEvent).detail
-      local.onValueChange?.(detail.value)
+      props.onValueChange?.(detail.value)
     }
 
     const handleClear = () => {
-      local.onClear?.()
+      props.onClear?.()
     }
 
     el.addEventListener('um-value-change', handleValueChange)
     el.addEventListener('um-clear', handleClear)
 
-    onCleanup(() => {
+    return () => {
       el.removeEventListener('um-value-change', handleValueChange)
       el.removeEventListener('um-clear', handleClear)
-    })
+    }
   })
 
   return (
     <um-input
       ref={(node: HTMLElement) => {
         el = node
-        local.ref?.(node)
+        untrack(() => props.ref?.(node))
       }}
-      class={local.class}
-      variant={local.variant}
-      color={local.color}
-      size={local.size}
-      radius={local.radius}
-      label-placement={local.labelPlacement}
-      type={local.type}
-      name={local.name}
-      value={local.value}
-      placeholder={local.placeholder}
-      label={local.label}
-      description={local.description}
-      error-message={local.errorMessage}
-      disabled={local.disabled || undefined}
-      readonly={local.readonly || undefined}
-      required={local.required || undefined}
-      clearable={local.clearable === false ? 'false' : undefined}
-      autocomplete={local.autocomplete}
-      minlength={local.minlength}
-      maxlength={local.maxlength}
-      min={local.min}
-      max={local.max}
-      step={local.step}
-      pattern={local.pattern}
+      class={props.class}
+      variant={props.variant}
+      color={props.color}
+      size={props.size}
+      radius={props.radius}
+      label-placement={props.labelPlacement}
+      type={props.type}
+      name={props.name}
+      value={props.value}
+      placeholder={props.placeholder}
+      label={props.label}
+      description={props.description}
+      error-message={props.errorMessage}
+      disabled={props.disabled || undefined}
+      readonly={props.readonly || undefined}
+      required={props.required || undefined}
+      clearable={props.clearable === false ? 'false' : undefined}
+      autocomplete={props.autocomplete}
+      minlength={props.minlength}
+      maxlength={props.maxlength}
+      min={props.min}
+      max={props.max}
+      step={props.step}
+      pattern={props.pattern}
       {...rest}
     />
   )

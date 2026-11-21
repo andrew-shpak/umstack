@@ -1,7 +1,8 @@
 import '@umstack/core/css/toggle-button'
 import { cls } from '@umstack/core'
 import type { ToggleVariant, SemanticColor, Size, Orientation } from '@umstack/core'
-import { splitProps, type JSX, type ParentProps } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface ToggleButtonProps extends ParentProps {
   'aria-label'?: string
@@ -19,7 +20,7 @@ export interface ToggleButtonProps extends ParentProps {
 }
 
 export function ToggleButton(props: ToggleButtonProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'variant',
     'color',
     'size',
@@ -29,26 +30,26 @@ export function ToggleButton(props: ToggleButtonProps) {
     'disableAnimation',
     'class',
     'onClick',
-    'children',
-  ])
+    'children'
+  )
 
   return (
     <button
       {...others}
       type="button"
-      class={cls('toggle-btn', local.class)}
-      aria-pressed={local.isSelected ? 'true' : 'false'}
-      data-variant={local.variant || 'default'}
-      data-color={local.color || 'default'}
-      data-size={local.size || 'md'}
-      data-selected={local.isSelected ? 'true' : undefined}
-      data-disabled={local.disabled ? 'true' : undefined}
-      {...(local.iconOnly ? { 'data-icon-only': '' } : {})}
-      {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
-      disabled={local.disabled}
-      onClick={local.onClick}
+      class={cls('toggle-btn', props.class)}
+      aria-pressed={props.isSelected ? 'true' : 'false'}
+      data-variant={props.variant || 'default'}
+      data-color={props.color || 'default'}
+      data-size={props.size || 'md'}
+      data-selected={props.isSelected ? 'true' : undefined}
+      data-disabled={props.disabled ? 'true' : undefined}
+      {...(props.iconOnly ? { 'data-icon-only': '' } : {})}
+      {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
+      disabled={props.disabled}
+      onClick={props.onClick}
     >
-      {local.children}
+      {props.children}
     </button>
   )
 }
@@ -62,16 +63,16 @@ export interface ToggleButtonGroupProps extends ParentProps {
 }
 
 export function ToggleButtonGroup(props: ToggleButtonGroupProps) {
-  const [local, others] = splitProps(props, ['orientation', 'class', 'children'])
+  const others = omit(props, 'orientation', 'class', 'children')
 
   return (
     <div
       {...others}
-      class={cls('toggle-btn-group', local.class)}
+      class={cls('toggle-btn-group', props.class)}
       role="group"
-      data-orientation={local.orientation || 'horizontal'}
+      data-orientation={props.orientation || 'horizontal'}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }

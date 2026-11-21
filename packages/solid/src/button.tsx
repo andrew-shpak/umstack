@@ -1,6 +1,7 @@
 import '@umstack/core/css/button'
-import { splitProps } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { omit } from 'solid-js'
+import type { ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
 
 // ---------------------------------------------------------------------------
@@ -47,7 +48,7 @@ export interface ButtonGroupProps extends ParentProps {
 // JSX namespace augmentation
 // ---------------------------------------------------------------------------
 
-declare module 'solid-js' {
+declare module '@solidjs/web' {
   namespace JSX {
     interface IntrinsicElements {
       'um-button': JSX.HTMLAttributes<HTMLElement> & {
@@ -91,34 +92,34 @@ const BUTTON_LOCAL_KEYS = [
 ] as const
 
 export function Button(props: ButtonProps) {
-  const [local, rest] = splitProps(props, [...BUTTON_LOCAL_KEYS])
+  const rest = omit(props, ...BUTTON_LOCAL_KEYS)
 
   return (
     <um-button
-      ref={local.ref}
-      class={local.class}
-      variant={local.variant}
-      color={local.color}
-      size={local.size}
-      radius={local.radius}
-      disabled={local.disabled || undefined}
-      loading={local.loading || undefined}
-      full-width={local.fullWidth || undefined}
-      icon-only={local.iconOnly || undefined}
-      disable-animation={local.disableAnimation || undefined}
-      disable-ripple={local.disableRipple || undefined}
-      spinner-placement={local.spinnerPlacement}
-      href={local.href}
-      type={local.type}
-      name={local.name}
-      value={local.value}
-      form={local.form}
-      title={local.title}
-      onClick={local.onClick}
+      ref={props.ref}
+      class={props.class}
+      variant={props.variant}
+      color={props.color}
+      size={props.size}
+      radius={props.radius}
+      disabled={props.disabled || undefined}
+      loading={props.loading || undefined}
+      full-width={props.fullWidth || undefined}
+      icon-only={props.iconOnly || undefined}
+      disable-animation={props.disableAnimation || undefined}
+      disable-ripple={props.disableRipple || undefined}
+      spinner-placement={props.spinnerPlacement}
+      href={props.href}
+      type={props.type}
+      name={props.name}
+      value={props.value}
+      form={props.form}
+      title={props.title}
+      onClick={props.onClick}
       {...rest}
     >
-      {local.spinner != null && <span slot="spinner">{local.spinner}</span>}
-      {local.children}
+      {props.spinner != null && <span slot="spinner">{props.spinner}</span>}
+      {props.children}
     </um-button>
   )
 }
@@ -128,19 +129,19 @@ const BUTTON_GROUP_LOCAL_KEYS = [
 ] as const
 
 export function ButtonGroup(props: ButtonGroupProps) {
-  const [local, rest] = splitProps(props, [...BUTTON_GROUP_LOCAL_KEYS])
+  const rest = omit(props, ...BUTTON_GROUP_LOCAL_KEYS)
 
   return (
     <um-button-group
-      ref={local.ref}
-      class={local.class}
-      variant={local.variant}
-      color={local.color}
-      size={local.size}
-      full-width={local.fullWidth || undefined}
+      ref={props.ref}
+      class={props.class}
+      variant={props.variant}
+      color={props.color}
+      size={props.size}
+      full-width={props.fullWidth || undefined}
       {...rest}
     >
-      {local.children}
+      {props.children}
     </um-button-group>
   )
 }

@@ -1,6 +1,7 @@
 import '@umstack/core/css/menu'
-import { splitProps } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { omit } from 'solid-js'
+import type { ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface MenuProps extends ParentProps {
   'aria-label'?: string
@@ -15,16 +16,16 @@ const MENU_LOCAL_KEYS = [
 ] as const
 
 export function Menu(props: MenuProps) {
-  const [local, rest] = splitProps(props, [...MENU_LOCAL_KEYS])
+  const rest = omit(props, ...MENU_LOCAL_KEYS)
 
   return (
     <div
-      ref={local.ref}
-      class={local.class ? `menu ${local.class}` : 'menu'}
+      ref={props.ref}
+      class={props.class ? `menu ${props.class}` : 'menu'}
       role="menu"
       {...rest}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }
@@ -48,27 +49,27 @@ const MENU_ITEM_LOCAL_KEYS = [
 ] as const
 
 export function MenuItem(props: MenuItemProps) {
-  const [local, rest] = splitProps(props, [...MENU_ITEM_LOCAL_KEYS])
+  const rest = omit(props, ...MENU_ITEM_LOCAL_KEYS)
 
   return (
     <div
-      ref={local.ref}
-      class={local.class ? `menu-item ${local.class}` : 'menu-item'}
+      ref={props.ref}
+      class={props.class ? `menu-item ${props.class}` : 'menu-item'}
       role="menuitem"
-      tabIndex={local.disabled ? -1 : 0}
-      data-active={local.active ? 'true' : undefined}
-      data-selected={local.selected ? 'true' : undefined}
-      data-disabled={local.disabled ? 'true' : undefined}
-      data-danger={local.danger ? 'true' : undefined}
-      onClick={local.onClick}
+      tabindex={props.disabled ? -1 : 0}
+      data-active={props.active ? 'true' : undefined}
+      data-selected={props.selected ? 'true' : undefined}
+      data-disabled={props.disabled ? 'true' : undefined}
+      data-danger={props.danger ? 'true' : undefined}
+      onClick={props.onClick}
       {...rest}
     >
-      {local.icon && <span class="menu-item-icon">{local.icon}</span>}
+      {props.icon && <span class="menu-item-icon">{props.icon}</span>}
       <span class="menu-item-content">
-        {local.children}
-        {local.description && <span class="menu-item-description">{local.description}</span>}
+        {props.children}
+        {props.description && <span class="menu-item-description">{props.description}</span>}
       </span>
-      {local.shortcut && <span class="menu-item-shortcut">{local.shortcut}</span>}
+      {props.shortcut && <span class="menu-item-shortcut">{props.shortcut}</span>}
     </div>
   )
 }
@@ -83,16 +84,16 @@ const MENU_SECTION_LOCAL_KEYS = [
 ] as const
 
 export function MenuSection(props: MenuSectionProps) {
-  const [local, rest] = splitProps(props, [...MENU_SECTION_LOCAL_KEYS])
+  const rest = omit(props, ...MENU_SECTION_LOCAL_KEYS)
 
   return (
     <div
-      class={local.class ? `menu-section ${local.class}` : 'menu-section'}
+      class={props.class ? `menu-section ${props.class}` : 'menu-section'}
       role="group"
       {...rest}
     >
-      {local.title && <div class="menu-section-title">{local.title}</div>}
-      {local.children}
+      {props.title && <div class="menu-section-title">{props.title}</div>}
+      {props.children}
     </div>
   )
 }

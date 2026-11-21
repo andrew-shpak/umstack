@@ -1,11 +1,5 @@
-import {
-  createUniqueId,
-  createSignal,
-  createEffect,
-  onMount,
-  onCleanup,
-} from 'solid-js'
-import type { JSX } from 'solid-js'
+import { createUniqueId } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 import { cls, statDirectionLabels, statDirectionSymbols } from '@umstack/core'
 import type { StatOptions } from '@umstack/core'
 import '@umstack/core/css/stat'

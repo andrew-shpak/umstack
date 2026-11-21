@@ -1,6 +1,7 @@
 import '@umstack/core/css/listbox'
-import { splitProps } from 'solid-js'
-import type { JSX, ParentProps } from 'solid-js'
+import { omit } from 'solid-js'
+import type { ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface ListboxProps extends ParentProps {
   'aria-label'?: string
@@ -16,17 +17,17 @@ const LISTBOX_LOCAL_KEYS = [
 ] as const
 
 export function Listbox(props: ListboxProps) {
-  const [local, rest] = splitProps(props, [...LISTBOX_LOCAL_KEYS])
+  const rest = omit(props, ...LISTBOX_LOCAL_KEYS)
 
   return (
     <div
-      ref={local.ref}
-      class={local.class ? `listbox ${local.class}` : 'listbox'}
+      ref={props.ref}
+      class={props.class ? `listbox ${props.class}` : 'listbox'}
       role="listbox"
-      aria-multiselectable={local.selectionMode === 'multiple' || undefined}
+      aria-multiselectable={props.selectionMode === 'multiple' ? 'true' : undefined}
       {...rest}
     >
-      {local.children}
+      {props.children}
     </div>
   )
 }
@@ -49,27 +50,27 @@ const LISTBOX_ITEM_LOCAL_KEYS = [
 ] as const
 
 export function ListboxItem(props: ListboxItemProps) {
-  const [local, rest] = splitProps(props, [...LISTBOX_ITEM_LOCAL_KEYS])
+  const rest = omit(props, ...LISTBOX_ITEM_LOCAL_KEYS)
 
   return (
     <div
-      ref={local.ref}
-      class={local.class ? `listbox-item ${local.class}` : 'listbox-item'}
+      ref={props.ref}
+      class={props.class ? `listbox-item ${props.class}` : 'listbox-item'}
       role="option"
-      aria-selected={local.selected || undefined}
-      data-selected={local.selected ? 'true' : undefined}
-      data-active={local.active ? 'true' : undefined}
-      data-disabled={local.disabled ? 'true' : undefined}
-      tabIndex={local.disabled ? -1 : 0}
-      onClick={local.onClick}
+      aria-selected={props.selected ? 'true' : undefined}
+      data-selected={props.selected ? 'true' : undefined}
+      data-active={props.active ? 'true' : undefined}
+      data-disabled={props.disabled ? 'true' : undefined}
+      tabindex={props.disabled ? -1 : 0}
+      onClick={props.onClick}
       {...rest}
     >
-      {local.startContent && <span class="listbox-item-start">{local.startContent}</span>}
+      {props.startContent && <span class="listbox-item-start">{props.startContent}</span>}
       <span class="listbox-item-content">
-        {local.children}
-        {local.description && <span class="listbox-item-description">{local.description}</span>}
+        {props.children}
+        {props.description && <span class="listbox-item-description">{props.description}</span>}
       </span>
-      {local.endContent && <span class="listbox-item-end">{local.endContent}</span>}
+      {props.endContent && <span class="listbox-item-end">{props.endContent}</span>}
     </div>
   )
 }
@@ -84,16 +85,16 @@ const LISTBOX_SECTION_LOCAL_KEYS = [
 ] as const
 
 export function ListboxSection(props: ListboxSectionProps) {
-  const [local, rest] = splitProps(props, [...LISTBOX_SECTION_LOCAL_KEYS])
+  const rest = omit(props, ...LISTBOX_SECTION_LOCAL_KEYS)
 
   return (
     <div
-      class={local.class ? `listbox-section ${local.class}` : 'listbox-section'}
+      class={props.class ? `listbox-section ${props.class}` : 'listbox-section'}
       role="group"
       {...rest}
     >
-      {local.title && <div class="listbox-section-title">{local.title}</div>}
-      {local.children}
+      {props.title && <div class="listbox-section-title">{props.title}</div>}
+      {props.children}
     </div>
   )
 }

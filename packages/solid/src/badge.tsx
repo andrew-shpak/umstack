@@ -1,7 +1,7 @@
 import '@umstack/core/css/badge'
 import { cls } from '@umstack/core'
 import type { BadgeVariant, SemanticColor, Size, BadgePlacement, BadgeShape } from '@umstack/core'
-import { splitProps, type ParentProps } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
 
 export interface BadgeProps extends ParentProps {
   content?: string | number
@@ -18,32 +18,32 @@ export interface BadgeProps extends ParentProps {
 }
 
 export function Badge(props: BadgeProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'content', 'variant', 'color', 'size', 'placement', 'shape',
     'invisible', 'dot', 'showOutline', 'disableAnimation',
-    'class', 'children',
-  ])
+    'class', 'children'
+  )
 
-  const contentStr = () => local.content != null ? String(local.content) : ''
+  const contentStr = () => props.content != null ? String(props.content) : ''
   const isOneChar = () => contentStr().length === 1
 
   return (
-    <div class={cls('badge-wrapper', local.class)} {...others}>
-      {local.children}
+    <div class={cls('badge-wrapper', props.class)} {...others}>
+      {props.children}
       <span
         class="badge"
-        data-variant={local.variant}
-        data-color={local.color}
-        data-size={local.size}
-        data-placement={local.placement}
-        data-shape={local.shape}
-        data-invisible={local.invisible ? 'true' : undefined}
-        data-show-outline={local.showOutline === false ? 'false' : undefined}
-        {...(local.dot ? { 'data-dot': '' } : {})}
-        {...(isOneChar() && !local.dot ? { 'data-one-char': '' } : {})}
-        {...(local.disableAnimation ? { 'data-disable-animation': '' } : {})}
+        data-variant={props.variant}
+        data-color={props.color}
+        data-size={props.size}
+        data-placement={props.placement}
+        data-shape={props.shape}
+        data-invisible={props.invisible ? 'true' : undefined}
+        data-show-outline={props.showOutline === false ? 'false' : undefined}
+        {...(props.dot ? { 'data-dot': '' } : {})}
+        {...(isOneChar() && !props.dot ? { 'data-one-char': '' } : {})}
+        {...(props.disableAnimation ? { 'data-disable-animation': '' } : {})}
       >
-        {local.dot ? null : contentStr()}
+        {props.dot ? null : contentStr()}
       </span>
     </div>
   )

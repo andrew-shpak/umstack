@@ -1,7 +1,8 @@
 import '@umstack/core/css/breadcrumbs'
 import { cls } from '@umstack/core'
 import type { BreadcrumbUnderline, SemanticColor, Size, Radius } from '@umstack/core'
-import { splitProps, type JSX, type ParentProps } from 'solid-js'
+import { omit, type ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export interface BreadcrumbsProps extends ParentProps {
   size?: Size
@@ -13,22 +14,22 @@ export interface BreadcrumbsProps extends ParentProps {
 }
 
 export function Breadcrumbs(props: BreadcrumbsProps) {
-  const [local, others] = splitProps(props, [
-    'size', 'radius', 'color', 'underline', 'disabled', 'class', 'children',
-  ])
+  const others = omit(props,
+    'size', 'radius', 'color', 'underline', 'disabled', 'class', 'children'
+  )
 
   return (
     <nav aria-label="Breadcrumb">
       <ol
-        class={cls('breadcrumbs', local.class)}
-        data-size={local.size}
-        data-radius={local.radius}
-        data-color={local.color}
-        data-underline={local.underline}
-        data-disabled={local.disabled ? 'true' : undefined}
+        class={cls('breadcrumbs', props.class)}
+        data-size={props.size}
+        data-radius={props.radius}
+        data-color={props.color}
+        data-underline={props.underline}
+        data-disabled={props.disabled ? 'true' : undefined}
         {...others}
       >
-        {local.children}
+        {props.children}
       </ol>
     </nav>
   )
@@ -45,29 +46,29 @@ export interface BreadcrumbItemProps extends ParentProps {
 }
 
 export function BreadcrumbItem(props: BreadcrumbItemProps) {
-  const [local, others] = splitProps(props, [
+  const others = omit(props,
     'href', 'isCurrent', 'disabled', 'separator', 'startContent',
-    'endContent', 'class', 'children',
-  ])
+    'endContent', 'class', 'children'
+  )
 
   return (
     <li
-      class={cls('breadcrumb-item', local.class)}
-      {...(local.isCurrent ? { 'data-current': '', 'aria-current': 'page' as const } : {})}
+      class={cls('breadcrumb-item', props.class)}
+      {...(props.isCurrent ? { 'data-current': '', 'aria-current': 'page' as const } : {})}
       {...others}
     >
-      {local.startContent}
-      {local.href && !local.isCurrent ? (
-        <a class="breadcrumb-link" href={local.href}>
-          {local.children}
+      {props.startContent}
+      {props.href && !props.isCurrent ? (
+        <a class="breadcrumb-link" href={props.href}>
+          {props.children}
         </a>
       ) : (
-        <span>{local.children}</span>
+        <span>{props.children}</span>
       )}
-      {local.endContent}
-      {!local.isCurrent && (
+      {props.endContent}
+      {!props.isCurrent && (
         <span class="breadcrumb-separator" aria-hidden="true">
-          {local.separator ?? (
+          {props.separator ?? (
             <svg
               viewBox="0 0 24 24"
               width="1em"

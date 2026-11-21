@@ -1,11 +1,4 @@
-import {
-  createUniqueId,
-  createSignal,
-  createEffect,
-  onMount,
-  onCleanup,
-} from 'solid-js'
-import type { JSX } from 'solid-js'
+import { createUniqueId, createSignal, createEffect, onCleanup, untrack } from 'solid-js'
 import { cls, CopyController } from '@umstack/core'
 import type { CopyButtonOptions, CopyState } from '@umstack/core'
 import '@umstack/core/css/button'
@@ -25,11 +18,7 @@ export function CopyButton(p: CopyButtonProps) {
     onCopy: (text) => p.onCopy?.(text),
     onCopyError: (error, text) => p.onCopyError?.(error, text),
   })
-  createEffect(() => {
-    p.text
-    p.disabled
-    controller.sync()
-  })
+  createEffect(() => [p.text, p.disabled], () => untrack(() => { controller.sync() }))
   onCleanup(() => controller.dispose())
   const copy = () => controller.copy()
   const feedback = () =>
@@ -47,7 +36,7 @@ export function CopyButton(p: CopyButtonProps) {
         class={cls('btn', 'copy-button', p.class)}
         title={p.title}
         disabled={p.disabled || !p.text || state() === 'pending'}
-        aria-busy={state() === 'pending' || undefined}
+        aria-busy={state() === 'pending' ? 'true' : undefined}
         aria-label={p.iconOnly ? feedback() || p.label || 'Copy' : undefined}
         aria-describedby={id}
         data-state={state()}
