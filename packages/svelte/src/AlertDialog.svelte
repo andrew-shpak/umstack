@@ -1,28 +1,25 @@
 <script lang="ts">
   import '@umstack/core/css/alert-dialog'
   import type { AlertDialogSize, ModalPlacement, ModalBackdrop } from '@umstack/core/types'
-  import type { Snippet } from 'svelte'
+  import { attachDialog, type DialogProps } from './dialog.svelte.js'
 
-  interface Props {
-    'aria-label'?: string
-    'aria-labelledby'?: string
-    'aria-describedby'?: string
-    open?: boolean
+  interface Props extends DialogProps {
     size?: AlertDialogSize
     placement?: ModalPlacement
     backdrop?: ModalBackdrop
     noDismiss?: boolean
     noKeyboardDismiss?: boolean
     disableAnimation?: boolean
-    children?: Snippet
-    onOpenChange?: (open: boolean) => void
   }
 
+  const id = $props.id()
   let {
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledby,
     'aria-describedby': ariaDescribedby,
     open = $bindable(false),
+    initialFocus,
+    restoreFocus,
     size = 'sm',
     placement = 'center',
     backdrop = 'opaque',
@@ -33,51 +30,33 @@
     onOpenChange,
   }: Props = $props()
 
-  let dialogRef: HTMLDialogElement | undefined = $state(undefined)
-
-  $effect(() => {
-    if (!dialogRef) return
-    if (open) {
-      if (!dialogRef.open) {
-        dialogRef.showModal()
-      }
-    } else {
-      if (dialogRef.open) {
-        dialogRef.close()
-      }
-    }
-  })
-
-  function handleCancel(event: Event) {
-    event.preventDefault()
-    if (!noKeyboardDismiss) {
+  const bindDialog = attachDialog(id, 'alert-dialog', () => ({
+    open,
+    initialFocus,
+    restoreFocus,
+    label: ariaLabel,
+    labelledBy: ariaLabelledby,
+    describedBy: ariaDescribedby,
+    dismissable: !noDismiss,
+    keyboardDismissDisabled: noKeyboardDismiss,
+    onRequestClose: (reason, returnValue) => {
       open = false
-      onOpenChange?.(false)
-    }
-  }
-
-  function handleBackdropClick(event: MouseEvent) {
-    if (noDismiss) return
-    if (event.target === dialogRef) {
-      open = false
-      onOpenChange?.(false)
-    }
-  }
+      onOpenChange?.(false, { reason, returnValue })
+    },
+  }))
 </script>
 
 <dialog
-    aria-label={ariaLabel}
-    aria-labelledby={ariaLabelledby}
-    aria-describedby={ariaDescribedby}
-  bind:this={dialogRef}
+  {@attach bindDialog}
+  aria-label={ariaLabel}
+  aria-labelledby={ariaLabelledby}
+  aria-describedby={ariaDescribedby}
   class="alert-dialog"
   role="alertdialog"
   data-size={size}
   data-placement={placement}
   data-backdrop={backdrop}
   data-disable-animation={disableAnimation || undefined}
-  oncancel={handleCancel}
-  onclick={handleBackdropClick}
 >
   {#if children}{@render children()}{/if}
 </dialog>
