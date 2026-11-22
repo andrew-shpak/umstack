@@ -7,25 +7,36 @@ let cleanup = () => {}
 beforeEach(() => vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true))
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.replaceChildren() })
 
-function mount(initial: { firstId?: string; selectedKey?: string; onSelectionChange?: (key: string) => void } = {}) {
+interface FixtureOptions {
+  firstId?: string
+  firstDisabled?: boolean
+  defaultSelectedKey?: string
+  selectedKey?: string
+  onSelectionChange?: (key: string) => void
+}
+
+function mount(initial: FixtureOptions = { defaultSelectedKey: 'first' }) {
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)
+  const submit = vi.fn()
   let options = initial
   const draw = () => act(() => root.render(<StrictMode>
-    <Tabs defaultSelectedKey="first" selectedKey={options.selectedKey} onSelectionChange={options.onSelectionChange}>
-      <TabList ariaLabel="Examples">
-        <Tab id={options.firstId ?? 'first'}>First</Tab>
-        <Tab id="blocked" disabled>Blocked</Tab>
-        <Tab id="last">Last</Tab>
-      </TabList>
-      <TabPanel id={options.firstId ?? 'first'}>First panel</TabPanel>
-      <TabPanel id="last">Last panel</TabPanel>
-    </Tabs>
+    <form onSubmit={event => { event.preventDefault(); submit() }}>
+      <Tabs defaultSelectedKey={options.defaultSelectedKey} selectedKey={options.selectedKey} onSelectionChange={options.onSelectionChange}>
+        <TabList ariaLabel="Examples">
+          <Tab id={options.firstId ?? 'first'} disabled={options.firstDisabled}>First</Tab>
+          <Tab id="blocked" disabled>Blocked</Tab>
+          <Tab id="last">Last</Tab>
+        </TabList>
+        <TabPanel id={options.firstId ?? 'first'}>First panel</TabPanel>
+        <TabPanel id="last">Last panel</TabPanel>
+      </Tabs>
+    </form>
   </StrictMode>))
   draw()
   cleanup = () => act(() => root.unmount())
-  return { container, update: (next: typeof initial) => { options = { ...options, ...next }; draw() } }
+  return { container, submit, update: (next: FixtureOptions) => { options = { ...options, ...next }; draw() } }
 }
 
 function keydown(target: HTMLElement, key: string) {
@@ -60,7 +71,7 @@ it('skips collection scans for unrelated keys and navigates enabled tabs with wr
   expect(scan).toHaveBeenCalledTimes(4)
 })
 
-it('keeps tab registrations stable through selection updates and cleans up changed IDs and unmounts', () => {
+it('keeps tab registrations stable through selection updates and cleans up changed IDs and unmounts', async () => {
   const registrations = vi.spyOn(Map.prototype, 'set')
   const removals = vi.spyOn(Map.prototype, 'delete')
   const { container, update } = mount({ selectedKey: 'first' })
@@ -74,7 +85,7 @@ it('keeps tab registrations stable through selection updates and cleans up chang
   expect(tabRegistrations()).toHaveLength(0)
   expect(removals.mock.calls.filter(([key]) => ['first', 'blocked', 'last'].includes(key as string))).toHaveLength(0)
 
-  update({ firstId: 'renamed', selectedKey: 'renamed' })
+  await act(async () => update({ firstId: 'renamed', selectedKey: 'renamed' }))
   expect(tabRegistrations().map(([key]) => key)).toEqual(['renamed'])
   expect(removals).toHaveBeenCalledWith('first')
   expect(container.querySelector('[data-key="renamed"]')?.getAttribute('aria-selected')).toBe('true')
@@ -97,4 +108,45 @@ it('preserves controlled selection requests and current callbacks', () => {
   expect(currentChange).toHaveBeenCalledExactlyOnceWith('first')
   act(() => container.querySelector<HTMLButtonElement>('[data-key="blocked"]')!.click())
   expect(currentChange).toHaveBeenCalledOnce()
+})
+
+it('selects the first enabled tab by default and keeps activation inside the form', () => {
+  const change = vi.fn()
+  const { container, submit } = mount({ firstDisabled: true, onSelectionChange: change })
+  const first = container.querySelector<HTMLButtonElement>('[role="tab"][data-key="first"]')!
+  const last = container.querySelector<HTMLButtonElement>('[role="tab"][data-key="last"]')!
+  const firstPanel = container.querySelector<HTMLDivElement>('[role="tabpanel"][data-key="first"]')!
+  const lastPanel = container.querySelector<HTMLDivElement>('[role="tabpanel"][data-key="last"]')!
+
+  expect(first.getAttribute('aria-selected')).toBe('false')
+  expect(first.tabIndex).toBe(-1)
+  expect(firstPanel.hidden).toBe(true)
+  expect(last.getAttribute('aria-selected')).toBe('true')
+  expect(last.getAttribute('aria-controls')).toBe(lastPanel.id)
+  expect(lastPanel.getAttribute('aria-labelledby')).toBe(last.id)
+  expect(last.tabIndex).toBe(0)
+  expect(lastPanel.hidden).toBe(false)
+  expect(change).not.toHaveBeenCalled()
+  act(() => last.click())
+  expect(submit).not.toHaveBeenCalled()
+})
+
+it('replaces an unavailable uncontrolled selection without treating it as user input', async () => {
+  const change = vi.fn()
+  const { container, update } = mount({ defaultSelectedKey: 'first', onSelectionChange: change })
+  await act(async () => update({ firstDisabled: true }))
+  expect(container.querySelector('[role="tab"][data-key="last"]')?.getAttribute('aria-selected')).toBe('true')
+  await act(async () => update({ firstDisabled: false }))
+  expect(container.querySelector('[role="tab"][data-key="last"]')?.getAttribute('aria-selected')).toBe('true')
+  expect(change).not.toHaveBeenCalled()
+})
+
+it('keeps a keyboard tab stop while the owner selects an unavailable tab', () => {
+  const change = vi.fn()
+  const { container } = mount({ selectedKey: 'blocked', onSelectionChange: change })
+  const first = container.querySelector<HTMLButtonElement>('[role="tab"][data-key="first"]')!
+  expect(first.tabIndex).toBe(0)
+  expect(container.querySelector('[role="tab"][aria-selected="true"]')).toBeNull()
+  expect(container.querySelector('[role="tabpanel"]:not([hidden])')).toBeNull()
+  expect(change).not.toHaveBeenCalled()
 })

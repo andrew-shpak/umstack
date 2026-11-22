@@ -1,6 +1,6 @@
 import '@umstack/core/css/select'
 import { Component, input, model, output, signal, computed, viewChild, afterNextRender, afterRenderEffect, DestroyRef, inject, ElementRef, ChangeDetectionStrategy } from '@angular/core'
-import { NativeSelectController } from '@umstack/core'
+import { mergeAriaIds, NativeSelectController } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 
 let selectCounter = 0
@@ -20,8 +20,10 @@ let selectCounter = 0
         @if (label() && labelPlacement() === 'inside') { <label [for]="id" class="select-label">{{ label() }}</label> }
         <div class="select-control-row">
           <select #field [id]="id" class="select-native" [attr.name]="name()" [value]="resolvedValue()"
-            [disabled]="disabled()" [required]="required()" [attr.aria-label]="label() ? null : placeholder()"
-            [attr.aria-invalid]="errorMessage() ? true : null" [attr.aria-describedby]="errorMessage() || description() ? id + '-helper' : null">
+            [disabled]="disabled()" [required]="required()"
+            [attr.aria-label]="ariaLabel() ?? (label() ? null : placeholder())" [attr.aria-labelledby]="ariaLabelledby()"
+            [attr.aria-invalid]="errorMessage() ? true : null"
+            [attr.aria-describedby]="mergeAriaIds(errorMessage() || description() ? id + '-helper' : undefined, ariaDescribedby())">
             <option value="">{{ placeholder() || '' }}</option>
             @if (missingOption()) { <option [value]="resolvedValue()" hidden></option> }
             @for (option of nativeOptions(); track option.value) {
@@ -54,11 +56,15 @@ export class UmSelect {
   disabled = input(false)
   required = input(false)
   clearable = input(false)
+  readonly ariaLabel = input<string>(undefined, { alias: 'aria-label' })
+  readonly ariaLabelledby = input<string>(undefined, { alias: 'aria-labelledby' })
+  readonly ariaDescribedby = input<string>(undefined, { alias: 'aria-describedby' })
 
   selectionChange = output<{ value: string; label: string }>()
 
 
   readonly id = `um-select-${selectCounter++}`
+  protected readonly mergeAriaIds = mergeAriaIds
   private readonly field = viewChild<ElementRef<HTMLSelectElement>>('field')
   private readonly revision = signal(0)
   readonly controller = new NativeSelectController({

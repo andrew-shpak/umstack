@@ -85,15 +85,21 @@ document.addEventListener('keydown', (event) => {
   }
 })
 
-function navigate(slug: string) {
-  location.hash = slug
-  if (navigationOpen) {
-    setNavigationOpen(false)
-    mainEl.focus({ preventScroll: true })
-  }
+function focusRoute() {
+  setNavigationOpen(false)
+  mainEl.focus({ preventScroll: true })
 }
 
-let sidebar = renderSidebar(sidebarEl, navigate)
+function followCurrentRoute(event: MouseEvent) {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+  const link = event.target instanceof Element ? event.target.closest('a') : null
+  if (link?.hash !== location.hash) return
+
+  event.preventDefault()
+  focusRoute()
+}
+
+let sidebar = renderSidebar(sidebarEl)
 setNavigationOpen(false)
 
 function route() {
@@ -106,37 +112,35 @@ function route() {
     document.title = `${gettingStartedLabel()} — umstack`
     sidebar.setActive(null)
     renderGettingStarted(mainEl)
-    mainEl.scrollTo(0, 0)
   } else if (entry) {
     sidebar.setActive(slug)
     renderComponentPage(mainEl, entry)
-    mainEl.scrollTo(0, 0)
   } else {
     sidebar.setActive(null)
-    renderHome(mainEl, navigate)
+    renderHome(mainEl)
   }
+  mainEl.scrollTo({ top: 0, left: 0, behavior: 'instant' })
 }
 
 subscribeLocale(() => {
   const query = sidebar.getQuery()
   sidebar.dispose()
-  sidebar = renderSidebar(sidebarEl, navigate, query)
+  sidebar = renderSidebar(sidebarEl, query)
   renderSettings()
   route()
   setNavigationOpen(navigationOpen)
 })
 
-window.addEventListener('hashchange', route)
+window.addEventListener('hashchange', () => {
+  route()
+  focusRoute()
+})
+sidebarEl.addEventListener('click', followCurrentRoute)
+document.querySelector<HTMLAnchorElement>('.topbar__brand')!.addEventListener('click', followCurrentRoute)
 document.getElementById('skip-link')?.addEventListener('click', (event) => {
   event.preventDefault()
   setNavigationOpen(false)
   mainEl.focus()
-})
-document.querySelector('.topbar__brand')!.addEventListener('click', () => {
-  if (navigationOpen) {
-    setNavigationOpen(false)
-    mainEl.focus({ preventScroll: true })
-  }
 })
 renderSettings()
 route()

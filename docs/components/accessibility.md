@@ -44,6 +44,16 @@ built-in feedback. Use application-specific labels for multiple controls of the
 same kind. Table names go on the native table. Modal headings and body text
 should use the existing dialog title/description associations.
 
+Select forwards explicit names and descriptions to the native combobox across
+all seven adapters. The author’s description remains associated when the field
+switches between its instructions and an error. See the [Select guide](select/AGENTS.md)
+for framework examples.
+
+React and Solid Tabs use the first enabled tab as the initial selection when
+the application omits a selection. Each tab exposes its selected state and the
+matching panel. A controlled owner with an unavailable selection still has a
+keyboard entry point. See the [Tabs guide](tabs/AGENTS.md).
+
 Tooltips describe their focusable descendants, including controls added after
 mount, and release those associations on disable or disposal. Existing
 application descriptions remain attached.
@@ -66,12 +76,13 @@ application descriptions remain attached.
 The accessibility regression suites mount real controls in jsdom for React,
 Remix, Vue, Svelte, Solid and Web Components. They cover name forwarding, label
 and description associations, dynamic updates, and cleanup. Core tests cover
-ID merging and tooltip bindings. Angular changes receive type/build checks;
-these do not establish Angular template/runtime behavior.
+ID merging and tooltip bindings. The compiled Angular Select regression mounts
+the published entry and checks native names and descriptions.
 
 The shared stylesheet is source-tested for focus and forced-colors coverage.
-This is not a claim of WCAG conformance. Real keyboard navigation, focus
-visibility and clipping, forced-colors rendering, zoom/reflow, native top-layer
-behavior, color contrast, and screen-reader announcements still require browser
-and assistive-technology testing with the application's actual composition and
-theme. No browser automation is implied by the jsdom tests.
+Chromium tests exercise keyboard navigation, focused controls, forced colors,
+reduced motion, and selected native overlay states. The axe suite scans the
+catalog, getting-started guide, dark mobile navigation with Select, and an open
+modal for machine-detectable WCAG A and AA rules. Screen-reader announcements,
+full reflow and contrast review, and conformance still require testing with
+assistive technology in the application’s actual composition and theme.

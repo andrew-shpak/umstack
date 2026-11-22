@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import '@umstack/core/css/select'
 import { ref, computed, watchEffect, onMounted, onUnmounted, useId } from 'vue'
-import { NativeSelectController } from '@umstack/core'
+import { mergeAriaIds, NativeSelectController } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 
 const props = withDefaults(defineProps<{
@@ -15,6 +15,9 @@ const props = withDefaults(defineProps<{
   placeholder?: string
   description?: string
   errorMessage?: string
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   defaultValue?: string
   options?: SelectOption[]
   disabled?: boolean
@@ -64,8 +67,9 @@ onUnmounted(() => dispose())
       <label v-if="label && labelPlacement === 'inside'" :for="id" class="select-label">{{ label }}</label>
       <div class="select-control-row">
         <select ref="field" :id="id" class="select-native" :name="name" :value="resolvedValue" :disabled="disabled" :required="required"
-          :aria-label="label ? undefined : placeholder" :aria-invalid="errorMessage ? true : undefined"
-          :aria-describedby="errorMessage || description ? helperId : undefined">
+          :aria-label="ariaLabel ?? (label ? undefined : placeholder)" :aria-labelledby="ariaLabelledby"
+          :aria-invalid="errorMessage ? true : undefined"
+          :aria-describedby="mergeAriaIds(errorMessage || description ? helperId : undefined, ariaDescribedby)">
           <option value="">{{ placeholder ?? '' }}</option>
           <option v-if="resolvedValue && !options.some(option => option.value === resolvedValue)" :value="resolvedValue" hidden />
           <option v-for="option in options.filter(option => option.value !== '')" :key="option.value" :value="option.value" :disabled="option.disabled">{{ option.label }}</option>

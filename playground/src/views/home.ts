@@ -4,10 +4,7 @@ import { hasPreview } from '../previews'
 import { categoryLabel, componentCount, t, translateDescription } from '../i18n'
 import { el, clear, statusBadge } from '../ui'
 
-export function renderHome(
-  container: HTMLElement,
-  onSelect: (slug: string) => void,
-) {
+export function renderHome(container: HTMLElement) {
   clear(container)
 
   const stableCount = registry.filter((entry) => entry.status === 'stable').length
@@ -21,7 +18,7 @@ export function renderHome(
     el('h1', { className: 'home__title' }, t('home.title')),
     el('p', { className: 'home__intro' }, t('home.intro')),
     el('div', { className: 'home__actions' },
-      el('button', { type: 'button', onClick: () => onSelect('umsystem-workflow') }, t('home.openWorkflow')),
+      el('a', { href: '#umsystem-workflow' }, t('home.openWorkflow')),
       el('button', { type: 'button', onClick: () => {
         const catalog = container.querySelector<HTMLElement>('#component-catalog')
         catalog?.scrollIntoView({ block: 'start' })
@@ -59,8 +56,8 @@ export function renderHome(
     const grid = el('div', { className: 'home__grid' })
     for (const item of items) {
       grid.append(el(
-        'button',
-        { className: 'home__card', type: 'button', onClick: () => onSelect(item.slug) },
+        'a',
+        { className: 'home__card', href: `#${item.slug}` },
         el('div', { className: 'home__card-header' },
           el('span', { className: 'home__card-name' }, item.name),
           statusBadge(item.status),

@@ -146,6 +146,7 @@ import './css/stepper.css'
 import './css/nav-link.css'
 export { accessibilityAttributes, mergeAriaIds, syncAriaAttributes, describeTooltipTrigger } from './a11y.js'
 export type { AccessibilityProps } from './a11y.js'
+export { createMediaQuery, reducedMotionQuery } from './media-query.js'
 import './css/a11y.css'
 
 export * from './application-components.js'

@@ -79,20 +79,83 @@ test.describe('Playground navigation and settings', () => {
     await expect(page).toHaveURL(/#button$/)
   })
 
+  test('desktop sidebar links preserve new tabs and enter the new page with the keyboard', async ({ page, context }) => {
+    await page.goto('/#button')
+    const sidebar = page.getByRole('navigation', { name: 'Components', exact: true })
+    const inputLink = sidebar.getByRole('link', { name: 'Input', exact: true })
+
+    const [otherTab] = await Promise.all([
+      context.waitForEvent('page'),
+      inputLink.click({ modifiers: ['ControlOrMeta'] }),
+    ])
+    await expect(otherTab).toHaveURL(/#input$/)
+    await expect(page).toHaveURL(/#button$/)
+    await otherTab.close()
+
+    await inputLink.press('Enter')
+    await expect(page.getByRole('heading', { name: 'Input', exact: true, level: 1 })).toBeVisible()
+    await expect(inputLink).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('main')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('combobox', { name: 'Preview width' })).toBeFocused()
+  })
+
+  test('home catalog links navigate by keyboard and move focus into the loaded page', async ({ page }) => {
+    await page.goto('/')
+    const main = page.getByRole('main')
+    const card = main.getByRole('link').filter({ has: page.getByText('Button', { exact: true }) })
+    await expect(card).toHaveAttribute('href', '#button')
+    await card.press('Enter')
+    await expect(page).toHaveURL(/#button$/)
+    await expect(main.getByRole('heading', { name: 'Button', exact: true, level: 1 })).toBeVisible()
+    await expect(main).toBeFocused()
+  })
+
   test('search hides unmatched links and Escape restores the catalog', async ({ page }) => {
     await page.goto('/#button')
     const sidebar = page.getByRole('navigation', { name: 'Components', exact: true })
     await page.keyboard.press('/')
     const search = sidebar.getByRole('searchbox', { name: 'Search components' })
+    const feedback = sidebar.getByRole('status')
     await expect(search).toBeFocused()
+    await expect(feedback).toBeEmpty()
     await search.fill('no-component-matches-this-query')
-    await expect(sidebar.getByRole('status')).toHaveText('No components found. Try another search.')
+    await expect(feedback).toHaveText('No components found. Try another search.')
     await expect(sidebar.getByRole('link')).toHaveCount(0)
     await page.keyboard.press('Escape')
     await expect(search).toHaveValue('')
-    await expect(sidebar.getByRole('status')).toBeHidden()
+    await expect(feedback).toBeEmpty()
     await expect(sidebar.getByRole('link', { name: 'Button', exact: true })).toBeVisible()
-    await expect(search).not.toBeFocused()
+    await expect(search).toBeFocused()
+  })
+
+  test('preview width constrains the demo and keyboard reset restores its initial state', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/#switch')
+    const width = page.getByRole('combobox', { name: 'Preview width' })
+    const viewport = page.locator('.preview__viewport')
+    const control = viewport.getByRole('switch', { name: 'Unchecked', exact: true })
+    const reset = page.getByRole('button', { name: 'Reset demo', exact: true })
+    const feedback = page.locator('.preview__feedback')
+
+    await expect(width).toHaveValue('full')
+    await expect.poll(() => viewport.evaluate(node => node.getBoundingClientRect().width)).toBeGreaterThan(375)
+    await width.selectOption('375')
+    await expect(viewport).toHaveCSS('width', '375px')
+    expect(await page.evaluate(() => window.innerWidth)).toBe(1440)
+    await expect(control).not.toBeChecked()
+    await control.press('Space')
+    await expect(control).toBeChecked()
+
+    await expect(feedback).toHaveRole('status')
+    await expect(feedback).toBeEmpty()
+    await reset.press('Enter')
+    await expect(control).toBeVisible()
+    await expect(control).not.toBeChecked()
+    await expect(reset).toBeFocused()
+    await expect(width).toHaveValue('375')
+    await expect(viewport).toHaveCSS('width', '375px')
+    await expect(feedback).toHaveText('Demo reset to its initial state.')
   })
 
   test('locale changes preserve the filter and current route and persist across reloads', async ({ page }) => {

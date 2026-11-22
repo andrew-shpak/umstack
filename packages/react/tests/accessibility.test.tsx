@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { NumberInput } from '../src/number-input.js'
 import { Textarea } from '../src/textarea.js'
 import { Slider } from '../src/slider.js'
+import { Select } from '../src/select.js'
 import { Button } from '../src/button.js'
 import { UmButton } from '../../web/src/elements/um-button.js'
 
@@ -11,12 +12,12 @@ customElements.define('um-button', UmButton)
 beforeEach(() => { (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true })
 afterEach(() => document.body.replaceChildren())
 
-it.each([NumberInput, Textarea, Slider])('labels the native field and keeps author descriptions', async Component => {
+it.each([NumberInput, Textarea, Slider, Select])('labels the native field and keeps author descriptions', async Component => {
   const container = document.createElement('div'); document.body.append(container)
   const root = createRoot(container)
   try {
     await act(() => root.render(<Component label="Quantity" aria-describedby="external-help" />))
-    const input = container.querySelector('input, textarea')!
+    const input = container.querySelector('input, textarea, select')!
     expect(container.querySelector('label')!.htmlFor).toBe(input.id)
     expect(input.id).not.toBe('')
     expect(input.getAttribute('aria-describedby')).toContain('external-help')

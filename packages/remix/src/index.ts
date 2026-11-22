@@ -241,3 +241,4 @@ export { NavLink } from './nav-link'
 export type { NavLinkSetup, NavLinkProps } from './nav-link'
 
 export type { NavigationProps, LinkNavigationProps } from './navigation.js'
+export { useMediaQuery, useReducedMotion } from './media-query.js'

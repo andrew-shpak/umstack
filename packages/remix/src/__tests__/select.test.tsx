@@ -39,6 +39,24 @@ it('uses a labelled native select with native disabled options and helper associ
   expect(container.querySelector('[role="combobox"]')).toBeNull()
   expect(document.getElementById(select.getAttribute('aria-describedby')!)!.textContent).toBe('Choose an option')
 })
+it('merges external accessibility references and removes them on rerender', () => {
+  const { container, select } = mount(<Select description="Choose an option" aria-label="Choice" aria-labelledby="delivery-label"
+    aria-describedby="delivery-help delivery-help" />)
+  const helperId = container.querySelector('.select-helper')!.id
+  expect(select.getAttribute('aria-label')).toBe('Choice')
+  expect(select.getAttribute('aria-labelledby')).toBe('delivery-label')
+  expect(select.getAttribute('aria-describedby')).toBe(`${helperId} delivery-help`)
+
+  root.render(<Select label="Delivery mode" errorMessage="Select a valid option" />)
+  root.flush()
+  expect(container.querySelector('select')).toBe(select)
+  expect(container.querySelector('label')!.htmlFor).toBe(select.id)
+  expect(select.hasAttribute('aria-label')).toBe(false)
+  expect(select.hasAttribute('aria-labelledby')).toBe(false)
+  expect(select.getAttribute('aria-describedby')).toBe(helperId)
+  expect(select.getAttribute('aria-invalid')).toBe('true')
+  expect(container.querySelector('.select-helper')!.textContent).toBe('Select a valid option')
+})
 it('preserves an uncontrolled selection across rendering and uses current callbacks', () => {
   const old = vi.fn(), change = vi.fn()
   const { select } = mount(<Select options={options} defaultValue="a" onSelectionChange={old} />)

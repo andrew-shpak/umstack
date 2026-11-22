@@ -1,3 +1,5 @@
+import { reducedMotionQuery } from './media-query.js'
+
 export interface RippleOptions {
   color?: string
 }
@@ -8,7 +10,7 @@ export function triggerRipple(
   options: RippleOptions = {},
 ): void {
   // Under prefers-reduced-motion, the CSS animation is disabled so animationend never fires — the ripple would stick in the DOM forever.
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+  if (typeof window !== 'undefined' && window.matchMedia?.(reducedMotionQuery).matches) return
 
   const rect = container.getBoundingClientRect()
   const size = Math.max(rect.width, rect.height)

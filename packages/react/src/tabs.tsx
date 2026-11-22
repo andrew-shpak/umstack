@@ -8,6 +8,7 @@ import {
   useCallback,
   useRef,
   useEffect,
+  useLayoutEffect,
   type ReactNode,
   type Ref,
 } from 'react'
@@ -15,6 +16,7 @@ import { mergeRefs } from './merge-refs.js'
 
 interface TabsContextValue {
   selectedKey: string | undefined
+  tabStopKey: string | undefined
   selectTab: (key: string) => void
   registerTab: (key: string, el: HTMLButtonElement) => void
   unregisterTab: (key: string) => void
@@ -51,12 +53,38 @@ export function Tabs({
   ref,
 }: TabsProps) {
   const [internalKey, setInternalKey] = useState<string | undefined>(defaultSelectedKey)
+  const [enabledKeys, setEnabledKeys] = useState<string[]>()
   const isControlled = controlledKey !== undefined
-  const selectedKey = isControlled ? controlledKey : internalKey
+  const requestedKey = controlledKey ?? internalKey
+  const firstEnabledKey = enabledKeys?.[0]
+  const selectedKey = !enabledKeys || (requestedKey !== undefined && enabledKeys.includes(requestedKey))
+    ? requestedKey
+    : isControlled ? undefined : firstEnabledKey
+  const tabStopKey = selectedKey ?? firstEnabledKey
 
   const tabsRef = useRef<Map<string, HTMLButtonElement>>(new Map())
   const cursorRef = useRef<HTMLSpanElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const sync = () => {
+      const keys = Array.from(root.querySelectorAll<HTMLButtonElement>('button.tab[data-key]:not(:disabled)'))
+        .filter(tab => tab.closest('.tabs') === root)
+        .map(tab => tab.dataset.key!)
+      setEnabledKeys(previous => previous?.length === keys.length && previous.every((key, index) => key === keys[index])
+        ? previous : keys)
+    }
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'data-key'] })
+    return () => observer.disconnect()
+  }, [])
+
+  useLayoutEffect(() => {
+    if (!isControlled && selectedKey !== internalKey) setInternalKey(selectedKey)
+  }, [internalKey, isControlled, selectedKey])
 
   const selectTab = useCallback(
     (key: string) => {
@@ -88,7 +116,7 @@ export function Tabs({
   }, [selectedKey, variant])
 
   return (
-    <TabsContext value={{ selectedKey, selectTab, registerTab, unregisterTab, variant }}>
+    <TabsContext value={{ selectedKey, tabStopKey, selectTab, registerTab, unregisterTab, variant }}>
       <div
         ref={mergeRefs(rootRef, ref)}
         className={cls('tabs', className)}
@@ -131,7 +159,7 @@ export interface TabProps {
 
 export function Tab({ id, disabled, className, children }: TabProps) {
   const ctx = useContext(TabsContext)
-  const isSelected = ctx?.selectedKey === id
+  const isSelected = !disabled && ctx?.selectedKey === id
   const btnRef = useRef<HTMLButtonElement>(null)
   const registerTab = ctx?.registerTab
   const unregisterTab = ctx?.unregisterTab
@@ -149,7 +177,8 @@ export function Tab({ id, disabled, className, children }: TabProps) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return
     const tablist = btnRef.current?.closest('[role="tablist"]')
     if (!tablist) return
-    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('.tab:not([data-disabled="true"])'))
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('button.tab[data-key]:not(:disabled)'))
+      .filter(tab => tab.closest('[role="tablist"]') === tablist)
     const currentIndex = tabs.indexOf(btnRef.current!)
     if (currentIndex < 0) return
 
@@ -170,17 +199,18 @@ export function Tab({ id, disabled, className, children }: TabProps) {
 
   return (
     <button
+      type="button"
       ref={btnRef}
       className={cls('tab', className)}
       role="tab"
       id={`tab-${id}`}
-      aria-selected={isSelected || undefined}
+      aria-selected={isSelected}
       aria-controls={`panel-${id}`}
       data-key={id}
       data-selected={isSelected ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}
       disabled={disabled}
-      tabIndex={isSelected ? 0 : -1}
+      tabIndex={!disabled && ctx?.tabStopKey === id ? 0 : -1}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
     >
@@ -205,6 +235,7 @@ export function TabPanel({ id, className, children }: TabPanelProps) {
       role="tabpanel"
       id={`panel-${id}`}
       aria-labelledby={`tab-${id}`}
+      hidden={isHidden}
       data-key={id}
       data-hidden={isHidden ? 'true' : undefined}
     >

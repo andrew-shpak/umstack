@@ -4,6 +4,8 @@
 
 This is a pnpm workspace for a shared component system, framework adapters, Web Components, a CLI, and a playground. Read this file and the relevant package's `AGENTS.md` before editing. Package guides describe the actual implementation and any migration gaps; do not assume every adapter has the same component coverage or behavior.
 
+Read `docs/components/<slug>/AGENTS.md` before working on a public component. These guides link the source and include an example for each framework. Edit the examples in [scripts/component-examples/](scripts/component-examples/) and regenerate the guides with `pnpm docs:components`. Use the [media query and reduced motion guide](docs/hooks.md) for framework-native lifecycle examples.
+
 | Directory | Responsibility and local guidance |
 | --- | --- |
 | `packages/core/` | [Shared types, CSS, and behavior helpers](packages/core/AGENTS.md) |

@@ -4,7 +4,6 @@ import { el, chevron, clear } from '../ui'
 
 export function renderSidebar(
   container: HTMLElement,
-  onSelect: (slug: string) => void,
   initialQuery = '',
 ) {
   clear(container)
@@ -19,8 +18,7 @@ export function renderSidebar(
   searchInput.value = initialQuery
 
   const listContainer = el('div', { className: 'sidebar__list' })
-  const noResults = el('p', { className: 'sidebar__empty', role: 'status' }, t('nav.noResults'))
-  noResults.hidden = true
+  const noResults = el('p', { className: 'sidebar__empty', role: 'status' })
   container.append(el('div', { className: 'sidebar__search-wrap' }, searchInput), listContainer, noResults)
 
   const categoryGroups: {
@@ -40,10 +38,6 @@ export function renderSidebar(
       const li = el('a', {
         className: 'sidebar__item',
         href: `#${entry.slug}`,
-        onClick(event: Event) {
-          event.preventDefault()
-          onSelect(entry.slug)
-        },
       }, statusDot, entry.name)
       const searchText = [entry.name, entry.slug, entry.description, translateDescription(entry.description), entry.category, categoryLabel(entry.category)].join(' ').toLocaleLowerCase()
       items.push({ entry, li, searchText })
@@ -84,7 +78,8 @@ export function renderSidebar(
       }
       total += visibleCount
     }
-    noResults.hidden = total > 0
+    const status = total === 0 ? t('nav.noResults') : ''
+    if (noResults.textContent !== status) noResults.textContent = status
   }
   searchInput.addEventListener('input', filter)
   filter()
@@ -93,7 +88,6 @@ export function renderSidebar(
     if (event.key === 'Escape' && document.activeElement === searchInput) {
       searchInput.value = ''
       filter()
-      searchInput.blur()
     }
   }
   document.addEventListener('keydown', onKeyDown)

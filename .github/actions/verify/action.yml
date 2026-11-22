@@ -10,6 +10,9 @@ runs:
     - name: Test build and release tooling
       shell: bash
       run: node --test scripts/tests/*.test.mjs
+    - name: Verify component guides
+      shell: bash
+      run: pnpm docs:components --check
     - name: Build packages and verify exports
       shell: bash
       run: pnpm build

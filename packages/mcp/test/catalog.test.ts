@@ -59,6 +59,14 @@ test('Vue and Svelte re-export files include their real component implementation
   }
 })
 
+test('wildcard barrels expose shared application components across all seven adapters', () => {
+  for (const slug of ['copy-button', 'empty-state', 'nav-link', 'search-input', 'stat', 'stepper', 'stepper-item']) {
+    const component = catalog.components.find(entry => entry.slug === slug)
+    assert.ok(component, slug)
+    assert.deepEqual(Object.keys(component.implementations).sort(), catalog.frameworks.map(framework => framework.id).sort(), slug)
+  }
+})
+
 test('distribution includes complete consumer skills and their referenced examples', async () => {
   for (const name of ['umstack-components', 'umstack-remix']) {
     const skill = new URL(`../dist/skills/${name}/SKILL.md`, import.meta.url)

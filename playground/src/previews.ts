@@ -350,6 +350,14 @@ function selectPreview(c: HTMLElement) {
       `<um-select variant="bordered" label-placement="outside" label="Required" placeholder="Required" required options="${escaped}"></um-select>`,
       `<um-select variant="bordered" label-placement="outside" label="Disabled" placeholder="Disabled" disabled options="${escaped}" value="apple"></um-select>`,
     ].join(''))),
+    section('External label and instructions', `
+      <form>
+        <span id="delivery-label">Course delivery mode</span>
+        <p id="delivery-help">Used for the course schedule.</p>
+        <um-select variant="bordered" name="delivery" aria-labelledby="delivery-label" aria-describedby="delivery-help"
+          description="Pick one delivery mode."
+          options='[{"value":"online","label":"Online"},{"value":"campus","label":"On campus"}]'></um-select>
+      </form>`),
   )
   c.innerHTML = markup
 }

@@ -19,6 +19,7 @@
     "src/stepper-item.component.ts",
     "src/css.d.ts",
     "src/switch.component.ts",
+    "src/select.component.ts",
     "src/modal.component.ts",
     "src/modal-header.component.ts",
     "src/modal-body.component.ts",

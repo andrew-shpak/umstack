@@ -4,13 +4,14 @@ import Input from '../src/Input.svelte'
 import Textarea from '../src/Textarea.svelte'
 import NumberInput from '../src/NumberInput.svelte'
 import Slider from '../src/Slider.svelte'
+import Select from '../src/Select.svelte'
 
-it.each([Input, Textarea, NumberInput, Slider])('preserves visible labels and merges native field descriptions', async Component => {
+it.each([Input, Textarea, NumberInput, Slider, Select])('preserves visible labels and merges native field descriptions', async Component => {
   const container = document.createElement('div'); document.body.append(container)
   const app = mount(Component as any, { target: container, props: { label: 'Quantity', description: 'Required for checkout', 'aria-describedby': 'external-help' } })
   try {
     await tick()
-    const control = container.querySelector('input, textarea')!
+    const control = container.querySelector('input, textarea, select')!
     expect(container.querySelector('label')?.htmlFor).toBe(control.id)
     expect(control.id).not.toBe('')
     expect(control.getAttribute('aria-describedby')).toContain('external-help')

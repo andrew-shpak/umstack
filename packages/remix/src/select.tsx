@@ -1,7 +1,7 @@
 import { on, ref } from '@remix-run/component'
 import type { Handle } from '@remix-run/component'
-import { cls, NativeSelectController } from '@umstack/core'
-import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
+import { cls, mergeAriaIds, NativeSelectController } from '@umstack/core'
+import type { AccessibilityProps, InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 import '@umstack/core/css/select'
 
 export interface SelectSetup {
@@ -13,7 +13,7 @@ export interface SelectSetup {
   clearable?: boolean
 }
 
-export interface SelectProps {
+export interface SelectProps extends AccessibilityProps {
   name?: string
   label?: string
   placeholder?: string
@@ -64,8 +64,9 @@ export function Select(handle: Handle<SelectProps & { setup?: SelectSetup }>) {
             {labelPlacement === 'inside' && labelNode}
             <div class="select-control-row">
               <select id={id} class="select-native" name={name} value={value} disabled={disabled} required={required}
-                aria-label={label ? undefined : placeholder} aria-invalid={errorMessage ? true : undefined}
-                aria-describedby={errorMessage || description ? helperId : undefined}
+                aria-label={props['aria-label'] ?? (label ? undefined : placeholder)} aria-labelledby={props['aria-labelledby']}
+                aria-invalid={errorMessage ? true : undefined}
+                aria-describedby={mergeAriaIds(errorMessage || description ? helperId : undefined, props['aria-describedby'])}
                 mix={[ref((node: HTMLSelectElement, signal: AbortSignal) => {
                   const dispose = controller.connect(node)
                   signal.addEventListener('abort', dispose, { once: true })

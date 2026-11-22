@@ -1,9 +1,9 @@
 import '@umstack/core/css/select'
-import { cls, NativeSelectController } from '@umstack/core'
-import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
+import { cls, mergeAriaIds, NativeSelectController } from '@umstack/core'
+import type { AccessibilityProps, InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 import { createSignal, createUniqueId, createEffect, onSettled, For, Show, untrack } from 'solid-js'
 
-export interface SelectProps {
+export interface SelectProps extends AccessibilityProps {
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -54,8 +54,9 @@ export function Select(props: SelectProps) {
         <Show when={props.labelPlacement === 'inside'}>{labelNode()}</Show>
         <div class="select-control-row">
           <select ref={select} id={id} class="select-native" name={props.name} value={value()} disabled={props.disabled} required={props.required}
-            aria-label={props.label ? undefined : props.placeholder} aria-invalid={props.errorMessage ? 'true' : undefined}
-            aria-describedby={props.errorMessage || props.description ? helperId : undefined}>
+            aria-label={props['aria-label'] ?? (props.label ? undefined : props.placeholder)} aria-labelledby={props['aria-labelledby']}
+            aria-invalid={props.errorMessage ? 'true' : undefined}
+            aria-describedby={mergeAriaIds(props.errorMessage || props.description ? helperId : undefined, props['aria-describedby'])}>
             <option value="">{props.placeholder ?? ''}</option>
             <Show when={value() && !options().some(option => option.value === value())}><option value={value()} hidden /></Show>
             <For each={options().filter(option => option.value !== '')}>{option =>

@@ -6,6 +6,9 @@ import {
   createContext,
   useContext,
   createSignal,
+  createMemo,
+  createEffect,
+  onSettled,
   untrack,
   type ParentProps,
 } from 'solid-js'
@@ -13,6 +16,7 @@ import type { JSX } from '@solidjs/web'
 
 interface TabsContextValue {
   selectedKey: () => string | undefined
+  tabStopKey: () => string | undefined
   selectTab: (key: string) => void
 }
 
@@ -28,30 +32,63 @@ export interface TabsProps extends ParentProps {
   defaultSelectedKey?: string
   onSelectionChange?: (key: string) => void
   class?: string
+  ref?: JSX.Ref<HTMLDivElement>
 }
 
 export function Tabs(props: TabsProps) {
   const others = omit(props,
     'variant', 'color', 'size', 'radius', 'fullWidth',
     'selectedKey', 'defaultSelectedKey', 'onSelectionChange',
-    'class', 'children'
+    'class', 'children', 'ref'
   )
 
   const [internalKey, setInternalKey] = createSignal(untrack(() => props.defaultSelectedKey))
+  const [enabledKeys, setEnabledKeys] = createSignal<string[] | undefined>(undefined)
+  let root: HTMLDivElement | undefined
 
   const isControlled = () => props.selectedKey !== undefined
-  const selectedKey = () => isControlled() ? props.selectedKey : internalKey()
+  const selectedKey = createMemo(() => {
+    const requestedKey = props.selectedKey ?? internalKey()
+    const keys = enabledKeys()
+    if (!keys || (requestedKey !== undefined && keys.includes(requestedKey))) return requestedKey
+    return isControlled() ? undefined : keys[0]
+  })
+  const tabStopKey = () => selectedKey() ?? enabledKeys()?.[0]
+
+  onSettled(() => {
+    const element = root
+    if (!element) return
+    const sync = () => {
+      const keys = Array.from(element.querySelectorAll<HTMLButtonElement>('button.tab[data-key]:not(:disabled)'))
+        .filter(tab => tab.closest('.tabs') === element)
+        .map(tab => tab.dataset.key!)
+      setEnabledKeys(previous => previous?.length === keys.length && previous.every((key, index) => key === keys[index])
+        ? previous : keys)
+    }
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(element, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'data-key'] })
+    return () => observer.disconnect()
+  })
+  createEffect(
+    () => isControlled() ? internalKey() : selectedKey(),
+    key => { setInternalKey(key) },
+  )
 
   const selectTab = (key: string) => {
     if (!isControlled()) setInternalKey(key)
     props.onSelectionChange?.(key)
   }
 
-  const context = { selectedKey, selectTab }
+  const context = { selectedKey, tabStopKey, selectTab }
 
   return (
     <TabsContext value={context}>
       <div
+        ref={node => {
+          root = node
+          untrack(() => { if (typeof props.ref === 'function') props.ref(node) })
+        }}
         class={cls('tabs', props.class)}
         data-variant={props.variant}
         data-color={props.color}
@@ -92,7 +129,7 @@ export function Tab(props: TabProps) {
   const ctx = useContext(TabsContext)
   let btnRef!: HTMLButtonElement
 
-  const isSelected = () => ctx?.selectedKey() === props.id
+  const isSelected = () => !props.disabled && ctx?.selectedKey() === props.id
 
   const handleClick = () => {
     if (!props.disabled) ctx?.selectTab(props.id)
@@ -102,7 +139,8 @@ export function Tab(props: TabProps) {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return
     const tablist = btnRef.closest('[role="tablist"]')
     if (!tablist) return
-    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('.tab:not([data-disabled="true"])'))
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('button.tab[data-key]:not(:disabled)'))
+      .filter(tab => tab.closest('[role="tablist"]') === tablist)
     const currentIndex = tabs.indexOf(btnRef)
     if (currentIndex < 0) return
 
@@ -123,17 +161,18 @@ export function Tab(props: TabProps) {
 
   return (
     <button
+      type="button"
       ref={btnRef}
       class={cls('tab', props.class)}
       role="tab"
       id={`tab-${props.id}`}
-      aria-selected={isSelected() ? 'true' : undefined}
+      aria-selected={isSelected() ? 'true' : 'false'}
       aria-controls={`panel-${props.id}`}
       data-key={props.id}
       data-selected={isSelected() ? 'true' : undefined}
       data-disabled={props.disabled ? 'true' : undefined}
       disabled={props.disabled}
-      tabindex={isSelected() ? 0 : -1}
+      tabindex={!props.disabled && ctx?.tabStopKey() === props.id ? 0 : -1}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       {...others}
@@ -160,6 +199,7 @@ export function TabPanel(props: TabPanelProps) {
       role="tabpanel"
       id={`panel-${props.id}`}
       aria-labelledby={`tab-${props.id}`}
+      hidden={isHidden()}
       data-key={props.id}
       data-hidden={isHidden() ? 'true' : undefined}
       {...others}

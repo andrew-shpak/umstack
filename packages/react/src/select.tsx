@@ -1,9 +1,9 @@
 import '@umstack/core/css/select'
-import { cls, NativeSelectController } from '@umstack/core'
-import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
+import { cls, mergeAriaIds, NativeSelectController } from '@umstack/core'
+import type { AccessibilityProps, InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 import { useRef, useState, useLayoutEffect, useId, type Ref } from 'react'
 
-export interface SelectProps {
+export interface SelectProps extends AccessibilityProps {
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -59,8 +59,9 @@ export function Select(props: SelectProps) {
           <div className="select-control-row">
             <select ref={selectRef} id={id} className="select-native" name={name} value={value}
               onChange={() => { /* NativeSelectController synchronizes before notifying consumers. */ }}
-              disabled={disabled} required={required} aria-label={label ? undefined : placeholder}
-              aria-invalid={errorMessage ? true : undefined} aria-describedby={errorMessage || description ? helperId : undefined}>
+              disabled={disabled} required={required} aria-label={props['aria-label'] ?? (label ? undefined : placeholder)}
+              aria-labelledby={props['aria-labelledby']} aria-invalid={errorMessage ? true : undefined}
+              aria-describedby={mergeAriaIds(errorMessage || description ? helperId : undefined, props['aria-describedby'])}>
               <option value="">{placeholder ?? ''}</option>
               {value && !options.some(option => option.value === value) && <option value={value} hidden />}
               {options.filter(option => option.value !== '').map(option =>

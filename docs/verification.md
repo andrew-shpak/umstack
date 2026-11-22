@@ -1,9 +1,10 @@
 # Development and verification
 
-Use Node 24 (minimum 24.15.0) or Node 26 and the native pnpm version pinned in the root `package.json` (currently 12.18.0). CI runs on both Node majors. pnpm 12 is a native executable; older Corepack launchers that assume `bin/pnpm.cjs` cannot invoke it. Install the native release using the [pnpm installation instructions](https://pnpm.io/installation); CI uses `pnpm/action-setup@v6`.
+Use Node 24 (minimum 24.15.0) or Node 26 and the native pnpm version pinned in the root `package.json`. CI runs on both Node majors. pnpm 12 is a native executable; older Corepack launchers that assume `bin/pnpm.cjs` cannot invoke it. Install the native release using the [pnpm installation instructions](https://pnpm.io/installation); CI uses `pnpm/action-setup@v6`.
 
 ```sh
 pnpm install --frozen-lockfile --strict-peer-dependencies
+pnpm docs:components --check
 pnpm build
 pnpm typecheck
 pnpm test
@@ -29,14 +30,10 @@ form values, and Stepper cancellation and keyboard handling. Workspace typecheck
 workspace tests, and 16 release-helper tests passed on Node 26.10.0. Browser layout, native
 interactions, and the unfinished adapter features in the parity audit remain outside these checks.
 
-**Open MCP catalog regression.** The Angular, React, Solid, Svelte, and Vue application components
-use wildcard barrel re-exports, and the catalog generator reads named re-exports. The built catalog
-therefore lists only Web and Remix for EmptyState, Stat, CopyButton, SearchInput, Stepper,
-StepperItem, and NavLink. A request to `list_components` with
-`{"query":"search-input","framework":"angular"}` returned an empty array through the built stdio
-executable. The adapter still exports the component. A regression test for the catalog fix can pair
-that request with a `get_component` check for the advertised adapter's public import path and
-source. [Catalog generator](../packages/mcp/scripts/generate-catalog.ts)
+The November 22 component-guide work resolved the MCP wildcard barrel regression. The built
+catalog now discovers EmptyState, Stat, CopyButton, SearchInput, Stepper, StepperItem, and NavLink
+across all adapters. The catalog test checks their adapter coverage and validates the published
+paths and source payloads. [Catalog tests](../packages/mcp/test/catalog.test.ts)
 
 ## Verified checkpoint: 2026-09-06
 

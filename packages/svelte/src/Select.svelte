@@ -1,10 +1,10 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import '@umstack/core/css/select'
-  import { NativeSelectController } from '@umstack/core'
-  import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
+  import { mergeAriaIds, NativeSelectController } from '@umstack/core'
+  import type { AccessibilityProps, InputVariant, SemanticColor, Size, Radius, LabelPlacement, SelectOption } from '@umstack/core'
 
-  interface Props {
+  interface Props extends AccessibilityProps {
     variant?: InputVariant
     color?: SemanticColor
     size?: Size
@@ -25,6 +25,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant,
     color,
     size,
@@ -73,8 +76,9 @@
     {#if label && labelPlacement === 'inside'}<label for={id} class="select-label">{label}</label>{/if}
     <div class="select-control-row">
       <select bind:this={field} {id} class="select-native" {name} value={resolvedValue} {disabled} {required}
-        aria-label={label ? undefined : placeholder} aria-invalid={errorMessage ? true : undefined}
-        aria-describedby={errorMessage || description ? helperId : undefined}>
+        aria-label={ariaLabel ?? (label ? undefined : placeholder)} aria-labelledby={ariaLabelledby}
+        aria-invalid={errorMessage ? true : undefined}
+        aria-describedby={mergeAriaIds(errorMessage || description ? helperId : undefined, ariaDescribedby)}>
         <option value="">{placeholder ?? ''}</option>
         {#if resolvedValue && !options.some(option => option.value === resolvedValue)}<option value={resolvedValue} hidden></option>{/if}
         {#each options.filter(option => option.value !== '') as option (option.value)}

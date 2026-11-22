@@ -8,6 +8,7 @@ for (const name of [
   'stepper',
   'stepper-item',
   'switch',
+  'select',
   'modal',
   'modal-header',
   'modal-body',

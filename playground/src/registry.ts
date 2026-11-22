@@ -202,6 +202,16 @@ form.addEventListener('submit', event => {
     category: 'Forms',
     description: 'Native single-choice select with platform keyboard, touch, validation, and form behavior.',
     status: 'stable',
+    props: [
+      { name: 'label', type: 'string', description: 'Input label text.' },
+      { name: 'aria-label / aria-labelledby', type: 'string', description: 'Accessible name or IDs of external labels for the native select.' },
+      { name: 'aria-describedby', type: 'string', description: 'IDs of external instructions to read alongside the select helper or error.' },
+    ],
+    example: `<span id="delivery-label">Course delivery mode</span>
+<p id="delivery-help">Used for the course schedule.</p>
+<um-select name="delivery" aria-labelledby="delivery-label" aria-describedby="delivery-help"
+  description="Pick one delivery mode."
+  options='[{"value":"online","label":"Online"},{"value":"campus","label":"On campus"}]'></um-select>`,
   },
   {
     name: 'CheckboxGroup',

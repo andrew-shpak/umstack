@@ -22,6 +22,35 @@ it('renders a labelled native select, with actual disabled options and helpers',
   expect(element.querySelector('[role="combobox"]')).toBeNull()
   expect(document.getElementById(select.getAttribute('aria-describedby')!)!.textContent).toBe('Choose one')
 })
+it('keeps external labels and instructions on the native field as validation changes', () => {
+  const { element, select } = mount({
+    placeholder: 'Pick an option',
+    description: 'Choose one',
+    'aria-label': 'Delivery choice',
+    'aria-labelledby': 'delivery-label',
+    'aria-describedby': 'delivery-help delivery-help',
+  })
+  const helper = element.querySelector('.select-helper')!
+  expect(select.getAttribute('aria-label')).toBe('Delivery choice')
+  expect(select.getAttribute('aria-labelledby')).toBe('delivery-label')
+  expect(select.getAttribute('aria-describedby')).toBe(`${helper.id} delivery-help`)
+
+  select.focus()
+  element.setAttribute('error-message', 'Choose a supported option')
+  expect(helper.textContent).toBe('Choose a supported option')
+  expect(select.getAttribute('aria-invalid')).toBe('true')
+  expect(select.getAttribute('aria-describedby')).toBe(`${helper.id} delivery-help`)
+  expect(document.activeElement).toBe(select)
+
+  element.removeAttribute('aria-label')
+  element.removeAttribute('aria-labelledby')
+  element.removeAttribute('aria-describedby')
+  element.removeAttribute('error-message')
+  expect(select.getAttribute('aria-label')).toBe('Pick an option')
+  expect(select.hasAttribute('aria-labelledby')).toBe(false)
+  expect(select.getAttribute('aria-describedby')).toBe(helper.id)
+  expect(helper.textContent).toBe('Choose one')
+})
 it('updates native form values before dispatching the existing selection event', () => {
   const { element, select, form } = mount({ name: 'choice' })
   const change = vi.fn((event: Event) => {

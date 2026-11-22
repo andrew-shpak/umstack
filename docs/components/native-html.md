@@ -47,6 +47,8 @@ Not every family is exported by every adapter. Wrapper adapters retain their exi
 
 Select keeps its value, appearance, label, helper, clearable and selection callback APIs. The browser now owns picker placement, opening/closing, keyboard navigation, touch UI and typeahead. Internal `.select-listbox`, `.select-option` and custom popup state are no longer public customization targets. The native field is `.select-native` inside the existing styled wrapper. React and Solid DropdownItem event/ref types now describe the native button. The clear button is keyboard reachable and never submits the form.
 
+Select supports `aria-label`, `aria-labelledby`, and `aria-describedby` in all seven adapters. Use `label` for a visible label or `aria-labelledby` to reference existing visible text. The native select receives these attributes and combines external descriptions with its active helper or error. Vue also accepts the equivalent camel-case props `ariaLabel`, `ariaLabelledby`, and `ariaDescribedby`.
+
 Native form values are synchronized before selection callbacks. Disabled fields are excluded from submission; required validation runs on the actual visible field. Accepted resets restore the initial default without a selection callback; cancelled resets preserve the value. Remix/React/Solid controlled values remain owned by the caller. Vue/Svelte/Angular keep their existing model/binding conventions.
 
 Native progress starts at zero, so public `min`/`minValue` and `max`/`maxValue` ranges are converted to a clamped 0–100 percentage. An indeterminate control omits `value` completely. `ProgressCircle` accepts `label` for an accessible task name; its default name is “Progress”. Web circular updates retain authored content instead of nesting the previous generated circle.
@@ -54,6 +56,8 @@ Native progress starts at zero, so public `min`/`minValue` and `max`/`maxValue` 
 ## Verification boundaries
 
 Core tests cover numeric normalization and native Select state/form ownership. Mounted Web, Remix, Vue, Solid and Svelte regressions cover the corresponding native controls; type and build checks cover all adapters. Browser picker interaction, actual Popover/dialog focus behavior, visual layout and screen-reader behavior require browser verification. These are not established by jsdom or static type checks.
+
+Select accessibility tests mount all seven adapters, including Angular's compiled package. The Chromium playground test checks the combobox's computed name and description, focus, and submitted value as validation changes.
 
 References: [HTML select](https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element), [HTML progress](https://html.spec.whatwg.org/multipage/form-elements.html#the-progress-element).
 

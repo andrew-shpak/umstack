@@ -245,6 +245,14 @@ test('built stdio executable serves the bundled catalog from an unrelated workin
       const unavailable = await client.callTool({ name: 'get_component', arguments: { slug: 'pagination', framework } })
       assert.equal(unavailable.isError, true)
     }
+    const searchInputs = await client.callTool({
+      name: 'list_components', arguments: { query: 'search-input', framework: 'angular' },
+    })
+    assert.deepEqual(JSON.parse(textContent(searchInputs)).map((entry: { slug: string }) => entry.slug), ['search-input'])
+    const searchInput = await client.callTool({ name: 'get_component', arguments: { slug: 'search-input', framework: 'angular' } })
+    const { implementation } = JSON.parse(textContent(searchInput))
+    assert.equal(implementation.importPath, '@umstack/angular/search-input')
+    assert.equal(implementation.exportName, 'UmSearchInput')
     const setup = await client.callTool({ name: 'get_setup', arguments: { framework: 'web' } })
     assert.equal(JSON.parse(textContent(setup)).packageName, '@umstack/web')
     const guides = await client.callTool({ name: 'list_guides', arguments: {} })

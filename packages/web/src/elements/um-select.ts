@@ -1,11 +1,11 @@
 import '@umstack/core/css/select'
-import { NativeSelectController } from '@umstack/core'
+import { accessibilityAttributes, mergeAriaIds, NativeSelectController } from '@umstack/core'
 import type { SelectOption } from '@umstack/core'
 
 let selectCounter = 0
 
 export class UmSelect extends HTMLElement {
-  static observedAttributes = [
+  static observedAttributes = [...accessibilityAttributes,
     'variant', 'color', 'size', 'radius', 'label-placement', 'name', 'value',
     'placeholder', 'label', 'description', 'error-message', 'disabled', 'required',
     'clearable', 'options',
@@ -126,8 +126,6 @@ export class UmSelect extends HTMLElement {
     const label = this.getAttribute('label') ?? ''
     this.labelElement!.textContent = label
     this.labelElement!.hidden = !label
-    if (label) field.removeAttribute('aria-label')
-    else field.setAttribute('aria-label', placeholder)
     const fieldWrapper = field.closest('.select-field-wrapper')!
     const labelParent = this.getAttribute('label-placement') === 'inside' ? fieldWrapper : this.wrapper
     if (this.labelElement!.parentElement !== labelParent) labelParent.prepend(this.labelElement!)
@@ -135,8 +133,15 @@ export class UmSelect extends HTMLElement {
     this.helper!.textContent = help
     this.helper!.hidden = !help
     this.helper!.className = `select-helper ${error ? 'select-error' : 'select-description'}`
-    if (help) field.setAttribute('aria-describedby', this.helper!.id)
-    else field.removeAttribute('aria-describedby')
+    const namesAndDescriptions = {
+      'aria-label': this.getAttribute('aria-label') ?? (label ? null : placeholder || null),
+      'aria-labelledby': this.getAttribute('aria-labelledby'),
+      'aria-describedby': mergeAriaIds(help ? this.helper!.id : null, this.getAttribute('aria-describedby')),
+    }
+    for (const [name, reference] of Object.entries(namesAndDescriptions)) {
+      if (reference == null) field.removeAttribute(name)
+      else field.setAttribute(name, reference)
+    }
     this.clearButton!.hidden = !this.hasAttribute('clearable') || field.disabled
     this.clearButton!.disabled = field.disabled
   }

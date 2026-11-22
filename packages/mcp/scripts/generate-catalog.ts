@@ -1,7 +1,8 @@
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
-import { dirname, extname, relative, resolve, sep } from 'node:path'
+import { relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { registry } from '../../../playground/src/registry.ts'
+import { componentSlug, readComponentExports, resolveComponentModule } from '../../../scripts/component-exports.ts'
 import { frameworkIds } from '../src/catalog-types.ts'
 import type { Catalog, ComponentInfo, FrameworkInfo, SourceFile } from '../src/catalog-types.ts'
 
@@ -12,26 +13,6 @@ const metadata = new Map(registry.map(entry => [entry.slug, entry]))
 const components = new Map<string, ComponentInfo>()
 const frameworks: FrameworkInfo[] = []
 const sourceCache = new Map<string, Promise<SourceFile[]>>()
-const kebab = (name: string) => name.replace(/^Um(?=[A-Z])/, '')
-  .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
-  .replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
-
-async function resolveModule(importer: string, specifier: string): Promise<string> {
-  const path = resolve(dirname(importer), specifier)
-  const stem = path.replace(/\.js$/, '')
-  const candidates = extname(path) && !path.endsWith('.js')
-    ? [path]
-    : [`${stem}.ts`, `${stem}.tsx`, `${stem}/index.ts`, path]
-  for (const candidate of candidates) {
-    try {
-      await read(candidate)
-      return candidate
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
-    }
-  }
-  throw new Error(`Cannot resolve ${specifier} from ${relative(root, importer)}`)
-}
 
 // Follow local source imports so .vue/.svelte wrappers also include their public props.
 // Never load UI modules: reading text keeps DOM and framework runtimes out of the server.
@@ -47,7 +28,7 @@ async function collectSources(entry: string): Promise<SourceFile[]> {
       const content = await read(path)
       files.set(path, { path: relative(root, path).split(sep).join('/'), content })
       for (const match of content.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g)) {
-        if (match[1].startsWith('.')) queue.push(await resolveModule(path, match[1]))
+        if (match[1].startsWith('.')) queue.push(await resolveComponentModule(path, match[1]))
       }
     }
     return [...files.values()]
@@ -86,34 +67,26 @@ for (const id of frameworkIds) {
   ].join('\n\n')
   frameworks.push(info)
   const barrel = resolve(directory, 'src/index.ts')
-  for (const match of (await read(barrel)).matchAll(/export\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g)) {
-    if (!match[2].startsWith('.')) continue
-    const file = await resolveModule(barrel, match[2])
+  for (const { exportName, file } of await readComponentExports(barrel)) {
     const files = await collectSources(file)
-    for (const declaration of match[1].split(',')) {
-      const item = declaration.trim()
-      if (!item || item.startsWith('type ')) continue
-      const exportName = item.split(/\s+as\s+/).at(-1)!
-      if (!/^[A-Z]/.test(exportName)) continue
-      const slug = kebab(exportName)
-      const doc = metadata.get(slug)
-      const component = components.get(slug) ?? {
-        slug,
-        name: exportName.replace(/^Um(?=[A-Z])/, ''),
-        description: doc?.description ?? `${exportName.replace(/^Um(?=[A-Z])/, '')} public component export.`,
-        category: doc?.category ?? 'Related components',
-        ...(doc ? { documentationStatus: doc.status } : {}),
-        implementations: {},
-      }
-      const moduleName = file.split(sep).at(-1)!.replace(/\.(tsx?|vue|svelte)$/, '').replace(/\.component$/, '').replace(/^um-/, '')
-      const subpath = `${manifest.name}/${moduleName}`
-      component.implementations[id] = {
-        exportName,
-        importPath: info.exports.includes(subpath) ? subpath : manifest.name,
-        files,
-      }
-      components.set(slug, component)
+    const slug = componentSlug(exportName)
+    const doc = metadata.get(slug)
+    const component = components.get(slug) ?? {
+      slug,
+      name: exportName.replace(/^Um(?=[A-Z])/, ''),
+      description: doc?.description ?? `${exportName.replace(/^Um(?=[A-Z])/, '')} public component export.`,
+      category: doc?.category ?? 'Related components',
+      ...(doc ? { documentationStatus: doc.status } : {}),
+      implementations: {},
     }
+    const moduleName = file.split(sep).at(-1)!.replace(/\.(tsx?|vue|svelte)$/, '').replace(/\.component$/, '').replace(/^um-/, '')
+    const subpath = `${manifest.name}/${moduleName}`
+    component.implementations[id] = {
+      exportName,
+      importPath: info.exports.includes(subpath) ? subpath : manifest.name,
+      files,
+    }
+    components.set(slug, component)
   }
 }
 

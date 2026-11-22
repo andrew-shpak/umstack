@@ -274,6 +274,8 @@ export const catalogUk: Readonly<Record<string, string>> = {
   "Dropdown menu triggered by a button click.": "Розкривне меню, яке відкривається кнопкою.",
   "Dropdown selection with search and custom rendering.": "Вибір із випадного списку з пошуком і власним відображенням.",
   "Native single-choice select with platform keyboard, touch, validation, and form behavior.": "Нативний список одиничного вибору з платформною клавіатурою, дотиками, перевіркою та поведінкою форми.",
+  "Accessible name or IDs of external labels for the native select.": "Доступна назва або ідентифікатори зовнішніх підписів нативного списку вибору.",
+  "IDs of external instructions to read alongside the select helper or error.": "Ідентифікатори зовнішніх інструкцій, які озвучуються разом із підказкою або помилкою списку вибору.",
   "Name the native action and attach supplementary descriptions; required for icon-only actions without visible text.": "Надайте нативній дії доступну назву та додаткові описи; це обов’язково для дій лише з піктограмою без видимого тексту.",
   "Native form submission, reset, and constraint validation. Remix also supports frame navigation.": "Нативне надсилання форми, скидання та перевірка обмежень. Remix також підтримує навігацію фреймами.",
   "Remix: target a named frame and optionally override its content URL.": "Remix: вкажіть іменований фрейм і за потреби перевизначте URL його вмісту.",
