@@ -123,9 +123,9 @@ export function Button(handle: Handle<ButtonProps & { setup?: ButtonSetup }>) {
     if (href && !isDisabled) {
       return (
         <a
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
-        aria-describedby={ariaDescribedby}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
           href={href}
           class={cls('btn', className)}
           title={title}

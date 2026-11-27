@@ -33,9 +33,9 @@ export function ToggleButton(handle: Handle<ToggleButtonProps & { setup?: Toggle
     'aria-describedby': ariaDescribedby, isSelected, disabled, class: className, children } = handle.props
     return (
     <button
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
-        aria-describedby={ariaDescribedby}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-describedby={ariaDescribedby}
       type="button"
       class={cls('toggle-btn', className)}
       aria-pressed={isSelected ? 'true' : 'false'}

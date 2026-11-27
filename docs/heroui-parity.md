@@ -299,6 +299,13 @@ Read local HeroUI modal state and dismissal handling. Remix Modal, Drawer, and A
 
 Added actual Remix playground examples and their disposal on route changes, a Web/Remix AlertDialog docs page, and direct native browser workflows. The playground now declares its Remix workspace/runtime dependencies at the existing current versions. Remaining adapters still need dialog lifecycle convergence; the other component, field, collection, and styling gaps remain active.
 
+## Accessibility baseline
+
+See [component accessibility](components/accessibility.md) for shared keyboard
+focus/forced-colors styling, control-level naming and descriptions, tooltip
+bindings, adapter coverage, and browser/assistive-technology verification limits.
+These additions do not establish full HeroUI behavioral or WCAG parity.
+
 ## HeroUI behavior follow-up — 2026-11-13
 
 Three parallel agents compared Accordion, Tabs, and Pagination against the local
@@ -332,13 +339,6 @@ layout, and cross-adapter backlog remains open.
 EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink now have native React, Vue, Svelte, Solid, and Angular implementations, public subpaths/types, and lazy playground examples in addition to Web/Remix. Shared SearchInput/Stepper behavior replaces duplicate Remix logic. All five additions use the same runtime contract suite; Angular tests consume compiled package exports. See [application component APIs](components/application-components.md).
 
 This completes the six shared application families, not the older Calendar/DateInput/MultiAutocomplete/Pagination/CheckboxGroup backlog above. Rich content APIs follow each framework, and actual browser layout/clipboard behavior remains outside this checkpoint.
-
-## Accessibility baseline
-
-See [component accessibility](components/accessibility.md) for shared keyboard
-focus/forced-colors styling, control-level naming and descriptions, tooltip
-bindings, adapter coverage, and browser/assistive-technology verification limits.
-These additions do not establish full HeroUI behavioral or WCAG parity.
 
 ## Switch adapter behavior — 2026-11-13
 

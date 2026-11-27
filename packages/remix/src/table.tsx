@@ -37,9 +37,10 @@ export function Table(handle: Handle<TableProps & { setup?: TableSetup }>) {
     >
       <div class="table-wrapper">
         <table
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
-        aria-describedby={ariaDescribedby} class="table" data-layout={layout}>
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
+          class="table" data-layout={layout}>
           {children}
         </table>
       </div>

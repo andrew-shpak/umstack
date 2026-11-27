@@ -81,8 +81,8 @@ export function Checkbox(handle: Handle<CheckboxProps & { setup?: CheckboxSetup 
     >
       <span class="checkbox-icon-wrapper">
         <input
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
           class="checkbox-input"
           type="checkbox"
           name={groupProps?.name ?? name}

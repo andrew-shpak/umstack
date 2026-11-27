@@ -1,7 +1,7 @@
 {
   "name": "@umstack/web",
   "version": "0.1.0",
-  "description": "Web Components for the umstack design system \u2014 use with vanilla HTML/JS",
+  "description": "Web Components for the umstack design system — use with vanilla HTML/JS",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -270,9 +270,9 @@
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "jsdom": "^31.0.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.8",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.1.1",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "vitest": "^5.1.1"
   }
 }

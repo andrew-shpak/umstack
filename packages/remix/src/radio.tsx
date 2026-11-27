@@ -177,9 +177,9 @@ export function Radio(handle: Handle<RadioProps & { setup?: RadioSetup }>) {
         data-size={resolvedSize}
       >
         <input
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
-        aria-describedby={ariaDescribedby}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={ariaDescribedby}
           class="radio-input"
           type="radio"
           name={resolvedName}
