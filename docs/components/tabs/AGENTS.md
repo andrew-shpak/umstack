@@ -140,27 +140,21 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmTabs source](../../../packages/angular/src/tabs.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmTabs, UmTabList, UmTab, UmTabPanel } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmTabs, UmTabList, UmTab, UmTabPanel],
   template: `
-    <um-tabs default-selected-key="summary">
-      <um-tab-list aria-label="Course sections">
-        <um-tab tab-id="summary">Summary</um-tab>
-        <um-tab tab-id="schedule">Schedule</um-tab>
+    <um-tabs>
+      <um-tab-list ariaLabel="Course sections">
+        <um-tab tabId="summary" [selected]="true">Summary</um-tab>
       </um-tab-list>
-      <um-tab-panel tab-id="summary">Course overview</um-tab-panel>
-      <um-tab-panel tab-id="schedule">Sessions and deadlines</um-tab-panel>
+      <um-tab-panel tabId="summary">Course overview</um-tab-panel>
     </um-tabs>
   `,
 })

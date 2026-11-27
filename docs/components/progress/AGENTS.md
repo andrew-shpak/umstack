@@ -102,21 +102,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmProgress source](../../../packages/angular/src/progress.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmProgress } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmProgress],
   template: `
-    <um-progress label="Importing courses" value="40"></um-progress>
+    <um-progress label="Importing courses" [value]="40"></um-progress>
   `,
 })
 export class ExampleComponent {}

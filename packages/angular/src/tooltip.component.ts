@@ -54,7 +54,9 @@ function getPlacementSide(placement: string): string {
       [attr.data-show-arrow]="showArrow() ? '' : null"
       [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
-      <span *ngIf="showArrow()" class="tooltip-arrow" aria-hidden="true"></span>
+      @if (showArrow()) {
+        <span class="tooltip-arrow" aria-hidden="true"></span>
+      }
       <div class="tooltip-content">{{ content() }}</div>
     </div>
   `,
@@ -77,15 +79,13 @@ export class UmTooltip implements OnDestroy {
 
   readonly id: string
   readonly anchorName: string
-  readonly side: string
-  readonly offset: number
+  get side() { return getPlacementSide(this.placement()) }
+  get offset() { return this.showArrow() ? 7 : 3 }
 
   constructor() {
     const count = tooltipCounter++
     this.id = `um-tooltip-${count}`
     this.anchorName = `--um-tooltip-anchor-${count}`
-    this.side = getPlacementSide(this.placement())
-    this.offset = this.showArrow() ? 7 : 3
 
     afterRenderEffect(onCleanup => {
       const trigger = this.triggerElRef()?.nativeElement

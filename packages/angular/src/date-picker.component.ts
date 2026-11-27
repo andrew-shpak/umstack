@@ -3,7 +3,7 @@ import {
   Component,
   input,
   model,
-  output,
+  type OutputRef,
   signal,
   computed,
   viewChild,
@@ -228,7 +228,7 @@ export class UmDatePicker {
   clearable = input(false)
   fullWidth = input(false)
 
-  valueChange = output<string>()
+  readonly valueChange: OutputRef<string> = this.value
 
   private popoverElRef = viewChild<ElementRef<HTMLElement>>('popoverEl')
   private inputElRef = viewChild<ElementRef<HTMLInputElement>>('inputEl')
@@ -278,19 +278,17 @@ export class UmDatePicker {
 
   selectDate(date: Date) {
     const val = formatDateValue(date)
-    this.value.set(val)
     this.displayedMonth.set(getMonthStart(date))
     this.isOpen.set(false)
     this.syncPopover(false)
     this.inputElRef()?.nativeElement?.focus({ preventScroll: true })
-    this.valueChange.emit(val)
+    this.value.set(val)
   }
 
   clearDate() {
-    this.value.set('')
     this.isOpen.set(false)
     this.syncPopover(false)
-    this.valueChange.emit('')
+    this.value.set('')
   }
 
   handleFocusOut(e: FocusEvent) {

@@ -120,23 +120,19 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmBreadcrumbs source](../../../packages/angular/src/breadcrumbs.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmBreadcrumbs, UmBreadcrumbItem } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmBreadcrumbs, UmBreadcrumbItem],
   template: `
     <um-breadcrumbs>
       <um-breadcrumb-item href="/courses">Courses</um-breadcrumb-item>
-      <um-breadcrumb-item current>Course details</um-breadcrumb-item>
+      <um-breadcrumb-item [isCurrent]="true">Course details</um-breadcrumb-item>
     </um-breadcrumbs>
   `,
 })

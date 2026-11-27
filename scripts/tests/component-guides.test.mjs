@@ -22,11 +22,11 @@ test('Web rendering retains JSON attributes and converts component prop names', 
   assert.equal(markup, `<um-select aria-describedby="help" options='[{"value":"a","label":"A"}]'></um-select>`)
 })
 
-test('legacy Angular examples use Web registration with a custom-element schema', () => {
+test('missing Angular components use Web registration with a custom-element schema', () => {
   const components = ['select']
   const markup = '<Select label="Campus"></Select>'
   const inventory = new Map([
-    ['angular', new Map([['select', { ...angular, legacyAngular: true }]])],
+    ['angular', new Map()],
     ['web', new Map([['select', web]])],
   ])
   const result = renderFrameworkExample({ components, markup }, 'angular', inventory)

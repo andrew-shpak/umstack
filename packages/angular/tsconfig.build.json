@@ -8,26 +8,5 @@
   "angularCompilerOptions": {
     "compilationMode": "partial",
     "strictTemplates": true
-  },
-  "include": [
-    "src/empty-state.component.ts",
-    "src/stat.component.ts",
-    "src/nav-link.component.ts",
-    "src/copy-button.component.ts",
-    "src/search-input.component.ts",
-    "src/stepper.component.ts",
-    "src/stepper-item.component.ts",
-    "src/css.d.ts",
-    "src/switch.component.ts",
-    "src/select.component.ts",
-    "src/modal.component.ts",
-    "src/modal-header.component.ts",
-    "src/modal-body.component.ts",
-    "src/modal-footer.component.ts",
-    "src/drawer.component.ts",
-    "src/alert-dialog.component.ts"
-  ],
-  "exclude": [
-    "dist"
-  ]
+  }
 }

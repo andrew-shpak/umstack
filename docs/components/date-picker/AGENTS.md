@@ -102,21 +102,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmDatePicker source](../../../packages/angular/src/date-picker.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmDatePicker } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmDatePicker],
   template: `
-    <um-date-picker label="Booking date" name="booking" min="2026-09-10" max="2026-10-20" required></um-date-picker>
+    <um-date-picker label="Booking date" name="booking" min="2026-09-10" max="2026-10-20" [required]="true"></um-date-picker>
   `,
 })
 export class ExampleComponent {}

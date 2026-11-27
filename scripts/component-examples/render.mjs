@@ -70,10 +70,7 @@ export function renderMarkup(source, grammar, getComponent) {
 }
 
 export function renderFrameworkExample(example, id, inventory) {
-  const fallback = id !== 'web' && (example.useWeb?.includes(id) || example.components.some(slug => {
-    const component = inventory.get(id).get(slug)
-    return !component || component.legacyAngular
-  }))
+  const fallback = id !== 'web' && (example.useWeb?.includes(id) || example.components.some(slug => !inventory.get(id).has(slug)))
   const grammar = fallback ? 'web' : id
   const { markup, used } = renderMarkup(example.variants?.[grammar] ?? example.markup, grammar,
     slug => inventory.get(grammar).get(slug))

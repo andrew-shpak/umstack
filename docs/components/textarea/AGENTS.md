@@ -102,21 +102,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmTextarea source](../../../packages/angular/src/textarea.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmTextarea } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmTextarea],
   template: `
-    <um-textarea label="Feedback" name="feedback" description="Include the course and lesson." required></um-textarea>
+    <um-textarea label="Feedback" name="feedback" description="Include the course and lesson." [required]="true"></um-textarea>
   `,
 })
 export class ExampleComponent {}

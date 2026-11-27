@@ -120,21 +120,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmRadioGroup source](../../../packages/angular/src/radio-group.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmRadioGroup, UmRadio } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmRadioGroup, UmRadio],
   template: `
-    <um-radio-group aria-label="Class format" name="format" required>
+    <um-radio-group aria-label="Class format" name="format" [required]="true">
       <um-radio value="online">Online</um-radio>
       <um-radio value="in-person">In person</um-radio>
     </um-radio-group>

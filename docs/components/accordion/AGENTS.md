@@ -132,22 +132,18 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmAccordion source](../../../packages/angular/src/accordion.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmAccordion, UmAccordionItem } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmAccordion, UmAccordionItem],
   template: `
     <um-accordion>
-      <um-accordion-item title="Course dates" default-open>
+      <um-accordion-item title="Course dates" [defaultOpen]="true">
         The course starts on September 8.
       </um-accordion-item>
       <um-accordion-item title="Assessment">Submit the final project by December 4.</um-accordion-item>

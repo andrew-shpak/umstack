@@ -102,21 +102,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmToggleButton source](../../../packages/angular/src/toggle-button.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmToggleButton } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmToggleButton],
   template: `
-    <um-toggle-button selected>Show archived courses</um-toggle-button>
+    <um-toggle-button [isSelected]="true">Show archived courses</um-toggle-button>
   `,
 })
 export class ExampleComponent {}

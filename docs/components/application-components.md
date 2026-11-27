@@ -34,6 +34,6 @@ Search scheduling and native input synchronization live in core's `SearchInputCo
 
 ## Verification limits
 
-Shared runtime contract tests mount all five new adapters, including Angular's emitted partial-compiled package, and exercise state ownership, serialization/reset, IME, debounce cancellation, clipboard races, disabled links, and step navigation. Angular's new components additionally pass strict template compilation and retain public signal metadata. Older Angular components still use the existing build path; this change does not claim to repair their metadata.
+Shared runtime contract tests mount all five new adapters, including Angular's emitted partial-compiled package, and exercise state ownership, serialization/reset, IME, debounce cancellation, clipboard races, disabled links, and step navigation. All published Angular components pass strict template compilation and retain public signal metadata.
 
 Build/typecheck/jsdom coverage does not establish browser layout, clipboard permissions in a deployed origin, or assistive technology behavior. No browser automation or video capture is part of this change.

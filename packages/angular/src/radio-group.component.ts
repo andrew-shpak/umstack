@@ -4,7 +4,7 @@ import {
   ChangeDetectionStrategy,
   input,
   model,
-  output,
+  type OutputRef,
 } from '@angular/core'
 import type { SemanticColor, Size, Orientation } from '@umstack/core'
 
@@ -41,5 +41,5 @@ export class UmRadioGroup {
   readonly disabled = input(false)
   readonly required = input(false)
 
-  readonly valueChange = output<string>()
+  readonly valueChange: OutputRef<string | undefined> = this.value
 }

@@ -114,19 +114,15 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmBadge source](../../../packages/angular/src/badge.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmBadge } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmBadge],
   template: `
     <um-badge content="3">
       <a href="/messages" aria-label="Messages, 3 unread">Messages</a>

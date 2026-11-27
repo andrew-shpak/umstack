@@ -138,25 +138,21 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmMenu source](../../../packages/angular/src/menu.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmMenu, UmMenuSection, UmMenuItem, UmMenuDivider } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmMenu, UmMenuSection, UmMenuItem, UmMenuDivider],
   template: `
     <um-menu aria-label="File actions">
       <um-menu-section title="Manage file">
-        <um-menu-item value="rename">Rename file</um-menu-item>
+        <um-menu-item>Rename file</um-menu-item>
         <um-menu-divider></um-menu-divider>
-        <um-menu-item value="delete" danger>Delete file</um-menu-item>
+        <um-menu-item [danger]="true">Delete file</um-menu-item>
       </um-menu-section>
     </um-menu>
   `,

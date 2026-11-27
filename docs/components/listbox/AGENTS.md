@@ -132,24 +132,20 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmListbox source](../../../packages/angular/src/listbox.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmListbox, UmListboxSection, UmListboxItem } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmListbox, UmListboxSection, UmListboxItem],
   template: `
-    <um-listbox aria-label="Course" selection-mode="single">
+    <um-listbox aria-label="Course" selectionMode="single">
       <um-listbox-section title="Computer science">
-        <um-listbox-item value="algorithms" selected>Algorithms</um-listbox-item>
-        <um-listbox-item value="systems">Operating systems</um-listbox-item>
+        <um-listbox-item [selected]="true">Algorithms</um-listbox-item>
+        <um-listbox-item>Operating systems</um-listbox-item>
       </um-listbox-section>
     </um-listbox>
   `,

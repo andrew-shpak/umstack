@@ -132,19 +132,21 @@ export const examples = [
   },
   {
     components: ['tooltip'],
-    notes: 'Keep the trigger’s visible name. Tooltips supplement it and should contain brief, noninteractive guidance. The Angular example uses the Web Component because the published Angular Tooltip lacks metadata for its required content input.',
+    notes: 'Keep the trigger’s visible name. Tooltips supplement it and should contain brief, noninteractive guidance.',
     markup: `<Tooltip content="Downloads a CSV file">
   <button type="button">Export roster</button>
 </Tooltip>`,
-    useWeb: ['angular'],
   },
   {
     components: ['toast', 'toast-region'],
-    notes: 'Keep an announcement region mounted and add the notification after an operation completes. This example stays visible. If you offer dismissal in a framework adapter, handle removal in the owning component and return focus when an action inside the toast held it. The Angular example uses Web Components while the published Angular Toast and ToastRegion lack standalone declaration metadata.',
+    notes: 'Keep an announcement region mounted and add the notification after an operation completes. This example stays visible. If you offer dismissal in a framework adapter, handle removal in the owning component and return focus when an action inside the toast held it.',
     markup: `<ToastRegion placement="bottom-right">
   <Toast title="Course saved" color="success" duration={0}>You can continue editing.</Toast>
 </ToastRegion>`,
     variants: {
+      angular: `<ToastRegion placement="bottom-right">
+  <Toast color="success" duration={0}><strong title>Course saved</strong>You can continue editing.</Toast>
+</ToastRegion>`,
       web: `<ToastRegion placement="bottom-right" label="Course notifications">
   <Toast title="Course saved" color="success" description="You can continue editing." duration="0"></Toast>
 </ToastRegion>`,
@@ -164,6 +166,5 @@ export const examples = [
   </Toast>
 </ToastRegion>`,
     },
-    useWeb: ['angular'],
   },
 ]

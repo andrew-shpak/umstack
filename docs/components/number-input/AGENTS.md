@@ -102,21 +102,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmNumberInput source](../../../packages/angular/src/number-input.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmNumberInput } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmNumberInput],
   template: `
-    <um-number-input label="Credits" name="credits" min="1" max="30" step="1" required></um-number-input>
+    <um-number-input label="Credits" name="credits" [min]="1" [max]="30" [step]="1" [required]="true"></um-number-input>
   `,
 })
 export class ExampleComponent {}

@@ -7,6 +7,7 @@ import {
   input,
   model,
   output,
+  type OutputRef,
   viewChild,
   computed,
   ElementRef,
@@ -63,8 +64,8 @@ let nextFieldId = 0
             [disabled]="disabled()"
             [readOnly]="readOnly()"
             [required]="required()"
-            [minlength]="minLength() ?? null"
-            [maxlength]="maxLength() ?? null"
+            [attr.minlength]="minLength() ?? null"
+            [attr.maxlength]="maxLength() ?? null"
             [attr.aria-invalid]="isInvalid() || null"
             [attr.aria-required]="required() || null"
             (input)="onInput($event)"
@@ -124,7 +125,7 @@ export class UmTextarea {
   readonly maxLength = input<number | undefined>(undefined)
 
   readonly value = model('')
-  readonly valueChange = output<string>()
+  readonly valueChange: OutputRef<string> = this.value
   readonly clear = output<void>()
 
   readonly textareaEl = viewChild.required<ElementRef<HTMLTextAreaElement>>('textareaEl')
@@ -134,12 +135,10 @@ export class UmTextarea {
   onInput(event: Event): void {
     const val = (event.target as HTMLTextAreaElement).value
     this.value.set(val)
-    this.valueChange.emit(val)
   }
 
   onClear(): void {
     this.value.set('')
-    this.valueChange.emit('')
     this.clear.emit()
     const el = this.textareaEl().nativeElement
     el.value = ''

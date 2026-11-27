@@ -109,21 +109,20 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmInput source](../../../packages/angular/src/input.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
+Register the underlying Web Components in the browser entry when using server rendering.
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
 import '@umstack/web'
+import { UmInput } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmInput],
   template: `
-    <um-input type="email" autocomplete="email" label="Work email" name="email" required></um-input>
+    <um-inp type="email" autocomplete="email" label="Work email" name="email" [required]="true"></um-inp>
   `,
 })
 export class ExampleComponent {}

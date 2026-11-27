@@ -3,7 +3,7 @@ import {
   Component,
   input,
   model,
-  output,
+  type OutputRef,
   viewChild,
   afterNextRender,
   ElementRef,
@@ -37,7 +37,9 @@ let popoverCounter = 0
       [attr.data-placement]="placement()"
       [attr.data-disable-animation]="disableAnimation() ? '' : null"
     >
-      <span *ngIf="showArrow()" class="popover-arrow" aria-hidden="true"></span>
+      @if (showArrow()) {
+        <span class="popover-arrow" aria-hidden="true"></span>
+      }
       <ng-content />
     </div>
   `,
@@ -49,7 +51,7 @@ export class UmPopover {
   popoverRole = input<string>('dialog')
   disableAnimation = input(false)
 
-  openChange = output<boolean>()
+  readonly openChange: OutputRef<boolean> = this.open
 
   private popoverEl = viewChild<ElementRef<HTMLElement>>('popoverEl')
   readonly resolvedId = `um-popover-${popoverCounter++}`
@@ -63,7 +65,6 @@ export class UmPopover {
     e.preventDefault()
     const next = !this.open()
     this.open.set(next)
-    this.openChange.emit(next)
   }
 
   constructor() {
@@ -75,7 +76,6 @@ export class UmPopover {
         const toggleEvent = e as ToggleEvent
         const nextOpen = toggleEvent.newState === 'open'
         this.open.set(nextOpen)
-        this.openChange.emit(nextOpen)
       })
     })
   }

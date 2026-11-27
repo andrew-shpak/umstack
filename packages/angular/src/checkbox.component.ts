@@ -4,7 +4,7 @@ import {
   ChangeDetectionStrategy,
   input,
   model,
-  output,
+  type OutputRef,
   viewChild,
   ElementRef,
   effect,
@@ -80,7 +80,7 @@ export class UmCheckbox {
   readonly readOnly = input(false)
   readonly required = input(false)
 
-  readonly checkedChange = output<boolean>()
+  readonly checkedChange: OutputRef<boolean> = this.checked
 
   readonly inputEl = viewChild.required<ElementRef<HTMLInputElement>>('inputEl')
 
@@ -94,6 +94,5 @@ export class UmCheckbox {
   onChange(event: Event): void {
     const val = (event.target as HTMLInputElement).checked
     this.checked.set(val)
-    this.checkedChange.emit(val)
   }
 }

@@ -196,35 +196,33 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmTable source](../../../packages/angular/src/table.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmTable, UmTableHeader, UmTableRow, UmTableColumn, UmTableBody, UmTableCell, UmTableFooter } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmTable, UmTableHeader, UmTableRow, UmTableColumn, UmTableBody, UmTableCell, UmTableFooter],
   template: `
-    <um-table aria-label="Course enrollment">
-      <um-table-header>
-        <um-table-row>
-          <um-table-column>Course</um-table-column>
-          <um-table-column>Enrollment</um-table-column>
-        </um-table-row>
-      </um-table-header>
-      <um-table-body>
-        <um-table-row>
-          <um-table-cell>Algorithms</um-table-cell>
-          <um-table-cell>24 students</um-table-cell>
-        </um-table-row>
-      </um-table-body>
+    <div>
+      <um-table aria-label="Course enrollment">
+        <um-table-header>
+          <um-table-row>
+            <um-table-column>Course</um-table-column>
+            <um-table-column>Enrollment</um-table-column>
+          </um-table-row>
+        </um-table-header>
+        <um-table-body>
+          <um-table-row>
+            <um-table-cell>Algorithms</um-table-cell>
+            <um-table-cell>24 students</um-table-cell>
+          </um-table-row>
+        </um-table-body>
+      </um-table>
       <um-table-footer>1 course</um-table-footer>
-    </um-table>
+    </div>
   `,
 })
 export class ExampleComponent {}

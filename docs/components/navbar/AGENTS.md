@@ -169,31 +169,30 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmNavbar source](../../../packages/angular/src/navbar.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { signal } from '@angular/core'
+import { UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuToggle, UmNavbarMenu } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmNavbar, UmNavbarBrand, UmNavbarContent, UmNavbarItem, UmNavbarMenuToggle, UmNavbarMenu],
   template: `
     <um-navbar>
       <um-navbar-brand><a href="/">Course portal</a></um-navbar-brand>
       <um-navbar-content justify="end">
-        <um-navbar-item active><a href="/courses" aria-current="page">Courses</a></um-navbar-item>
-        <um-navbar-menu-toggle></um-navbar-menu-toggle>
+        <um-navbar-item [active]="true"><a href="/courses" aria-current="page">Courses</a></um-navbar-item>
+        <um-navbar-menu-toggle [isOpen]="menuOpen()" (onChange)="menuOpen.set($event)"></um-navbar-menu-toggle>
       </um-navbar-content>
-      <um-navbar-menu>
+      <um-navbar-menu [isOpen]="menuOpen()">
         <a href="/reports" role="menuitem">Reports</a>
       </um-navbar-menu>
     </um-navbar>
   `,
 })
-export class ExampleComponent {}
+export class ExampleComponent {
+  readonly menuOpen = signal(false)
+}
 ```

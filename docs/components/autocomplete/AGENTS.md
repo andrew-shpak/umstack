@@ -102,21 +102,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmAutocomplete source](../../../packages/angular/src/autocomplete.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmAutocomplete } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmAutocomplete],
   template: `
-    <um-autocomplete label="Home city" name="city" items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-autocomplete>
+    <um-autocomplete label="Home city" name="city" [items]="[{ value: 'kyiv', label: 'Kyiv' }, { value: 'lviv', label: 'Lviv' }]"></um-autocomplete>
   `,
 })
 export class ExampleComponent {}

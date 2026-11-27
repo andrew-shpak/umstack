@@ -120,19 +120,15 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmAvatarGroup source](../../../packages/angular/src/avatar.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmAvatarGroup, UmAvatar } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmAvatarGroup, UmAvatar],
   template: `
     <um-avatar-group>
       <um-avatar name="Olena Kovalenko" alt="Olena Kovalenko"></um-avatar>

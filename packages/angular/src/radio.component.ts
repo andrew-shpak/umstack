@@ -70,7 +70,6 @@ export class UmRadio {
   onChange(): void {
     if (this.group) {
       this.group.value.set(this.value())
-      this.group.valueChange.emit(this.value())
     }
   }
 }

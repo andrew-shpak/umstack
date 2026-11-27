@@ -14,11 +14,13 @@ pnpm -r outdated --format json
 pnpm audit
 ```
 
-`pnpm build` verifies every exported runtime/declaration path after building all packages. The core CSS aggregate includes all component styles; preflight stays available separately. Declarations use `tsgo` for TypeScript packages; the Svelte packager and Vue declaration tooling handle their framework source files. Their current compiler-API dependency is the maintained `@typescript/typescript6` package, not TypeScript 7's incompatible JavaScript API.
+`pnpm build` verifies every exported runtime/declaration path after building all packages. The core CSS aggregate includes all component styles and preflight stays available separately. Angular uses `ngc` for strict template checking and publishes the result of partial compilation. Other TypeScript packages use `tsgo` for declarations where applicable. The Svelte packager and Vue declaration tooling handle their own framework files and use the `@typescript/typescript6` compiler API.
 
 `pnpm typecheck` builds core first so fresh checkouts do not depend on stale declarations, and includes the playground. Svelte runs its native TypeScript mode against `src`, with warnings treated as failures. Generated `.svelte-check`, `.svelte-kit`, and `dist` output are not source inputs.
 
 Unit tests cover core helpers, actual Remix rendering through `@remix-run/component`, and Web Components in jsdom. The Remix setup supplies jsdom's missing `adoptedStyleSheets` array; it does not mock rendering or event handling. These tests do not prove browser layout. Playwright exercises the built Web Components in the real Chromium playground.
+
+Angular's package tests reflect the built component metadata and inspect the emitted declarations. Playwright also runs published Angular components in a consumer template and checks Checkbox paint, Textarea length attributes, and Tooltip placement in light and dark themes. [Angular browser checks](../e2e/angular-metadata-visual.spec.ts)
 
 The HeroUI parity audit is intentionally unfinished. See [heroui-parity.md](heroui-parity.md) for the remaining component, adapter, and behavioral work.
 

@@ -6,6 +6,7 @@ import {
   input,
   model,
   output,
+  type OutputRef,
   viewChild,
   afterNextRender,
   ElementRef,
@@ -78,7 +79,7 @@ export class UmInput {
   step = input<number | string>()
   pattern = input<string>()
 
-  valueChange = output<string>()
+  readonly valueChange: OutputRef<string | undefined> = this.value
   clear = output<void>()
 
   private umInput = viewChild<ElementRef<HTMLElement>>('umInput')
@@ -91,7 +92,6 @@ export class UmInput {
       el.addEventListener('um-value-change', (e: Event) => {
         const detail = (e as CustomEvent).detail
         this.value.set(detail.value)
-        this.valueChange.emit(detail.value)
       })
 
       el.addEventListener('um-clear', () => {

@@ -5,7 +5,7 @@ import {
   ChangeDetectionStrategy,
   input,
   model,
-  output,
+  type OutputRef,
   viewChild,
   computed,
   ElementRef,
@@ -138,7 +138,7 @@ export class UmNumberInput {
   readonly fullWidth = input(true)
 
   readonly value = model('')
-  readonly valueChange = output<string>()
+  readonly valueChange: OutputRef<string> = this.value
 
   readonly inputEl = viewChild.required<ElementRef<HTMLInputElement>>('inputEl')
 
@@ -147,7 +147,6 @@ export class UmNumberInput {
   onInput(event: Event): void {
     const val = (event.target as HTMLInputElement).value
     this.value.set(val)
-    this.valueChange.emit(val)
   }
 
   private getStepPrecision(step: number): number {
@@ -172,6 +171,5 @@ export class UmNumberInput {
     input.value = String(nextValue)
     input.focus()
     this.value.set(String(nextValue))
-    this.valueChange.emit(String(nextValue))
   }
 }

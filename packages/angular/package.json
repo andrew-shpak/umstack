@@ -237,16 +237,15 @@
     "@angular/core": "^22.3.0"
   },
   "devDependencies": {
+    "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
+    "@angular/compiler-cli": "22.3.0",
     "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "jsdom": "^31.0.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.8",
-    "vite-plugin-dts": "^5.1.2",
-    "@typescript/native-preview": "7.0.0-dev.20260707.2",
-    "vitest": "^5.1.1",
-    "jsdom": "^31.0.1",
-    "@angular/common": "^22.3.0",
-    "@angular/compiler-cli": "22.3.0",
-    "@angular/platform-browser": "22.3.0"
+    "vitest": "^5.1.1"
   }
 }

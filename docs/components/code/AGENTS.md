@@ -102,19 +102,15 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmCode source](../../../packages/angular/src/code.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmCode } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmCode],
   template: `
     <p>Run <um-code>pnpm test</um-code> to check your changes.</p>
   `,

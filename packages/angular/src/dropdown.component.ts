@@ -3,7 +3,7 @@ import {
   Component,
   input,
   model,
-  output,
+  type OutputRef,
   viewChild,
   afterNextRender,
   ElementRef,
@@ -45,7 +45,7 @@ export class UmDropdown {
   open = model(false)
   disableAnimation = input(false)
 
-  openChange = output<boolean>()
+  readonly openChange: OutputRef<boolean> = this.open
 
   private menuElRef = viewChild<ElementRef<HTMLElement>>('menuEl')
   readonly menuId: string
@@ -60,7 +60,6 @@ export class UmDropdown {
     e.preventDefault()
     const next = !this.open()
     this.open.set(next)
-    this.openChange.emit(next)
   }
 
   constructor() {
@@ -76,7 +75,6 @@ export class UmDropdown {
         const toggleEvent = e as ToggleEvent
         const nextOpen = toggleEvent.newState === 'open'
         this.open.set(nextOpen)
-        this.openChange.emit(nextOpen)
       })
     })
   }

@@ -108,21 +108,20 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmButton source](../../../packages/angular/src/button.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
+Register the underlying Web Components in the browser entry when using server rendering.
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
 import '@umstack/web'
+import { UmButton } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmButton],
   template: `
-    <um-button type="button" variant="solid" color="primary">Save draft</um-button>
+    <um-btn type="button" variant="solid" color="primary">Save draft</um-btn>
   `,
 })
 export class ExampleComponent {}

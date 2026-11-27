@@ -5,7 +5,7 @@ import {
   ChangeDetectionStrategy,
   input,
   model,
-  output,
+  type OutputRef,
   computed,
 } from '@angular/core'
 import type { SemanticColor, Size } from '@umstack/core'
@@ -72,7 +72,7 @@ export class UmSlider {
   readonly disabled = input(false)
   readonly name = input<string | undefined>(undefined)
 
-  readonly valueChange = output<number>()
+  readonly valueChange: OutputRef<number> = this.value
 
   protected readonly resolvedValue = computed(() => {
     return Math.min(this.max(), Math.max(this.min(), this.value()))
@@ -86,6 +86,5 @@ export class UmSlider {
   onInput(event: Event): void {
     const val = Number((event.target as HTMLInputElement).value)
     this.value.set(val)
-    this.valueChange.emit(val)
   }
 }

@@ -4,7 +4,7 @@ import {
   ChangeDetectionStrategy,
   input,
   model,
-  output,
+  type OutputRef,
   viewChildren,
   ElementRef,
 } from '@angular/core'
@@ -56,7 +56,7 @@ export class UmInputOtp {
   readonly readOnly = input(false)
   readonly value = model('')
 
-  readonly valueChange = output<string>()
+  readonly valueChange: OutputRef<string> = this.value
   readonly cellEls = viewChildren<ElementRef<HTMLInputElement>>('cellEl')
 
   cells() {
@@ -80,7 +80,6 @@ export class UmInputOtp {
     chars[index] = digit
     const newValue = chars.join('').replace(/\s+$/, '')
     this.value.set(newValue)
-    this.valueChange.emit(newValue)
 
     if (digit && index < len - 1) {
       const els = this.cellEls()
@@ -100,7 +99,6 @@ export class UmInputOtp {
         chars[index - 1] = ''
         const newValue = chars.join('').replace(/\s+$/, '')
         this.value.set(newValue)
-        this.valueChange.emit(newValue)
         els[index - 1]?.nativeElement.focus()
         event.preventDefault()
       }
@@ -117,7 +115,6 @@ export class UmInputOtp {
     const len = this.length()
     const digits = data.replace(/\D/g, '').slice(0, len)
     this.value.set(digits)
-    this.valueChange.emit(digits)
     const focusIndex = Math.min(digits.length, len - 1)
     const els = this.cellEls()
     els[focusIndex]?.nativeElement.focus()

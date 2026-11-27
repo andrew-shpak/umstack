@@ -4,7 +4,7 @@
 
 Follow the [workspace instructions](../../../AGENTS.md), the linked adapter instructions, and the [accessibility contracts](../accessibility.md). Read the component source before changing its props, styling, or behavior.
 
-Keep an announcement region mounted and add the notification after an operation completes. This example stays visible. If you offer dismissal in a framework adapter, handle removal in the owning component and return focus when an action inside the toast held it. The Angular example uses Web Components while the published Angular Toast and ToastRegion lack standalone declaration metadata.
+Keep an announcement region mounted and add the notification after an operation completes. This example stays visible. If you offer dismissal in a framework adapter, handle removal in the owning component and return focus when an action inside the toast held it.
 
 ## Web Components
 
@@ -120,22 +120,18 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmToast source](../../../packages/angular/src/toast.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmToastRegion, UmToast } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmToastRegion, UmToast],
   template: `
-    <um-toast-region placement="bottom-right" label="Course notifications">
-      <um-toast title="Course saved" color="success" description="You can continue editing." duration="0"></um-toast>
+    <um-toast-region placement="bottom-right">
+      <um-toast color="success" [duration]="0"><strong title>Course saved</strong>You can continue editing.</um-toast>
     </um-toast-region>
   `,
 })

@@ -102,21 +102,17 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmUpload source](../../../packages/angular/src/upload.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmUpload } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmUpload],
   template: `
-    <um-upload label="Course outline" name="outline" description="Select a PDF." accept="application/pdf" required></um-upload>
+    <um-upload label="Course outline" name="outline" description="Select a PDF." accept="application/pdf" [required]="true"></um-upload>
   `,
 })
 export class ExampleComponent {}

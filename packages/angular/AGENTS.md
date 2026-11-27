@@ -24,7 +24,7 @@ Applies to this package and all its components. Follow the [root guidance](../..
 
 1. Read the component's template, public signals, and corresponding core/Web behavior before editing.
 2. Export public classes from `src/index.ts`.
-3. Keep `vite.config.ts` entries and `package.json` subpath exports synchronized. Runtime outputs use names such as `dist/button.js`; declarations use names such as `dist/button.component.d.ts`.
+3. Add the `package.json` subpath export. Vite derives its entries from the manifest. Runtime outputs use names such as `dist/button.js`; declarations use names such as `dist/button.component.d.ts`.
 4. Preserve the build's external Angular/core dependencies and ES module output.
 5. Update relevant [component documentation](../../docs/components/) and consumer examples when changing public behavior. Do not claim full parity with another adapter merely because the props or selectors match.
 
@@ -38,17 +38,15 @@ pnpm --filter @umstack/angular typecheck
 pnpm --filter @umstack/angular build
 ```
 
-- `typecheck` uses `tsgo`. `build` partially compiles the listed components with `ngc` before Vite. `test` runs compiled-package runtime contracts under jsdom.
-- The build bundles TypeScript with Vite and emits declarations; it does not by itself validate Angular template compilation, mounted signal/output behavior, or custom-element registration.
+- `typecheck` uses `tsgo`. `build` runs strict Angular template checking and partial compilation on all `src` files before Vite bundles the result. Declarations come from the same Angular compilation.
+- `test` checks standalone, factory, signal, and output metadata on the built package and mounts selected compiled components under jsdom. Build Angular before running its tests.
 - Run `pnpm build` after public export changes to validate emitted runtime/declaration paths across the workspace.
 - Document the actual runtime verification performed when changing Angular behavior; distinguish it from type/build checks. See [verification guidance](../../docs/verification.md) and the [parity backlog](../../docs/heroui-parity.md).
 
 ## Shared application components
 
-The EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink additions are native standalone components. `tsconfig.build.json` partially compiles these files with `ngc` before Vite bundles them; the build preserves their Angular declaration metadata. `tests/application-components.test.ts` mounts the emitted package under jsdom using the shared core contract. Run `pnpm --filter @umstack/angular build` before `pnpm --filter @umstack/angular test`.
+The EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink additions are native standalone components. `tests/application-components.test.ts` mounts the emitted package under jsdom using the shared core contract.
 
 ## Native dialogs
 
 Modal, Drawer, and AlertDialog use the core `DialogController`. `dialog-binding.ts` synchronizes Angular's `open` model after rendering and releases the controller on destruction. Modal sections use their Angular host elements for styling and content projection. Angular compiles these components through the same partial-compilation path as the application components. `tests/dialog.test.ts` exercises the output, projected content, and cleanup of the emitted package. The dialog browser tests exercise native focus, backdrop clicks, and form validation.
-
-Other legacy components retain their previous compilation path and known metadata limitations. The separate metadata audit is outside the package's `test` script.

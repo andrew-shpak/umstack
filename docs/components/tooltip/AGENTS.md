@@ -4,7 +4,7 @@
 
 Follow the [workspace instructions](../../../AGENTS.md), the linked adapter instructions, and the [accessibility contracts](../accessibility.md). Read the component source before changing its props, styling, or behavior.
 
-Keep the trigger’s visible name. Tooltips supplement it and should contain brief, noninteractive guidance. The Angular example uses the Web Component because the published Angular Tooltip lacks metadata for its required content input.
+Keep the trigger’s visible name. Tooltips supplement it and should contain brief, noninteractive guidance.
 
 ## Web Components
 
@@ -114,19 +114,15 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmTooltip source](../../../packages/angular/src/tooltip.component.ts).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-The native Angular export uses the legacy build path. This example avoids the missing partial-compiler metadata.
-
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmTooltip } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmTooltip],
   template: `
     <um-tooltip content="Downloads a CSV file">
       <button type="button">Export roster</button>
