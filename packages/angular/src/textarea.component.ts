@@ -70,7 +70,7 @@ let nextFieldId = 0
             [attr.aria-required]="required() || null"
             (input)="onInput($event)"
           ></textarea>
-          @if (clearable()) {
+          @if (clearable() && !disabled() && !readOnly()) {
             <button
               type="button"
               class="clear-button"
@@ -138,6 +138,7 @@ export class UmTextarea {
   }
 
   onClear(): void {
+    if (this.disabled() || this.readOnly()) return
     this.value.set('')
     this.clear.emit()
     const el = this.textareaEl().nativeElement

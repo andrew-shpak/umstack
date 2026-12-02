@@ -87,18 +87,19 @@ export function Textarea({
   )
 
   const handleClear = useCallback(() => {
-    if (textareaRef.current) {
-      const nativeSetter = Object.getOwnPropertyDescriptor(
-        HTMLTextAreaElement.prototype,
-        'value',
-      )?.set
-      nativeSetter?.call(textareaRef.current, '')
-      const event = new Event('input', { bubbles: true })
-      textareaRef.current.dispatchEvent(event)
-    }
+    const textarea = textareaRef.current
+    if (!textarea || textarea.disabled || textarea.readOnly) return
+    // The native setter lets React's change tracking see the cleared value, so the
+    // dispatched input event reaches onChange/onValueChange exactly once.
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      HTMLTextAreaElement.prototype,
+      'value',
+    )?.set
+    nativeSetter?.call(textarea, '')
+    textarea.dispatchEvent(new Event('input', { bubbles: true }))
+    textarea.focus()
     onClear?.()
-    onValueChange?.('')
-  }, [onClear, onValueChange])
+  }, [onClear])
 
   const wrapperDataAttrs: Record<string, string | undefined> = {
     'data-variant': variant,
@@ -119,7 +120,7 @@ export function Textarea({
   const outsideLabel = labelPlacement !== 'inside' ? labelEl : null
   const insideLabel = labelPlacement === 'inside' ? labelEl : null
 
-  const clearButton = clearable ? (
+  const clearButton = clearable && !disabled && !readOnly ? (
     <button
       type="button"
       className="clear-button"

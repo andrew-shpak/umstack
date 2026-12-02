@@ -76,6 +76,7 @@ export function Textarea(props: TextareaProps) {
   }
 
   const handleClear = () => {
+    if (props.disabled || props.readOnly) return
     setInternalValue('')
     props.onValueChange?.('')
     props.onClear?.()
@@ -103,7 +104,7 @@ export function Textarea(props: TextareaProps) {
   }
 
   const clearButton = () =>
-    props.clearable !== false ? (
+    props.clearable !== false && !props.disabled && !props.readOnly ? (
       <button type="button" class="clear-button" onClick={handleClear} aria-label="Clear textarea">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d={xIcon} />
