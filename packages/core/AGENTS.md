@@ -16,8 +16,11 @@ the Web Components and framework adapters.
 - `src/dialog.ts`, `src/avatar.ts`, `src/upload.ts`, `src/copy-button.ts`,
   `src/toast-timer.ts`, `src/layout.ts`, and `src/ripple.ts`: shared controllers
   and DOM helpers with explicit lifecycle responsibilities.
+- `src/number-input.ts` and `src/progress.ts`: NumberInput stepping and range
+  percentages (Progress and Slider fill) used by every adapter.
 - `src/__tests__/`: behavior and CSS contract tests. `test-support/` contains
-  reusable Pagination and CheckboxGroup contracts for adapter tests.
+  reusable contracts for adapter tests: Pagination, CheckboxGroup, application
+  components, media queries, Snippet copy, and disabled Accordion items.
 - `src/elements/` and `src/register.ts` retain older custom-element code;
   the full Web Components implementation is in `../web/src/elements/`.
   Check actual imports before changing either implementation.

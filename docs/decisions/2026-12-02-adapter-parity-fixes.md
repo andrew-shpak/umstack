@@ -17,7 +17,7 @@ apart again.
 | `74babcf` | Upload (React, Solid) | Both use core `selectUploadFiles` and `formatFileSize`. Dropped files respect `accept`, and a rejected single-file replacement keeps the current file. Sizes of 1 TB or more format correctly. Remove buttons have the accessible name `Remove <file>`, and a disabled dropzone does not enter the drag state. |
 | `3b5828f` | Textarea | React, Solid, and Angular no longer render the clear button on disabled or read-only fields. React reports a clear once. |
 | `f83a4cc` | Slider | All adapters except Web divided by `Math.max(max - min, 1)`, which under-filled sub-unit ranges. They now use core `progressPercent`. |
-| `40f7e5b` | Snippet | Web, React, Vue, Svelte, Solid, and Angular ignore a missing or denied Clipboard API instead of raising an unhandled rejection. Each copy restarts one reset timer, which is cleared on teardown. A moved Web `um-snippet` keeps its content. |
+| `40f7e5b` | Snippet | Web, React, Vue, Svelte, Solid, and Angular ignore a missing or denied Clipboard API instead of raising an unhandled rejection. Each copy restarts one reset timer, and a pending timer is cleared on teardown. A moved Web `um-snippet` keeps its content. |
 | `3ae6705` | Chip | The close button of a disabled chip is natively disabled in Web, React, Vue, Svelte, Solid, and Angular. CSS `pointer-events` only blocked pointer input. |
 | `a5f7ebf` | Accordion | Disabled native `<details>` items in React, Vue, Svelte, Solid, and Angular are `aria-disabled`, leave the tab order, and cancel the summary activation click. React items without `itemKey` keep a stable `useId` key instead of a new random key on every render. |
 
@@ -30,20 +30,22 @@ Snippet test mirrors the contract inline.
 
 Each regression test was run against the previous source and failed. It passed
 after the fix. Angular tests run against `dist`, so each Angular check rebuilt
-the package. After the last commit, these passed from the repository root:
+the package. After the last code change, these passed from the repository root:
 
 ```sh
 pnpm build      # includes the package export check: 885 entries verified
 pnpm typecheck
 pnpm test       # core 235, web 711, remix 322, angular 132, vue 94, solid 85,
-                # svelte 82, react 61, cli 18, mcp 15, playground 10
+                # svelte 82, react 62, cli 18, mcp 15, playground 10
 ```
 
 These checks run under jsdom and Node. Browser layout, top-layer behavior, and
 real clipboard permissions were not exercised. Playwright E2E was out of scope.
-jsdom does not deliver a synthetic `dragenter` to React's `onDragEnter`, so the
-React disabled-dropzone guard has only typecheck and review coverage. The
-matching Solid test does exercise that guard.
+React handles `dragenter` at continuous priority, so its test dispatches the
+event inside `act()`. `flushSync` does not flush that update.
+
+A clipboard write that resolves after teardown can still start one short
+reset timer. That timer fires once, harmlessly, and has no test.
 
 ## Left as product decisions
 

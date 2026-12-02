@@ -46,4 +46,6 @@ Run `pnpm build` when public entry points change; it checks the workspace's emit
 
 ## Shared application components
 
-EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink render native HTML and use core behavior helpers. `pnpm --filter @umstack/react test` now runs a jsdom suite that mounts these components in StrictMode against the shared core contract. This adds runtime evidence for these six families only; it does not establish registration or interaction coverage for older Custom Element wrappers.
+EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink render native HTML and use core behavior helpers. `pnpm --filter @umstack/react test` now runs a jsdom suite that mounts these components in StrictMode against the shared core contract. Focused jsdom regressions also cover NumberInput stepping, InputOTP read-only editing, Upload selection, Textarea clearing, Slider fill, Snippet copy, Chip close, and disabled Accordion items. None of these establish registration or interaction coverage for older Custom Element wrappers.
+
+`dragenter`/`dragover` are continuous-priority events in React: wrap their dispatch in `act()`, since `flushSync` does not flush the resulting state update.

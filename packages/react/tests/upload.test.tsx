@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, act } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -75,4 +75,22 @@ it('formats terabyte sizes with the shared unit table', () => {
   expect(view.container.textContent).toContain('Max size: 2 TB')
   view.drag('drop', [file('archive.tar', '', 1024 ** 2 - 1)])
   expect(view.container.querySelector('.upload-file-size')!.textContent).toBe('1 MB')
+})
+
+it('does not show a drag state while disabled', async () => {
+  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+  const enter = async (view: ReturnType<typeof mount>) => {
+    const event = new Event('dragenter', { bubbles: true, cancelable: true })
+    Object.defineProperty(event, 'dataTransfer', { value: { files: [file('a.txt')], items: [file('a.txt')] } })
+    // dragenter is a continuous-priority event: flushSync does not flush its update, act does.
+    await act(async () => { view.dropzone.dispatchEvent(event) })
+  }
+  const enabled = mount({})
+  await enter(enabled)
+  expect(enabled.dropzone.getAttribute('data-dragging')).toBe('true')
+  cleanup()
+  const disabled = mount({ disabled: true })
+  await enter(disabled)
+  expect(disabled.dropzone.hasAttribute('data-dragging')).toBe(false)
+  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = false
 })
