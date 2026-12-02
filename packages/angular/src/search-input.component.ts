@@ -9,28 +9,17 @@ import {
   effect,
   inject,
   DestroyRef,
-  TemplateRef,
 } from '@angular/core'
 import {
   cls,
-  CopyController,
   SearchInputController,
-  bindStepper,
-  statDirectionLabels,
-  statDirectionSymbols,
 } from '@umstack/core'
 import type {
   Size,
   Radius,
-  Shadow,
   SemanticColor,
-  Orientation,
   LabelPlacement,
   InputVariant,
-  ButtonVariant,
-  StatDirection,
-  StatTone,
-  CopyState,
 } from '@umstack/core'
 import '@umstack/core/css/input'
 import '@umstack/core/css/search-input'

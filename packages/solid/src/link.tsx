@@ -1,7 +1,7 @@
 import '@umstack/core/css/link'
 import { cls } from '@umstack/core'
 import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
-import { omit, Show, type ParentProps } from 'solid-js'
+import { omit, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 
 export interface LinkProps {

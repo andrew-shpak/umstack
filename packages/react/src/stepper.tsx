@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { cls, bindStepper } from '@umstack/core'
 import type { StepperOptions, StepperItemOptions } from '@umstack/core'

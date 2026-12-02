@@ -1,7 +1,7 @@
 import '@umstack/core/css/spinner'
 import { cls } from '@umstack/core'
 import type { SpinnerVariant, SemanticColor, Size } from '@umstack/core'
-import type { ReactNode, Ref } from 'react'
+import type { Ref } from 'react'
 
 export interface SpinnerProps {
   variant?: SpinnerVariant

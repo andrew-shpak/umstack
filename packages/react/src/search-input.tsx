@@ -1,5 +1,4 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
 import { cls, SearchInputController } from '@umstack/core'
 import type { SearchInputConfiguration } from '@umstack/core'
 import '@umstack/core/css/input'

@@ -1,5 +1,5 @@
 import { on, ref } from '@remix-run/component'
-import type { Handle, RemixNode } from '@remix-run/component'
+import type { Handle } from '@remix-run/component'
 import { cls, xIcon } from '@umstack/core'
 import type {
   InputVariant,

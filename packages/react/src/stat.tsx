@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useId } from 'react'
 import type { ReactNode } from 'react'
 import { cls, statDirectionLabels, statDirectionSymbols } from '@umstack/core'
 import type { StatOptions } from '@umstack/core'

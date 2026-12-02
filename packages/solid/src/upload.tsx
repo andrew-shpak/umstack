@@ -1,7 +1,7 @@
 import { formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { cls } from '@umstack/core'
-import { createUniqueId, omit, createSignal, For, type ParentProps } from 'solid-js'
+import { createUniqueId, omit, createSignal, For } from 'solid-js'
 
 export interface UploadProps {
   'aria-label'?: string

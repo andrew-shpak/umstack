@@ -5,7 +5,6 @@ import {
   input,
   inject,
   computed,
-  Optional,
 } from '@angular/core'
 import type { SemanticColor, Size } from '@umstack/core'
 import { UmRadioGroup } from './radio-group.component.js'

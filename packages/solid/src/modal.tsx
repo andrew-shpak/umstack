@@ -3,7 +3,6 @@ import { cls } from '@umstack/core'
 import type { ModalBackdrop, ModalPlacement, ModalRadius, ModalScrollBehavior, ModalSize, Shadow } from '@umstack/core'
 import { omit } from 'solid-js'
 import type { ParentProps } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { bindDialog, DialogCloseButton, dialogPropKeys } from './dialog.js'
 import type { DialogProps } from './dialog.js'
 

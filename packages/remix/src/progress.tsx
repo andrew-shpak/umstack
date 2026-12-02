@@ -1,4 +1,4 @@
-import type { Handle, RemixNode, MixValue } from '@remix-run/component'
+import type { Handle, MixValue } from '@remix-run/component'
 import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
 import '@umstack/core/css/progress'

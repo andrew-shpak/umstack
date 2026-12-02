@@ -1,7 +1,5 @@
 import '@umstack/core/css/input'
 import { omit, onSettled, untrack } from 'solid-js'
-import type { ParentProps } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
 // ---------------------------------------------------------------------------

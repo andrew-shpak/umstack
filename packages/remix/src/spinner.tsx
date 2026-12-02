@@ -1,4 +1,4 @@
-import type { Handle, RemixNode, MixValue } from '@remix-run/component'
+import type { Handle, MixValue } from '@remix-run/component'
 import { cls } from '@umstack/core'
 import type { SpinnerVariant, SemanticColor, Size } from '@umstack/core'
 import '@umstack/core/css/spinner'

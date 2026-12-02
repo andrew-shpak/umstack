@@ -1,5 +1,5 @@
 import '@umstack/core/css/popover'
-import { omit, onSettled, onCleanup, createUniqueId } from 'solid-js'
+import { omit, onSettled, createUniqueId } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import type { PopoverPlacement } from '@umstack/core'

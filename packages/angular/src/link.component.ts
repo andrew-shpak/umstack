@@ -3,7 +3,6 @@ import {
   Component,
   ChangeDetectionStrategy,
   input,
-  computed,
 } from '@angular/core'
 import type { LinkColor, LinkUnderline, Size } from '@umstack/core'
 

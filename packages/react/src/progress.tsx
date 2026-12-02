@@ -1,7 +1,7 @@
 import '@umstack/core/css/progress'
 import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
-import type { ReactNode, Ref } from 'react'
+import type { Ref } from 'react'
 
 export interface ProgressProps {
   value?: number

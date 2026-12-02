@@ -1,6 +1,5 @@
 import '@umstack/core/css/date-picker'
 import { createSignal, createUniqueId, onSettled, createMemo, untrack } from 'solid-js'
-import type { JSX } from '@solidjs/web'
 import { xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 

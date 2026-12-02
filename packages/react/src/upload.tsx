@@ -1,7 +1,7 @@
 import { formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { cls } from '@umstack/core'
-import { useId, useState, useRef, useCallback, type ReactNode, type Ref } from 'react'
+import { useId, useState, useRef, useCallback, type Ref } from 'react'
 
 export interface UploadProps {
   'aria-label'?: string

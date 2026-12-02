@@ -1,5 +1,4 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
 import { cls, CopyController } from '@umstack/core'
 import type { CopyButtonOptions, CopyState } from '@umstack/core'
 import '@umstack/core/css/button'
