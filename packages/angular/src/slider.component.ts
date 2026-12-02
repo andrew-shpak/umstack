@@ -1,4 +1,4 @@
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, progressPercent } from '@umstack/core'
 import '@umstack/core/css/slider'
 import {
   Component,
@@ -78,10 +78,7 @@ export class UmSlider {
     return Math.min(this.max(), Math.max(this.min(), this.value()))
   })
 
-  protected readonly pct = computed(() => {
-    const range = Math.max(this.max() - this.min(), 1)
-    return ((this.resolvedValue() - this.min()) / range) * 100
-  })
+  protected readonly pct = computed(() => progressPercent(this.resolvedValue(), this.min(), this.max()))
 
   onInput(event: Event): void {
     const val = Number((event.target as HTMLInputElement).value)

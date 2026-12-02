@@ -1,4 +1,4 @@
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, progressPercent } from '@umstack/core'
 import '@umstack/core/css/slider'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
@@ -51,10 +51,7 @@ export function Slider(props: SliderProps) {
   const currentValue = () => isControlled() ? props.value! : uncontrolledValue()
 
   const resolvedValue = () => Math.min(max(), Math.max(min(), currentValue()))
-  const pct = () => {
-    const range = Math.max(max() - min(), 1)
-    return ((resolvedValue() - min()) / range) * 100
-  }
+  const pct = () => progressPercent(resolvedValue(), min(), max())
 
   const handleInput: JSX.EventHandlerUnion<HTMLInputElement, InputEvent> = (e) => {
     const val = Number((e.target as HTMLInputElement).value)

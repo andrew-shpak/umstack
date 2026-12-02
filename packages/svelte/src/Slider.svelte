@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mergeAriaIds } from '@umstack/core'
+  import { mergeAriaIds, progressPercent } from '@umstack/core'
   import '@umstack/core/css/slider'
   import type { SemanticColor, Size } from '@umstack/core/types'
 
@@ -38,7 +38,7 @@
   }: Props = $props()
 
   let resolvedValue = $derived(Math.min(max, Math.max(min, value)))
-  let pct = $derived(((resolvedValue - min) / Math.max(max - min, 1)) * 100)
+  let pct = $derived(progressPercent(resolvedValue, min, max))
 
   function onInput(event: Event) {
     value = Number((event.target as HTMLInputElement).value)

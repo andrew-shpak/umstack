@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, progressPercent } from '@umstack/core'
 const fieldId = useId()
 
 import '@umstack/core/css/slider'
@@ -35,10 +35,7 @@ const resolvedValue = computed(() => {
   return Math.min(props.max, Math.max(props.min, val))
 })
 
-const pct = computed(() => {
-  const range = Math.max(props.max - props.min, 1)
-  return ((resolvedValue.value - props.min) / range) * 100
-})
+const pct = computed(() => progressPercent(resolvedValue.value, props.min, props.max))
 
 function onInput(event: Event) {
   model.value = Number((event.target as HTMLInputElement).value)

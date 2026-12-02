@@ -318,6 +318,11 @@ describe('Slider', () => {
     expect(input.value).toBe('20')
   })
 
+  it('fills ranges narrower than one unit proportionally', () => {
+    const container = mount(<Slider aria-label="Opacity" min={0} max={0.5} step={0.05} value={0.25} />)
+    expect(container.querySelector('input')!.style.getPropertyValue('--slider-percent')).toBe('50%')
+  })
+
   it('clamps values and updates disabled state and native range constraints', () => {
     const container = mount(<form><Slider setup={{ color: 'success', size: 'lg', showValue: true }}
       name="amount" min={10} max={20} value={99} disabled /></form>)

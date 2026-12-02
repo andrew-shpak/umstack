@@ -1,6 +1,6 @@
 import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
+import { cls, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
 import '@umstack/core/css/slider'
 
@@ -62,8 +62,7 @@ export function Slider(handle: Handle<SliderProps & { setup?: SliderSetup }>) {
     }
 
     let resolvedValue = Math.min(max, Math.max(min, currentValue ?? min))
-    let range = Math.max(max - min, 1)
-    let pct = ((resolvedValue - min) / range) * 100
+    let pct = progressPercent(resolvedValue, min, max)
     const sync = () => {
       // Updating constraints can sanitize value against the previous min/max;
       // restore the final value after all native attributes have reconciled.

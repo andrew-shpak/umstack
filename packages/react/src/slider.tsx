@@ -1,4 +1,4 @@
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, progressPercent } from '@umstack/core'
 import '@umstack/core/css/slider'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
@@ -49,8 +49,7 @@ export function Slider({
   const currentValue = isControlled ? controlledValue : uncontrolledValue
 
   const resolvedValue = Math.min(max, Math.max(min, currentValue))
-  const range = Math.max(max - min, 1)
-  const pct = ((resolvedValue - min) / range) * 100
+  const pct = progressPercent(resolvedValue, min, max)
 
   const handleChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
