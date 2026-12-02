@@ -70,6 +70,59 @@ test('unknown components fail with available names and no generated files', (t) 
   assert.deepEqual(readdirSync(directory), [])
 })
 
+test('unknown commands fail with usage guidance instead of printing help successfully', (t) => {
+  const directory = project(t)
+  const result = run(directory, 'ad', 'counter')
+
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /Unknown command: ad/)
+  assert.match(result.stderr, /library --help/)
+  assert.equal(result.stdout, '')
+  assert.deepEqual(readdirSync(directory), [])
+})
+
+test('help aliases print usage successfully', (t) => {
+  const directory = project(t)
+  for (const flag of ['help', '-h']) {
+    const result = run(directory, flag)
+    assert.equal(result.status, 0, result.stderr)
+    assert.match(result.stdout, /add <component\.\.\.> \[-o dir\]/)
+    assert.match(result.stdout, /npx library-cli add counter/)
+  }
+  assert.deepEqual(readdirSync(directory), [])
+})
+
+test('an unknown name anywhere in the request writes no files', (t) => {
+  const directory = project(t)
+  const result = run(directory, 'add', 'counter', 'does-not-exist', 'toggle', 'also-missing')
+
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /Unknown component: does-not-exist/)
+  assert.match(result.stderr, /Unknown component: also-missing/)
+  assert.equal(result.stdout, '')
+  assert.deepEqual(readdirSync(directory), [])
+})
+
+for (const flag of ['-o', '--output', '--output=']) {
+  test(`${flag} without a value fails instead of treating the flag as a component`, (t) => {
+    const directory = project(t)
+    const result = run(directory, 'add', 'counter', flag)
+
+    assert.equal(result.status, 1)
+    assert.match(result.stderr, /Missing value for (-o|--output)/)
+    assert.doesNotMatch(result.stderr, /Unknown component/)
+    assert.deepEqual(readdirSync(directory), [])
+  })
+}
+
+test('--output=<dir> selects the output directory', (t) => {
+  const directory = project(t)
+  const result = run(directory, 'add', '--output=src/ui', 'toggle')
+
+  assert.equal(result.status, 0, result.stderr)
+  assert.deepEqual(readdirSync(join(directory, 'src/ui')), ['toggle.tsx'])
+})
+
 test('copies multiple templates to the default directory without changing the consumer manifest', (t) => {
   const directory = project(t)
   const manifest = '{"name":"consumer","private":true}\n'
@@ -137,8 +190,9 @@ test('repeated requests and reruns skip copies and report each dependency once',
   assert.equal(repeated.status, 0, repeated.stderr)
   assert.deepEqual(readFileSync(join(directory, 'components/counter.tsx')), original)
   assert.equal((first.stdout.match(/created /g) ?? []).length, 2)
-  assert.equal((first.stdout.match(/skip /g) ?? []).length, 1)
-  assert.equal((repeated.stdout.match(/skip /g) ?? []).length, 3)
+  // A name repeated in one request is copied once, not reported as an existing file.
+  assert.equal((first.stdout.match(/skip /g) ?? []).length, 0)
+  assert.equal((repeated.stdout.match(/skip /g) ?? []).length, 2)
   assert.doesNotMatch(repeated.stdout, /created /)
   for (const result of [first, repeated]) {
     assert.equal(result.stdout.split('@remix-run/component').length - 1, 1)

@@ -14,7 +14,7 @@ This guide covers `packages/cli/`, published as `library-cli` with the `library`
 - Add entries to the CLI registry, not the playground registry. Each entry needs a unique name, description, output filenames/content, and required dependencies.
 - Templates target Remix. Import from `@remix-run/component`, use a `Handle` and a render closure, and update mutable state through `handle.update()`. Never emit React imports or hooks.
 - Template code is stored in strings: TypeScript checking the CLI does not typecheck the generated component. Check generated code separately when changing its behavior; preserve literal template syntax when editing nested strings.
-- Keep `add` non-destructive: existing files are skipped. Preserve the default `components` directory, explicit output handling, unknown-component errors, and dependency deduplication.
+- Keep `add` non-destructive: existing files are skipped. Every requested name is resolved before anything is written, so one unknown name leaves the output untouched. Preserve the default `components` directory, explicit output handling (`-o`, `--output`, `--output=<dir>`; a missing value is an error), unknown-component errors, and name/dependency deduplication. Unknown commands exit non-zero; no command, `help`, `-h`, and `--help` print usage.
 - `add` prints dependency requirements; it does not install dependencies or modify a consumer's package manifest. Keep help text consistent with actual arguments.
 - Use temporary directories for copy-command verification so checks cannot overwrite repository or consumer files. Do not run an installation or registry publish as a smoke test.
 

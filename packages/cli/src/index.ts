@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { registry } from './registry'
+import type { RegistryEntry } from './registry'
 
 let [command, ...args] = process.argv.slice(2)
 
@@ -15,8 +16,16 @@ switch (command) {
   case 'list':
     list()
     break
-  default:
+  case undefined:
+  case 'help':
+  case '-h':
+  case '--help':
     printHelp()
+    break
+  default:
+    console.error(`Unknown command: ${command}`)
+    console.error('Run `library --help` for usage.')
+    process.exit(1)
 }
 
 function add(args: string[]) {
@@ -24,8 +33,21 @@ function add(args: string[]) {
   let names: string[] = []
 
   for (let i = 0; i < args.length; i++) {
-    if ((args[i] === '-o' || args[i] === '--output') && args[i + 1]) {
-      outputDir = args[++i]
+    if (args[i] === '-o' || args[i] === '--output') {
+      let value = args[i + 1]
+      if (value === undefined || value === '') {
+        console.error(`Missing value for ${args[i]}`)
+        console.error('Usage: library add <component...> [-o output-dir]')
+        process.exit(1)
+      }
+      outputDir = value
+      i++
+    } else if (args[i].startsWith('--output=')) {
+      outputDir = args[i].slice('--output='.length)
+      if (!outputDir) {
+        console.error('Missing value for --output')
+        process.exit(1)
+      }
     } else {
       names.push(args[i])
     }
@@ -36,22 +58,26 @@ function add(args: string[]) {
     process.exit(1)
   }
 
+  // Resolve every name before writing so a typo cannot leave a partial copy behind.
+  let entries: RegistryEntry[] = []
+  let unknown = names.filter((name) => !registry.some((e) => e.name === name))
+  if (unknown.length > 0) {
+    for (let name of new Set(unknown)) console.error(`Unknown component: ${name}`)
+    console.error(`Available: ${registry.map((e) => e.name).join(', ')}`)
+    process.exit(1)
+  }
+  for (let name of new Set(names)) {
+    entries.push(registry.find((e) => e.name === name)!)
+  }
+
   let targetDir = resolve(process.cwd(), outputDir)
   let allDeps = new Set<string>()
 
-  for (let name of names) {
-    let entry = registry.find((e) => e.name === name)
-    if (!entry) {
-      console.error(`Unknown component: ${name}`)
-      console.error(`Available: ${registry.map((e) => e.name).join(', ')}`)
-      process.exit(1)
-      return
-    }
+  if (!existsSync(targetDir)) {
+    mkdirSync(targetDir, { recursive: true })
+  }
 
-    if (!existsSync(targetDir)) {
-      mkdirSync(targetDir, { recursive: true })
-    }
-
+  for (let entry of entries) {
     for (let file of entry.files) {
       let filePath = join(targetDir, file.name)
       if (existsSync(filePath)) {
@@ -92,9 +118,10 @@ Commands:
 
 Options:
   -o, --output <dir>  Output directory (default: components)
+  -h, --help          Show this help
 
 Examples:
-  npx library add counter
-  npx library add counter toggle -o src/components
-  npx library list`)
+  npx library-cli add counter
+  npx library-cli add counter toggle -o src/components
+  npx library-cli list`)
 }
