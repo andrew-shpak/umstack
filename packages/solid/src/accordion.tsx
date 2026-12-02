@@ -83,7 +83,12 @@ export function AccordionItem(props: AccordionItemProps) {
       open={props.defaultOpen || undefined}
       {...others}
     >
-      <summary class="accordion-trigger">
+      <summary
+        class="accordion-trigger"
+        aria-disabled={props.disabled ? 'true' : undefined}
+        tabindex={props.disabled ? -1 : undefined}
+        onClick={event => { if (props.disabled) event.preventDefault() }}
+      >
         <h2 class="accordion-heading">
           <span class="accordion-title-wrapper">
             <span class="accordion-title">{props.title}</span>

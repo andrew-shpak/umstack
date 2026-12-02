@@ -46,7 +46,12 @@ export class UmAccordion {
       [attr.data-disabled]="disabled() ? 'true' : null"
       [open]="defaultOpen() || null"
     >
-      <summary class="accordion-trigger">
+      <summary
+        class="accordion-trigger"
+        [attr.aria-disabled]="disabled() || null"
+        [attr.tabindex]="disabled() ? -1 : null"
+        (click)="onSummaryClick($event)"
+      >
         <h2 class="accordion-heading">
           <span class="accordion-title-wrapper">
             <span class="accordion-title">{{ title() }}</span>
@@ -82,4 +87,9 @@ export class UmAccordionItem {
   readonly subtitle = input<string | undefined>(undefined)
   readonly disabled = input(false)
   readonly defaultOpen = input(false)
+
+  /** Keyboard activation of a summary dispatches click; CSS only blocks the pointer. */
+  protected onSummaryClick(event: Event): void {
+    if (this.disabled()) event.preventDefault()
+  }
 }

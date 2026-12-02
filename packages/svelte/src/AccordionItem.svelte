@@ -24,7 +24,12 @@
   data-disabled={disabled ? 'true' : undefined}
   open={defaultOpen || undefined}
 >
-  <summary class="accordion-trigger">
+  <summary
+    class="accordion-trigger"
+    aria-disabled={disabled || undefined}
+    tabindex={disabled ? -1 : undefined}
+    onclick={event => { if (disabled) event.preventDefault() }}
+  >
     <h2 class="accordion-heading">
       <span class="accordion-title-wrapper">
         <span class="accordion-title">{title}</span>

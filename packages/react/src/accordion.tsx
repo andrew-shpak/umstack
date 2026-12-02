@@ -1,7 +1,7 @@
 import '@umstack/core/css/accordion'
 import { cls } from '@umstack/core'
 import type { AccordionVariant, SelectionMode } from '@umstack/core'
-import { createContext, useContext, useCallback, useRef, useEffect, type ReactNode, type Ref } from 'react'
+import { createContext, useContext, useCallback, useId, useRef, useEffect, type MouseEvent, type ReactNode, type Ref } from 'react'
 import { mergeRefs } from './merge-refs.js'
 
 interface AccordionContextValue {
@@ -87,7 +87,9 @@ export function AccordionItem({
 }: AccordionItemProps) {
   const ctx = useContext(AccordionContext)
   const detailsRef = useRef<HTMLDetailsElement>(null)
-  const key = itemKey || `accordion-item-${Math.random().toString(36).slice(2)}`
+  // A stable fallback keeps data-key and the toggle subscription from changing on every render.
+  const fallbackKey = `accordion-item-${useId()}`
+  const key = itemKey || fallbackKey
 
   useEffect(() => {
     const el = detailsRef.current
@@ -110,7 +112,13 @@ export function AccordionItem({
       {...(ctx?.disableAnimation ? { 'data-disable-animation': '' } : {})}
       open={defaultOpen || undefined}
     >
-      <summary className="accordion-trigger">
+      <summary
+        className="accordion-trigger"
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        // Keyboard activation of a summary dispatches click; CSS only blocks the pointer.
+        onClick={disabled ? (event: MouseEvent) => event.preventDefault() : undefined}
+      >
         <h2 className="accordion-heading">
           <span className="accordion-title-wrapper">
             <span className="accordion-title">{title}</span>
