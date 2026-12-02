@@ -1,5 +1,4 @@
 import '@umstack/core/css/input'
-import '@umstack/core/css/input'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, ValidationState } from '@umstack/core'
 import { useEffect, useRef, type Ref, type ReactNode } from 'react'
 import { mergeRefs } from './merge-refs.js'

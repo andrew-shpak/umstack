@@ -1,5 +1,4 @@
 import '@umstack/core/css/button'
-import '@umstack/core/css/button'
 import type { ButtonVariant, SemanticColor, Size, Radius } from '@umstack/core'
 import type { ReactNode, MouseEventHandler, Ref } from 'react'
 

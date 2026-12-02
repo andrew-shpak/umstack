@@ -1,5 +1,4 @@
 import '@umstack/core/css/input'
-import '@umstack/core/css/input'
 import {
   Component,
   CUSTOM_ELEMENTS_SCHEMA,
