@@ -1,15 +1,7 @@
-import { mergeAriaIds } from '@umstack/core'
+import { formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { cls } from '@umstack/core'
 import { useId, useState, useRef, useCallback, type ReactNode, type Ref } from 'react'
-
-function formatFileSize(bytes: number): string {
-  if (bytes === 0) return '0 B'
-  const k = 1024
-  const sizes = ['B', 'KB', 'MB', 'GB']
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]
-}
 
 export interface UploadProps {
   'aria-label'?: string
@@ -58,17 +50,6 @@ export function Upload({
   const inputRef = useRef<HTMLInputElement>(null)
   const dragCounterRef = useRef(0)
 
-  const validateFiles = useCallback(
-    (fileList: FileList | File[]): File[] => {
-      let arr = Array.from(fileList)
-      if (!multiple && arr.length > 1) arr = [arr[0]]
-      if (maxFiles && arr.length > maxFiles) arr = arr.slice(0, maxFiles)
-      if (maxSize) arr = arr.filter((f) => f.size <= maxSize)
-      return arr
-    },
-    [multiple, maxFiles, maxSize],
-  )
-
   const syncInput = useCallback(
     (newFiles: File[]) => {
       if (!inputRef.current) return
@@ -81,19 +62,15 @@ export function Upload({
 
   const addFiles = useCallback(
     (fileList: FileList | File[]) => {
-      const valid = validateFiles(fileList)
-      let newFiles: File[]
-      if (multiple) {
-        newFiles = [...files, ...valid]
-        if (maxFiles) newFiles = newFiles.slice(0, maxFiles)
-      } else {
-        newFiles = valid.length > 0 ? [valid[0]] : []
-      }
-      setFiles(newFiles)
+      // Shared rules: accept also applies to dropped files, and a rejected
+      // single-file replacement keeps the current selection.
+      const { files: newFiles } = selectUploadFiles(files, Array.from(fileList), { accept, multiple, maxFiles, maxSize })
       syncInput(newFiles)
+      if (newFiles.length === files.length && newFiles.every((file, index) => file === files[index])) return
+      setFiles(newFiles)
       onFilesChange?.(newFiles)
     },
-    [files, multiple, maxFiles, validateFiles, syncInput, onFilesChange],
+    [files, accept, multiple, maxFiles, maxSize, syncInput, onFilesChange],
   )
 
   const removeFile = useCallback(
@@ -123,13 +100,14 @@ export function Upload({
         onDragEnter={(e) => {
           e.preventDefault()
           e.stopPropagation()
+          if (disabled) return
           dragCounterRef.current++
           if (e.dataTransfer?.items?.length) setIsDragging(true)
         }}
         onDragLeave={(e) => {
           e.preventDefault()
           e.stopPropagation()
-          dragCounterRef.current--
+          dragCounterRef.current = Math.max(0, dragCounterRef.current - 1)
           if (dragCounterRef.current === 0) setIsDragging(false)
         }}
         onDragOver={(e) => {
@@ -166,6 +144,7 @@ export function Upload({
         />
         <svg
           className="upload-dropzone-icon"
+          aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -189,6 +168,7 @@ export function Upload({
               <div className="upload-file-info">
                 <svg
                   className="upload-file-icon"
+                  aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -208,10 +188,11 @@ export function Upload({
               <button
                 type="button"
                 className="upload-file-remove"
+                aria-label={`Remove ${file.name}`}
                 disabled={disabled}
                 onClick={() => removeFile(index)}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
                 </svg>
               </button>

@@ -1,15 +1,7 @@
-import { mergeAriaIds } from '@umstack/core'
+import { formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
 import '@umstack/core/css/upload'
 import { cls } from '@umstack/core'
 import { createUniqueId, omit, createSignal, For, type ParentProps } from 'solid-js'
-
-function formatFileSize(bytes: number): string {
-  if (bytes === 0) return '0 B'
-  const k = 1024
-  const sizes = ['B', 'KB', 'MB', 'GB']
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]
-}
 
 export interface UploadProps {
   'aria-label'?: string
@@ -44,14 +36,6 @@ export function Upload(props: UploadProps) {
   let inputRef!: HTMLInputElement
   let dragCounter = 0
 
-  function validateFiles(fileList: FileList | File[]): File[] {
-    let arr = Array.from(fileList)
-    if (!props.multiple && arr.length > 1) arr = [arr[0]]
-    if (props.maxFiles && arr.length > props.maxFiles) arr = arr.slice(0, props.maxFiles)
-    if (props.maxSize) arr = arr.filter((f) => f.size <= props.maxSize!)
-    return arr
-  }
-
   function syncInput(newFiles: File[]) {
     if (!inputRef) return
     const dt = new DataTransfer()
@@ -60,16 +44,15 @@ export function Upload(props: UploadProps) {
   }
 
   function addFiles(fileList: FileList | File[]) {
-    const valid = validateFiles(fileList)
-    let newFiles: File[]
-    if (props.multiple) {
-      newFiles = [...files(), ...valid]
-      if (props.maxFiles) newFiles = newFiles.slice(0, props.maxFiles)
-    } else {
-      newFiles = valid.length > 0 ? [valid[0]] : []
-    }
-    setFiles(newFiles)
+    // Shared rules: accept also applies to dropped files, and a rejected
+    // single-file replacement keeps the current selection.
+    const current = files()
+    const { files: newFiles } = selectUploadFiles(current, Array.from(fileList), {
+      accept: props.accept, multiple: props.multiple, maxFiles: props.maxFiles, maxSize: props.maxSize,
+    })
     syncInput(newFiles)
+    if (newFiles.length === current.length && newFiles.every((file, index) => file === current[index])) return
+    setFiles(newFiles)
     props.onFilesChange?.(newFiles)
   }
 
@@ -97,13 +80,14 @@ export function Upload(props: UploadProps) {
         onDragEnter={(e) => {
           e.preventDefault()
           e.stopPropagation()
+          if (props.disabled) return
           dragCounter++
           if (e.dataTransfer?.items?.length) setIsDragging(true)
         }}
         onDragLeave={(e) => {
           e.preventDefault()
           e.stopPropagation()
-          dragCounter--
+          dragCounter = Math.max(0, dragCounter - 1)
           if (dragCounter === 0) setIsDragging(false)
         }}
         onDragOver={(e) => {
@@ -140,6 +124,7 @@ export function Upload(props: UploadProps) {
         />
         <svg
           class="upload-dropzone-icon"
+          aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -164,6 +149,7 @@ export function Upload(props: UploadProps) {
                 <div class="upload-file-info">
                   <svg
                     class="upload-file-icon"
+                    aria-hidden="true"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -183,10 +169,11 @@ export function Upload(props: UploadProps) {
                 <button
                   type="button"
                   class="upload-file-remove"
+                  aria-label={`Remove ${file.name}`}
                   disabled={props.disabled}
                   onClick={() => removeFile(index())}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                   </svg>
                 </button>
