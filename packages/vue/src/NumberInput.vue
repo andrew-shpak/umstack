@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, stepNumberValue } from '@umstack/core'
 const fieldId = useId()
 
 import '@umstack/core/css/number-input'
@@ -55,25 +55,15 @@ function onInput(e: Event) {
   emit('update:modelValue', (e.target as HTMLInputElement).value)
 }
 
-function getStepPrecision(step: number): number {
-  const [, decimal = ''] = String(step).split('.')
-  return decimal.length
-}
-
 function handleStep(direction: 1 | -1) {
   const input = inputEl.value
   if (!input || input.disabled || input.readOnly) return
 
-  const currentValue = parseFloat(input.value) || props.min || 0
-  const precision = getStepPrecision(props.step)
-  let nextValue = Number((currentValue + direction * props.step).toFixed(precision))
+  const nextValue = stepNumberValue(input.value, direction, { step: props.step, min: props.min, max: props.max })
 
-  if (props.min !== undefined) nextValue = Math.max(nextValue, props.min)
-  if (props.max !== undefined) nextValue = Math.min(nextValue, props.max)
-
-  input.value = String(nextValue)
+  input.value = nextValue
   input.focus()
-  emit('update:modelValue', String(nextValue))
+  emit('update:modelValue', nextValue)
 }
 </script>
 

@@ -1,4 +1,4 @@
-import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
+import { accessibilityAttributes, stepNumberValue, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/number-input'
 
 export class UmNumberInput extends HTMLElement {
@@ -234,29 +234,15 @@ export class UmNumberInput extends HTMLElement {
   private _step(input: HTMLInputElement, direction: 'up' | 'down') {
     if (input.disabled || input.readOnly) return
 
-    const stepAttr = input.getAttribute('step')
-    const parsedStep = stepAttr ? Number(stepAttr) : 1
-    const stepValue = Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : 1
-    const minValue = input.getAttribute('min') ? parseFloat(input.getAttribute('min')!) : undefined
-    const maxValue = input.getAttribute('max') ? parseFloat(input.getAttribute('max')!) : undefined
-    const parsedValue = parseFloat(input.value)
-    const currentValue = Number.isFinite(parsedValue) ? parsedValue : minValue ?? 0
-    const mult = direction === 'up' ? 1 : -1
-    const precision = Math.min(15, Math.max(this._getStepPrecision(stepValue), this._getStepPrecision(currentValue)))
-    let nextValue = Number((currentValue + mult * stepValue).toFixed(precision))
-
-    if (minValue !== undefined) nextValue = Math.max(nextValue, minValue)
-    if (maxValue !== undefined) nextValue = Math.min(nextValue, maxValue)
-
-    input.value = String(nextValue)
+    const attribute = (name: string) => {
+      const value = input.getAttribute(name)
+      return value ? Number(value) : undefined
+    }
+    input.value = stepNumberValue(input.value, direction === 'up' ? 1 : -1, {
+      step: attribute('step'), min: attribute('min'), max: attribute('max'),
+    })
     input.focus()
     input.dispatchEvent(new Event('input', { bubbles: true }))
-  }
-
-  private _getStepPrecision(step: number): number {
-    const [coefficient, exponent = '0'] = String(step).toLowerCase().split('e')
-    const [, decimal = ''] = coefficient!.split('.')
-    return Math.max(0, decimal.length - Number(exponent))
   }
 
 }

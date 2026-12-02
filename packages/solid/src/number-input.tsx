@@ -1,4 +1,4 @@
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, stepNumberValue } from '@umstack/core'
 import '@umstack/core/css/number-input'
 import { cls } from '@umstack/core'
 import type {
@@ -41,11 +41,6 @@ export interface NumberInputProps {
   ref?: HTMLDivElement | ((el: HTMLDivElement) => void)
 }
 
-function getStepPrecision(step: number): number {
-  const [, decimal = ''] = String(step).split('.')
-  return decimal.length
-}
-
 export function NumberInput(props: NumberInputProps) {
   const fieldId = createUniqueId()
   const others = omit(props, 'aria-label', 'aria-labelledby', 'aria-describedby',
@@ -73,17 +68,11 @@ export function NumberInput(props: NumberInputProps) {
   function handleStep(direction: 1 | -1) {
     if (!inputEl || inputEl.disabled || inputEl.readOnly) return
 
-    const stepValue = step()
-    const currentValue = parseFloat(inputEl.value) || props.min || 0
-    const precision = getStepPrecision(stepValue)
-    let nextValue = Number((currentValue + direction * stepValue).toFixed(precision))
+    const nextValue = stepNumberValue(inputEl.value, direction, { step: step(), min: props.min, max: props.max })
 
-    if (props.min !== undefined) nextValue = Math.max(nextValue, props.min)
-    if (props.max !== undefined) nextValue = Math.min(nextValue, props.max)
-
-    inputEl.value = String(nextValue)
+    inputEl.value = nextValue
     inputEl.focus()
-    props.onValueChange?.(String(nextValue))
+    props.onValueChange?.(nextValue)
   }
 
   const stepperIcon = (direction: 'up' | 'down') => (

@@ -1,4 +1,4 @@
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, stepNumberValue } from '@umstack/core'
 import '@umstack/core/css/number-input'
 import {
   Component,
@@ -149,27 +149,14 @@ export class UmNumberInput {
     this.value.set(val)
   }
 
-  private getStepPrecision(step: number): number {
-    const [, decimal = ''] = String(step).split('.')
-    return decimal.length
-  }
-
   handleStep(direction: 1 | -1): void {
     const input = this.inputEl().nativeElement
     if (input.disabled || input.readOnly) return
 
-    const stepValue = this.step()
-    const minValue = this.min()
-    const maxValue = this.max()
-    const currentValue = parseFloat(input.value) || minValue || 0
-    const precision = this.getStepPrecision(stepValue)
-    let nextValue = Number((currentValue + direction * stepValue).toFixed(precision))
+    const nextValue = stepNumberValue(input.value, direction, { step: this.step(), min: this.min(), max: this.max() })
 
-    if (minValue !== undefined) nextValue = Math.max(nextValue, minValue)
-    if (maxValue !== undefined) nextValue = Math.min(nextValue, maxValue)
-
-    input.value = String(nextValue)
+    input.value = nextValue
     input.focus()
-    this.value.set(String(nextValue))
+    this.value.set(nextValue)
   }
 }

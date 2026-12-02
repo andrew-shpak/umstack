@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mergeAriaIds } from '@umstack/core'
+  import { mergeAriaIds, stepNumberValue } from '@umstack/core'
   import '@umstack/core/css/number-input'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
   import type { Snippet as SvelteSnippet } from 'svelte'
@@ -72,25 +72,15 @@
     onvaluechange?.(val)
   }
 
-  function getStepPrecision(s: number): number {
-    const [, decimal = ''] = String(s).split('.')
-    return decimal.length
-  }
-
   function handleStep(direction: 1 | -1) {
     if (!inputEl || inputEl.disabled || inputEl.readOnly) return
 
-    const currentValue = parseFloat(inputEl.value) || min || 0
-    const precision = getStepPrecision(step)
-    let nextValue = Number((currentValue + direction * step).toFixed(precision))
+    const nextValue = stepNumberValue(inputEl.value, direction, { step, min, max })
 
-    if (min !== undefined) nextValue = Math.max(nextValue, min)
-    if (max !== undefined) nextValue = Math.min(nextValue, max)
-
-    inputEl.value = String(nextValue)
+    inputEl.value = nextValue
     inputEl.focus()
-    value = String(nextValue)
-    onvaluechange?.(String(nextValue))
+    value = nextValue
+    onvaluechange?.(nextValue)
   }
 </script>
 

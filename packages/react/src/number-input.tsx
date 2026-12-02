@@ -1,4 +1,4 @@
-import { mergeAriaIds } from '@umstack/core'
+import { mergeAriaIds, stepNumberValue } from '@umstack/core'
 import '@umstack/core/css/number-input'
 import { cls } from '@umstack/core'
 import type {
@@ -39,11 +39,6 @@ export interface NumberInputProps {
   startContent?: ReactNode
   endContent?: ReactNode
   onValueChange?: (value: string) => void
-}
-
-function getStepPrecision(step: number): number {
-  const [, decimal = ''] = String(step).split('.')
-  return decimal.length
 }
 
 export function NumberInput({
@@ -93,23 +88,19 @@ export function NumberInput({
       const input = inputRef.current
       if (!input || input.disabled || input.readOnly) return
 
-      const currentValue = parseFloat(input.value) || min || 0
-      const precision = getStepPrecision(step)
-      let nextValue = Number((currentValue + direction * step).toFixed(precision))
+      const nextValue = stepNumberValue(input.value, direction, { step, min, max })
 
-      if (min !== undefined) nextValue = Math.max(nextValue, min)
-      if (max !== undefined) nextValue = Math.min(nextValue, max)
-
+      // The native setter lets React's change tracking see the new value, so the
+      // dispatched input event reaches onChange, which reports it once.
       const nativeSetter = Object.getOwnPropertyDescriptor(
         HTMLInputElement.prototype,
         'value',
       )?.set
-      nativeSetter?.call(input, String(nextValue))
+      nativeSetter?.call(input, nextValue)
       input.dispatchEvent(new Event('input', { bubbles: true }))
       input.focus()
-      onValueChange?.(String(nextValue))
     },
-    [step, min, max, onValueChange],
+    [step, min, max],
   )
 
   const wrapperDataAttrs: Record<string, string | undefined> = {

@@ -1,6 +1,6 @@
 import { ref, on } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
+import { cls, stepNumberValue } from '@umstack/core'
 import type {
   InputVariant,
   SemanticColor,
@@ -40,12 +40,6 @@ export interface NumberInputProps {
   endContent?: RemixNode
   onValueChange?: (value: string) => void
   class?: string
-}
-
-function getStepPrecision(step: number): number {
-  const [coefficient, exponent = '0'] = String(step).toLowerCase().split('e')
-  const [, decimal = ''] = coefficient!.split('.')
-  return Math.max(0, decimal.length - Number(exponent))
 }
 
 function renderStepperIcon(direction: 'up' | 'down') {
@@ -96,20 +90,11 @@ export function NumberInput(handle: Handle<NumberInputProps & { setup?: NumberIn
   function stepInput(direction: 1 | -1) {
     if (!inputEl || inputEl.disabled || inputEl.readOnly) return
 
-    const stepAttr = inputEl.getAttribute('step')
-    const parsedStep = stepAttr ? Number(stepAttr) : 1
-    const stepValue = Number.isFinite(parsedStep) && parsedStep > 0 ? parsedStep : 1
-    const minValue = inputEl.getAttribute('min') ? parseFloat(inputEl.getAttribute('min')!) : undefined
-    const maxValue = inputEl.getAttribute('max') ? parseFloat(inputEl.getAttribute('max')!) : undefined
-    const parsedValue = parseFloat(inputEl.value)
-    const currentValue = Number.isFinite(parsedValue) ? parsedValue : minValue ?? 0
-    const precision = Math.min(15, Math.max(getStepPrecision(stepValue), getStepPrecision(currentValue)))
-    let nextValue = Number((currentValue + direction * stepValue).toFixed(precision))
-
-    if (minValue !== undefined) nextValue = Math.max(nextValue, minValue)
-    if (maxValue !== undefined) nextValue = Math.min(nextValue, maxValue)
-
-    inputEl.value = String(nextValue)
+    const attribute = (name: string) => {
+      const value = inputEl!.getAttribute(name)
+      return value ? Number(value) : undefined
+    }
+    inputEl.value = stepNumberValue(inputEl.value, direction, { step: attribute('step'), min: attribute('min'), max: attribute('max') })
     inputEl.focus()
     dispatchUpdateEvents()
   }

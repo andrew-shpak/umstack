@@ -1,6 +1,8 @@
 export { NativeSelectController } from './native-select.js'
 export type { NativeSelectOptions } from './native-select.js'
 export { progressPercent } from './progress.js'
+export { decimalPlaces, stepNumberValue } from './number-input.js'
+export type { NumberStepOptions } from './number-input.js'
 import './css/theme.css'
 import './css/animations.css'
 export { cssLength, updateScrollShadow, observeScrollShadow } from './layout.js'
