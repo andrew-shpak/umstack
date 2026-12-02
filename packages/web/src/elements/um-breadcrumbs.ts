@@ -59,8 +59,6 @@ export class UmBreadcrumbItem extends HTMLElement {
     'href', 'current', 'separator', 'disabled',
   ]
 
-  private _el: HTMLElement | null = null
-
   connectedCallback() {
     this._render()
   }
@@ -132,7 +130,6 @@ export class UmBreadcrumbItem extends HTMLElement {
       li.appendChild(sep)
     }
 
-    this._el = li
     this.replaceChildren(li)
   }
 }

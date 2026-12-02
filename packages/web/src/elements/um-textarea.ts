@@ -13,7 +13,6 @@ export class UmTextarea extends HTMLElement {
   private _textarea: HTMLTextAreaElement | null = null
   private _wrapper: HTMLElement | null = null
   private _labelEl: HTMLLabelElement | null = null
-  private _fieldWrapper: HTMLElement | null = null
   private _innerWrapper: HTMLElement | null = null
   private _helperEl: HTMLElement | null = null
   private _clearBtn: HTMLButtonElement | null = null
@@ -127,7 +126,6 @@ export class UmTextarea extends HTMLElement {
     wrapper.appendChild(helperEl)
 
     this._wrapper = wrapper
-    this._fieldWrapper = fieldWrapper
     this._innerWrapper = innerWrapper
 
     this.replaceChildren(wrapper)

@@ -14,7 +14,6 @@ export class UmTable extends HTMLElement {
   static observedAttributes = [...accessibilityAttributes, 'striped', 'compact', 'sticky-header', 'layout']
 
   private _root: HTMLDivElement | null = null
-  private _wrapper: HTMLDivElement | null = null
   private _table: HTMLTableElement | null = null
 
   connectedCallback() {
@@ -54,7 +53,6 @@ export class UmTable extends HTMLElement {
     root.append(wrapper, ...footers)
 
     this._root = root
-    this._wrapper = wrapper
     this._table = table
     this.replaceChildren(root)
     this._patch()

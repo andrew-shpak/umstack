@@ -9,8 +9,6 @@ export class UmAlert extends HTMLElement {
   private _el: HTMLElement | null = null
   private _closeBtn: HTMLButtonElement | null = null
   private _titleEl: HTMLElement | null = null
-  private _descEl: HTMLElement | null = null
-  private _iconSlot: HTMLElement | null = null
 
   connectedCallback() {
     this._buildDom()
@@ -29,7 +27,6 @@ export class UmAlert extends HTMLElement {
     // Icon slot
     const iconSlot = document.createElement('span')
     iconSlot.className = 'alert-icon'
-    this._iconSlot = iconSlot
 
     // Body
     const body = document.createElement('div')
@@ -48,7 +45,6 @@ export class UmAlert extends HTMLElement {
     for (const child of childNodes) {
       descEl.appendChild(child)
     }
-    this._descEl = descEl
 
     body.appendChild(titleEl)
     body.appendChild(descEl)
