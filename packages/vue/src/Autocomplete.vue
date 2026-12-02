@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import '@umstack/core/css/autocomplete'
-import { ref, computed, onMounted, onUnmounted, useId } from 'vue'
+import { ref, computed, onMounted, useId } from 'vue'
 import { xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 

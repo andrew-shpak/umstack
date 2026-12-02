@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import {
-  computed,
-  ref,
   useId,
-  onMounted,
-  onBeforeUnmount,
-  watchEffect,
 } from 'vue'
 import { cls, statDirectionLabels, statDirectionSymbols } from '@umstack/core'
 import type { StatOptions } from '@umstack/core'

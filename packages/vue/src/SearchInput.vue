@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  computed,
   ref,
   useId,
   onMounted,

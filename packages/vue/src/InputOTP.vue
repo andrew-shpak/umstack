@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import '@umstack/core/css/input-otp'
 import type { SemanticColor, Size } from '@umstack/core/types'
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 
 const model = defineModel<string>({ default: '' })
 

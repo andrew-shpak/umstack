@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import '@umstack/core/css/date-picker'
-import { ref, computed, watch, useId } from 'vue'
+import { ref, computed, useId } from 'vue'
 import { xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 

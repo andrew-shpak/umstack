@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import {
-  computed,
-  ref,
   useId,
-  onMounted,
-  onBeforeUnmount,
-  watchEffect,
 } from 'vue'
 import { cls } from '@umstack/core'
 import type { StepperItemOptions } from '@umstack/core'
