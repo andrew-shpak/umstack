@@ -27,8 +27,11 @@ export function selectUploadFiles(current: readonly File[], incoming: readonly F
 export function formatFileSize(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B'
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
-  const index = Math.max(0, Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024))))
-  return `${Number((bytes / 1024 ** index).toFixed(2))} ${units[index]}`
+  let index = Math.max(0, Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024))))
+  let size = Number((bytes / 1024 ** index).toFixed(2))
+  // Rounding can reach the next unit (1048575 B is 1023.999 KB): show 1 MB, not 1024 KB.
+  if (size >= 1024 && index < units.length - 1) size = Number((bytes / 1024 ** ++index).toFixed(2))
+  return `${size} ${units[index]}`
 }
 
 export function uploadRejectionMessage(rejected: readonly RejectedFile[]): string {

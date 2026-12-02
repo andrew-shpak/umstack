@@ -29,7 +29,13 @@ export function triggerRipple(
   if (options.color) ripple.style.setProperty('--ripple-color', options.color)
 
   container.appendChild(ripple)
-  ripple.addEventListener('animationend', () => ripple.remove(), { once: true })
+  // animationend never fires when an ancestor's [data-disable-animation] or display:none
+  // suppresses the animation, or when it is cancelled; remove the ripple on a deadline too.
+  const listeners = new AbortController()
+  const remove = () => { clearTimeout(timer); listeners.abort(); ripple.remove() }
+  const timer = setTimeout(remove, duration + 100)
+  ripple.addEventListener('animationend', remove, { signal: listeners.signal })
+  ripple.addEventListener('animationcancel', remove, { signal: listeners.signal })
 }
 
 export function attachRipple(el: HTMLElement, options: RippleOptions = {}): () => void {

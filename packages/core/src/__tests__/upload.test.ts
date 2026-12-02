@@ -59,6 +59,12 @@ it('formats file sizes at unit boundaries and handles invalid values', () => {
   ])
 })
 
+it('formatFileSize promotes values that round up to the next unit', () => {
+  expect([1023.999, 1024 ** 2 - 1, 1024 ** 3 - 1, 1024 ** 4 - 1, 1024 ** 5 - 1].map(formatFileSize)).toEqual([
+    '1 KB', '1 MB', '1 GB', '1 TB', '1024 TB',
+  ])
+})
+
 function upload() {
   // jsdom has no DataTransfer or selectable native file picker. Browser tests
   // separately prove real FileList assignment, validity, and FormData content.

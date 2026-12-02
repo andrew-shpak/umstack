@@ -19,6 +19,31 @@ describe('ripple', () => {
     ripple.dispatchEvent(new Event('animationend'))
     expect(el.childElementCount).toBe(0)
   })
+  it('removes the ripple when its animation is cancelled', () => {
+    const el = container()
+    triggerRipple(el, { clientX: 35, clientY: 40 })
+    el.querySelector('.ripple')!.dispatchEvent(new Event('animationcancel'))
+    expect(el.childElementCount).toBe(0)
+  })
+  it('removes the ripple after its duration when no animation event arrives', () => {
+    vi.useFakeTimers()
+    const el = container()
+    // An ancestor [data-disable-animation] sets animation: none, so animationend never fires.
+    triggerRipple(el, { clientX: 35, clientY: 40 })
+    triggerRipple(el, { clientX: 50, clientY: 40 })
+    expect(el.querySelector<HTMLElement>('.ripple')!.style.getPropertyValue('--ripple-duration')).toBe('500ms')
+    vi.advanceTimersByTime(599)
+    expect(el.childElementCount).toBe(2)
+    vi.advanceTimersByTime(1)
+    expect(el.childElementCount).toBe(0)
+  })
+  it('clears the fallback deadline once the animation ends', () => {
+    vi.useFakeTimers()
+    const el = container()
+    triggerRipple(el, { clientX: 35, clientY: 40 })
+    el.querySelector('.ripple')!.dispatchEvent(new Event('animationend'))
+    expect(vi.getTimerCount()).toBe(0)
+  })
   it('honors reduced motion and ignores zero-sized containers', () => {
     const el = container()
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
