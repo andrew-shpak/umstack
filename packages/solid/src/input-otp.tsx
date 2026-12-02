@@ -54,6 +54,7 @@ export function InputOTP(props: InputOTPProps) {
   function onKeydown(index: number, e: KeyboardEvent) {
     const len = length()
     if (e.key === 'Backspace') {
+      if (props.disabled || props.readOnly) return
       if (!currentValue()[index] && index > 0) {
         const chars = currentValue().split('')
         while (chars.length < len) chars.push('')
@@ -71,9 +72,12 @@ export function InputOTP(props: InputOTPProps) {
 
   function onPaste(e: ClipboardEvent) {
     e.preventDefault()
+    if (props.disabled || props.readOnly) return
     const data = e.clipboardData?.getData('text') || ''
     const len = length()
     const digits = data.replace(/\D/g, '').slice(0, len)
+    // Pasted text without digits must not erase the code already entered.
+    if (!digits) return
     updateValue(digits)
     const focusIndex = Math.min(digits.length, len - 1)
     inputRefs[focusIndex]?.focus()

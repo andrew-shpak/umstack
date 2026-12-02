@@ -68,6 +68,7 @@ export function InputOTP({
   const handleKeyDown = useCallback(
     (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === 'Backspace') {
+        if (disabled || readOnly) return
         if (!currentValue[index] && index > 0) {
           const chars = currentValue.split('')
           while (chars.length < length) chars.push('')
@@ -82,19 +83,22 @@ export function InputOTP({
         inputsRef.current[index + 1]?.focus()
       }
     },
-    [currentValue, length, updateValue],
+    [currentValue, length, updateValue, disabled, readOnly],
   )
 
   const handlePaste = useCallback(
     (e: React.ClipboardEvent) => {
       e.preventDefault()
+      if (disabled || readOnly) return
       const data = e.clipboardData.getData('text')
       const digits = data.replace(/\D/g, '').slice(0, length)
+      // Pasted text without digits must not erase the code already entered.
+      if (!digits) return
       updateValue(digits)
       const focusIndex = Math.min(digits.length, length - 1)
       inputsRef.current[focusIndex]?.focus()
     },
-    [length, updateValue],
+    [length, updateValue, disabled, readOnly],
   )
 
   return (

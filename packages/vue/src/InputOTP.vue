@@ -47,6 +47,7 @@ function onInput(index: number, event: Event) {
 
 function onKeydown(index: number, event: KeyboardEvent) {
   if (event.key === 'Backspace') {
+    if (props.disabled || props.readOnly) return
     const val = model.value || ''
     if (!val[index] && index > 0) {
       const chars = val.split('')
@@ -65,8 +66,11 @@ function onKeydown(index: number, event: KeyboardEvent) {
 
 function onPaste(event: ClipboardEvent) {
   event.preventDefault()
+  if (props.disabled || props.readOnly) return
   const data = event.clipboardData?.getData('text') || ''
   const digits = data.replace(/\D/g, '').slice(0, props.length)
+  // Pasted text without digits must not erase the code already entered.
+  if (!digits) return
   model.value = digits
   const focusIndex = Math.min(digits.length, props.length - 1)
   inputRefs.value[focusIndex]?.focus()

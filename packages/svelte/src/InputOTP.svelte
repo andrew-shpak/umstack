@@ -52,6 +52,7 @@
 
   function onKeydown(index: number, event: KeyboardEvent) {
     if (event.key === 'Backspace') {
+      if (disabled || readOnly) return
       if (!(value || '')[index] && index > 0) {
         const chars = (value || '').split('')
         while (chars.length < length) chars.push('')
@@ -69,8 +70,11 @@
 
   function onPaste(event: ClipboardEvent) {
     event.preventDefault()
+    if (disabled || readOnly) return
     const data = event.clipboardData?.getData('text') || ''
     const digits = data.replace(/\D/g, '').slice(0, length)
+    // Pasted text without digits must not erase the code already entered.
+    if (!digits) return
     value = digits
     const focusIndex = Math.min(digits.length, length - 1)
     inputRefs[focusIndex]?.focus()

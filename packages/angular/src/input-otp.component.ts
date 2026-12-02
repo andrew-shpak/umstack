@@ -92,6 +92,7 @@ export class UmInputOtp {
     const els = this.cellEls()
 
     if (event.key === 'Backspace') {
+      if (this.disabled() || this.readOnly()) return
       const val = this.value() || ''
       if (!val[index] && index > 0) {
         const chars = val.split('')
@@ -111,9 +112,12 @@ export class UmInputOtp {
 
   onPaste(event: ClipboardEvent): void {
     event.preventDefault()
+    if (this.disabled() || this.readOnly()) return
     const data = event.clipboardData?.getData('text') || ''
     const len = this.length()
     const digits = data.replace(/\D/g, '').slice(0, len)
+    // Pasted text without digits must not erase the code already entered.
+    if (!digits) return
     this.value.set(digits)
     const focusIndex = Math.min(digits.length, len - 1)
     const els = this.cellEls()
