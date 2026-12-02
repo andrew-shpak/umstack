@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import '@umstack/core/css/snippet'
 import type { SnippetVariant, SemanticColor, Size, Radius } from '@umstack/core/types'
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 
 const props = withDefaults(defineProps<{
   variant?: SnippetVariant
@@ -18,11 +18,21 @@ const props = withDefaults(defineProps<{
 const contentRef = ref<HTMLSpanElement | null>(null)
 const copied = ref(false)
 
+let resetTimer: ReturnType<typeof setTimeout> | undefined
+onBeforeUnmount(() => clearTimeout(resetTimer))
+
 async function handleCopy() {
   const text = contentRef.value?.textContent ?? ''
-  await navigator.clipboard.writeText(text)
+  if (!navigator.clipboard?.writeText) return
+  try {
+    await navigator.clipboard.writeText(text)
+  } catch {
+    // Clipboard access can be denied by the browser. Keep the copy control usable.
+    return
+  }
+  clearTimeout(resetTimer)
   copied.value = true
-  setTimeout(() => { copied.value = false }, 2000)
+  resetTimer = setTimeout(() => { copied.value = false }, 2000)
 }
 </script>
 

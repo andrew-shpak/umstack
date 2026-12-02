@@ -1,7 +1,7 @@
 import '@umstack/core/css/snippet'
 import { cls } from '@umstack/core'
 import type { SnippetVariant, SemanticColor, Size, Radius } from '@umstack/core'
-import { useRef, useCallback, useState, type ReactNode, type Ref } from 'react'
+import { useRef, useCallback, useEffect, useState, type ReactNode, type Ref } from 'react'
 
 export interface SnippetProps {
   variant?: SnippetVariant
@@ -31,11 +31,21 @@ export function Snippet({
   const contentRef = useRef<HTMLSpanElement>(null)
   const [copied, setCopied] = useState(false)
 
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(resetTimer.current), [])
+
   const handleCopy = useCallback(async () => {
     const text = contentRef.current?.textContent ?? ''
-    await navigator.clipboard.writeText(text)
+    if (!navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // Clipboard access can be denied by the browser. Keep the copy control usable.
+      return
+    }
+    clearTimeout(resetTimer.current)
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    resetTimer.current = setTimeout(() => setCopied(false), 2000)
   }, [])
 
   return (

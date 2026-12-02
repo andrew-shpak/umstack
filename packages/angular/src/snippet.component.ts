@@ -2,6 +2,8 @@ import '@umstack/core/css/snippet'
 import {
   Component,
   ChangeDetectionStrategy,
+  DestroyRef,
+  inject,
   input,
   signal,
   ElementRef,
@@ -64,10 +66,23 @@ export class UmSnippet {
   protected readonly copied = signal(false)
   private readonly contentRef = viewChild<ElementRef<HTMLSpanElement>>('content')
 
+  private resetTimer: ReturnType<typeof setTimeout> | undefined
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.resetTimer))
+  }
+
   protected async handleCopy() {
     const text = this.contentRef()?.nativeElement?.textContent ?? ''
-    await navigator.clipboard.writeText(text)
+    if (!navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // Clipboard access can be denied by the browser. Keep the copy control usable.
+      return
+    }
+    clearTimeout(this.resetTimer)
     this.copied.set(true)
-    setTimeout(() => this.copied.set(false), 2000)
+    this.resetTimer = setTimeout(() => this.copied.set(false), 2000)
   }
 }

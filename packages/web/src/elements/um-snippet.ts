@@ -9,9 +9,22 @@ export class UmSnippet extends HTMLElement {
   private _symbolEl: HTMLSpanElement | null = null
   private _contentEl: HTMLSpanElement | null = null
   private _copyBtn: HTMLButtonElement | null = null
+  private _resetTimer: ReturnType<typeof setTimeout> | undefined
 
   connectedCallback() {
+    // A moved element keeps its rendered snippet; rebuilding would treat that
+    // snippet as generated markup and drop the authored content.
+    if (this._el && this._el.parentNode === this) {
+      this._patch()
+      return
+    }
     this._buildDom()
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this._resetTimer)
+    this._resetTimer = undefined
+    if (this._copyBtn) delete this._copyBtn.dataset.copied
   }
 
   attributeChangedCallback() {
@@ -53,9 +66,20 @@ export class UmSnippet extends HTMLElement {
     `
     copyBtn.addEventListener('click', async () => {
       const text = this._contentEl?.textContent ?? ''
-      await navigator.clipboard.writeText(text)
+      if (!navigator.clipboard?.writeText) return
+      try {
+        await navigator.clipboard.writeText(text)
+      } catch {
+        // Clipboard access can be denied by the browser. Keep the copy control usable.
+        return
+      }
+      if (!this.isConnected) return
+      clearTimeout(this._resetTimer)
       copyBtn.dataset.copied = 'true'
-      setTimeout(() => delete copyBtn.dataset.copied, 2000)
+      this._resetTimer = setTimeout(() => {
+        delete copyBtn.dataset.copied
+        this._resetTimer = undefined
+      }, 2000)
     })
     this._copyBtn = copyBtn
 

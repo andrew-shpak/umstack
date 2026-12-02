@@ -1,7 +1,7 @@
 <script lang="ts">
   import '@umstack/core/css/snippet'
   import type { SnippetVariant, SemanticColor, Size, Radius } from '@umstack/core/types'
-  import type { Snippet as SvelteSnippet } from 'svelte'
+  import { onDestroy, type Snippet as SvelteSnippet } from 'svelte'
 
   interface Props {
     variant?: SnippetVariant
@@ -28,11 +28,21 @@
   let contentEl: HTMLSpanElement | undefined
   let copied = $state(false)
 
+  let resetTimer: ReturnType<typeof setTimeout> | undefined
+  onDestroy(() => clearTimeout(resetTimer))
+
   async function handleCopy() {
     const text = contentEl?.textContent ?? ''
-    await navigator.clipboard.writeText(text)
+    if (!navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // Clipboard access can be denied by the browser. Keep the copy control usable.
+      return
+    }
+    clearTimeout(resetTimer)
     copied = true
-    setTimeout(() => { copied = false }, 2000)
+    resetTimer = setTimeout(() => { copied = false }, 2000)
   }
 </script>
 

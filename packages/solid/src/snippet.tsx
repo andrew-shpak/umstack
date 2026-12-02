@@ -1,7 +1,7 @@
 import '@umstack/core/css/snippet'
 import { cls } from '@umstack/core'
 import type { SnippetVariant, SemanticColor, Size, Radius } from '@umstack/core'
-import { omit, createSignal, type ParentProps } from 'solid-js'
+import { omit, createSignal, onCleanup, type ParentProps } from 'solid-js'
 
 export interface SnippetProps extends ParentProps {
   variant?: SnippetVariant
@@ -23,11 +23,21 @@ export function Snippet(props: SnippetProps) {
   const [copied, setCopied] = createSignal(false)
   let contentRef: HTMLSpanElement | undefined
 
+  let resetTimer: ReturnType<typeof setTimeout> | undefined
+  onCleanup(() => clearTimeout(resetTimer))
+
   async function handleCopy() {
     const text = contentRef?.textContent ?? ''
-    await navigator.clipboard.writeText(text)
+    if (!navigator.clipboard?.writeText) return
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // Clipboard access can be denied by the browser. Keep the copy control usable.
+      return
+    }
+    clearTimeout(resetTimer)
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    resetTimer = setTimeout(() => setCopied(false), 2000)
   }
 
   const symbol = () => props.symbol ?? '$'
