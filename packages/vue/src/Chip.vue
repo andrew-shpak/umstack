@@ -40,6 +40,7 @@ const isDot = computed(() => props.variant === 'dot')
       type="button"
       class="chip-close"
       aria-label="Close"
+      :disabled="disabled || undefined"
       @click="emit('close')"
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="xIcon" /></svg>

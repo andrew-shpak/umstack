@@ -51,6 +51,20 @@ describe('UmChip', () => {
     el.remove()
   })
 
+  it('disables the close button while the chip is disabled', () => {
+    const el = document.createElement('um-chip') as UmChip
+    el.setAttribute('closeable', '')
+    el.setAttribute('disabled', '')
+    document.body.appendChild(el)
+
+    const closeBtn = el.querySelector<HTMLButtonElement>('.chip-close')!
+    expect(closeBtn.disabled).toBe(true)
+    el.removeAttribute('disabled')
+    expect(closeBtn.disabled).toBe(false)
+
+    el.remove()
+  })
+
   it('hides close button when not closeable', () => {
     const el = document.createElement('um-chip') as UmChip
     document.body.appendChild(el)

@@ -80,6 +80,8 @@ export class UmChip extends HTMLElement {
     if (radius) { el.dataset.radius = radius } else { delete el.dataset.radius }
     if (isDisabled) { el.dataset.disabled = 'true' } else { delete el.dataset.disabled }
     if (isCloseable) { el.dataset.closeable = '' } else { delete el.dataset.closeable }
+    // CSS only blocks pointer input; disabling the button also blocks keyboard activation.
+    closeBtn.disabled = isDisabled
 
     // Check if one-char content
     const text = this._contentEl?.textContent?.trim() ?? ''

@@ -44,7 +44,7 @@ export function Chip(props: ChipProps) {
       <span class="chip-content">{props.children}</span>
       {props.endContent}
       {isCloseable() && (
-        <button type="button" class="chip-close" aria-label="Close" onClick={props.onClose}>
+        <button type="button" class="chip-close" aria-label="Close" disabled={props.disabled} onClick={props.onClose}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d={xIcon} />
           </svg>

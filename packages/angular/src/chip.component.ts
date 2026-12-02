@@ -38,6 +38,7 @@ import type { ChipVariant, SemanticColor, Size, Radius } from '@umstack/core'
           type="button"
           class="chip-close"
           aria-label="Close"
+          [disabled]="disabled()"
           (click)="close.emit()"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

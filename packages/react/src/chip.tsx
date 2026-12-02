@@ -59,6 +59,7 @@ export function Chip({
           type="button"
           className="chip-close"
           aria-label="Close"
+          disabled={disabled}
           onClick={onClose}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
