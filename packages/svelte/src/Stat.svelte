@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
   import type { Snippet } from 'svelte'
   import { cls, statDirectionLabels, statDirectionSymbols } from '@umstack/core'
   import type { StatOptions } from '@umstack/core'

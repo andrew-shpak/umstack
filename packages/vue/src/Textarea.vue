@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { useId } from 'vue'
-import { mergeAriaIds } from '@umstack/core'
-const fieldId = useId()
-
 import '@umstack/core/css/textarea'
-import { xIcon } from '@umstack/core'
+import { mergeAriaIds, xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
+
+const fieldId = useId()
 
 const model = defineModel<string>()
 

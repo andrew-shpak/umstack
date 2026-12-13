@@ -38,7 +38,7 @@ export class UmDialogBase extends HTMLElement {
   connectedMoveCallback() {
     // A state-preserving move must leave the native dialog and its opener in place.
   }
-  attributeChangedCallback(name: string, old: string | null, value: string | null) { if (old !== value && this.isConnected && this.dialog) this.patch() }
+  attributeChangedCallback(_name: string, old: string | null, value: string | null) { if (old !== value && this.isConnected && this.dialog) this.patch() }
   private build() {
     this.dialog = document.createElement('dialog')
     this.dialog.className = this.kind

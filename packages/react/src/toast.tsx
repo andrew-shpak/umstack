@@ -1,7 +1,6 @@
 import '@umstack/core/css/toast'
 import { cls } from '@umstack/core'
-import type { SemanticColor } from '@umstack/core'
-import type { ToastVariant, ToastPlacement } from '@umstack/core'
+import type { SemanticColor, ToastVariant, ToastPlacement } from '@umstack/core'
 import type { ReactNode, Ref } from 'react'
 
 export interface ToastRegionProps {

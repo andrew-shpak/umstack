@@ -15,7 +15,6 @@
   let {
     href,
     isCurrent,
-    disabled,
     separator,
     startContent,
     endContent,

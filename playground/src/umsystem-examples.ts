@@ -1,19 +1,9 @@
+import { item, section, showcase } from './showcase'
+
 const colors = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
 
 const collectionIcon = `<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 13h8M8 16h5" /></svg>`
 const peopleIcon = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1" /></svg>`
-
-function showcase(...sections: string[]): string {
-  return `<div class="showcase">${sections.join('')}</div>`
-}
-
-function section(label: string, content: string): string {
-  return `<div class="showcase__section"><h3 class="showcase__label">${label}</h3><div class="showcase__row">${content}</div></div>`
-}
-
-function item(label: string, content: string): string {
-  return `<div class="showcase__item"><span class="showcase__item-label">${label}</span>${content}</div>`
-}
 
 export function emptyStatePreview(container: HTMLElement) {
   container.innerHTML = showcase(

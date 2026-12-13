@@ -1,7 +1,6 @@
-import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/button'
 import '@umstack/core/css/ripple'
-import { triggerRipple } from '@umstack/core'
+import { accessibilityAttributes, syncAriaAttributes, triggerRipple } from '@umstack/core'
 
 /** Appearance attributes a surrounding `<um-button-group>` supplies when the button omits them. */
 const GROUP_ATTRIBUTES = ['variant', 'color', 'size', 'radius'] as const

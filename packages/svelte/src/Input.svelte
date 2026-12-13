@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { mergeAriaIds } from '@umstack/core'
   import '@umstack/core/css/input'
-  import { xIcon } from '@umstack/core'
+  import { mergeAriaIds, xIcon } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
   import type { Snippet } from 'svelte'
   import type { HTMLInputAttributes } from 'svelte/elements'

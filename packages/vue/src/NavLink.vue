@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import {
-  useId,
-} from 'vue'
 import { cls } from '@umstack/core'
 import type { NavLinkOptions } from '@umstack/core'
 import '@umstack/core/css/nav-link'
@@ -18,7 +15,6 @@ const slots = defineSlots<{
   endContent?: () => unknown
   default?: () => unknown
 }>()
-const id = useId()
 function click(event: MouseEvent) {
   if (p.disabled) {
     event.preventDefault()

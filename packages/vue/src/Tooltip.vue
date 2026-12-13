@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { describeTooltipTrigger } from '@umstack/core'
+import { describeTooltipTrigger, tooltipPlacementSide } from '@umstack/core'
 
 import '@umstack/core/css/tooltip'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core/types'
@@ -26,14 +26,7 @@ const autoId = useId()
 const id = `tooltip-${autoId}`
 const anchorName = `--tooltip-anchor-${autoId}`
 
-function getPlacementSide(placement: TooltipPlacement): string {
-  if (placement.startsWith('top')) return 'top'
-  if (placement.startsWith('bottom')) return 'bottom'
-  if (placement.startsWith('left')) return 'left'
-  return 'right'
-}
-
-const side = getPlacementSide(props.placement)
+const side = tooltipPlacementSide(props.placement)
 const offset = props.showArrow ? 7 : 3
 
 const tooltipRef = ref<HTMLElement | null>(null)

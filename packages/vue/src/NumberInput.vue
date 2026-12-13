@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { useId } from 'vue'
-import { mergeAriaIds, stepNumberValue } from '@umstack/core'
-const fieldId = useId()
-
 import '@umstack/core/css/number-input'
+import { mergeAriaIds, stepNumberValue } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core/types'
-import { ref, computed } from 'vue'
+import { computed, ref, useId } from 'vue'
+
+const fieldId = useId()
 
 const props = withDefaults(defineProps<{
   ariaLabel?: string

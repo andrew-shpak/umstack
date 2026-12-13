@@ -1,6 +1,5 @@
-import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/textarea'
-import { xIcon } from '@umstack/core'
+import { mergeAriaIds, xIcon } from '@umstack/core'
 import {
   Component,
   ChangeDetectionStrategy,

@@ -188,8 +188,6 @@ export interface DropdownItemProps {
 }
 
 export function DropdownItem(handle: Handle<DropdownItemProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { active, disabled, danger, class: className, children } = handle.props
     return (

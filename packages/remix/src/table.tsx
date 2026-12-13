@@ -55,8 +55,6 @@ export interface TableSlotProps {
 }
 
 export function TableHeader(handle: Handle<TableSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (
@@ -121,8 +119,6 @@ function hasRows(children: RemixNode): boolean {
 }
 
 export function TableBody(handle: Handle<TableBodyProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, emptyContent, colSpan = 1, children } = handle.props
     return (
@@ -149,8 +145,6 @@ export interface TableRowProps {
 }
 
 export function TableRow(handle: Handle<TableRowProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, selected, disabled, children } = handle.props
     return (
@@ -173,8 +167,6 @@ export interface TableCellProps {
 }
 
 export function TableCell(handle: Handle<TableCellProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, pinned, colSpan, children } = handle.props
     return (
@@ -195,8 +187,6 @@ export interface TableFooterProps {
 }
 
 export function TableFooter(handle: Handle<TableFooterProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (

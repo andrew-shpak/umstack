@@ -208,8 +208,6 @@ export interface TabProps {
 }
 
 export function Tab(handle: Handle<TabProps & { setup?: TabSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, selected, disabled, class: className, children } = handle.props
     return (
@@ -243,8 +241,6 @@ export interface TabPanelProps {
 }
 
 export function TabPanel(handle: Handle<TabPanelProps & { setup?: TabPanelSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, hidden, class: className, children } = handle.props
     return (

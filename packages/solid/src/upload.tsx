@@ -1,6 +1,5 @@
-import { formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
 import '@umstack/core/css/upload'
-import { cls } from '@umstack/core'
+import { cls, formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
 import { createUniqueId, omit, createSignal, For } from 'solid-js'
 
 export interface UploadProps {

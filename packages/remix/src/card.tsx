@@ -62,8 +62,6 @@ export interface CardSlotProps {
 }
 
 export function CardHeader(handle: Handle<CardSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (
@@ -73,8 +71,6 @@ export function CardHeader(handle: Handle<CardSlotProps & { setup?: {} }>) {
 }
 
 export function CardBody(handle: Handle<CardSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (
@@ -84,8 +80,6 @@ export function CardBody(handle: Handle<CardSlotProps & { setup?: {} }>) {
 }
 
 export function CardFooter(handle: Handle<CardSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (

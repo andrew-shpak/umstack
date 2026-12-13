@@ -1,6 +1,5 @@
-import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/upload'
-import { UploadController, formatFileSize } from '@umstack/core'
+import { UploadController, accessibilityAttributes, formatFileSize, syncAriaAttributes } from '@umstack/core'
 import type { UploadOptions } from '@umstack/core'
 import { createXIcon } from '../icons.js'
 

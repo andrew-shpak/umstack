@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import type { Snippet } from 'svelte'
   import { cls, CopyController } from '@umstack/core'
   import type { CopyButtonOptions, CopyState } from '@umstack/core'
   import '@umstack/core/css/button'

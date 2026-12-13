@@ -118,10 +118,13 @@ export class AutocompleteState {
     const groups = new Map<string | undefined, AutocompleteItem[]>()
     let headings = 0
     for (const item of items) {
-      if (!groups.has(item.section) && item.section) headings++
-      const group = groups.get(item.section) ?? []
+      let group = groups.get(item.section)
+      if (!group) {
+        if (item.section) headings++
+        group = []
+        groups.set(item.section, group)
+      }
       group.push(item)
-      groups.set(item.section, group)
     }
     const length = items.length + headings
     const start = scrollTop === undefined ? 0 : Math.max(0, Math.min(length - 1, Math.floor(scrollTop / this.itemHeight)) - 2)

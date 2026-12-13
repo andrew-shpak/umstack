@@ -4,27 +4,10 @@ import '@umstack/web'
 import { workflowPreview } from './workflow-example'
 import { mountRemixDialog } from './remix-dialogs'
 import { copyButtonPreview, emptyStatePreview, navLinkPreview, searchInputPreview, statPreview, stepperPreview } from './umsystem-examples'
+import { item, section, showcase } from './showcase'
 import type { UmAccordion, UmPagination, UmToastOptions, UmToastRegion } from '@umstack/web'
 
 /* ── Helpers ───────────────────────────────────── */
-
-function showcase(...sections: string[]): string {
-  return `<div class="showcase">${sections.join('')}</div>`
-}
-
-function section(label: string, content: string): string {
-  return `<div class="showcase__section">
-    <h3 class="showcase__label">${label}</h3>
-    <div class="showcase__row">${content}</div>
-  </div>`
-}
-
-function item(label: string, content: string): string {
-  return `<div class="showcase__item">
-    <span class="showcase__item-label">${label}</span>
-    ${content}
-  </div>`
-}
 
 function grid(content: string): string {
   return `<div class="showcase__grid">${content}</div>`

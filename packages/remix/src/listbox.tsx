@@ -57,8 +57,6 @@ export interface ListboxItemProps {
 }
 
 export function ListboxItem(handle: Handle<ListboxItemProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const {
     value,
@@ -109,8 +107,6 @@ export interface ListboxSectionProps {
 }
 
 export function ListboxSection(handle: Handle<ListboxSectionProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { title, 'aria-label': label, class: className, children } = handle.props
     return (

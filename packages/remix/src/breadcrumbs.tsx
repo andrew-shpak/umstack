@@ -53,8 +53,6 @@ export interface BreadcrumbItemProps {
 }
 
 export function BreadcrumbItem(handle: Handle<BreadcrumbItemProps & { setup?: BreadcrumbItemSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const {
     href,

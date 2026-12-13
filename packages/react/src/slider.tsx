@@ -1,6 +1,5 @@
-import { mergeAriaIds, progressPercent } from '@umstack/core'
 import '@umstack/core/css/slider'
-import { cls } from '@umstack/core'
+import { cls, mergeAriaIds, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
 import { useId, useState, useCallback, type Ref, type ChangeEvent } from 'react'
 

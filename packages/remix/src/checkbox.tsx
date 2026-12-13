@@ -1,7 +1,6 @@
-import { mergeAriaIds } from '@umstack/core'
 import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
+import { cls, mergeAriaIds } from '@umstack/core'
 import type { SemanticColor, Size, Radius } from '@umstack/core'
 import '@umstack/core/css/checkbox'
 import { CheckboxGroup } from './checkbox-group.js'

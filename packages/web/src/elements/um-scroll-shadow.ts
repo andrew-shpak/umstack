@@ -1,6 +1,5 @@
-import { accessibilityAttributes, syncAriaAttributes } from '@umstack/core'
 import '@umstack/core/css/scroll-shadow'
-import { cssLength, observeScrollShadow, updateScrollShadow } from '@umstack/core'
+import { accessibilityAttributes, cssLength, observeScrollShadow, syncAriaAttributes, updateScrollShadow } from '@umstack/core'
 
 export class UmScrollShadow extends HTMLElement {
   static observedAttributes = [...accessibilityAttributes, 'size', 'orientation', 'hide-scrollbar', 'label', 'aria-label']

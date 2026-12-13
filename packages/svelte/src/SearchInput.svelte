@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte'
-  import type { Snippet } from 'svelte'
   import { cls, SearchInputController } from '@umstack/core'
   import type { SearchInputConfiguration } from '@umstack/core'
   import '@umstack/core/css/input'

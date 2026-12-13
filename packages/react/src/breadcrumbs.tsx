@@ -55,7 +55,6 @@ export interface BreadcrumbItemProps {
 export function BreadcrumbItem({
   href,
   isCurrent,
-  disabled,
   separator,
   startContent,
   endContent,

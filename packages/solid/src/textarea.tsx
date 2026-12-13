@@ -1,6 +1,5 @@
-import { mergeAriaIds } from '@umstack/core'
 import '@umstack/core/css/textarea'
-import { cls, xIcon } from '@umstack/core'
+import { cls, mergeAriaIds, xIcon } from '@umstack/core'
 import type {
   InputVariant,
   SemanticColor,

@@ -1,6 +1,5 @@
 <script lang="ts">
-import { describeTooltipTrigger } from '@umstack/core'
-
+  import { describeTooltipTrigger, tooltipPlacementSide } from '@umstack/core'
   import '@umstack/core/css/tooltip'
   import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core/types'
   import type { Snippet } from 'svelte'
@@ -39,13 +38,6 @@ import { describeTooltipTrigger } from '@umstack/core'
   const id = $props.id()
   const anchorName = `--tooltip-anchor-${id}`
 
-  function getPlacementSide(p: TooltipPlacement): string {
-    if (p.startsWith('top')) return 'top'
-    if (p.startsWith('bottom')) return 'bottom'
-    if (p.startsWith('left')) return 'left'
-    return 'right'
-  }
-
   $effect(() => {
     return () => clearTimeouts()
   })
@@ -54,7 +46,7 @@ import { describeTooltipTrigger } from '@umstack/core'
     if (triggerRef && !isDisabled) return describeTooltipTrigger(triggerRef, id)
   })
 
-  const side = $derived(getPlacementSide(placement))
+  const side = $derived(tooltipPlacementSide(placement))
   const offset = $derived(showArrow ? 7 : 3)
 
   function clearTimeouts() {

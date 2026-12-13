@@ -1,18 +1,17 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import '@umstack/core/css/date-picker'
-  import { xIcon } from '@umstack/core'
+  import {
+    addDatePickerMonths,
+    formatDatePickerValue,
+    getDatePickerDays,
+    getDatePickerMonthTitle,
+    getDatePickerWeekdayLabels,
+    getMonthStart,
+    parseDatePickerValue,
+    xIcon,
+  } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
-
-  interface CalendarDay {
-    date: Date
-    key: string
-    label: string
-    selected: boolean
-    today: boolean
-    outside: boolean
-    disabled: boolean
-  }
 
   interface Props {
     variant?: InputVariant
@@ -58,58 +57,11 @@
     onValueChange,
   }: Props = $props()
 
-  function padDatePart(v: number) { return String(v).padStart(2, '0') }
-  function formatDateValue(d: Date) {
-    return `${d.getFullYear()}-${padDatePart(d.getMonth() + 1)}-${padDatePart(d.getDate())}`
-  }
-  function parseDateValue(v?: string): Date | undefined {
-    if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return undefined
-    const [y, m, dd] = v.split('-').map(Number)
-    const p = new Date(y, m - 1, dd)
-    return p.getFullYear() === y && p.getMonth() === m - 1 && p.getDate() === dd ? p : undefined
-  }
-  function getMonthStart(d: Date) { return new Date(d.getFullYear(), d.getMonth(), 1) }
-  function addDays(d: Date, n: number) { const r = new Date(d); r.setDate(r.getDate() + n); return r }
-  function addMonths(d: Date, n: number) { return new Date(d.getFullYear(), d.getMonth() + n, 1) }
-  function isSameDay(a: Date, b: Date) {
-    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
-  }
-  function getFirstDayOfWeek() {
-    try {
-      const w = (new Intl.Locale('en') as Intl.Locale & { weekInfo?: { firstDay?: number } }).weekInfo
-      const f = w?.firstDay ?? 1; return f === 7 ? 0 : f
-    } catch { return 1 }
-  }
-  function getWeekdayLabels() {
-    const fmt = new Intl.DateTimeFormat('en', { weekday: 'short' })
-    const first = getFirstDayOfWeek(); const base = new Date(2024, 0, 7)
-    return Array.from({ length: 7 }, (_, i) => fmt.format(addDays(base, (first + i) % 7)))
-  }
-  function getMonthTitle(d: Date) {
-    return new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(d)
-  }
-  function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefined, maxD: Date | undefined): CalendarDay[] {
-    const first = getFirstDayOfWeek(); const ms = getMonthStart(month)
-    const off = (ms.getDay() - first + 7) % 7
-    const dim = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
-    const total = Math.ceil((off + dim) / 7) * 7
-    const start = addDays(ms, -off); const today = new Date()
-    return Array.from({ length: total }, (_, i) => {
-      const date = addDays(start, i)
-      return {
-        date, key: formatDateValue(date), label: String(date.getDate()),
-        selected: sel ? isSameDay(date, sel) : false,
-        today: isSameDay(date, today), outside: date.getMonth() !== month.getMonth(),
-        disabled: (minD ? date.getTime() < minD.getTime() : false) || (maxD ? date.getTime() > maxD.getTime() : false),
-      }
-    })
-  }
-
   let wrapperRef: HTMLElement | undefined = $state(undefined)
   let popoverRef: HTMLElement | undefined = $state(undefined)
   let inputRef: HTMLInputElement | undefined = $state(undefined)
   let isOpen = $state(false)
-  let displayedMonth = $state(getMonthStart(parseDateValue(value) ?? new Date()))
+  let displayedMonth = $state(getMonthStart(parseDatePickerValue(value) ?? new Date()))
 
   const id = `date-picker-${crypto.randomUUID().slice(0, 8)}`
   const popoverId = `${id}-popover`
@@ -120,13 +72,13 @@
     if (defaultValue && !value) value = defaultValue
   })
 
-  let selectedDate = $derived(parseDateValue(value))
-  let minDate = $derived(parseDateValue(min))
-  let maxDate = $derived(parseDateValue(max))
+  let selectedDate = $derived(parseDatePickerValue(value))
+  let minDate = $derived(parseDatePickerValue(min))
+  let maxDate = $derived(parseDatePickerValue(max))
   let isInvalid = $derived(errorMessage != null && errorMessage !== '')
   let isInside = $derived(labelPlacement === 'inside')
-  let weekdayLabels = $derived(isOpen ? getWeekdayLabels() : [])
-  let calendarDays = $derived(isOpen ? getCalendarDays(displayedMonth, selectedDate, minDate, maxDate) : [])
+  let weekdayLabels = $derived(isOpen ? getDatePickerWeekdayLabels() : [])
+  let calendarDays = $derived(isOpen ? getDatePickerDays(displayedMonth, selectedDate, minDate, maxDate) : [])
 
   function syncPopover(show: boolean) {
     if (!popoverRef) return
@@ -142,7 +94,7 @@
       isOpen = false
       syncPopover(false)
     } else {
-      const p = parseDateValue(value)
+      const p = parseDatePickerValue(value)
       displayedMonth = getMonthStart(p ?? new Date())
       isOpen = true
       syncPopover(true)
@@ -150,7 +102,7 @@
   }
 
   function selectDate(date: Date) {
-    const val = formatDateValue(date)
+    const val = formatDatePickerValue(date)
     value = val
     displayedMonth = getMonthStart(date)
     isOpen = false
@@ -175,8 +127,8 @@
     })
   }
 
-  function prevMonth() { displayedMonth = addMonths(displayedMonth, -1) }
-  function nextMonth() { displayedMonth = addMonths(displayedMonth, 1) }
+  function prevMonth() { displayedMonth = addDatePickerMonths(displayedMonth, -1) }
+  function nextMonth() { displayedMonth = addDatePickerMonths(displayedMonth, 1) }
 </script>
 
 <div
@@ -263,14 +215,14 @@
       <div class="date-picker-calendar">
         <div class="date-picker-calendar-content">
           <div class="date-picker-calendar-header">
-            <div class="date-picker-calendar-title">{getMonthTitle(displayedMonth)}</div>
+            <div class="date-picker-calendar-title">{getDatePickerMonthTitle(displayedMonth)}</div>
             <div class="date-picker-calendar-nav">
               <button type="button" class="date-picker-calendar-nav-button" aria-label="Previous month" onclick={prevMonth}>&#8249;</button>
               <button type="button" class="date-picker-calendar-nav-button" aria-label="Next month" onclick={nextMonth}>&#8250;</button>
             </div>
           </div>
           <div class="date-picker-calendar-grid">
-            {#each weekdayLabels as wd, i}
+            {#each weekdayLabels as wd}
               <div class="date-picker-calendar-weekday">{wd}</div>
             {/each}
             {#each calendarDays as day (day.key)}

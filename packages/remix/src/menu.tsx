@@ -15,8 +15,6 @@ export interface MenuProps extends CollectionOptions {
 }
 
 export function Menu(handle: Handle<MenuProps & { setup?: MenuSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   let current: MenuProps = {}
   const binding = createCollectionBinding(handle, 'menu', () => current)
   return () => {
@@ -55,8 +53,6 @@ export interface MenuItemProps {
 }
 
 export function MenuItem(handle: Handle<MenuItemProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const {
     value,
@@ -108,8 +104,6 @@ export interface MenuSectionProps {
 }
 
 export function MenuSection(handle: Handle<MenuSectionProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { title, 'aria-label': label, class: className, children } = handle.props
     return (
@@ -121,8 +115,6 @@ export function MenuSection(handle: Handle<MenuSectionProps & { setup?: {} }>) {
   }
 }
 
-export function MenuDivider(handle: Handle<{} & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
+export function MenuDivider(_handle: Handle<{} & { setup?: {} }>) {
   return () => <hr class="menu-divider" />
 }

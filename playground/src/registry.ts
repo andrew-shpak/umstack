@@ -937,7 +937,3 @@ form.addEventListener('submit', event => {
 export function getBySlug(slug: string): ComponentEntry | undefined {
   return registry.find((c) => c.slug === slug)
 }
-
-export function getByCategory(category: string): ComponentEntry[] {
-  return registry.filter((c) => c.category === category)
-}

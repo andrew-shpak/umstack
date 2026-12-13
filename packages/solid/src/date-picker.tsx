@@ -1,6 +1,15 @@
 import '@umstack/core/css/date-picker'
 import { createSignal, createUniqueId, onSettled, createMemo, untrack } from 'solid-js'
-import { xIcon } from '@umstack/core'
+import {
+  addDatePickerMonths,
+  formatDatePickerValue,
+  getDatePickerDays,
+  getDatePickerMonthTitle,
+  getDatePickerWeekdayLabels,
+  getMonthStart,
+  parseDatePickerValue,
+  xIcon,
+} from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
 export interface DatePickerProps {
@@ -34,63 +43,6 @@ const LOCAL_KEYS = [
   'clearable', 'fullWidth', 'class', 'ref', 'onValueChange',
 ] as const
 
-interface CalendarDay {
-  date: Date
-  key: string
-  label: string
-  selected: boolean
-  today: boolean
-  outside: boolean
-  disabled: boolean
-}
-
-function padDatePart(v: number) { return String(v).padStart(2, '0') }
-function formatDateValue(d: Date) {
-  return `${d.getFullYear()}-${padDatePart(d.getMonth() + 1)}-${padDatePart(d.getDate())}`
-}
-function parseDateValue(v?: string): Date | undefined {
-  if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return undefined
-  const [y, m, dd] = v.split('-').map(Number)
-  const p = new Date(y, m - 1, dd)
-  return p.getFullYear() === y && p.getMonth() === m - 1 && p.getDate() === dd ? p : undefined
-}
-function getMonthStart(d: Date) { return new Date(d.getFullYear(), d.getMonth(), 1) }
-function addDays(d: Date, n: number) { const r = new Date(d); r.setDate(r.getDate() + n); return r }
-function addMonths(d: Date, n: number) { return new Date(d.getFullYear(), d.getMonth() + n, 1) }
-function isSameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
-}
-function getFirstDayOfWeek() {
-  try {
-    const w = (new Intl.Locale('en') as Intl.Locale & { weekInfo?: { firstDay?: number } }).weekInfo
-    const f = w?.firstDay ?? 1; return f === 7 ? 0 : f
-  } catch { return 1 }
-}
-function getWeekdayLabels() {
-  const fmt = new Intl.DateTimeFormat('en', { weekday: 'short' })
-  const first = getFirstDayOfWeek(); const base = new Date(2024, 0, 7)
-  return Array.from({ length: 7 }, (_, i) => fmt.format(addDays(base, (first + i) % 7)))
-}
-function getMonthTitle(d: Date) {
-  return new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(d)
-}
-function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefined, maxD: Date | undefined): CalendarDay[] {
-  const first = getFirstDayOfWeek(); const ms = getMonthStart(month)
-  const off = (ms.getDay() - first + 7) % 7
-  const dim = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
-  const total = Math.ceil((off + dim) / 7) * 7
-  const start = addDays(ms, -off); const today = new Date()
-  return Array.from({ length: total }, (_, i) => {
-    const date = addDays(start, i)
-    return {
-      date, key: formatDateValue(date), label: String(date.getDate()),
-      selected: sel ? isSameDay(date, sel) : false,
-      today: isSameDay(date, today), outside: date.getMonth() !== month.getMonth(),
-      disabled: (minD ? date.getTime() < minD.getTime() : false) || (maxD ? date.getTime() > maxD.getTime() : false),
-    }
-  })
-}
-
 export function DatePicker(props: DatePickerProps) {
 
   const autoId = createUniqueId()
@@ -103,12 +55,12 @@ export function DatePicker(props: DatePickerProps) {
 
   const [isOpen, setIsOpen] = createSignal(false)
   const [displayedMonth, setDisplayedMonth] = createSignal(
-    getMonthStart(parseDateValue(resolvedValue()) ?? new Date())
+    getMonthStart(parseDatePickerValue(resolvedValue()) ?? new Date())
   )
 
-  const selectedDate = createMemo(() => parseDateValue(resolvedValue()))
-  const minDate = createMemo(() => parseDateValue(props.min))
-  const maxDate = createMemo(() => parseDateValue(props.max))
+  const selectedDate = createMemo(() => parseDatePickerValue(resolvedValue()))
+  const minDate = createMemo(() => parseDatePickerValue(props.min))
+  const maxDate = createMemo(() => parseDatePickerValue(props.max))
   const isInvalid = () => props.errorMessage != null && props.errorMessage !== ''
   const isInside = () => props.labelPlacement === 'inside'
 
@@ -129,7 +81,7 @@ export function DatePicker(props: DatePickerProps) {
       setIsOpen(false)
       syncPopover(false)
     } else {
-      const p = parseDateValue(resolvedValue())
+      const p = parseDatePickerValue(resolvedValue())
       setDisplayedMonth(getMonthStart(p ?? new Date()))
       setIsOpen(true)
       syncPopover(true)
@@ -137,7 +89,7 @@ export function DatePicker(props: DatePickerProps) {
   }
 
   function selectDate(date: Date) {
-    const val = formatDateValue(date)
+    const val = formatDatePickerValue(date)
     if (!isControlled()) setInternalValue(val)
     setDisplayedMonth(getMonthStart(date))
     setIsOpen(false)
@@ -163,11 +115,11 @@ export function DatePicker(props: DatePickerProps) {
     })
   })
 
-  const weekdayLabels = createMemo(() => isOpen() ? getWeekdayLabels() : [])
+  const weekdayLabels = createMemo(() => isOpen() ? getDatePickerWeekdayLabels() : [])
   const calendarDays = createMemo(() =>
-    isOpen() ? getCalendarDays(displayedMonth(), selectedDate(), minDate(), maxDate()) : []
+    isOpen() ? getDatePickerDays(displayedMonth(), selectedDate(), minDate(), maxDate()) : []
   )
-  const monthTitle = createMemo(() => getMonthTitle(displayedMonth()))
+  const monthTitle = createMemo(() => getDatePickerMonthTitle(displayedMonth()))
 
   const labelEl = () => props.label ? <label class="date-picker-label">{props.label}</label> : null
 
@@ -258,7 +210,7 @@ export function DatePicker(props: DatePickerProps) {
                     type="button"
                     class="date-picker-calendar-nav-button"
                     aria-label="Previous month"
-                    onClick={() => setDisplayedMonth(addMonths(displayedMonth(), -1))}
+                    onClick={() => setDisplayedMonth(addDatePickerMonths(displayedMonth(), -1))}
                   >
                     &#8249;
                   </button>
@@ -266,14 +218,14 @@ export function DatePicker(props: DatePickerProps) {
                     type="button"
                     class="date-picker-calendar-nav-button"
                     aria-label="Next month"
-                    onClick={() => setDisplayedMonth(addMonths(displayedMonth(), 1))}
+                    onClick={() => setDisplayedMonth(addDatePickerMonths(displayedMonth(), 1))}
                   >
                     &#8250;
                   </button>
                 </div>
               </div>
               <div class="date-picker-calendar-grid">
-                {weekdayLabels().map((wd, i) => (
+                {weekdayLabels().map((wd) => (
                   <div class="date-picker-calendar-weekday">{wd}</div>
                 ))}
                 {calendarDays().map((day) => (

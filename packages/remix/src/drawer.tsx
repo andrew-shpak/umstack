@@ -47,8 +47,6 @@ export function Drawer(handle: Handle<DrawerProps & { setup?: DrawerSetup }>) {
 }
 
 export function DrawerHeader(handle: Handle<DrawerSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, class: className, children } = handle.props
     return (
@@ -60,8 +58,6 @@ export function DrawerHeader(handle: Handle<DrawerSlotProps & { setup?: {} }>) {
 }
 
 export function DrawerBody(handle: Handle<DrawerSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, class: className, children } = handle.props
     return (
@@ -73,8 +69,6 @@ export function DrawerBody(handle: Handle<DrawerSlotProps & { setup?: {} }>) {
 }
 
 export function DrawerFooter(handle: Handle<Omit<DrawerSlotProps, 'id'> & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (

@@ -1,14 +1,7 @@
-import { describeTooltipTrigger } from '@umstack/core'
+import { describeTooltipTrigger, tooltipPlacementSide } from '@umstack/core'
 import '@umstack/core/css/tooltip'
 
 let tooltipCounter = 0
-
-function getPlacementSide(placement: string): string {
-  if (placement.startsWith('top')) return 'top'
-  if (placement.startsWith('bottom')) return 'bottom'
-  if (placement.startsWith('left')) return 'left'
-  return 'right'
-}
 
 function readDelay(value: string | null): number {
   const parsed = Number.parseInt(value ?? '', 10)
@@ -173,7 +166,7 @@ export class UmTooltip extends HTMLElement {
     else trigger.setAttribute('aria-describedby', this._id)
 
     tooltip.dataset.placement = placement
-    tooltip.dataset.side = getPlacementSide(placement)
+    tooltip.dataset.side = tooltipPlacementSide(placement)
     tooltip.dataset.radius = this.getAttribute('radius') || 'sm'
     const color = this.getAttribute('color')
     if (color) tooltip.dataset.color = color

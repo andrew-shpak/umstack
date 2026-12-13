@@ -14,7 +14,7 @@ import '@umstack/core/css/copy-button'
 defineOptions({ inheritAttrs: false })
 type Props = CopyButtonOptions & { class?: string }
 const p = defineProps<Props>()
-const slots = defineSlots<{}>()
+defineSlots<{}>()
 const id = useId()
 const state = ref<CopyState>('idle')
 let controller: CopyController | undefined

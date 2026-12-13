@@ -45,8 +45,6 @@ export interface NavbarBrandProps {
 }
 
 export function NavbarBrand(handle: Handle<NavbarBrandProps & { setup?: NavbarBrandSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (
@@ -88,8 +86,6 @@ export interface NavbarItemProps {
 }
 
 export function NavbarItem(handle: Handle<NavbarItemProps & { setup?: NavbarItemSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { active, class: className, children } = handle.props
     return (
@@ -115,8 +111,6 @@ export interface NavbarMenuToggleProps {
 }
 
 export function NavbarMenuToggle(handle: Handle<NavbarMenuToggleProps & { setup?: NavbarMenuToggleSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { isOpen, menuId, onChange, class: className, children } = handle.props
     return (
@@ -144,8 +138,6 @@ export interface NavbarMenuProps {
 }
 
 export function NavbarMenu(handle: Handle<NavbarMenuProps & { setup?: NavbarMenuSetup }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, isOpen, class: className, children } = handle.props
     return (

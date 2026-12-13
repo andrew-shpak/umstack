@@ -57,8 +57,6 @@ export interface StepperItemProps {
 }
 
 export function StepperItem(handle: Handle<StepperItemProps & { setup?: Partial<StepperItemProps> }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const props = handle.props
 

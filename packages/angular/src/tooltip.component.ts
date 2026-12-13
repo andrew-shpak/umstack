@@ -1,4 +1,4 @@
-import { describeTooltipTrigger } from '@umstack/core'
+import { describeTooltipTrigger, tooltipPlacementSide } from '@umstack/core'
 import '@umstack/core/css/tooltip'
 import {
   Component,
@@ -11,13 +11,6 @@ import {
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
 
 let tooltipCounter = 0
-
-function getPlacementSide(placement: string): string {
-  if (placement.startsWith('top')) return 'top'
-  if (placement.startsWith('bottom')) return 'bottom'
-  if (placement.startsWith('left')) return 'left'
-  return 'right'
-}
 
 @Component({
   selector: 'um-tooltip',
@@ -79,7 +72,7 @@ export class UmTooltip implements OnDestroy {
 
   readonly id: string
   readonly anchorName: string
-  get side() { return getPlacementSide(this.placement()) }
+  get side() { return tooltipPlacementSide(this.placement()) }
   get offset() { return this.showArrow() ? 7 : 3 }
 
   constructor() {

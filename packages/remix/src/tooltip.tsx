@@ -1,7 +1,6 @@
-import { describeTooltipTrigger } from '@umstack/core'
 import { on, ref } from '@remix-run/component'
 import type { Handle, RemixNode } from '@remix-run/component'
-import { cls } from '@umstack/core'
+import { cls, describeTooltipTrigger, tooltipPlacementSide } from '@umstack/core'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
 import '@umstack/core/css/tooltip'
 
@@ -22,13 +21,6 @@ export interface TooltipProps {
   children?: RemixNode
 }
 
-function getPlacementSide(placement: TooltipPlacement): string {
-  if (placement.startsWith('top')) return 'top'
-  if (placement.startsWith('bottom')) return 'bottom'
-  if (placement.startsWith('left')) return 'left'
-  return 'right'
-}
-
 export function Tooltip(handle: Handle<TooltipProps & { setup?: TooltipSetup }>) {
   const setup = handle.props.setup ?? {}
 
@@ -42,7 +34,7 @@ export function Tooltip(handle: Handle<TooltipProps & { setup?: TooltipSetup }>)
     disableAnimation,
   } = setup
 
-  let side = getPlacementSide(placement)
+  let side = tooltipPlacementSide(placement)
   let offset = showArrow ? 7 : 3
 
   const id = `tooltip-${handle.id}`

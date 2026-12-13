@@ -1,6 +1,5 @@
-import { mergeAriaIds, stepNumberValue } from '@umstack/core'
 import '@umstack/core/css/number-input'
-import { cls } from '@umstack/core'
+import { cls, mergeAriaIds, stepNumberValue } from '@umstack/core'
 import type {
   InputVariant,
   SemanticColor,

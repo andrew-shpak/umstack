@@ -109,7 +109,7 @@ describe('Remix 1.2 integration', () => {
   })
 
   it('server-renders boolean accessibility attributes and propagates a CSP nonce', async () => {
-    function Example(handle: Handle) {
+    function Example(_handle: Handle) {
       return () => <section mix={css({ color: 'red' })}>
         <Button disabled loading>Save</Button>
         <NavLink href="/courses" active prefetch="intent">Courses</NavLink>

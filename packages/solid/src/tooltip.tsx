@@ -1,16 +1,9 @@
-import { describeTooltipTrigger } from '@umstack/core'
+import { describeTooltipTrigger, tooltipPlacementSide } from '@umstack/core'
 import '@umstack/core/css/tooltip'
 import { omit, createEffect, onCleanup, createUniqueId } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
-
-function getPlacementSide(placement: string): string {
-  if (placement.startsWith('top')) return 'top'
-  if (placement.startsWith('bottom')) return 'bottom'
-  if (placement.startsWith('left')) return 'left'
-  return 'right'
-}
 
 export interface TooltipProps extends ParentProps {
   content: string | JSX.Element
@@ -42,7 +35,7 @@ export function Tooltip(props: TooltipProps) {
   let hideTimeout: ReturnType<typeof setTimeout> | undefined
 
   const placement = () => props.placement || 'top'
-  const side = () => getPlacementSide(placement())
+  const side = () => tooltipPlacementSide(placement())
   const offset = () => props.showArrow ? 7 : 3
 
   function clearTimeouts() {

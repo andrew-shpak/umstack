@@ -1,7 +1,21 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cssLength, observeScrollShadow, updateScrollShadow } from '../layout.js'
+import { cssLength, observeScrollShadow, tooltipPlacementSide, updateScrollShadow } from '../layout.js'
 
 afterEach(() => vi.unstubAllGlobals())
+
+it('maps tooltip placements to their anchor side', () => {
+  expect([
+    'top', 'top-start', 'top-end',
+    'bottom', 'bottom-start', 'bottom-end',
+    'left', 'left-start', 'left-end',
+    'right', 'right-start', 'right-end',
+  ].map(tooltipPlacementSide)).toEqual([
+    'top', 'top', 'top',
+    'bottom', 'bottom', 'bottom',
+    'left', 'left', 'left',
+    'right', 'right', 'right',
+  ])
+})
 
 it('normalizes numeric dimensions without changing CSS expressions', () => {
   expect([24, '40', 0, '0', '1.5rem', 'calc(100% - 1px)', '', '  ', null, undefined, Infinity].map(cssLength))

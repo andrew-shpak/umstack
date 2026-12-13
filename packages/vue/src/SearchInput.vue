@@ -13,7 +13,7 @@ import '@umstack/core/css/search-input'
 defineOptions({ inheritAttrs: false })
 type Props = SearchInputConfiguration & { class?: string }
 const p = withDefaults(defineProps<Props>(), { clearable: true })
-const slots = defineSlots<{}>()
+defineSlots<{}>()
 const id = useId()
 const input = ref<HTMLInputElement>()
 const value = ref(p.value ?? p.defaultValue ?? '')

@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { useId } from 'vue'
-import { mergeAriaIds, progressPercent } from '@umstack/core'
-const fieldId = useId()
-
 import '@umstack/core/css/slider'
-import { computed } from 'vue'
+import { mergeAriaIds, progressPercent } from '@umstack/core'
+import { computed, useId } from 'vue'
 import type { SemanticColor, Size } from '@umstack/core/types'
+
+const fieldId = useId()
 
 const model = defineModel<number>()
 

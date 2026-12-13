@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
   import type { Snippet } from 'svelte'
   import { cls } from '@umstack/core'
   import type { NavLinkOptions } from '@umstack/core'
@@ -13,7 +12,6 @@
     class?: string
   }
   let p: Props = $props()
-  const id = $props.id()
   function click(event: MouseEvent) {
     if (p.disabled) {
       event.preventDefault()

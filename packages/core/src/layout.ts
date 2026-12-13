@@ -1,5 +1,12 @@
 import type { Orientation } from './types.js'
 
+export function tooltipPlacementSide(placement: string): 'top' | 'bottom' | 'left' | 'right' {
+  if (placement.startsWith('top')) return 'top'
+  if (placement.startsWith('bottom')) return 'bottom'
+  if (placement.startsWith('left')) return 'left'
+  return 'right'
+}
+
 /** Numeric dimensions are pixels; explicit CSS lengths remain intact. */
 export function cssLength(value: string | number | null | undefined): string | undefined {
   if (value == null || String(value).trim() === '') return

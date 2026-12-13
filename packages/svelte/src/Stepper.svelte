@@ -6,7 +6,6 @@
   import '@umstack/core/css/stepper'
   type Props = StepperOptions & { children?: Snippet; class?: string }
   let p: Props = $props()
-  const id = $props.id()
   let root: HTMLElement
   let binding: ReturnType<typeof bindStepper> | undefined
   onMount(() => {

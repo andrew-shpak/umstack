@@ -1,9 +1,8 @@
-import type { Handle } from '@remix-run/component'
+import type { Handle, RemixNode } from '@remix-run/component'
 import { cls, xIcon } from '@umstack/core'
 import type { ModalBackdrop, ModalPlacement, ModalRadius, ModalScrollBehavior, ModalSize, Shadow } from '@umstack/core'
 import { createDialogBinding } from './dialog.js'
 import type { DialogProps } from './dialog.js'
-import type { RemixNode } from '@remix-run/component'
 import '@umstack/core/css/modal'
 
 export interface ModalSetup {
@@ -54,8 +53,6 @@ export function Modal(handle: Handle<ModalProps & { setup?: ModalSetup }>) {
 }
 
 export function ModalHeader(handle: Handle<ModalSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, class: className, children } = handle.props
     return (
@@ -67,8 +64,6 @@ export function ModalHeader(handle: Handle<ModalSlotProps & { setup?: {} }>) {
 }
 
 export function ModalBody(handle: Handle<ModalSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, class: className, children } = handle.props
     return (
@@ -80,8 +75,6 @@ export function ModalBody(handle: Handle<ModalSlotProps & { setup?: {} }>) {
 }
 
 export function ModalFooter(handle: Handle<Omit<ModalSlotProps, 'id'> & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (

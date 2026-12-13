@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   ref,
-  useId,
   onMounted,
   onBeforeUnmount,
   watchEffect,
@@ -12,8 +11,7 @@ import '@umstack/core/css/stepper'
 defineOptions({ inheritAttrs: false })
 type Props = StepperOptions & { class?: string }
 const p = defineProps<Props>()
-const slots = defineSlots<{ default?: () => unknown }>()
-const id = useId()
+defineSlots<{ default?: () => unknown }>()
 const root = ref<HTMLElement>()
 let binding: ReturnType<typeof bindStepper> | undefined
 onMounted(() => {

@@ -5,7 +5,7 @@ export { decimalPlaces, stepNumberValue } from './number-input.js'
 export type { NumberStepOptions } from './number-input.js'
 import './css/theme.css'
 import './css/animations.css'
-export { cssLength, updateScrollShadow, observeScrollShadow } from './layout.js'
+export { cssLength, tooltipPlacementSide, updateScrollShadow, observeScrollShadow } from './layout.js'
 export { ToastTimer, bindToastTimer } from './toast-timer.js'
 export { selectUploadFiles, formatFileSize, uploadRejectionMessage, syncUploadInput, UploadController } from './upload.js'
 export type { UploadOptions, RejectedFile, UploadControllerOptions } from './upload.js'
@@ -124,6 +124,17 @@ export type {
 } from './types.js'
 export { parseDateValue, dateLocale, dateCalendar, calendarDate, currentDate, formatCalendarDate, dateValidation } from './date.js'
 export type { DateConstraints, CalendarIdentifier, DateValue, DayOfWeek } from './date.js'
+export {
+  formatDatePickerValue,
+  parseDatePickerValue,
+  getMonthStart,
+  addDatePickerDays,
+  addDatePickerMonths,
+  getDatePickerWeekdayLabels,
+  getDatePickerMonthTitle,
+  getDatePickerDays,
+} from './date-picker-grid.js'
+export type { DatePickerDay } from './date-picker-grid.js'
 export { CalendarState } from './calendar.js'
 export type { CalendarOptions, CalendarCell, CalendarMonth } from './calendar.js'
 export { DateFieldState, dateSegmentKey } from './date-field.js'

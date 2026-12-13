@@ -12,66 +12,18 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core'
 
+import {
+  addDatePickerMonths,
+  formatDatePickerValue,
+  getDatePickerDays,
+  getDatePickerMonthTitle,
+  getDatePickerWeekdayLabels,
+  getMonthStart,
+  parseDatePickerValue,
+} from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
 let datePickerCounter = 0
-
-interface CalendarDay {
-  date: Date
-  key: string
-  label: string
-  selected: boolean
-  today: boolean
-  outside: boolean
-  disabled: boolean
-}
-
-function padDatePart(v: number) { return String(v).padStart(2, '0') }
-function formatDateValue(d: Date) {
-  return `${d.getFullYear()}-${padDatePart(d.getMonth() + 1)}-${padDatePart(d.getDate())}`
-}
-function parseDateValue(v?: string): Date | undefined {
-  if (!v || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return undefined
-  const [y, m, dd] = v.split('-').map(Number)
-  const p = new Date(y, m - 1, dd)
-  return p.getFullYear() === y && p.getMonth() === m - 1 && p.getDate() === dd ? p : undefined
-}
-function getMonthStart(d: Date) { return new Date(d.getFullYear(), d.getMonth(), 1) }
-function addDays(d: Date, n: number) { const r = new Date(d); r.setDate(r.getDate() + n); return r }
-function addMonths(d: Date, n: number) { return new Date(d.getFullYear(), d.getMonth() + n, 1) }
-function isSameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate()
-}
-function getFirstDayOfWeek() {
-  try {
-    const w = (new Intl.Locale('en') as Intl.Locale & { weekInfo?: { firstDay?: number } }).weekInfo
-    const f = w?.firstDay ?? 1; return f === 7 ? 0 : f
-  } catch { return 1 }
-}
-function getWeekdayLabels() {
-  const fmt = new Intl.DateTimeFormat('en', { weekday: 'short' })
-  const first = getFirstDayOfWeek(); const base = new Date(2024, 0, 7)
-  return Array.from({ length: 7 }, (_, i) => fmt.format(addDays(base, (first + i) % 7)))
-}
-function getMonthTitle(d: Date) {
-  return new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(d)
-}
-function getCalendarDays(month: Date, sel: Date | undefined, minD: Date | undefined, maxD: Date | undefined): CalendarDay[] {
-  const first = getFirstDayOfWeek(); const ms = getMonthStart(month)
-  const off = (ms.getDay() - first + 7) % 7
-  const dim = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()
-  const total = Math.ceil((off + dim) / 7) * 7
-  const start = addDays(ms, -off); const today = new Date()
-  return Array.from({ length: total }, (_, i) => {
-    const date = addDays(start, i)
-    return {
-      date, key: formatDateValue(date), label: String(date.getDate()),
-      selected: sel ? isSameDay(date, sel) : false,
-      today: isSameDay(date, today), outside: date.getMonth() !== month.getMonth(),
-      disabled: (minD ? date.getTime() < minD.getTime() : false) || (maxD ? date.getTime() > maxD.getTime() : false),
-    }
-  })
-}
 
 @Component({
   selector: 'um-date-picker',
@@ -239,13 +191,13 @@ export class UmDatePicker {
   readonly popoverId: string
   readonly anchorName: string
 
-  selectedDate = computed(() => parseDateValue(this.value()))
-  minDate = computed(() => parseDateValue(this.min()))
-  maxDate = computed(() => parseDateValue(this.max()))
-  monthTitle = computed(() => getMonthTitle(this.displayedMonth()))
-  weekdays = computed(() => this.isOpen() ? getWeekdayLabels() : [])
+  selectedDate = computed(() => parseDatePickerValue(this.value()))
+  minDate = computed(() => parseDatePickerValue(this.min()))
+  maxDate = computed(() => parseDatePickerValue(this.max()))
+  monthTitle = computed(() => getDatePickerMonthTitle(this.displayedMonth()))
+  weekdays = computed(() => this.isOpen() ? getDatePickerWeekdayLabels() : [])
   calendarDays = computed(() =>
-    this.isOpen() ? getCalendarDays(this.displayedMonth(), this.selectedDate(), this.minDate(), this.maxDate()) : []
+    this.isOpen() ? getDatePickerDays(this.displayedMonth(), this.selectedDate(), this.minDate(), this.maxDate()) : []
   )
 
   constructor() {
@@ -257,7 +209,7 @@ export class UmDatePicker {
       const dv = this.defaultValue()
       if (dv && !this.value()) {
         this.value.set(dv)
-        const p = parseDateValue(dv)
+        const p = parseDatePickerValue(dv)
         if (p) this.displayedMonth.set(getMonthStart(p))
       }
     })
@@ -269,7 +221,7 @@ export class UmDatePicker {
       this.isOpen.set(false)
       this.syncPopover(false)
     } else {
-      const p = parseDateValue(this.value())
+      const p = parseDatePickerValue(this.value())
       this.displayedMonth.set(getMonthStart(p ?? new Date()))
       this.isOpen.set(true)
       this.syncPopover(true)
@@ -277,7 +229,7 @@ export class UmDatePicker {
   }
 
   selectDate(date: Date) {
-    const val = formatDateValue(date)
+    const val = formatDatePickerValue(date)
     this.displayedMonth.set(getMonthStart(date))
     this.isOpen.set(false)
     this.syncPopover(false)
@@ -302,11 +254,11 @@ export class UmDatePicker {
   }
 
   prevMonth() {
-    this.displayedMonth.set(addMonths(this.displayedMonth(), -1))
+    this.displayedMonth.set(addDatePickerMonths(this.displayedMonth(), -1))
   }
 
   nextMonth() {
-    this.displayedMonth.set(addMonths(this.displayedMonth(), 1))
+    this.displayedMonth.set(addDatePickerMonths(this.displayedMonth(), 1))
   }
 
   private syncPopover(show: boolean) {

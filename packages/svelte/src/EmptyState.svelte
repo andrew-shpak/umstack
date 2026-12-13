@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
   import type { Snippet } from 'svelte'
   import { cls } from '@umstack/core'
   import type { EmptyStateOptions } from '@umstack/core'

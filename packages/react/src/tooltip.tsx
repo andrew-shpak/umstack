@@ -1,16 +1,8 @@
-import { describeTooltipTrigger } from '@umstack/core'
 import '@umstack/core/css/tooltip'
+import { cls, describeTooltipTrigger, tooltipPlacementSide } from '@umstack/core'
 import type { TooltipPlacement, TooltipColor, Radius } from '@umstack/core'
-import { cls } from '@umstack/core'
 import { useCallback, useEffect, useId, useRef, type ReactNode, type Ref } from 'react'
 import { mergeRefs } from './merge-refs.js'
-
-function getPlacementSide(placement: TooltipPlacement): string {
-  if (placement.startsWith('top')) return 'top'
-  if (placement.startsWith('bottom')) return 'bottom'
-  if (placement.startsWith('left')) return 'left'
-  return 'right'
-}
 
 export interface TooltipProps {
   content: ReactNode
@@ -49,7 +41,7 @@ export function Tooltip({
   const showTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  const side = getPlacementSide(placement)
+  const side = tooltipPlacementSide(placement)
   const offset = showArrow ? 7 : 3
 
   const clearTimeouts = useCallback(() => {

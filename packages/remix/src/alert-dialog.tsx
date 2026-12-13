@@ -53,8 +53,6 @@ export function AlertDialog(handle: Handle<AlertDialogProps & { setup?: AlertDia
 }
 
 export function AlertDialogHeader(handle: Handle<Omit<AlertDialogSlotProps, 'id'> & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (
@@ -66,8 +64,6 @@ export function AlertDialogHeader(handle: Handle<Omit<AlertDialogSlotProps, 'id'
 }
 
 export function AlertDialogHeading(handle: Handle<AlertDialogSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, class: className, children } = handle.props
     return (
@@ -79,8 +75,6 @@ export function AlertDialogHeading(handle: Handle<AlertDialogSlotProps & { setup
 }
 
 export function AlertDialogBody(handle: Handle<AlertDialogSlotProps & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { id, class: className, children } = handle.props
     return (
@@ -92,8 +86,6 @@ export function AlertDialogBody(handle: Handle<AlertDialogSlotProps & { setup?: 
 }
 
 export function AlertDialogFooter(handle: Handle<Omit<AlertDialogSlotProps, 'id'> & { setup?: {} }>) {
-  const _setup = handle.props.setup ?? {}
-
   return () => {
     const { class: className, children } = handle.props
     return (
