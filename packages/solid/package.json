@@ -245,18 +245,18 @@
     "@umstack/core": "workspace:*"
   },
   "peerDependencies": {
-    "solid-js": "^2.0.3",
-    "@solidjs/web": "^2.0.3"
+    "solid-js": "^2.0.5",
+    "@solidjs/web": "^2.0.5"
   },
   "devDependencies": {
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
-    "solid-js": "^2.0.3",
-    "@solidjs/web": "^2.0.3",
-    "vite": "^8.3.8",
+    "solid-js": "^2.0.5",
+    "@solidjs/web": "^2.0.5",
+    "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2",
     "@solidjs/vite-plugin": "^3.0.1",
-    "vitest": "^5.1.1",
+    "vitest": "^5.1.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "jsdom": "^31.0.1"
+    "jsdom": "^31.3.0"
   }
 }

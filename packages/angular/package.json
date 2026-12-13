@@ -1,7 +1,7 @@
 {
   "name": "@umstack/angular",
   "version": "0.1.0",
-  "description": "Angular 22 components for @umstack/core \u2014 native HTML with CSS classes and data attributes",
+  "description": "Angular 22 components for @umstack/core — native HTML with CSS classes and data attributes",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -233,19 +233,19 @@
     "@umstack/core": "workspace:*"
   },
   "peerDependencies": {
-    "@angular/common": "^22.3.0",
-    "@angular/core": "^22.3.0"
+    "@angular/common": "^22.3.3",
+    "@angular/core": "^22.3.3"
   },
   "devDependencies": {
-    "@angular/common": "^22.3.0",
-    "@angular/compiler": "^22.3.0",
-    "@angular/compiler-cli": "22.3.0",
-    "@angular/core": "^22.3.0",
-    "@angular/platform-browser": "22.3.0",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/compiler-cli": "22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/platform-browser": "22.3.3",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

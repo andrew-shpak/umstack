@@ -2,15 +2,6 @@ packages:
   - packages/*
   - playground
 minimumReleaseAgeExclude:
-  - '@vitejs/plugin-vue@6.0.11'
-  - '@vue/compiler-core@3.5.46'
-  - '@vue/compiler-dom@3.5.46'
-  - '@vue/compiler-sfc@3.5.46'
-  - '@vue/compiler-ssr@3.5.46'
-  - '@vue/reactivity@3.5.46'
-  - '@vue/runtime-core@3.5.46'
-  - '@vue/runtime-dom@3.5.46'
-  - '@vue/server-renderer@3.5.46'
-  - '@vue/shared@3.5.46'
-  - svelte@5.59.1
-  - vue@3.5.46
+  - jsdom@31.3.0
+  - svelte@5.61.0
+  - whatwg-url@17.3.2

@@ -26,13 +26,13 @@
     "test": "pnpm build && tsgo -p tsconfig.consumer.json && node --experimental-strip-types --test test/*.test.ts"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.4.0",
-    "@types/node": "^26.6.6",
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "^26.6.12",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
-    "vite": "^8.3.8"
+    "vite": "^8.4.2"
   }
 }

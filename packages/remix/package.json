@@ -257,15 +257,15 @@
     "@umstack/core": "workspace:*"
   },
   "peerDependencies": {
-    "@remix-run/component": "^1.3.0"
+    "@remix-run/component": "^1.4.0"
   },
   "devDependencies": {
-    "@remix-run/component": "^1.3.0",
+    "@remix-run/component": "^1.4.0",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }

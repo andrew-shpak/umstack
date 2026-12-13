@@ -187,19 +187,31 @@ describe('Tooltip Remix lifecycle', () => {
     const trigger = container.querySelector<HTMLElement>('.tooltip-trigger')!
     const tooltip = container.querySelector<HTMLElement>('.tooltip')!
     const button = trigger.querySelector('button')!
-    button.focus()
-    vi.advanceTimersByTime(100)
-    button.blur()
-    root.dispose()
-    expect(tooltip.matches(':popover-open')).toBe(false)
-    vi.advanceTimersByTime(0)
-    expect(vi.getTimerCount()).toBe(0)
-    vi.runAllTimers()
-    pointer(trigger, 'pointerenter')
-    vi.runAllTimers()
-    expect(shown).toHaveBeenCalledOnce()
-    expect(hidden).toHaveBeenCalledOnce()
-    expect(vi.getTimerCount()).toBe(0)
+    const raf = vi.spyOn(globalThis, 'requestAnimationFrame')
+    const cancelRaf = vi.spyOn(globalThis, 'cancelAnimationFrame')
+    try {
+      button.focus()
+      vi.advanceTimersByTime(100)
+      button.blur()
+      const focusFrame = raf.mock.results.at(-1)?.value
+      expect(focusFrame).toBeDefined()
+      root.dispose()
+      expect(tooltip.matches(':popover-open')).toBe(false)
+      expect(cancelRaf).toHaveBeenCalledWith(focusFrame)
+      // Drain Remix's 0ms reset timer and jsdom 31.1+'s ~16.67ms RenderingScheduler focus-fixup
+      // frame; any uncancelled Tooltip closeDelay (1000ms) timer would still remain pending.
+      vi.advanceTimersByTime(20)
+      expect(vi.getTimerCount()).toBe(0)
+      vi.runAllTimers()
+      pointer(trigger, 'pointerenter')
+      vi.runAllTimers()
+      expect(shown).toHaveBeenCalledOnce()
+      expect(hidden).toHaveBeenCalledOnce()
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      raf.mockRestore()
+      cancelRaf.mockRestore()
+    }
   })
 
   it.each(['show', 'close'] as const)('cancels a pending %s timer on disposal', (pending) => {
