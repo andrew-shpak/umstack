@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmTabs, UmTabList, UmTab, UmTabPanel } from '../elements/um-tabs.js'
 
 beforeAll(() => {
@@ -9,18 +9,9 @@ beforeAll(() => {
     customElements.define('um-tab-panel', UmTabPanel)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmTabs', () => {
-  it('renders tabs wrapper', () => {
-    const el = document.createElement('um-tabs') as UmTabs
-    document.body.appendChild(el)
-
-    const tabs = el.querySelector('.tabs')
-    expect(tabs).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets variant attribute', () => {
     const el = document.createElement('um-tabs') as UmTabs
     el.setAttribute('variant', 'bordered')

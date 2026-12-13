@@ -5,7 +5,7 @@ import { Checkbox } from '../src/checkbox.js'
 import type { CheckboxProps } from '../src/checkbox.js'
 
 let cleanup = () => {}
-afterEach(() => { cleanup(); document.body.replaceChildren() })
+afterEach(() => { cleanup(); vi.useRealTimers(); document.body.replaceChildren() })
 function mount(initial: CheckboxProps) {
   const container = document.createElement('div'); document.body.append(container)
   const [props, setProps] = createSignal(initial)
@@ -16,19 +16,21 @@ function mount(initial: CheckboxProps) {
   } }
 }
 
-it('preserves uncontrolled state and initial reset defaults through updated props', async () => {
+it('preserves uncontrolled state and initial reset defaults through updated props', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const { input, form, update } = mount({ defaultChecked: true, name: 'accepted', onValueChange: change })
   expect(new FormData(form).get('accepted')).toBe('on')
   input.click()
   expect(input.checked).toBe(false)
   update({ defaultChecked: false, color: 'success' })
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
+  form.reset(); vi.runAllTimers()
   expect(input.checked).toBe(true)
   expect(change).toHaveBeenCalledExactlyOnceWith(false)
 })
 
-it('restores rejected controlled toggles and uses the current owner callback', async () => {
+it('restores rejected controlled toggles and uses the current owner callback', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const { input, form, update } = mount({ checked: true, onValueChange: change })
   input.click()
@@ -38,7 +40,7 @@ it('restores rejected controlled toggles and uses the current owner callback', a
   input.click()
   expect(input.checked).toBe(false)
   update({ checked: true })
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
+  form.reset(); vi.runAllTimers()
   expect(input.checked).toBe(true)
 })
 
@@ -76,12 +78,13 @@ it('supports bound native change handlers and cancellation before activation', (
   expect(seen).toEqual([['first', false], ['second', false]])
 })
 
-it('honors cancelled resets and ignores synthetic changes while disabled', async () => {
+it('honors cancelled resets and ignores synthetic changes while disabled', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const { input, form, update } = mount({ defaultChecked: true, name: 'accepted', onValueChange: change })
   input.click()
   form.addEventListener('reset', event => event.preventDefault())
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
+  form.reset(); vi.runAllTimers()
   expect(input.checked).toBe(false)
   update({ disabled: true })
   input.checked = true

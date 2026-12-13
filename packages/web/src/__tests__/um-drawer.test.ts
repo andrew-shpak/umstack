@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmDrawer, UmDrawerHeader, UmDrawerBody, UmDrawerFooter } from '../elements/um-drawer.js'
 
 beforeAll(() => {
@@ -15,6 +15,7 @@ beforeAll(() => {
     customElements.define('um-drawer-footer', UmDrawerFooter)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmDrawer', () => {
   it('renders a dialog element with class drawer', () => {
@@ -98,7 +99,7 @@ describe('UmDrawer', () => {
     document.body.appendChild(el)
 
     const dialog = el.querySelector('dialog') as HTMLDialogElement
-    expect(dialog.dataset.disableAnimation).toBeDefined()
+    expect(dialog.dataset.disableAnimation).toBe('')
 
     el.remove()
   })

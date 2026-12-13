@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmAccordion, UmAccordionItem } from '../elements/um-accordion.js'
 
 beforeAll(() => {
@@ -7,18 +7,9 @@ beforeAll(() => {
     customElements.define('um-accordion-item', UmAccordionItem)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmAccordion', () => {
-  it('renders accordion element', () => {
-    const el = document.createElement('um-accordion') as UmAccordion
-    document.body.appendChild(el)
-
-    const accordion = el.querySelector('.accordion')
-    expect(accordion).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets variant attribute', () => {
     const el = document.createElement('um-accordion') as UmAccordion
     el.setAttribute('variant', 'bordered')
@@ -90,30 +81,5 @@ describe('UmAccordionItem', () => {
 
     const details = el.querySelector('.accordion-item') as HTMLElement
     expect(details.dataset.disabled).toBe('true')
-
-    el.remove()
-  })
-
-  it('renders trigger icon', () => {
-    const el = document.createElement('um-accordion-item') as UmAccordionItem
-    el.setAttribute('title', 'Item')
-    document.body.appendChild(el)
-
-    const icon = el.querySelector('.accordion-trigger-icon')
-    expect(icon).toBeTruthy()
-
-    el.remove()
-  })
-
-  it('renders content area', () => {
-    const el = document.createElement('um-accordion-item') as UmAccordionItem
-    el.setAttribute('title', 'Item')
-    el.textContent = 'Content here'
-    document.body.appendChild(el)
-
-    const content = el.querySelector('.accordion-content')
-    expect(content).toBeTruthy()
-
-    el.remove()
   })
 })

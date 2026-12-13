@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest'
-import { CollectionState, CollectionTypeahead } from '../collection.js'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { CollectionController, CollectionState, CollectionTypeahead } from '../collection.js'
+import type { CollectionOptions } from '../collection.js'
+
+afterEach(() => document.body.replaceChildren())
 
 const items = [
   { key: 'a', textValue: 'Apple' },
@@ -110,5 +113,109 @@ describe('CollectionTypeahead', () => {
     expect(search.search(labels, undefined, 'a', 1000)).toBe('a')
     expect(search.search(labels, 'a', 'e', 2000)).toBe('c')
     expect(search.search([], undefined, 'x', 3000)).toBeUndefined()
+  })
+})
+
+describe('CollectionController', () => {
+  function setup(kind: 'listbox' | 'menu', options: CollectionOptions = {}) {
+    const root = document.createElement('div')
+    root.dataset.collection = ''
+    root.setAttribute('role', kind)
+    for (const entry of items) {
+      const node = document.createElement('div')
+      node.dataset.collectionItem = ''
+      node.dataset.key = entry.key
+      node.textContent = entry.textValue
+      if (entry.disabled) node.setAttribute('data-item-disabled', '')
+      root.append(node)
+    }
+    document.body.append(root)
+    const controller = new CollectionController(root, kind)
+    root.addEventListener('focusin', event => controller.focusIn(event))
+    root.addEventListener('focusout', event => controller.focusOut(event))
+    root.addEventListener('click', event => controller.click(event))
+    root.addEventListener('keydown', event => controller.keydown(event))
+    controller.update(options)
+    const item = (key: string) => root.querySelector<HTMLElement>(`[data-key="${key}"]`)!
+    const press = (target: HTMLElement, key: string, extra: KeyboardEventInit = {}) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...extra })
+      target.dispatchEvent(event)
+      return event
+    }
+    return { root, controller, item, press }
+  }
+
+  it('manages listbox ARIA roles, multi-selection keyboard ranges, Ctrl+A, loop boundaries, and focus recovery', () => {
+    const onSelectionChange = vi.fn()
+    const { root, controller, item, press } = setup('listbox', {
+      selectionMode: 'multiple',
+      loop: false,
+      onSelectionChange,
+    })
+
+    expect(root.getAttribute('aria-multiselectable')).toBe('true')
+    expect(item('a').getAttribute('role')).toBe('option')
+    expect(item('a').tabIndex).toBe(0)
+    expect(item('c').getAttribute('aria-disabled')).toBe('true')
+
+    item('a').focus()
+    press(item('a'), 'ArrowUp')
+    expect(document.activeElement).toBe(item('a'))
+
+    press(item('a'), 'ArrowDown')
+    expect(document.activeElement).toBe(item('b'))
+    press(item('b'), 'ArrowDown')
+    expect(document.activeElement).toBe(item('d'))
+
+    press(item('d'), 'Home')
+    expect(document.activeElement).toBe(item('a'))
+    press(item('a'), 'ArrowDown', { shiftKey: true })
+    expect(controller.state.selectedKeys).toEqual(['a', 'b'])
+
+    press(item('b'), 'a', { ctrlKey: true })
+    expect(controller.state.selectedKeys).toEqual(['a', 'b', 'd'])
+
+    item('b').focus()
+    item('b').remove()
+    controller.update({ selectionMode: 'multiple', loop: false, onSelectionChange })
+    expect(document.activeElement).toBe(item('a'))
+  })
+
+  it('manages menu roles, horizontal RTL arrows, disabled focusability, and Escape/Tab/select close callbacks', () => {
+    const onClose = vi.fn()
+    const onAction = vi.fn()
+    const { root, item, press } = setup('menu', {
+      selectionMode: 'single',
+      orientation: 'horizontal',
+      onClose,
+      onAction,
+    })
+
+    expect(item('a').getAttribute('role')).toBe('menuitemradio')
+    expect(item('a').getAttribute('aria-checked')).toBe('false')
+    expect(item('a').hasAttribute('aria-selected')).toBe(false)
+
+    root.style.direction = 'rtl'
+    item('a').focus()
+    press(item('a'), 'ArrowLeft')
+    expect(document.activeElement).toBe(item('b'))
+    press(item('b'), 'ArrowLeft')
+    expect(document.activeElement).toBe(item('c'))
+
+    item('c').click()
+    expect(onAction).not.toHaveBeenCalled()
+    expect(onClose).not.toHaveBeenCalled()
+
+    press(item('c'), 'ArrowRight')
+    expect(document.activeElement).toBe(item('b'))
+    press(item('b'), 'Enter')
+    expect(onAction).toHaveBeenCalledExactlyOnceWith('b')
+    expect(onClose).toHaveBeenLastCalledWith('select')
+    expect(item('b').getAttribute('aria-checked')).toBe('true')
+
+    press(item('b'), 'Escape')
+    expect(onClose).toHaveBeenLastCalledWith('escape')
+    press(item('b'), 'Tab')
+    expect(onClose).toHaveBeenLastCalledWith('tab')
   })
 })

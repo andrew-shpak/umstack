@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { Switch, type SwitchProps } from '../src/switch.js'
 
 let cleanup = () => {}
-afterEach(() => { cleanup(); document.body.replaceChildren() })
+afterEach(() => { cleanup(); vi.useRealTimers(); document.body.replaceChildren() })
 
 function mount(initial: SwitchProps) {
   const container = document.createElement('div')
@@ -21,7 +21,8 @@ function mount(initial: SwitchProps) {
   }
 }
 
-it('applies defaultChecked and retains the initial reset default after prop updates', async () => {
+it('applies defaultChecked and retains the initial reset default after prop updates', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const { input, form, update } = mount({ defaultChecked: true, name: 'notify', onChange: change })
   expect(input.checked).toBe(true)
@@ -30,7 +31,7 @@ it('applies defaultChecked and retains the initial reset default after prop upda
   expect(input.checked).toBe(false)
   update({ defaultChecked: false, color: 'success' })
   expect(input.checked).toBe(false)
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
+  form.reset(); vi.runAllTimers()
   expect(input.checked).toBe(true)
   expect(change).toHaveBeenCalledOnce()
 })
@@ -59,7 +60,8 @@ it('submits the current uncontrolled value when switched to readonly', () => {
   expect(new FormData(form).has('notify')).toBe(false)
 })
 
-it('delivers current native form data and restores rejected controlled requests', async () => {
+it('delivers current native form data and restores rejected controlled requests', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const seen: unknown[] = []
   const { input, form, update } = mount({ checked: true, name: 'notify', onChange: event => {
     seen.push([event.currentTarget.checked, new FormData(form).get('notify')])
@@ -71,16 +73,17 @@ it('delivers current native form data and restores rejected controlled requests'
   input.click()
   expect(input.checked).toBe(false)
   update({ checked: true })
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
+  form.reset(); vi.runAllTimers()
   expect(input.checked).toBe(true)
 })
 
-it('honors canceled resets and ignores synthetic disabled changes', async () => {
+it('honors canceled resets and ignores synthetic disabled changes', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const { input, form, update } = mount({ defaultChecked: true, name: 'notify', onChange: change })
   input.click()
   form.addEventListener('reset', event => event.preventDefault())
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
+  form.reset(); vi.runAllTimers()
   expect(input.checked).toBe(false)
   update({ disabled: true })
   input.checked = true
@@ -90,7 +93,8 @@ it('honors canceled resets and ignores synthetic disabled changes', async () => 
   expect(new FormData(form).has('notify')).toBe(false)
 })
 
-it('supports current bound handlers, descriptions, and reset cleanup', async () => {
+it('supports current bound handlers, descriptions, and reset cleanup', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const seen: unknown[] = []
   const native = (data: string, event: Event & { currentTarget: HTMLInputElement }) => seen.push([data, event.currentTarget.checked])
   const { input, form, update } = mount({ checked: true, onChange: [native, 'first'], 'aria-describedby': 'help' })
@@ -102,6 +106,6 @@ it('supports current bound handlers, descriptions, and reset cleanup', async () 
   form.reset()
   cleanup(); cleanup = () => {}
   input.checked = false
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   expect(input.checked).toBe(false)
 })

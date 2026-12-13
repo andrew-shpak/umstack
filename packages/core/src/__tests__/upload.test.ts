@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { formatFileSize, selectUploadFiles, UploadController } from '../upload.js'
+import { formatFileSize, selectUploadFiles, syncUploadInput, UploadController, uploadRejectionMessage } from '../upload.js'
 import type { UploadOptions } from '../upload.js'
 
 afterEach(() => { document.body.replaceChildren(); vi.unstubAllGlobals() })
@@ -63,6 +63,23 @@ it('formatFileSize promotes values that round up to the next unit', () => {
   expect([1023.999, 1024 ** 2 - 1, 1024 ** 3 - 1, 1024 ** 4 - 1, 1024 ** 5 - 1].map(formatFileSize)).toEqual([
     '1 KB', '1 MB', '1 GB', '1 TB', '1024 TB',
   ])
+})
+
+it('formats rejection messages for each reason and clears empty inputs without DataTransfer', () => {
+  expect(uploadRejectionMessage([])).toBe('')
+  expect(uploadRejectionMessage([{ file: file('a.exe'), reason: 'type' }, { file: file('b.txt'), reason: 'size' }]))
+    .toBe('a.exe: file type is not allowed.')
+  expect(uploadRejectionMessage([{ file: file('big.pdf'), reason: 'size' }]))
+    .toBe('big.pdf: file is too large.')
+  expect(uploadRejectionMessage([{ file: file('extra.png'), reason: 'count' }]))
+    .toBe('extra.png: too many files.')
+
+  const input = document.createElement('input')
+  input.type = 'file'
+  let cleared = false
+  Object.defineProperty(input, 'value', { get: () => '', set: value => { cleared = value === '' } })
+  syncUploadInput(input, [])
+  expect(cleared).toBe(true)
 })
 
 function upload() {

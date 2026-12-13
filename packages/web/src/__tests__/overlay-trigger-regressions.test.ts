@@ -112,7 +112,7 @@ describe('um-popover authored trigger and content', () => {
     expect(el.querySelector('#open')).toBe(authoredTrigger)
     expect(popup.contains(body)).toBe(true)
     expect(popup.dataset.placement).toBe('top')
-    expect(popup.dataset.disableAnimation).toBeDefined()
+    expect(popup.dataset.disableAnimation).toBe('')
     expect(popup.getAttribute('role')).toBe('menu')
     expect(authoredTrigger.getAttribute('aria-haspopup')).toBe('menu')
     expect(popup.querySelectorAll('.popover-arrow')).toHaveLength(1)
@@ -219,7 +219,7 @@ describe('um-dropdown authored trigger and items', () => {
     expect(el.querySelector('.dropdown')).toBe(menu)
     expect(menu.contains(item)).toBe(true)
     expect(trigger.textContent).toBe('Menu')
-    expect(menu.dataset.disableAnimation).toBeDefined()
+    expect(menu.dataset.disableAnimation).toBe('')
     expect(menu.dataset.placement).toBe('top')
   })
 

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmTooltip } from '../elements/um-tooltip.js'
 
 beforeAll(() => {
@@ -6,6 +6,7 @@ beforeAll(() => {
     customElements.define('um-tooltip', UmTooltip)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmTooltip', () => {
   it('renders trigger and tooltip elements', () => {
@@ -92,7 +93,7 @@ describe('UmTooltip', () => {
     document.body.appendChild(el)
 
     const trigger = el.querySelector('.tooltip-trigger') as HTMLElement
-    expect(trigger.dataset.disabled).toBeDefined()
+    expect(trigger.dataset.disabled).toBe('')
 
     const tooltip = el.querySelector('.tooltip') as HTMLElement
     expect(tooltip.getAttribute('aria-hidden')).toBe('true')

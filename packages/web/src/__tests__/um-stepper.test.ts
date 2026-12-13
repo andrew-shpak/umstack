@@ -20,7 +20,7 @@ function key(node: HTMLElement, value: string) {
   node.dispatchEvent(event)
   return event
 }
-async function settle() { await new Promise<void>(resolve => setTimeout(resolve, 0)) }
+async function settle() { await Promise.resolve(); await Promise.resolve() }
 
 describe('UmStepper', () => {
   it('exposes an ordered list with numbered current steps and described panel controls', () => {

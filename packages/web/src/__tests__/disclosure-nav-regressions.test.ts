@@ -25,7 +25,7 @@ beforeAll(() => {
 
 afterEach(() => { document.body.replaceChildren() })
 
-const settle = () => new Promise<void>(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
+const settle = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve() }
 
 function mount(html: string) {
   const host = document.createElement('div')

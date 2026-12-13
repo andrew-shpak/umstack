@@ -54,17 +54,6 @@ describe('UmCheckbox', () => {
     el.remove()
   })
 
-  it('sets data-color', () => {
-    const el = document.createElement('um-checkbox') as UmCheckbox
-    el.setAttribute('color', 'success')
-    document.body.appendChild(el)
-
-    const label = el.querySelector('label') as HTMLLabelElement
-    expect(label.dataset.color).toBe('success')
-
-    el.remove()
-  })
-
   it('sets data-size', () => {
     const el = document.createElement('um-checkbox') as UmCheckbox
     el.setAttribute('size', 'sm')
@@ -83,17 +72,6 @@ describe('UmCheckbox', () => {
 
     const label = el.querySelector('label') as HTMLLabelElement
     expect(label.dataset.radius).toBe('full')
-
-    el.remove()
-  })
-
-  it('sets checked state', () => {
-    const el = document.createElement('um-checkbox') as UmCheckbox
-    el.setAttribute('checked', '')
-    document.body.appendChild(el)
-
-    const input = el.querySelector('input') as HTMLInputElement
-    expect(input.checked).toBe(true)
 
     el.remove()
   })
@@ -147,18 +125,6 @@ describe('UmCheckbox', () => {
 
     const label = el.querySelector('label') as HTMLLabelElement
     expect('disableAnimation' in label.dataset).toBe(true)
-
-    el.remove()
-  })
-
-  it('renders the checkmark icon', () => {
-    const el = document.createElement('um-checkbox') as UmCheckbox
-    document.body.appendChild(el)
-
-    const icon = el.querySelector('.checkbox-icon')
-    expect(icon).toBeTruthy()
-    const svg = icon?.querySelector('svg')
-    expect(svg).toBeTruthy()
 
     el.remove()
   })

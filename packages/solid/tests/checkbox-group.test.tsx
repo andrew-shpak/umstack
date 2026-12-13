@@ -1,9 +1,13 @@
-import { createMemo, createSignal, For, Show } from 'solid-js'
+import { createMemo, createSignal, flush as flushSolid, For, Show } from 'solid-js'
 import { render } from '@solidjs/web'
+import { afterEach, beforeEach, vi } from 'vitest'
 import { checkboxGroupContract } from '../../core/test-support/checkbox-group-contract.js'
 import type { CheckboxTestItem } from '../../core/test-support/checkbox-group-contract.js'
 import { CheckboxGroup } from '../src/checkbox-group.js'
 import { Checkbox } from '../src/checkbox.js'
+
+beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }))
+afterEach(() => vi.useRealTimers())
 
 checkboxGroupContract('Solid', async initial => {
   const container = document.createElement('div'); document.body.append(container)
@@ -21,7 +25,7 @@ checkboxGroupContract('Solid', async initial => {
       <button type="submit">Submit</button><button type="reset">Reset</button>
     </form>
   }, container)
-  const flush = () => new Promise<void>(resolve => setTimeout(resolve, 0))
+  const flush = async () => { flushSolid(); vi.runAllTimers(); await Promise.resolve(); await Promise.resolve(); flushSolid() }
   await flush()
   return { container, flush, destroy, update: async next => { setOptions(previous => ({ ...previous, ...next })); await flush() } }
 })

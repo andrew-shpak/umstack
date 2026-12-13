@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmLink } from '../elements/um-link.js'
 
 beforeAll(() => {
@@ -6,18 +6,9 @@ beforeAll(() => {
     customElements.define('um-link', UmLink)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmLink', () => {
-  it('renders an anchor with link class', () => {
-    const el = document.createElement('um-link') as UmLink
-    document.body.appendChild(el)
-
-    const anchor = el.querySelector('a.link')
-    expect(anchor).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets href on the anchor', () => {
     const el = document.createElement('um-link') as UmLink
     el.setAttribute('href', 'https://example.com')

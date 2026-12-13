@@ -11,7 +11,7 @@ beforeAll(() => {
   })
 })
 afterAll(() => { Reflect.deleteProperty(HTMLElement.prototype, 'showPopover'); Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover') })
-afterEach(() => { root?.dispose(); document.body.replaceChildren() })
+afterEach(() => { root?.dispose(); vi.useRealTimers(); document.body.replaceChildren() })
 const items = [{ value: 'a', label: 'Apple', section: 'Fruit' }, { value: 'b', label: 'Banana', disabled: true, section: 'Fruit' }, { value: 'c', label: 'Café', section: 'Drinks' }]
 function mount(node: RemixNode) {
   const container = document.createElement('div'); document.body.append(container)
@@ -72,14 +72,15 @@ it('renders and removes multiple tags, preserving selected metadata through asyn
   expect(change).toHaveBeenLastCalledWith(['a'])
 })
 
-it('validates required selection, respects reset defaults, and omits disabled fields', async () => {
+it('validates required selection, respects reset defaults, and omits disabled fields', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const { container, input } = mount(<form><MultiAutocomplete label="Food" items={items} name="food" defaultValue={['a']} required setup={{ clearable: true }} onSelectionChange={change} /></form>)
   const form = container.querySelector('form')!
   container.querySelector<HTMLButtonElement>('[data-autocomplete-action="clear"]')!.click(); root.flush()
   expect(form.checkValidity()).toBe(false); root.flush()
   expect(input.getAttribute('aria-invalid')).toBe('true')
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0)); root.flush()
+  form.reset(); vi.runAllTimers(); root.flush()
   expect(new FormData(form).getAll('food')).toEqual(['a'])
   expect(form.checkValidity()).toBe(true)
   expect(change).toHaveBeenCalledOnce()

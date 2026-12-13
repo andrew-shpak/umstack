@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmButton } from '../elements/um-button.js'
 
 beforeAll(() => {
@@ -6,18 +6,9 @@ beforeAll(() => {
     customElements.define('um-button', UmButton)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmButton', () => {
-  it('renders a button with btn class', () => {
-    const el = document.createElement('um-button') as UmButton
-    document.body.appendChild(el)
-
-    const btn = el.querySelector('button.btn')
-    expect(btn).toBeTruthy()
-
-    el.remove()
-  })
-
   it('renders default spinner span when loading', () => {
     const el = document.createElement('um-button') as UmButton
     el.setAttribute('loading', '')

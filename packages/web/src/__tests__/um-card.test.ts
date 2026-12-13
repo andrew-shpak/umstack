@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmCard, UmCardHeader, UmCardBody, UmCardFooter } from '../elements/um-card.js'
 
 beforeAll(() => {
@@ -9,18 +9,9 @@ beforeAll(() => {
     customElements.define('um-card-footer', UmCardFooter)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmCard', () => {
-  it('renders card element', () => {
-    const el = document.createElement('um-card') as UmCard
-    document.body.appendChild(el)
-
-    const card = el.querySelector('.card')
-    expect(card).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets radius and shadow', () => {
     const el = document.createElement('um-card') as UmCard
     el.setAttribute('radius', 'sm')

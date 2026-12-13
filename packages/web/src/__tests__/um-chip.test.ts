@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, vi } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll, vi } from 'vitest'
 import { UmChip } from '../elements/um-chip.js'
 
 beforeAll(() => {
@@ -6,6 +6,7 @@ beforeAll(() => {
     customElements.define('um-chip', UmChip)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmChip', () => {
   it('renders chip element', () => {
@@ -40,29 +41,19 @@ describe('UmChip', () => {
     el.remove()
   })
 
-  it('shows close button when closeable', () => {
-    const el = document.createElement('um-chip') as UmChip
-    el.setAttribute('closeable', '')
-    document.body.appendChild(el)
-
-    const closeBtn = el.querySelector('.chip-close')
-    expect(closeBtn).toBeTruthy()
-
-    el.remove()
-  })
-
   it('disables the close button while the chip is disabled', () => {
     const el = document.createElement('um-chip') as UmChip
     el.setAttribute('closeable', '')
     el.setAttribute('disabled', '')
     document.body.appendChild(el)
 
+    const chip = el.querySelector('.chip') as HTMLElement
+    expect(chip.dataset.disabled).toBe('true')
     const closeBtn = el.querySelector<HTMLButtonElement>('.chip-close')!
     expect(closeBtn.disabled).toBe(true)
     el.removeAttribute('disabled')
+    expect(chip.dataset.disabled).toBeUndefined()
     expect(closeBtn.disabled).toBe(false)
-
-    el.remove()
   })
 
   it('hides close button when not closeable', () => {
@@ -98,18 +89,5 @@ describe('UmChip', () => {
 
     const dot = el.querySelector('.chip-dot')
     expect(dot).toBeTruthy()
-
-    el.remove()
-  })
-
-  it('sets disabled state', () => {
-    const el = document.createElement('um-chip') as UmChip
-    el.setAttribute('disabled', '')
-    document.body.appendChild(el)
-
-    const chip = el.querySelector('.chip') as HTMLElement
-    expect(chip.dataset.disabled).toBe('true')
-
-    el.remove()
   })
 })

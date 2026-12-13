@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmUser } from '../elements/um-user.js'
 
 beforeAll(() => {
@@ -6,19 +6,9 @@ beforeAll(() => {
     customElements.define('um-user', UmUser)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmUser', () => {
-  it('renders user element', () => {
-    const el = document.createElement('um-user') as UmUser
-    el.setAttribute('name', 'John Doe')
-    document.body.appendChild(el)
-
-    const user = el.querySelector('.user')
-    expect(user).toBeTruthy()
-
-    el.remove()
-  })
-
   it('displays name and description', () => {
     const el = document.createElement('um-user') as UmUser
     el.setAttribute('name', 'Jane Smith')

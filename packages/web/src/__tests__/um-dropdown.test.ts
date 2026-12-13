@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmDropdown, UmDropdownItem } from '../elements/um-dropdown.js'
 
 beforeAll(() => {
@@ -9,6 +9,7 @@ beforeAll(() => {
     customElements.define('um-dropdown-item', UmDropdownItem)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmDropdown', () => {
   it('renders trigger and menu elements', () => {
@@ -53,7 +54,7 @@ describe('UmDropdown', () => {
     document.body.appendChild(el)
 
     const menu = el.querySelector('.dropdown') as HTMLElement
-    expect(menu.dataset.disableAnimation).toBeDefined()
+    expect(menu.dataset.disableAnimation).toBe('')
 
     el.remove()
   })

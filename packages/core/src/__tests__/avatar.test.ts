@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { AvatarImageController, avatarGroupCount, avatarInitials } from '../avatar.js'
+import { AvatarGroupController, AvatarImageController, avatarGroupCount, avatarInitials } from '../avatar.js'
 
 afterEach(() => document.body.replaceChildren())
 
@@ -69,4 +69,52 @@ it('recognizes a cached image, recovers from failure, and clears removed sources
   expect(image.hasAttribute('src')).toBe(false)
   expect(image.hidden).toBe(true)
   events.abort()
+})
+
+it('manages overflow attributes, count labels, mutations, and cleanup in AvatarGroupController', async () => {
+  const root = document.createElement('div')
+  const count = document.createElement('span')
+  const makeAvatar = (name: string) => {
+    const avatar = document.createElement('span')
+    avatar.className = 'avatar'
+    avatar.textContent = name
+    return avatar
+  }
+  const ignored = document.createElement('span')
+  ignored.textContent = 'separator'
+  const [a, b, c] = ['A', 'B', 'C'].map(makeAvatar)
+  root.append(a, ignored, b, c, count)
+  document.body.append(root)
+
+  const controller = new AvatarGroupController(root, count)
+  const abort = new AbortController()
+  controller.connect(abort.signal)
+  controller.update({ max: 2 })
+
+  expect(a.hasAttribute('data-avatar-overflow')).toBe(false)
+  expect(b.hasAttribute('data-avatar-overflow')).toBe(false)
+  expect(c.hasAttribute('data-avatar-overflow')).toBe(true)
+  expect(ignored.hasAttribute('data-avatar-overflow')).toBe(false)
+  expect(count.hidden).toBe(false)
+  expect(count.textContent).toBe('+1')
+  expect(count.getAttribute('aria-label')).toBe('1 more user')
+
+  const d = makeAvatar('D')
+  root.insertBefore(d, count)
+  await Promise.resolve()
+  expect(d.hasAttribute('data-avatar-overflow')).toBe(true)
+  expect(count.textContent).toBe('+2')
+  expect(count.getAttribute('aria-label')).toBe('2 more users')
+
+  c.remove()
+  await Promise.resolve()
+  expect(c.hasAttribute('data-avatar-overflow')).toBe(false)
+  expect(count.textContent).toBe('+1')
+
+  controller.update({ max: 2, total: 10, countLabel: n => `${n} teammates` })
+  expect(count.textContent).toBe('+10')
+  expect(count.getAttribute('aria-label')).toBe('10 teammates')
+
+  abort.abort()
+  expect(d.hasAttribute('data-avatar-overflow')).toBe(false)
 })

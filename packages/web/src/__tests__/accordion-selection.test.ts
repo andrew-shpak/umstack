@@ -6,7 +6,7 @@ beforeAll(() => {
   if (!customElements.get('um-accordion-item')) customElements.define('um-accordion-item', UmAccordionItem)
 })
 afterEach(() => document.body.replaceChildren())
-const settle = () => new Promise<void>(resolve => setTimeout(resolve, 0))
+const settle = async () => { await Promise.resolve(); await Promise.resolve() }
 function mount(attributes = '') {
   const host = document.createElement('div')
   host.innerHTML = `<um-accordion ${attributes}>

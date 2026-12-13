@@ -11,7 +11,7 @@ beforeAll(() => {
   })
 })
 afterAll(() => { Reflect.deleteProperty(HTMLElement.prototype, 'showPopover'); Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover') })
-afterEach(() => document.body.replaceChildren())
+afterEach(() => { vi.useRealTimers(); document.body.replaceChildren() })
 const items = [
   { value: 'cafe', label: 'Café', section: 'Drinks' },
   { value: 'tea', label: 'Tea', disabled: true, section: 'Drinks' },
@@ -80,7 +80,8 @@ it('preserves focused input, queries, metadata, and single event delivery across
   expect(new FormData(form).get('food')).toBe('cake')
 })
 
-it('clears native selection, validates unmatched drafts, and resets only when reset is not canceled', async () => {
+it('clears native selection, validates unmatched drafts, and resets only when reset is not canceled', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const { node, form, input } = mount(false, { 'default-value': 'cafe', required: '', clearable: '' })
   type(input, 'unmatched')
   expect(new FormData(form).has('food')).toBe(false)
@@ -88,10 +89,10 @@ it('clears native selection, validates unmatched drafts, and resets only when re
   expect(input.getAttribute('aria-invalid')).toBe('true')
   const cancel = (event: Event) => event.preventDefault()
   form.addEventListener('reset', cancel); form.reset()
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   expect(input.value).toBe('unmatched')
   form.removeEventListener('reset', cancel); form.reset()
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   expect(input.value).toBe('Café')
   expect(node.checkValidity()).toBe(true)
   node.querySelector<HTMLButtonElement>('[data-autocomplete-action="clear"]')!.click()
@@ -148,11 +149,12 @@ it('recovers filtered active descendants and renders a bounded virtual window wi
   expect(node.selectedKeys).toEqual(['new'])
 })
 
-it('keeps defaults when imperative values are changed and handles malformed items safely', async () => {
+it('keeps defaults when imperative values are changed and handles malformed items safely', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const { node, form } = mount(true, { 'default-value': '["cafe"]' })
   node.selectedKeys = ['cake']
   expect(new FormData(form).getAll('food')).toEqual(['cake'])
-  form.reset(); await new Promise(resolve => setTimeout(resolve, 0))
+  form.reset(); vi.runAllTimers()
   expect(new FormData(form).getAll('food')).toEqual(['cafe'])
   node.setAttribute('items', '{"invalid":true}')
   expect(node.querySelectorAll('[role="option"]')).toHaveLength(0)

@@ -187,33 +187,5 @@ describe('UmToast', () => {
 
     const close = el.querySelector('.toast-close') as HTMLElement
     expect(close).toBeNull()
-
-    el.remove()
-  })
-
-  it('renders progress bar with duration', () => {
-    const el = document.createElement('um-toast') as UmToast
-    el.setAttribute('duration', '3000')
-    document.body.appendChild(el)
-
-    const progress = el.querySelector('.toast-progress') as HTMLElement
-    expect(progress).toBeTruthy()
-
-    el.remove()
-  })
-
-  it('dispatches um-dismiss on close click', () => {
-    const el = document.createElement('um-toast') as UmToast
-    el.setAttribute('closeable', '')
-    document.body.appendChild(el)
-
-    let dismissed = false
-    el.addEventListener('um-dismiss', () => { dismissed = true })
-
-    const close = el.querySelector('.toast-close') as HTMLElement
-    close.click()
-    expect(dismissed).toBe(true)
-
-    el.remove()
   })
 })

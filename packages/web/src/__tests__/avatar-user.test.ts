@@ -8,7 +8,7 @@ beforeAll(() => {
   }
 })
 afterEach(() => document.body.replaceChildren())
-const settle = () => new Promise(resolve => setTimeout(resolve, 0))
+const settle = async () => { await Promise.resolve(); await Promise.resolve() }
 function mount<T extends HTMLElement>(tag: string, content = '') {
   const node = document.createElement(tag) as T
   node.innerHTML = content

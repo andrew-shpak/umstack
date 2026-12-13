@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import {
   UmAlertDialog,
   UmAlertDialogHeader,
@@ -28,6 +28,7 @@ beforeAll(() => {
     customElements.define('um-alert-dialog-icon', UmAlertDialogIcon)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmAlertDialog', () => {
   it('renders a dialog element with class alert-dialog', () => {
@@ -121,7 +122,7 @@ describe('UmAlertDialog', () => {
     document.body.appendChild(el)
 
     const dialog = el.querySelector('dialog') as HTMLDialogElement
-    expect(dialog.dataset.disableAnimation).toBeDefined()
+    expect(dialog.dataset.disableAnimation).toBe('')
 
     el.remove()
   })

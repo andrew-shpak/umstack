@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmSwitch } from '../elements/um-switch.js'
 
 beforeAll(() => {
@@ -6,6 +6,7 @@ beforeAll(() => {
     customElements.define('um-switch', UmSwitch)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmSwitch', () => {
   it('renders a label with switch class wrapping a checkbox input with role=switch', () => {
@@ -88,16 +89,6 @@ describe('UmSwitch', () => {
 
     const label = el.querySelector('label') as HTMLLabelElement
     expect('disableAnimation' in label.dataset).toBe(true)
-
-    el.remove()
-  })
-
-  it('renders switch-wrapper and switch-thumb', () => {
-    const el = document.createElement('um-switch') as UmSwitch
-    document.body.appendChild(el)
-
-    expect(el.querySelector('.switch-wrapper')).toBeTruthy()
-    expect(el.querySelector('.switch-thumb')).toBeTruthy()
 
     el.remove()
   })

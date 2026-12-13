@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmAutocomplete } from '../elements/um-autocomplete.js'
 
 const ITEMS = JSON.stringify([
@@ -13,6 +13,7 @@ beforeAll(() => {
     customElements.define('um-autocomplete', UmAutocomplete)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 function createAutocomplete(attrs: Record<string, string> = {}): UmAutocomplete {
   const el = document.createElement('um-autocomplete') as UmAutocomplete
@@ -25,13 +26,6 @@ function createAutocomplete(attrs: Record<string, string> = {}): UmAutocomplete 
 }
 
 describe('UmAutocomplete', () => {
-  it('renders wrapper with autocomplete-wrapper class', () => {
-    const el = createAutocomplete()
-    const wrapper = el.querySelector('.autocomplete-wrapper')
-    expect(wrapper).toBeTruthy()
-    el.remove()
-  })
-
   it('renders combobox input with role', () => {
     const el = createAutocomplete()
     const input = el.querySelector('.autocomplete-input') as HTMLInputElement

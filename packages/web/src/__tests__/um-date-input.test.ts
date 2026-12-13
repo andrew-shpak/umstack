@@ -2,7 +2,7 @@ import { afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { UmDateInput } from '../elements/um-date-input.js'
 
 beforeAll(() => { if (!customElements.get('um-date-input')) customElements.define('um-date-input', UmDateInput) })
-afterEach(() => document.body.replaceChildren())
+afterEach(() => { vi.useRealTimers(); document.body.replaceChildren() })
 function mount(attributes: Record<string, string> = {}) {
   const form = document.createElement('form')
   const node = document.createElement('um-date-input') as UmDateInput
@@ -54,7 +54,8 @@ it('preserves the native proxy and focused draft through updates and reconnects'
   expect(new FormData(form).get('date')).toBe('2026-09-15')
 })
 
-it('enforces date validation, restores reset defaults, and respects canceled resets', async () => {
+it('enforces date validation, restores reset defaults, and respects canceled resets', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const { node, form } = mount({ 'default-value': '2026-09-15', locale: 'en-US', min: '2026-09-10', max: '2026-09-20', 'unavailable-dates': '["2026-09-16"]' })
   input(node, 'day', '16')
   expect(node.checkValidity()).toBe(false)
@@ -62,11 +63,11 @@ it('enforces date validation, restores reset defaults, and respects canceled res
   const cancel = (event: Event) => event.preventDefault()
   form.addEventListener('reset', cancel)
   form.reset()
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   expect(node.value).toBe('2026-09-16')
   form.removeEventListener('reset', cancel)
   form.reset()
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   expect(node.value).toBe('2026-09-15')
   expect(node.checkValidity()).toBe(true)
   expect(segment(node, 'day').getAttribute('aria-invalid')).toBe('false')

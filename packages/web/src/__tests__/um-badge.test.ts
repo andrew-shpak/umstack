@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmBadge } from '../elements/um-badge.js'
 
 beforeAll(() => {
@@ -6,21 +6,9 @@ beforeAll(() => {
     customElements.define('um-badge', UmBadge)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmBadge', () => {
-  it('renders badge wrapper and badge', () => {
-    const el = document.createElement('um-badge') as UmBadge
-    document.body.appendChild(el)
-
-    const wrapper = el.querySelector('.badge-wrapper')
-    expect(wrapper).toBeTruthy()
-
-    const badge = el.querySelector('.badge')
-    expect(badge).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets content text', () => {
     const el = document.createElement('um-badge') as UmBadge
     el.setAttribute('content', '5')

@@ -17,7 +17,7 @@ beforeAll(() => {
   }
 })
 afterAll(() => { Reflect.deleteProperty(HTMLElement.prototype, 'showPopover'); Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover') })
-afterEach(() => document.body.replaceChildren())
+afterEach(() => { vi.useRealTimers(); document.body.replaceChildren() })
 function mount(attributes: Record<string, string> = {}) {
   const form = document.createElement('form')
   const node = document.createElement('um-date-picker') as UmDatePicker
@@ -61,7 +61,8 @@ it('opens from the keyboard, navigates months, and closes with Escape without ch
   expect(trigger.getAttribute('aria-expanded')).toBe('false')
 })
 
-it('blocks unavailable selection, validates required clearing, and resets to defaults', async () => {
+it('blocks unavailable selection, validates required clearing, and resets to defaults', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const { node, form, trigger } = mount({ 'default-value': '2026-09-15', locale: 'en-US', required: '', clearable: '', 'unavailable-dates': '["2026-09-16"]' })
   trigger.click()
   node.querySelector<HTMLButtonElement>('[data-date="2026-09-16"]')!.click()
@@ -70,7 +71,7 @@ it('blocks unavailable selection, validates required clearing, and resets to def
   expect(node.value).toBe('')
   expect(node.checkValidity()).toBe(false)
   form.reset()
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   expect(node.value).toBe('2026-09-15')
   expect(node.checkValidity()).toBe(true)
 })

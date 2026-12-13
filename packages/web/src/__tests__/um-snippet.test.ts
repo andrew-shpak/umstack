@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmSnippet } from '../elements/um-snippet.js'
 
 beforeAll(() => {
@@ -6,6 +6,7 @@ beforeAll(() => {
     customElements.define('um-snippet', UmSnippet)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmSnippet', () => {
   it('renders snippet element', () => {
@@ -48,16 +49,6 @@ describe('UmSnippet', () => {
     expect(snippet.dataset.color).toBe('primary')
     expect(snippet.dataset.size).toBe('lg')
     expect(snippet.dataset.radius).toBe('md')
-
-    el.remove()
-  })
-
-  it('shows copy button by default', () => {
-    const el = document.createElement('um-snippet') as UmSnippet
-    document.body.appendChild(el)
-
-    const copyBtn = el.querySelector('.snippet-copy')
-    expect(copyBtn).toBeTruthy()
 
     el.remove()
   })

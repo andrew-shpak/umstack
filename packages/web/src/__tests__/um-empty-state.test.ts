@@ -14,7 +14,7 @@ function mount(attributes: Record<string, string> = {}, ...children: Node[]) {
   return element
 }
 
-const settled = () => new Promise(resolve => setTimeout(resolve, 0))
+const settled = async () => { await Promise.resolve(); await Promise.resolve() }
 
 describe('UmEmptyState', () => {
   it('renders labelled headings and descriptions with safe text attribute values', () => {

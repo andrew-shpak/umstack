@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmPopover } from '../elements/um-popover.js'
 
 beforeAll(() => {
@@ -6,6 +6,7 @@ beforeAll(() => {
     customElements.define('um-popover', UmPopover)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmPopover', () => {
   it('renders trigger and popover elements', () => {
@@ -63,7 +64,7 @@ describe('UmPopover', () => {
     document.body.appendChild(el)
 
     const popover = el.querySelector('.popover') as HTMLElement
-    expect(popover.dataset.disableAnimation).toBeDefined()
+    expect(popover.dataset.disableAnimation).toBe('')
 
     el.remove()
   })

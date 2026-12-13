@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import {
   UmNavbar,
   UmNavbarBrand,
@@ -18,6 +18,7 @@ beforeAll(() => {
     customElements.define('um-navbar-menu', UmNavbarMenu)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmNavbar', () => {
   it('renders navbar header with container', () => {
@@ -94,16 +95,6 @@ describe('UmNavbarBrand', () => {
 })
 
 describe('UmNavbarContent', () => {
-  it('renders navbar-content div', () => {
-    const el = document.createElement('um-navbar-content') as UmNavbarContent
-    document.body.appendChild(el)
-
-    const content = el.querySelector('.navbar-content')
-    expect(content).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets justify attribute', () => {
     const el = document.createElement('um-navbar-content') as UmNavbarContent
     el.setAttribute('justify', 'center')

@@ -18,7 +18,7 @@ beforeAll(() => {
   }
 })
 afterAll(() => { Reflect.deleteProperty(HTMLElement.prototype, 'showPopover'); Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover') })
-afterEach(() => { root?.dispose(); document.body.replaceChildren() })
+afterEach(() => { root?.dispose(); vi.useRealTimers(); document.body.replaceChildren() })
 function mount(node: RemixNode) {
   const container = document.createElement('div')
   document.body.append(container)
@@ -105,13 +105,14 @@ it('preserves controlled drafts and native nodes through rerenders and restores 
   expect(container.querySelector('.date-input-proxy')).toBe(proxy)
 })
 
-it('resets uncontrolled dates without notifications and leaves readonly dates serializable', async () => {
+it('resets uncontrolled dates without notifications and leaves readonly dates serializable', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const container = mount(<form><DateInput locale="en-US" name="date" defaultValue="2026-09-15" onValueChange={change} /></form>)
   input(container, 'day', '17')
   const form = container.querySelector('form')!
   form.reset()
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   root.flush()
   expect(new FormData(form).get('date')).toBe('2026-09-15')
   expect(change).toHaveBeenCalledOnce()
@@ -124,7 +125,8 @@ it('resets uncontrolled dates without notifications and leaves readonly dates se
   expect(new FormData(form).has('date')).toBe(false)
 })
 
-it('composes DatePicker selection with zoned time, form reset, and focus return', async () => {
+it('composes DatePicker selection with zoned time, form reset, and focus return', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const change = vi.fn()
   const container = mount(<form><DatePicker locale="en-US" name="date" label="Meeting" defaultValue="2026-09-15T15:45[Europe/Kyiv]" onValueChange={change} /></form>)
   const trigger = container.querySelector<HTMLButtonElement>('[aria-label="Open calendar"]')!
@@ -140,7 +142,7 @@ it('composes DatePicker selection with zoned time, form reset, and focus return'
   expect(document.activeElement).toBe(trigger)
   expect(trigger.getAttribute('aria-expanded')).toBe('false')
   form.reset()
-  await new Promise(resolve => setTimeout(resolve, 0))
+  vi.runAllTimers()
   root.flush()
   expect(new FormData(form).get('date')).toBe('2026-09-15T15:45:00+03:00[Europe/Kyiv]')
   expect(change).toHaveBeenCalledOnce()

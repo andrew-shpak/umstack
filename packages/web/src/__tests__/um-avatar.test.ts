@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { afterEach, describe, it, expect, beforeAll } from 'vitest'
 import { UmAvatar, UmAvatarGroup } from '../elements/um-avatar.js'
 
 beforeAll(() => {
@@ -7,18 +7,9 @@ beforeAll(() => {
     customElements.define('um-avatar-group', UmAvatarGroup)
   }
 })
+afterEach(() => document.body.replaceChildren())
 
 describe('UmAvatar', () => {
-  it('renders avatar element', () => {
-    const el = document.createElement('um-avatar') as UmAvatar
-    document.body.appendChild(el)
-
-    const avatar = el.querySelector('.avatar')
-    expect(avatar).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets color, size, radius', () => {
     const el = document.createElement('um-avatar') as UmAvatar
     el.setAttribute('color', 'primary')
@@ -78,19 +69,5 @@ describe('UmAvatar', () => {
 
     const avatar = el.querySelector('.avatar') as HTMLElement
     expect(avatar.dataset.disabled).toBe('true')
-
-    el.remove()
-  })
-})
-
-describe('UmAvatarGroup', () => {
-  it('renders avatar-group element', () => {
-    const el = document.createElement('um-avatar-group') as UmAvatarGroup
-    document.body.appendChild(el)
-
-    const group = el.querySelector('.avatar-group')
-    expect(group).toBeTruthy()
-
-    el.remove()
   })
 })

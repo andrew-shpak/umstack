@@ -10,7 +10,7 @@ function mount(attributes: Record<string, string> = {}) {
   document.body.append(element)
   return element
 }
-function settle() { return new Promise<void>((resolve) => setTimeout(resolve, 0)) }
+async function settle() { await Promise.resolve(); await Promise.resolve() }
 
 describe('UmStat', () => {
   it('labels separate stat groups with stable, unique definition terms', () => {
