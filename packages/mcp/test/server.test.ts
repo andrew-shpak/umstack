@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
-import { createServer } from '../dist/server.js'
+import { createServer, stderrLogger } from '../dist/server.js'
 import { frameworkIds } from '../src/catalog-types.ts'
 import type { Catalog } from '../src/catalog-types.ts'
 
@@ -262,4 +262,41 @@ test('built stdio executable serves the bundled catalog from an unrelated workin
     await rm(cwd, { recursive: true, force: true })
   }
   assert.equal(stderr, '')
+})
+
+test('routes MCP SDK diagnostics to stderr by default and supports a custom logger', async () => {
+  const customWarnings: unknown[][] = []
+  const consoleWarn = console.warn
+  const consoleDebug = console.debug
+  const consoleError = console.error
+  const warnCalls: unknown[][] = []
+  const debugCalls: unknown[][] = []
+  const errorCalls: unknown[][] = []
+  console.warn = (...args: unknown[]) => { warnCalls.push(args) }
+  console.debug = (...args: unknown[]) => { debugCalls.push(args) }
+  console.error = (...args: unknown[]) => { errorCalls.push(args) }
+
+  const customServer = createServer(catalog, {
+    logger: { warn: (...args) => { customWarnings.push(args) } },
+  })
+  const defaultServer = createServer(catalog)
+  try {
+    customServer.registerTool('invalid tool name', {}, () => ({ content: [] }))
+    assert.ok(customWarnings.some(args => String(args[0]).includes('invalid tool name')))
+    assert.equal(warnCalls.length, 0)
+    assert.equal(errorCalls.length, 0)
+
+    defaultServer.registerTool('invalid tool name', {}, () => ({ content: [] }))
+    assert.ok(errorCalls.some(args => String(args[0]).includes('invalid tool name')))
+    assert.equal(warnCalls.length, 0)
+
+    stderrLogger.debug?.('sdk debug line')
+    assert.ok(errorCalls.some(args => args[0] === 'sdk debug line'))
+    assert.equal(debugCalls.length, 0)
+  } finally {
+    console.warn = consoleWarn
+    console.debug = consoleDebug
+    console.error = consoleError
+    await Promise.all([customServer.close(), defaultServer.close()])
+  }
 })

@@ -1,9 +1,22 @@
 import { McpServer } from '@modelcontextprotocol/server'
+import type { SdkLogger } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { frameworkIds } from './catalog-types.js'
 import type { Catalog, ComponentInfo } from './catalog-types.js'
 
 export type { Catalog } from './catalog-types.js'
+export type { SdkLogger } from '@modelcontextprotocol/server'
+
+export interface CreateServerOptions {
+  /** Sink for MCP SDK diagnostics. Defaults to `stderrLogger` so stdio `stdout` framing stays clean. */
+  logger?: SdkLogger
+}
+
+/** Routes MCP SDK diagnostics (including `debug`) to stderr so stdio JSON-RPC frames are never corrupted. */
+export const stderrLogger: SdkLogger = {
+  debug: (...args) => console.error(...args),
+  warn: (...args) => console.error(...args),
+}
 
 const frameworkSchema = z.enum(frameworkIds)
 const slugSchema = z.string().min(1).max(100)
@@ -37,7 +50,7 @@ function matches(query: string, fields: string[]) {
 }
 
 /** Create a read-only server from the catalog shipped with this package. */
-export function createServer(catalog: Catalog) {
+export function createServer(catalog: Catalog, options: CreateServerOptions = {}) {
   const componentEntries = catalog.components.map(component => ({
     component,
     summary: summarize(component),
@@ -60,7 +73,10 @@ export function createServer(catalog: Catalog) {
 
   const server = new McpServer(
     { name: '@umstack/mcp', version: catalog.version },
-    { instructions: 'Use list_components to find actual framework availability, then get_component with an explicit framework. Sources are implementation context, not standalone files; use the published package imports. Read get_setup and relevant guides before integrating. This server only reads its bundled catalog.' },
+    {
+      instructions: 'Use list_components to find actual framework availability, then get_component with an explicit framework. Sources are implementation context, not standalone files; use the published package imports. Read get_setup and relevant guides before integrating. This server only reads its bundled catalog.',
+      logger: options.logger ?? stderrLogger,
+    },
   )
 
   server.registerTool('list_components', {
