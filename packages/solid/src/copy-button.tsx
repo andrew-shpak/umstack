@@ -10,14 +10,14 @@ export interface CopyButtonProps extends CopyButtonOptions {
 export function CopyButton(p: CopyButtonProps) {
   const id = createUniqueId()
   const [state, setState] = createSignal<CopyState>('idle')
-  const controller = new CopyController({
+  const controller = untrack(() => new CopyController({
     text: () => p.text,
     disabled: () => !!p.disabled,
     resetDelay: () => p.resetDelay ?? 2000,
     onStateChange: setState,
     onCopy: (text) => p.onCopy?.(text),
     onCopyError: (error, text) => p.onCopyError?.(error, text),
-  })
+  }))
   createEffect(() => [p.text, p.disabled], () => untrack(() => { controller.sync() }))
   onCleanup(() => controller.dispose())
   const copy = () => controller.copy()
