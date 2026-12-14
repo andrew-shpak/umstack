@@ -1,0 +1,498 @@
+{
+  "project": "library",
+  "verifiedHead": "b413d8e",
+  "verifiedDate": "2026-12-14",
+  "role": "Multi-framework UMStack UI component system (@umstack/*), light-DOM Web Components, layered CSS design tokens, Remix starter CLI (library-cli), read-only MCP catalog server (@umstack/mcp), portable consumer skills, and interactive playground.",
+  "stack": "lib-ts",
+  "domains": [
+    {
+      "id": "tokens-and-styling",
+      "name": "Tokens, CSS Layers & Theme System",
+      "sheet": "docs/domain-logic/tokens-and-styling.md",
+      "packages": [
+        "@umstack/core"
+      ],
+      "anchors": [
+        "packages/core/src/css/theme.css:29-305",
+        "packages/core/src/css/index.css:1-61",
+        "packages/core/src/css/a11y.css:1-72",
+        "packages/core/src/css/animations.css:29-411",
+        "packages/core/src/css/preflight.css:12-275",
+        "packages/core/src/css/select.css:439-470",
+        "packages/core/src/css/accordion.css:165-188",
+        "packages/core/src/css/popover.css:20-34",
+        "packages/core/src/__tests__/umsystem-style-parity.test.ts:70-263"
+      ],
+      "exports": [
+        "@umstack/core/css",
+        "@umstack/core/css/theme",
+        "@umstack/core/css/animations",
+        "@umstack/core/css/a11y",
+        "@umstack/core/css/preflight",
+        "@umstack/core/css/<component> (58 component stylesheets)"
+      ],
+      "decisions": [
+        "docs/decisions/2026-11-13-modern-css.md",
+        "docs/decisions/2026-11-13-mobile-components.md",
+        "docs/decisions/2026-11-13-component-accessibility.md",
+        "docs/decisions/2026-11-21-solid2-nextui-visuals.md",
+        "docs/decisions/2026-11-27-select-touch-sizing.md"
+      ],
+      "consumers": [
+        "@umstack/web",
+        "@umstack/remix",
+        "@umstack/react",
+        "@umstack/vue",
+        "@umstack/svelte",
+        "@umstack/solid",
+        "@umstack/angular",
+        "playground",
+        "umsystem-ui (upstream visual provenance & parity target)"
+      ]
+    },
+    {
+      "id": "core-controllers-and-a11y",
+      "name": "Core Controllers, State Machines & Accessibility",
+      "sheet": "docs/domain-logic/core-controllers-and-a11y.md",
+      "packages": [
+        "@umstack/core"
+      ],
+      "anchors": [
+        "packages/core/src/index.ts:1-167",
+        "packages/core/src/dialog.ts:46-185",
+        "packages/core/src/collection.ts:25-315",
+        "packages/core/src/autocomplete.ts:56-278",
+        "packages/core/src/autocomplete-controller.ts:12-190",
+        "packages/core/src/checkbox-group.ts:46-98",
+        "packages/core/src/native-select.ts:15-91",
+        "packages/core/src/date-field.ts:40-274",
+        "packages/core/src/calendar.ts:35-180",
+        "packages/core/src/search-input.ts:44-177",
+        "packages/core/src/copy-button.ts:13-95",
+        "packages/core/src/toast-timer.ts:2-54",
+        "packages/core/src/upload.ts:9-147",
+        "packages/core/src/avatar.ts:3-96",
+        "packages/core/src/stepper.ts:14-202",
+        "packages/core/src/a11y.ts:9-59",
+        "packages/core/src/media-query.ts:1-26",
+        "packages/core/src/ripple.ts:7-50"
+      ],
+      "exports": [
+        "@umstack/core",
+        "@umstack/core/types",
+        "@umstack/core/ripple"
+      ],
+      "decisions": [
+        "docs/decisions/2026-11-13-native-html.md",
+        "docs/decisions/2026-11-13-component-accessibility.md",
+        "docs/decisions/2026-11-13-core-lookup-efficiency.md",
+        "docs/decisions/2026-11-21-cross-adapter-dialogs.md",
+        "docs/decisions/2026-11-22-media-query-hooks.md",
+        "docs/decisions/2026-12-02-adapter-parity-fixes.md",
+        "docs/decisions/2026-12-02-remove-legacy-dead-code.md"
+      ],
+      "consumers": [
+        "@umstack/web",
+        "@umstack/remix",
+        "@umstack/react",
+        "@umstack/vue",
+        "@umstack/svelte",
+        "@umstack/solid",
+        "@umstack/angular"
+      ]
+    },
+    {
+      "id": "framework-adapters",
+      "name": "Multi-Framework Adapter Matrix",
+      "sheet": "docs/domain-logic/framework-adapters.md",
+      "packages": [
+        "@umstack/web",
+        "@umstack/remix",
+        "@umstack/react",
+        "@umstack/vue",
+        "@umstack/svelte",
+        "@umstack/solid",
+        "@umstack/angular"
+      ],
+      "anchors": [
+        "packages/web/src/register.ts:60-169",
+        "packages/web/src/elements/dialog.ts:6-90",
+        "packages/remix/src/dialog.ts:26-65",
+        "packages/remix/src/media-query.ts:7-25",
+        "packages/react/src/button.tsx:61-89",
+        "packages/react/src/input.tsx:111-145",
+        "packages/react/src/merge-refs.ts:11-27",
+        "packages/react/src/dialog.ts:26-80",
+        "packages/vue/src/dialog-binding.ts:9-76",
+        "packages/svelte/src/dialog.svelte.ts:16-35",
+        "packages/solid/src/button.tsx:94-125",
+        "packages/solid/src/input.tsx:114-146",
+        "packages/solid/src/dialog.tsx:24-76",
+        "packages/angular/src/button.component.ts:6-80",
+        "packages/angular/src/input.component.ts:15-102",
+        "packages/angular/src/dialog-binding.ts:8-30",
+        "packages/angular/tsconfig.build.json:8-11"
+      ],
+      "exports": [
+        "@umstack/web (100 components, 61 subpaths)",
+        "@umstack/remix (100 components, 59 subpaths)",
+        "@umstack/vue (97 components, 54 subpaths)",
+        "@umstack/svelte (97 components, 54 subpaths)",
+        "@umstack/solid (97 components, 56 subpaths)",
+        "@umstack/react (95 components, 52 subpaths)",
+        "@umstack/angular (95 components, 53 subpaths)"
+      ],
+      "decisions": [
+        "docs/decisions/2026-11-13-framework-support.md",
+        "docs/decisions/2026-11-13-remix-1.2.md",
+        "docs/decisions/2026-11-13-shared-application-adapters.md",
+        "docs/decisions/2026-11-13-adapter-switch-parity.md",
+        "docs/decisions/2026-11-20-react-ref-cleanup.md",
+        "docs/decisions/2026-11-21-web-dialog-moves-and-search-composition.md",
+        "docs/decisions/2026-11-21-solid2-nextui-visuals.md",
+        "docs/decisions/2026-11-27-angular-package-metadata.md"
+      ],
+      "consumers": [
+        "playground",
+        "documents-ui (historical Remix 3 migration origin)",
+        "umsystem-ui (application component parity target)",
+        "Host apps on Web, Remix 3, React 19, Vue 3.5, Svelte 5, Solid 2, Angular 22"
+      ]
+    },
+    {
+      "id": "build-exports-and-distribution",
+      "name": "Build, Exports, CI & Distribution",
+      "sheet": "docs/domain-logic/build-exports-and-distribution.md",
+      "packages": [
+        "library-cli",
+        "@umstack/mcp",
+        "playground"
+      ],
+      "anchors": [
+        "package.json:8-24",
+        "pnpm-workspace.yaml:1-6",
+        "tsconfig.base.json:1-10",
+        "scripts/workspace-packages.mjs:4-18",
+        "scripts/check-package-exports.mjs:6-24",
+        "scripts/check-release.mjs:9-26",
+        "scripts/prepare-nightly.mjs:11-87",
+        "scripts/component-exports.ts:34-54",
+        "scripts/generate-component-guides.mjs:19-120",
+        "packages/mcp/src/server.ts:16-159",
+        "packages/mcp/scripts/generate-catalog.ts:19-112",
+        "packages/cli/src/index.ts:31-103",
+        "packages/cli/src/registry.ts:8-93",
+        "playground/vite.config.ts:8-24",
+        ".github/actions/verify/action.yml:1-40",
+        ".github/workflows/ci.yml:1-40",
+        ".github/workflows/publish.yml:1-43",
+        ".github/workflows/nightly.yml:1-69"
+      ],
+      "exports": [
+        "library-cli (bin: library)",
+        "@umstack/mcp (bin: umstack-mcp, dist/skills/*, createServer)",
+        "885 verified manifest entry targets across 10 public packages"
+      ],
+      "decisions": [
+        "docs/decisions/2026-11-13-shared-ci-and-release-validation.md",
+        "docs/decisions/2026-11-13-nightly-builds.md",
+        "docs/decisions/2026-11-13-node-26-support.md",
+        "docs/decisions/2026-11-13-distributable-mcp-and-skills.md",
+        "docs/decisions/2026-11-22-component-guides-and-accessibility.md",
+        "docs/decisions/2026-12-02-verify-package-entry-files.md",
+        "docs/decisions/2026-12-13-dependency-refresh.md"
+      ],
+      "consumers": [
+        "GitHub Actions CI/CD",
+        "npm registry (latest, next, nightly channels)",
+        "External coding agents via @umstack/mcp and skills/"
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-01",
+      "domain": "core-controllers-and-a11y",
+      "category": "dependency-boundary",
+      "rule": "@umstack/core must have zero framework dependencies and zero custom elements; @internationalized/date is its sole runtime dependency.",
+      "anchor": "packages/core/package.json:104-106",
+      "decision": "docs/decisions/2026-12-02-remove-legacy-dead-code.md"
+    },
+    {
+      "id": "INV-02",
+      "domain": "tokens-and-styling",
+      "category": "css-cascade",
+      "rule": "Theme tokens stay in @layer base, component and a11y rules stay in @layer components, index.css aggregates 61 stylesheets while excluding optional preflight.css, and sideEffects preserves *.css.",
+      "anchor": "packages/core/src/css/index.css:1-61",
+      "decision": "docs/decisions/2026-11-13-component-accessibility.md"
+    },
+    {
+      "id": "INV-03",
+      "domain": "tokens-and-styling",
+      "category": "visual-parity",
+      "rule": "Preserve NextUI v2 / UMSystem visual tokens as full HSL colors (color-mix compatible without Tailwind) with light/dark --um-danger-solid boundaries and zero unresolved core custom properties.",
+      "anchor": "packages/core/src/css/theme.css:129,264",
+      "decision": "docs/decisions/2026-11-21-solid2-nextui-visuals.md"
+    },
+    {
+      "id": "INV-04",
+      "domain": "core-controllers-and-a11y",
+      "category": "native-html",
+      "rule": "Prefer native HTML controls (button, input, select, progress, details, dialog, Popover API); reserve ARIA composites for Menu, Listbox, Tabs, and Autocomplete. Keep Select's coarse-pointer rule after font: inherit.",
+      "anchor": "packages/core/src/css/select.css:439,469-470",
+      "decision": "docs/decisions/2026-11-27-select-touch-sizing.md"
+    },
+    {
+      "id": "INV-05",
+      "domain": "core-controllers-and-a11y",
+      "category": "form-synchronization",
+      "rule": "Synchronize accepted state, native form values, and constraint validity before invoking consumer change/selection callbacks, and defer native form reset handling to a microtask so listeners can cancel it.",
+      "anchor": "packages/core/src/native-select.ts:41-47,78-84",
+      "decision": "docs/decisions/2026-11-13-native-html.md"
+    },
+    {
+      "id": "INV-06",
+      "domain": "core-controllers-and-a11y",
+      "category": "dialog-lifecycle",
+      "rule": "All 7 adapters share core DialogController for modal Top Layer, Tab cycling, backdrop drag-guard, method='dialog' forms, automatic ARIA heading/body association, native close deferral, and focus restoration.",
+      "anchor": "packages/core/src/dialog.ts:46-185",
+      "decision": "docs/decisions/2026-11-21-cross-adapter-dialogs.md"
+    },
+    {
+      "id": "INV-07",
+      "domain": "framework-adapters",
+      "category": "remix-runtime",
+      "rule": "Remix 3 (@umstack/remix) uses @remix-run/component Handle<Props> + zero-arg render closure + mix/ref and must never import react/react-dom; non-Remix packages must override tsconfig.base.json's jsxImportSource.",
+      "anchor": "tsconfig.base.json:5-6",
+      "decision": "docs/decisions/2026-11-13-remix-1.2.md"
+    },
+    {
+      "id": "INV-08",
+      "domain": "framework-adapters",
+      "category": "wrapper-contract",
+      "rule": "React, Solid, and Angular Button/Input still wrap um-* Custom Elements without registering them; consumers must load @umstack/web, and wrappers must omit false booleans (val || undefined / flag() ? '' : null) except Angular Input's clearable='false'.",
+      "anchor": "packages/angular/src/input.component.ts:37-40",
+      "decision": "docs/decisions/2026-11-27-angular-package-metadata.md"
+    },
+    {
+      "id": "INV-09",
+      "domain": "core-controllers-and-a11y",
+      "category": "accessibility",
+      "rule": "Forward host aria-label/labelledby/describedby onto semantic controls while merging built-in descriptions via mergeAriaIds, observe tooltip focusable descendants via describeTooltipTrigger, and keep forced-colors native fallbacks in a11y.css.",
+      "anchor": "packages/core/src/a11y.ts:9-59",
+      "decision": "docs/decisions/2026-11-13-component-accessibility.md"
+    },
+    {
+      "id": "INV-10",
+      "domain": "build-exports-and-distribution",
+      "category": "toolchain-and-peers",
+      "rule": "Maintain same-major caret peer ranges verified by pnpm peers check, use tsgo for native checking, and keep typescript aliased to TS 6 (^6.0.2) for @angular/compiler-cli and @sveltejs/package compatibility.",
+      "anchor": "docs/framework-support.md:8-17",
+      "decision": "docs/decisions/2026-12-13-dependency-refresh.md"
+    },
+    {
+      "id": "INV-11",
+      "domain": "build-exports-and-distribution",
+      "category": "export-and-release-gating",
+      "rule": "Every manifest entry target across all 10 public packages (885 paths) must exist as a file on disk after pnpm build, and v* releases fail closed unless all 10 public packages match the tag version.",
+      "anchor": "scripts/check-package-exports.mjs:6-24",
+      "decision": "docs/decisions/2026-12-02-verify-package-entry-files.md"
+    },
+    {
+      "id": "INV-12",
+      "domain": "build-exports-and-distribution",
+      "category": "mcp-isolation",
+      "rule": "@umstack/mcp must stay read-only, route SDK diagnostics through stderrLogger so stdout JSON-RPC framing stays intact, and build its catalog via static text parsing without executing DOM or framework runtimes.",
+      "anchor": "packages/mcp/src/server.ts:16-19,78",
+      "decision": "docs/decisions/2026-12-13-dependency-refresh.md"
+    }
+  ],
+  "stateMachines": [
+    {
+      "id": "SM-DIALOG",
+      "name": "DialogController",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/dialog.ts:46-165",
+      "states": [
+        "closed",
+        "open",
+        "close-requested",
+        "awaiting-native-close"
+      ],
+      "transitions": [
+        "closed -> open: update({ open: true }) calls dialog.showModal(), captures previousFocus, resets returnValue, applies initialFocus",
+        "open -> close-requested: Escape cancel / backdrop click / [data-dialog-close] / method='dialog' submit invokes onRequestClose(reason, returnValue)",
+        "close-requested -> open: owner render keeps open=true, clearing pending reason and returnValue",
+        "close-requested -> closed: owner render sets open=false, increments pendingCloses, calls dialog.close(), restores focus, emits onClose",
+        "open -> awaiting-native-close -> closed: direct native dialog.close() clears dialog.open while wasOpen=true blocks premature reopen until native close event fires and notifies onRequestClose/onClose"
+      ]
+    },
+    {
+      "id": "SM-COPY",
+      "name": "CopyController",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/copy-button.ts:13-95",
+      "states": [
+        "idle",
+        "pending",
+        "copied",
+        "error",
+        "disposed"
+      ],
+      "transitions": [
+        "idle -> pending: copy() records active attempt token and invokes navigator.clipboard.writeText()",
+        "pending -> copied: matching attempt resolves, schedules resetDelay (2000ms) timer, calls onCopy",
+        "pending -> error: matching attempt rejects or clipboard unavailable, schedules resetDelay timer, calls onCopyError",
+        "copied|error -> idle: reset timer expires",
+        "pending|copied|error -> idle: sync() detects text or disabled change, invalidating stale in-flight attempt and clearing timer",
+        "any -> disposed: dispose() invalidates attempt, clears timer, suppresses further callbacks"
+      ]
+    },
+    {
+      "id": "SM-TOAST-TIMER",
+      "name": "ToastTimer",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/toast-timer.ts:2-54",
+      "states": [
+        "stopped",
+        "running",
+        "paused",
+        "expired"
+      ],
+      "transitions": [
+        "stopped -> running: start(duration > 0) when pause reasons set is empty",
+        "running -> paused: pause(reason) (pointer, focus, hidden, disconnected) snapshots remainingTime and clears timeout",
+        "paused -> running: resume(reason) removes reason and reschedules only when reasons.size === 0",
+        "running -> expired: timeout fires, clears active flag, invokes expire()",
+        "any -> stopped: stop() clears timeout and remainingTime"
+      ]
+    },
+    {
+      "id": "SM-AVATAR-IMG",
+      "name": "AvatarImageController",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/avatar.ts:8-54",
+      "states": [
+        "empty",
+        "loading",
+        "loaded",
+        "error"
+      ],
+      "transitions": [
+        "any -> empty: update({ src }) with blank src clears attribute and hides image",
+        "any -> loading: update({ src }) with new non-empty src sets attribute and checks cached image.complete",
+        "loading -> loaded: load event or cached naturalWidth > 0 sets data-loaded='true', unhides image, calls onLoad",
+        "loading -> error: error event or cached naturalWidth === 0 keeps image hidden and calls onError"
+      ]
+    },
+    {
+      "id": "SM-SEARCH-INPUT",
+      "name": "SearchInputController",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/search-input.ts:44-177",
+      "states": [
+        "idle",
+        "composing",
+        "debouncing",
+        "disposed"
+      ],
+      "transitions": [
+        "idle -> debouncing: input event updates draft, emits onValueChange, schedules debounceMs timer for onSearch",
+        "idle|debouncing -> composing: compositionstart cancels pending debounce timer and suppresses intermediate searches",
+        "composing -> debouncing: compositionend schedules debounced search for finalized text",
+        "idle|debouncing -> idle: Enter key (not composing) cancels timer and flushes onSearch immediately",
+        "debouncing -> idle: clear / form reset / disable / readOnly / external controlled value change cancels pending timer",
+        "any -> disposed: dispose() aborts DOM/form listeners and cancels timer"
+      ]
+    },
+    {
+      "id": "SM-UPLOAD",
+      "name": "UploadController",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/upload.ts:60-147",
+      "states": [
+        "idle",
+        "dragging",
+        "invalid"
+      ],
+      "transitions": [
+        "idle -> dragging: enabled dragenter with items increments dragDepth > 0",
+        "dragging -> idle: dragleave decrements dragDepth to 0, or drop resets dragDepth and runs addFiles()",
+        "idle|dragging -> idle: addFiles() filters accept/maxSize/maxFiles (0 rejects all), syncs DataTransfer to native input, calls onChange/onReject",
+        "idle -> invalid: native invalid event marks invalid=true until next addFiles/removeFile/clear",
+        "any -> idle: accepted form reset (microtask-deferred) clears files without emitting onChange"
+      ]
+    },
+    {
+      "id": "SM-CHECKBOX-GROUP",
+      "name": "CheckboxGroupState",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/checkbox-group.ts:46-98",
+      "states": [
+        "uninitialized",
+        "valid",
+        "invalid-pending",
+        "invalid-reported"
+      ],
+      "transitions": [
+        "uninitialized -> valid|invalid-pending: first update() captures deduplicated initial defaultValue",
+        "valid|invalid-pending -> valid|invalid-pending: select(value, checked) toggles when enabled & writable (mutates internal only if uncontrolled)",
+        "invalid-pending -> invalid-reported: reportInvalid() sets submitted=true (or validationBehavior='aria' / validationState='invalid' exposes invalid immediately)",
+        "any -> valid|invalid-pending: reset() restores initial defaultValue and clears submitted flag"
+      ]
+    },
+    {
+      "id": "SM-COLLECTION",
+      "name": "CollectionState & AutocompleteState",
+      "domain": "core-controllers-and-a11y",
+      "anchor": "packages/core/src/collection.ts:25-138",
+      "states": [
+        "closed-idle",
+        "open-browsing",
+        "open-editing"
+      ],
+      "transitions": [
+        "closed-idle -> open-browsing: focus/manual trigger opens suggestion list without clearing selected key",
+        "open-browsing -> open-editing: input change sets editing=true and filters items via locale/diacritic match",
+        "open-browsing|open-editing -> closed-idle: toggle/select updates CollectionState (respecting mode, disabledKeys, disallowEmptySelection), flushes DOM subscribers before notifying consumers"
+      ]
+    }
+  ],
+  "drifts": [
+    {
+      "id": "DRIFT-01",
+      "severity": "medium",
+      "docAnchor": "docs/umsystem-style-provenance.md:129-131",
+      "codeAnchor": "packages/react/package.json:195-218",
+      "summary": "umsystem-style-provenance.md still claims the 6 UMSystem application components (EmptyState, Stat, Stepper, CopyButton, SearchInput, NavLink) are exported only from @umstack/remix and @umstack/web and lack named wrappers in other adapters; all 7 adapters now ship native exports and subpaths for all 6 families."
+    },
+    {
+      "id": "DRIFT-02",
+      "severity": "medium",
+      "docAnchor": "docs/components/remix.md:1,3",
+      "codeAnchor": "packages/remix/package.json:259-260",
+      "summary": "docs/components/remix.md:1,3 and docs/heroui-parity.md:361 still document @remix-run/component 1.3.0 / ^1.3.0, whereas packages/remix/package.json requires ^1.4.0 after the 2026-12-13 dependency refresh."
+    },
+    {
+      "id": "DRIFT-03",
+      "severity": "low",
+      "docAnchor": "playground/AGENTS.md:43",
+      "codeAnchor": "playground/package.json:9",
+      "summary": "playground/AGENTS.md states there is no playground unit-test script, whereas playground/package.json defines \"test\": \"node --test tests/*.test.mjs\" (i18n.test.mjs and theme.test.mjs), run by root pnpm test."
+    },
+    {
+      "id": "DRIFT-04",
+      "severity": "medium",
+      "docAnchor": "packages/react/src/index.ts:141-145",
+      "codeAnchor": "packages/react/package.json:7-219",
+      "summary": "Autocomplete and DatePicker are exported from src/index.ts (and built by Vite/Svelte) in React, Vue, Svelte, and Angular, yet ./autocomplete and ./date-picker are omitted from package.json exports in those 4 packages (exposed only in web, remix, solid); similarly packages/core/vite.config.ts:13 emits dist/pagination.js without a ./pagination export in packages/core/package.json."
+    },
+    {
+      "id": "DRIFT-05",
+      "severity": "low",
+      "docAnchor": "packages/mcp/README.md:5",
+      "codeAnchor": "package.json:23",
+      "summary": "Root package.json requires Node >=24.15.0 while packages/mcp/package.json:21 and packages/mcp/README.md:5 retain Node >=24.12.0; additionally packages/vue/src/components/ still contains 7 unused legacy SFCs not referenced by packages/vue/src/index.ts."
+    }
+  ]
+}
