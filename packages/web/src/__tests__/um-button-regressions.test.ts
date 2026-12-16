@@ -46,6 +46,18 @@ describe('UmButton dynamic attributes', () => {
     expect(button.textContent).toBe('Save')
   })
 
+  it('creates no ripple while disable-ripple is set and one after it is removed', () => {
+    const host = mount('<um-button disable-ripple>Press</um-button>')
+    const el = host.querySelector('um-button')!
+    const button = inner(el)
+    vi.spyOn(button, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 120, 40))
+    button.dispatchEvent(new MouseEvent('pointerdown', { button: 0 }))
+    expect(button.querySelector('.ripple')).toBeNull()
+    el.removeAttribute('disable-ripple')
+    button.dispatchEvent(new MouseEvent('pointerdown', { button: 0 }))
+    expect(button.querySelectorAll('.ripple')).toHaveLength(1)
+  })
+
   it('removes stale optional attributes when the host attribute is removed', () => {
     const host = mount('<um-button type="submit" name="intent" value="save" form="f" title="T" radius="full">Go</um-button>')
     const el = host.querySelector('um-button')!

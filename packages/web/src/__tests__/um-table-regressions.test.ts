@@ -54,6 +54,7 @@ describe('UmTable structure', () => {
   it('renders the footer beside the scroll wrapper instead of inside the native table', () => {
     const host = mount(TABLE)
     const footer = host.querySelector('.table-footer')!
+    expect(footer.textContent).toBe('3 results')
     expect(footer.closest('table')).toBeNull()
     expect(footer.closest('um-table-footer')!.parentElement).toBe(host.querySelector('.table-root'))
     expect(host.querySelector('.table-root')!.lastElementChild).toBe(footer.parentElement)
