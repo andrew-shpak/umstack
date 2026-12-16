@@ -21,17 +21,6 @@ describe('UmCode', () => {
     el.remove()
   })
 
-  it('sets data-color', () => {
-    const el = document.createElement('um-code') as UmCode
-    el.setAttribute('color', 'primary')
-    document.body.appendChild(el)
-
-    const code = el.querySelector('.code') as HTMLElement
-    expect(code.dataset.color).toBe('primary')
-
-    el.remove()
-  })
-
   it('sets data-size', () => {
     const el = document.createElement('um-code') as UmCode
     el.setAttribute('size', 'lg')

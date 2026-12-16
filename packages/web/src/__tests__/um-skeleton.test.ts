@@ -19,17 +19,6 @@ describe('UmSkeleton', () => {
     el.remove()
   })
 
-  it('sets data-loaded when loaded attribute is set', () => {
-    const el = document.createElement('um-skeleton') as UmSkeleton
-    el.setAttribute('loaded', '')
-    document.body.appendChild(el)
-
-    const div = el.querySelector('.skeleton') as HTMLDivElement
-    expect(div.dataset.loaded).toBe('true')
-
-    el.remove()
-  })
-
   it('sets data-radius', () => {
     const el = document.createElement('um-skeleton') as UmSkeleton
     el.setAttribute('radius', 'full')

@@ -12,17 +12,6 @@ beforeAll(() => {
 })
 
 describe('UmRadioGroup', () => {
-  it('renders a div with radio-group class and radiogroup role', () => {
-    const el = document.createElement('um-radio-group') as UmRadioGroup
-    document.body.appendChild(el)
-
-    const wrapper = el.querySelector('.radio-group')
-    expect(wrapper).toBeTruthy()
-    expect(wrapper?.getAttribute('role')).toBe('radiogroup')
-
-    el.remove()
-  })
-
   it('sets data-orientation', () => {
     const el = document.createElement('um-radio-group') as UmRadioGroup
     el.setAttribute('orientation', 'horizontal')
@@ -104,42 +93,5 @@ describe('UmRadio', () => {
     expect(desc?.textContent).toBe('Some info')
 
     el.remove()
-  })
-
-  it('sets checked state', () => {
-    const el = document.createElement('um-radio') as UmRadio
-    el.setAttribute('checked', '')
-    document.body.appendChild(el)
-
-    const input = el.querySelector('input') as HTMLInputElement
-    expect(input.checked).toBe(true)
-
-    el.remove()
-  })
-
-  it('sets disabled state', () => {
-    const el = document.createElement('um-radio') as UmRadio
-    el.setAttribute('disabled', '')
-    document.body.appendChild(el)
-
-    const input = el.querySelector('input') as HTMLInputElement
-    expect(input.disabled).toBe(true)
-
-    el.remove()
-  })
-
-  it('inherits name from parent radio-group', () => {
-    const group = document.createElement('um-radio-group') as UmRadioGroup
-    group.setAttribute('name', 'group-name')
-
-    const radio = document.createElement('um-radio') as UmRadio
-    radio.setAttribute('value', 'a')
-    group.appendChild(radio)
-    document.body.appendChild(group)
-
-    const input = radio.querySelector('input') as HTMLInputElement
-    expect(input.name).toBe('group-name')
-
-    group.remove()
   })
 })

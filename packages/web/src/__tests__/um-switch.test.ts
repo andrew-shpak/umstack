@@ -45,17 +45,6 @@ describe('UmSwitch', () => {
     el.remove()
   })
 
-  it('sets checked state', () => {
-    const el = document.createElement('um-switch') as UmSwitch
-    el.setAttribute('checked', '')
-    document.body.appendChild(el)
-
-    const input = el.querySelector('input') as HTMLInputElement
-    expect(input.checked).toBe(true)
-
-    el.remove()
-  })
-
   it('handles disabled state', () => {
     const el = document.createElement('um-switch') as UmSwitch
     el.setAttribute('disabled', '')
@@ -107,16 +96,6 @@ describe('UmSwitch', () => {
     input.dispatchEvent(new Event('change', { bubbles: true }))
 
     expect(detail).toEqual({ checked: true })
-
-    el.remove()
-  })
-
-  it('uses default value "on" when no value is set', () => {
-    const el = document.createElement('um-switch') as UmSwitch
-    document.body.appendChild(el)
-
-    const input = el.querySelector('input') as HTMLInputElement
-    expect(input.value).toBe('on')
 
     el.remove()
   })

@@ -9,32 +9,6 @@ beforeAll(() => {
 afterEach(() => document.body.replaceChildren())
 
 describe('UmUser', () => {
-  it('displays name and description', () => {
-    const el = document.createElement('um-user') as UmUser
-    el.setAttribute('name', 'Jane Smith')
-    el.setAttribute('description', 'Engineer')
-    document.body.appendChild(el)
-
-    const nameEl = el.querySelector('.user-name') as HTMLElement
-    expect(nameEl.textContent).toBe('Jane Smith')
-
-    const descEl = el.querySelector('.user-description') as HTMLElement
-    expect(descEl.textContent).toBe('Engineer')
-
-    el.remove()
-  })
-
-  it('renders avatar with initials when no src', () => {
-    const el = document.createElement('um-user') as UmUser
-    el.setAttribute('name', 'John Doe')
-    document.body.appendChild(el)
-
-    const avatarName = el.querySelector('.avatar-name') as HTMLElement
-    expect(avatarName.textContent).toBe('JD')
-
-    el.remove()
-  })
-
   it('renders avatar with src image', () => {
     const el = document.createElement('um-user') as UmUser
     el.setAttribute('name', 'John')

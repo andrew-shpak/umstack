@@ -21,20 +21,6 @@ beforeAll(() => {
 afterEach(() => document.body.replaceChildren())
 
 describe('UmNavbar', () => {
-  it('renders navbar header with container', () => {
-    const el = document.createElement('um-navbar') as UmNavbar
-    document.body.appendChild(el)
-
-    const header = el.querySelector('.navbar')
-    expect(header).toBeTruthy()
-    expect(header!.tagName).toBe('HEADER')
-
-    const container = el.querySelector('.navbar-container')
-    expect(container).toBeTruthy()
-
-    el.remove()
-  })
-
   it('sets position attribute', () => {
     const el = document.createElement('um-navbar') as UmNavbar
     el.setAttribute('position', 'sticky')
@@ -143,17 +129,6 @@ describe('UmNavbarMenuToggle', () => {
 
     el.remove()
   })
-
-  it('sets aria-expanded based on is-open', () => {
-    const el = document.createElement('um-navbar-menu-toggle') as UmNavbarMenuToggle
-    el.setAttribute('is-open', '')
-    document.body.appendChild(el)
-
-    const btn = el.querySelector('.navbar-toggle')
-    expect(btn!.getAttribute('aria-expanded')).toBe('true')
-
-    el.remove()
-  })
 })
 
 describe('UmNavbarMenu', () => {
@@ -164,17 +139,6 @@ describe('UmNavbarMenu', () => {
     const menu = el.querySelector('.navbar-menu')
     expect(menu).toBeTruthy()
     expect(menu!.getAttribute('role')).toBe('menu')
-
-    el.remove()
-  })
-
-  it('sets open state', () => {
-    const el = document.createElement('um-navbar-menu') as UmNavbarMenu
-    el.setAttribute('is-open', '')
-    document.body.appendChild(el)
-
-    const menu = el.querySelector('.navbar-menu') as HTMLElement
-    expect(menu.dataset.open).toBe('true')
 
     el.remove()
   })

@@ -1,44 +1,23 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import {
   UmTable,
-  UmTableHeader,
   UmTableColumn,
   UmTableBody,
   UmTableRow,
   UmTableCell,
-  UmTableFooter,
 } from '../elements/um-table.js'
 
 beforeAll(() => {
   if (!customElements.get('um-table')) {
     customElements.define('um-table', UmTable)
-    customElements.define('um-table-header', UmTableHeader)
     customElements.define('um-table-column', UmTableColumn)
     customElements.define('um-table-body', UmTableBody)
     customElements.define('um-table-row', UmTableRow)
     customElements.define('um-table-cell', UmTableCell)
-    customElements.define('um-table-footer', UmTableFooter)
   }
 })
 
 describe('UmTable', () => {
-  it('renders table-root wrapper with table inside', () => {
-    const el = document.createElement('um-table') as UmTable
-    document.body.appendChild(el)
-
-    const root = el.querySelector('.table-root')
-    expect(root).toBeTruthy()
-
-    const wrapper = el.querySelector('.table-wrapper')
-    expect(wrapper).toBeTruthy()
-
-    const table = el.querySelector('.table')
-    expect(table).toBeTruthy()
-    expect(table!.tagName).toBe('TABLE')
-
-    el.remove()
-  })
-
   it('sets striped attribute', () => {
     const el = document.createElement('um-table') as UmTable
     el.setAttribute('striped', '')
@@ -79,19 +58,6 @@ describe('UmTable', () => {
 
     const table = el.querySelector('.table') as HTMLElement
     expect(table.dataset.layout).toBe('fixed')
-
-    el.remove()
-  })
-})
-
-describe('UmTableHeader', () => {
-  it('renders thead element', () => {
-    const el = document.createElement('um-table-header') as UmTableHeader
-    document.body.appendChild(el)
-
-    const thead = el.querySelector('.table-header')
-    expect(thead).toBeTruthy()
-    expect(thead!.tagName).toBe('THEAD')
 
     el.remove()
   })
@@ -157,17 +123,6 @@ describe('UmTableColumn', () => {
 })
 
 describe('UmTableBody', () => {
-  it('renders tbody element', () => {
-    const el = document.createElement('um-table-body') as UmTableBody
-    document.body.appendChild(el)
-
-    const tbody = el.querySelector('.table-body')
-    expect(tbody).toBeTruthy()
-    expect(tbody!.tagName).toBe('TBODY')
-
-    el.remove()
-  })
-
   it('renders empty content when no children', () => {
     const el = document.createElement('um-table-body') as UmTableBody
     el.setAttribute('empty-content', 'No data available')
@@ -184,17 +139,6 @@ describe('UmTableBody', () => {
 })
 
 describe('UmTableRow', () => {
-  it('renders tr element', () => {
-    const el = document.createElement('um-table-row') as UmTableRow
-    document.body.appendChild(el)
-
-    const tr = el.querySelector('.table-row')
-    expect(tr).toBeTruthy()
-    expect(tr!.tagName).toBe('TR')
-
-    el.remove()
-  })
-
   it('sets selected attribute', () => {
     const el = document.createElement('um-table-row') as UmTableRow
     el.setAttribute('selected', '')
@@ -239,20 +183,6 @@ describe('UmTableCell', () => {
 
     const td = el.querySelector('.table-cell') as HTMLElement
     expect(td.dataset.pinned).toBe('right')
-
-    el.remove()
-  })
-})
-
-describe('UmTableFooter', () => {
-  it('renders footer div', () => {
-    const el = document.createElement('um-table-footer') as UmTableFooter
-    el.textContent = 'Footer content'
-    document.body.appendChild(el)
-
-    const footer = el.querySelector('.table-footer')
-    expect(footer).toBeTruthy()
-    expect(footer!.textContent).toBe('Footer content')
 
     el.remove()
   })

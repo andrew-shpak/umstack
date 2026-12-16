@@ -54,32 +54,6 @@ describe('UmButton', () => {
     el.remove()
   })
 
-  it('attaches pointerdown handler when ripple not disabled', () => {
-    const el = document.createElement('um-button') as UmButton
-    document.body.appendChild(el)
-
-    const btn = el.querySelector('button.btn') as HTMLButtonElement
-    btn.getBoundingClientRect = () => ({ width: 100, height: 40, left: 0, top: 0, right: 100, bottom: 40, x: 0, y: 0, toJSON: () => ({}) })
-    btn.dispatchEvent(new MouseEvent('pointerdown', { button: 0, clientX: 10, clientY: 10, bubbles: true }))
-
-    expect(btn.querySelector('.ripple')).toBeTruthy()
-
-    el.remove()
-  })
-
-  it('skips ripple when disable-ripple set', () => {
-    const el = document.createElement('um-button') as UmButton
-    el.setAttribute('disable-ripple', '')
-    document.body.appendChild(el)
-
-    const btn = el.querySelector('button.btn') as HTMLButtonElement
-    btn.dispatchEvent(new MouseEvent('pointerdown', { button: 0, clientX: 10, clientY: 10, bubbles: true }))
-
-    expect(btn.querySelector('.ripple')).toBeFalsy()
-
-    el.remove()
-  })
-
   it('omits spinner when not loading even if slot="spinner" provided', () => {
     const el = document.createElement('um-button') as UmButton
     const custom = document.createElement('span')

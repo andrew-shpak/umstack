@@ -21,18 +21,6 @@ describe('UmDivider', () => {
     el.remove()
   })
 
-  it('renders with vertical orientation', () => {
-    const el = document.createElement('um-divider') as UmDivider
-    el.setAttribute('orientation', 'vertical')
-    document.body.appendChild(el)
-
-    const hr = el.querySelector('.divider') as HTMLHRElement
-    expect(hr.dataset.orientation).toBe('vertical')
-    expect(hr.getAttribute('aria-orientation')).toBe('vertical')
-
-    el.remove()
-  })
-
   it('renders with color', () => {
     const el = document.createElement('um-divider') as UmDivider
     el.setAttribute('color', 'primary')

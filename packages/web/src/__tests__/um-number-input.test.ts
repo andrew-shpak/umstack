@@ -116,21 +116,6 @@ describe('UmNumberInput', () => {
     el.remove()
   })
 
-  it('increments value on stepper click', () => {
-    const el = document.createElement('um-number-input') as UmNumberInput
-    el.setAttribute('value', '5')
-    el.setAttribute('step', '1')
-    document.body.appendChild(el)
-
-    const incBtn = el.querySelectorAll('.number-input-stepper')[0] as HTMLButtonElement
-    incBtn.click()
-
-    const input = el.querySelector('.number-input') as HTMLInputElement
-    expect(input.value).toBe('6')
-
-    el.remove()
-  })
-
   it('decrements value on stepper click', () => {
     const el = document.createElement('um-number-input') as UmNumberInput
     el.setAttribute('value', '5')

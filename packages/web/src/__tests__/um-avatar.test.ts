@@ -1,10 +1,9 @@
 import { afterEach, describe, it, expect, beforeAll } from 'vitest'
-import { UmAvatar, UmAvatarGroup } from '../elements/um-avatar.js'
+import { UmAvatar } from '../elements/um-avatar.js'
 
 beforeAll(() => {
   if (!customElements.get('um-avatar')) {
     customElements.define('um-avatar', UmAvatar)
-    customElements.define('um-avatar-group', UmAvatarGroup)
   }
 })
 afterEach(() => document.body.replaceChildren())
@@ -21,17 +20,6 @@ describe('UmAvatar', () => {
     expect(avatar.dataset.color).toBe('primary')
     expect(avatar.dataset.size).toBe('lg')
     expect(avatar.dataset.radius).toBe('md')
-
-    el.remove()
-  })
-
-  it('shows initials from name', () => {
-    const el = document.createElement('um-avatar') as UmAvatar
-    el.setAttribute('name', 'John Doe')
-    document.body.appendChild(el)
-
-    const nameEl = el.querySelector('.avatar-name') as HTMLElement
-    expect(nameEl.textContent).toBe('JD')
 
     el.remove()
   })

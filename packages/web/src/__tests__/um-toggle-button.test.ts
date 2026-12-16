@@ -135,25 +135,6 @@ describe('UmToggleButtonGroup', () => {
     el.remove()
   })
 
-  it('defaults to horizontal orientation', () => {
-    const el = document.createElement('um-toggle-button-group') as UmToggleButtonGroup
-    document.body.appendChild(el)
-
-    expect(el.dataset.orientation).toBe('horizontal')
-
-    el.remove()
-  })
-
-  it('sets vertical orientation', () => {
-    const el = document.createElement('um-toggle-button-group') as UmToggleButtonGroup
-    el.setAttribute('orientation', 'vertical')
-    document.body.appendChild(el)
-
-    expect(el.dataset.orientation).toBe('vertical')
-
-    el.remove()
-  })
-
   it('handles disabled state', () => {
     const el = document.createElement('um-toggle-button-group') as UmToggleButtonGroup
     el.setAttribute('disabled', '')

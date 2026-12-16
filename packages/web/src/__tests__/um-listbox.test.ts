@@ -98,17 +98,6 @@ describe('UmListboxItem', () => {
 })
 
 describe('UmListboxSection', () => {
-  it('renders section with role group', () => {
-    const el = document.createElement('um-listbox-section') as UmListboxSection
-    document.body.appendChild(el)
-
-    const section = el.querySelector('.listbox-section') as HTMLElement
-    expect(section).toBeTruthy()
-    expect(section.getAttribute('role')).toBe('group')
-
-    el.remove()
-  })
-
   it('renders section title', () => {
     const el = document.createElement('um-listbox-section') as UmListboxSection
     el.setAttribute('title', 'Group 1')

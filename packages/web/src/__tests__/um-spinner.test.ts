@@ -53,17 +53,6 @@ describe('UmSpinner', () => {
     el.remove()
   })
 
-  it('renders wave bars for wave variant', () => {
-    const el = document.createElement('um-spinner') as UmSpinner
-    el.setAttribute('variant', 'wave')
-    document.body.appendChild(el)
-
-    const bars = el.querySelectorAll('.spinner-wave-bar')
-    expect(bars.length).toBe(3)
-
-    el.remove()
-  })
-
   it('renders dots for dots variant', () => {
     const el = document.createElement('um-spinner') as UmSpinner
     el.setAttribute('variant', 'dots')

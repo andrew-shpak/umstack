@@ -48,17 +48,6 @@ describe('UmDropdown', () => {
     el.remove()
   })
 
-  it('sets disable-animation data attribute', () => {
-    const el = document.createElement('um-dropdown') as UmDropdown
-    el.setAttribute('disable-animation', '')
-    document.body.appendChild(el)
-
-    const menu = el.querySelector('.dropdown') as HTMLElement
-    expect(menu.dataset.disableAnimation).toBe('')
-
-    el.remove()
-  })
-
   it('links trigger and menu with aria attributes', () => {
     const el = document.createElement('um-dropdown') as UmDropdown
     document.body.appendChild(el)

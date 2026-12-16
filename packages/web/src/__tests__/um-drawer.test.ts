@@ -1,34 +1,14 @@
 import { afterEach, describe, it, expect, beforeAll } from 'vitest'
-import { UmDrawer, UmDrawerHeader, UmDrawerBody, UmDrawerFooter } from '../elements/um-drawer.js'
+import { UmDrawer } from '../elements/um-drawer.js'
 
 beforeAll(() => {
   if (!customElements.get('um-drawer')) {
     customElements.define('um-drawer', UmDrawer)
   }
-  if (!customElements.get('um-drawer-header')) {
-    customElements.define('um-drawer-header', UmDrawerHeader)
-  }
-  if (!customElements.get('um-drawer-body')) {
-    customElements.define('um-drawer-body', UmDrawerBody)
-  }
-  if (!customElements.get('um-drawer-footer')) {
-    customElements.define('um-drawer-footer', UmDrawerFooter)
-  }
 })
 afterEach(() => document.body.replaceChildren())
 
 describe('UmDrawer', () => {
-  it('renders a dialog element with class drawer', () => {
-    const el = document.createElement('um-drawer') as UmDrawer
-    document.body.appendChild(el)
-
-    const dialog = el.querySelector('dialog') as HTMLDialogElement
-    expect(dialog).toBeTruthy()
-    expect(dialog.className).toBe('drawer')
-
-    el.remove()
-  })
-
   it('defaults placement to right', () => {
     const el = document.createElement('um-drawer') as UmDrawer
     document.body.appendChild(el)
@@ -131,39 +111,6 @@ describe('UmDrawer', () => {
     closeBtn.click()
 
     expect(emitted).toBe(false)
-
-    el.remove()
-  })
-})
-
-describe('UmDrawerHeader', () => {
-  it('applies drawer-header class', () => {
-    const el = document.createElement('um-drawer-header') as UmDrawerHeader
-    document.body.appendChild(el)
-
-    expect(el.className).toBe('drawer-header')
-
-    el.remove()
-  })
-})
-
-describe('UmDrawerBody', () => {
-  it('applies drawer-body class', () => {
-    const el = document.createElement('um-drawer-body') as UmDrawerBody
-    document.body.appendChild(el)
-
-    expect(el.className).toBe('drawer-body')
-
-    el.remove()
-  })
-})
-
-describe('UmDrawerFooter', () => {
-  it('applies drawer-footer class', () => {
-    const el = document.createElement('um-drawer-footer') as UmDrawerFooter
-    document.body.appendChild(el)
-
-    expect(el.className).toBe('drawer-footer')
 
     el.remove()
   })

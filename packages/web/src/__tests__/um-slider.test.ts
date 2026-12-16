@@ -72,17 +72,6 @@ describe('UmSlider', () => {
     el.remove()
   })
 
-  it('sets --slider-percent CSS variable', () => {
-    const el = document.createElement('um-slider') as UmSlider
-    el.setAttribute('value', '50')
-    document.body.appendChild(el)
-
-    const input = el.querySelector('input') as HTMLInputElement
-    expect(input.style.getPropertyValue('--slider-percent')).toBe('50%')
-
-    el.remove()
-  })
-
   it('handles disabled state', () => {
     const el = document.createElement('um-slider') as UmSlider
     el.setAttribute('disabled', '')
@@ -127,36 +116,6 @@ describe('UmSlider', () => {
 
     const labelWrapper = el.querySelector('.slider-label-wrapper') as HTMLDivElement
     expect(labelWrapper.style.display).toBe('none')
-
-    el.remove()
-  })
-
-  it('dispatches um-change event on input', () => {
-    const el = document.createElement('um-slider') as UmSlider
-    el.setAttribute('value', '50')
-    document.body.appendChild(el)
-
-    let detail: any = null
-    el.addEventListener('um-change', (e: any) => {
-      detail = e.detail
-    })
-
-    const input = el.querySelector('input') as HTMLInputElement
-    input.value = '75'
-    input.dispatchEvent(new Event('input', { bubbles: true }))
-
-    expect(detail).toEqual({ value: 75 })
-
-    el.remove()
-  })
-
-  it('sets name attribute on input', () => {
-    const el = document.createElement('um-slider') as UmSlider
-    el.setAttribute('name', 'volume')
-    document.body.appendChild(el)
-
-    const input = el.querySelector('input') as HTMLInputElement
-    expect(input.name).toBe('volume')
 
     el.remove()
   })

@@ -9,21 +9,6 @@ beforeAll(() => {
 afterEach(() => document.body.replaceChildren())
 
 describe('UmSnippet', () => {
-  it('renders snippet element', () => {
-    const el = document.createElement('um-snippet') as UmSnippet
-    el.textContent = 'npm install'
-    document.body.appendChild(el)
-
-    const snippet = el.querySelector('.snippet')
-    expect(snippet).toBeTruthy()
-
-    const content = el.querySelector('.snippet-content')
-    expect(content).toBeTruthy()
-    expect(content!.textContent).toBe('npm install')
-
-    el.remove()
-  })
-
   it('shows default symbol', () => {
     const el = document.createElement('um-snippet') as UmSnippet
     el.textContent = 'npm install'

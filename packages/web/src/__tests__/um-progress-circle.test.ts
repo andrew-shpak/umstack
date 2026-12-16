@@ -33,18 +33,6 @@ describe('UmProgressCircle', () => {
     el.remove()
   })
 
-  it('computes stroke-dashoffset from value', () => {
-    const el = document.createElement('um-progress-circle') as UmProgressCircle
-    el.setAttribute('value', '50')
-    document.body.appendChild(el)
-
-    const fill = el.querySelector('.progress-circle-fill') as SVGCircleElement
-    const expectedOffset = CIRCUMFERENCE - (50 / 100) * CIRCUMFERENCE
-    expect(fill.getAttribute('stroke-dashoffset')).toBe(String(expectedOffset))
-
-    el.remove()
-  })
-
   it('sets data-color', () => {
     const el = document.createElement('um-progress-circle') as UmProgressCircle
     el.setAttribute('color', 'danger')

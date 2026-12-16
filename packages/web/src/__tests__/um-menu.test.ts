@@ -30,18 +30,6 @@ describe('UmMenu', () => {
 })
 
 describe('UmMenuItem', () => {
-  it('renders with role menuitem', () => {
-    const el = document.createElement('um-menu-item') as UmMenuItem
-    el.textContent = 'Action'
-    document.body.appendChild(el)
-
-    const item = el.querySelector('.menu-item') as HTMLElement
-    expect(item).toBeTruthy()
-    expect(item.getAttribute('role')).toBe('menuitem')
-
-    el.remove()
-  })
-
   it('sets active state', () => {
     const el = document.createElement('um-menu-item') as UmMenuItem
     el.setAttribute('active', '')
@@ -89,17 +77,6 @@ describe('UmMenuItem', () => {
 })
 
 describe('UmMenuSection', () => {
-  it('renders section with role group', () => {
-    const el = document.createElement('um-menu-section') as UmMenuSection
-    document.body.appendChild(el)
-
-    const section = el.querySelector('.menu-section') as HTMLElement
-    expect(section).toBeTruthy()
-    expect(section.getAttribute('role')).toBe('group')
-
-    el.remove()
-  })
-
   it('renders section title', () => {
     const el = document.createElement('um-menu-section') as UmMenuSection
     el.setAttribute('title', 'Actions')

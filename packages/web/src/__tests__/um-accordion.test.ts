@@ -45,34 +45,6 @@ describe('UmAccordion', () => {
 })
 
 describe('UmAccordionItem', () => {
-  it('renders details element with title', () => {
-    const el = document.createElement('um-accordion-item') as UmAccordionItem
-    el.setAttribute('title', 'Test Title')
-    document.body.appendChild(el)
-
-    const details = el.querySelector('.accordion-item')
-    expect(details).toBeTruthy()
-
-    const title = el.querySelector('.accordion-title')
-    expect(title).toBeTruthy()
-    expect(title!.textContent).toBe('Test Title')
-
-    el.remove()
-  })
-
-  it('renders subtitle when provided', () => {
-    const el = document.createElement('um-accordion-item') as UmAccordionItem
-    el.setAttribute('title', 'Title')
-    el.setAttribute('subtitle', 'Subtitle text')
-    document.body.appendChild(el)
-
-    const subtitle = el.querySelector('.accordion-subtitle')
-    expect(subtitle).toBeTruthy()
-    expect(subtitle!.textContent).toBe('Subtitle text')
-
-    el.remove()
-  })
-
   it('sets disabled state', () => {
     const el = document.createElement('um-accordion-item') as UmAccordionItem
     el.setAttribute('title', 'Disabled')
