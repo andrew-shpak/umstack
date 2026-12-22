@@ -105,6 +105,36 @@ describe('Angular existing component accessibility regressions', () => {
     expect(panels[1]!.hidden).toBe(true)
   })
 
+  it('activates focused menu items and options with Enter and Space', async () => {
+    const activate = vi.fn()
+    class Host { activate = activate }
+    Component({
+      standalone: true,
+      imports: [UmListbox, UmListboxItem, UmMenu, UmMenuItem],
+      template: `
+        <um-menu aria-label="Actions">
+          <um-menu-item (click)="activate('rename')">Rename <button type="button">Help</button></um-menu-item>
+          <um-menu-item [disabled]="true" (click)="activate('delete')">Delete</um-menu-item>
+        </um-menu>
+        <um-listbox aria-label="Cities">
+          <um-listbox-item (click)="activate('lviv')">Lviv</um-listbox-item>
+        </um-listbox>
+      `,
+    })(Host)
+
+    const { host } = await render(Host)
+    const press = (target: Element, key: string) => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      target.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    const [rename, remove] = host.querySelectorAll('[role="menuitem"]')
+    expect([press(rename!, 'Enter'), press(rename!, 'a'), press(host.querySelector('[role="option"]')!, ' ')]).toEqual([true, false, true])
+    // The nested control handles its own keys, and a disabled item stays inert.
+    expect([press(rename!.querySelector('button')!, 'Enter'), press(remove!, 'Enter')]).toEqual([false, false])
+    expect(activate.mock.calls).toEqual([['rename'], ['lviv']])
+  })
+
   it('Listbox and Menu expose aria-disabled on disabled items and name titled sections', async () => {
     class Host {}
     Component({

@@ -1,3 +1,4 @@
+import { clickOnActivationKey } from '@umstack/core'
 import '@umstack/core/css/menu'
 import {
   Component,
@@ -37,6 +38,7 @@ export class UmMenu {
       [attr.data-selected]="selected() ? 'true' : null"
       [attr.data-disabled]="disabled() ? 'true' : null"
       [attr.data-danger]="danger() ? 'true' : null"
+      (keydown)="onKeydown($event)"
     >
       <ng-content />
     </div>
@@ -47,6 +49,10 @@ export class UmMenuItem {
   selected = input(false)
   disabled = input(false)
   danger = input(false)
+
+  protected onKeydown(event: KeyboardEvent) {
+    if (!this.disabled()) clickOnActivationKey(event)
+  }
 }
 
 @Component({

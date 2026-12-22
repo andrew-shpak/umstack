@@ -1,3 +1,4 @@
+import { clickOnActivationKey } from '@umstack/core'
 import '@umstack/core/css/listbox'
 import { omit } from 'solid-js'
 import type { ParentProps } from 'solid-js'
@@ -71,6 +72,7 @@ export function ListboxItem(props: ListboxItemProps) {
         }
         callHandler(props.onClick, event)
       }}
+      onKeyDown={event => { if (!props.disabled) clickOnActivationKey(event) }}
       {...rest}
     >
       {props.startContent && <span class="listbox-item-start">{props.startContent}</span>}

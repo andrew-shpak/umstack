@@ -1,3 +1,4 @@
+import { clickOnActivationKey } from '@umstack/core'
 import '@umstack/core/css/menu'
 import { omit } from 'solid-js'
 import type { ParentProps } from 'solid-js'
@@ -70,6 +71,7 @@ export function MenuItem(props: MenuItemProps) {
         }
         callHandler(props.onClick, event)
       }}
+      onKeyDown={event => { if (!props.disabled) clickOnActivationKey(event) }}
       {...rest}
     >
       {props.icon && <span class="menu-item-icon" aria-hidden="true">{props.icon}</span>}

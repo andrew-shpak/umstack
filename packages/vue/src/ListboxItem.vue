@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { clickOnActivationKey } from '@umstack/core'
 import '@umstack/core/css/listbox'
 
 const props = defineProps<{
@@ -22,6 +23,7 @@ const emit = defineEmits<{
     :data-disabled="disabled ? 'true' : undefined"
     :tabindex="disabled ? -1 : 0"
     @click="emit('click', $event)"
+    @keydown="disabled || clickOnActivationKey($event)"
   >
     <span v-if="$slots.startContent" class="listbox-item-start"><slot name="startContent" /></span>
     <span class="listbox-item-content">

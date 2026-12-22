@@ -1,5 +1,5 @@
 import '@umstack/core/css/listbox'
-import { cls } from '@umstack/core'
+import { clickOnActivationKey, cls } from '@umstack/core'
 import type { SelectionMode } from '@umstack/core'
 import { useId, type ReactNode, type Ref, type MouseEventHandler } from 'react'
 
@@ -74,6 +74,7 @@ export function ListboxItem({
       data-disabled={disabled ? 'true' : undefined}
       tabIndex={disabled ? -1 : 0}
       onClick={disabled ? undefined : onClick}
+      onKeyDown={disabled ? undefined : clickOnActivationKey}
     >
       {startContent && <span className="listbox-item-start">{startContent}</span>}
       <span className="listbox-item-content">

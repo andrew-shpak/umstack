@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { clickOnActivationKey } from '@umstack/core'
 import '@umstack/core/css/menu'
 
 const props = defineProps<{
@@ -24,6 +25,7 @@ const emit = defineEmits<{
     :data-disabled="disabled ? 'true' : undefined"
     :data-danger="danger ? 'true' : undefined"
     @click="emit('click', $event)"
+    @keydown="disabled || clickOnActivationKey($event)"
   >
     <span v-if="$slots.icon" class="menu-item-icon"><slot name="icon" /></span>
     <span class="menu-item-content">

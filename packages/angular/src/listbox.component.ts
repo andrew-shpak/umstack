@@ -1,3 +1,4 @@
+import { clickOnActivationKey } from '@umstack/core'
 import '@umstack/core/css/listbox'
 import {
   Component,
@@ -42,6 +43,7 @@ export class UmListbox {
       [attr.data-active]="active() ? 'true' : null"
       [attr.data-disabled]="disabled() ? 'true' : null"
       [tabIndex]="disabled() ? -1 : 0"
+      (keydown)="onKeydown($event)"
     >
       <ng-content />
     </div>
@@ -51,6 +53,10 @@ export class UmListboxItem {
   selected = input(false)
   active = input(false)
   disabled = input(false)
+
+  protected onKeydown(event: KeyboardEvent) {
+    if (!this.disabled()) clickOnActivationKey(event)
+  }
 }
 
 @Component({

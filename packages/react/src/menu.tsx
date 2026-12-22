@@ -1,5 +1,5 @@
 import '@umstack/core/css/menu'
-import { cls } from '@umstack/core'
+import { clickOnActivationKey, cls } from '@umstack/core'
 import { useId, type ReactNode, type Ref, type MouseEventHandler } from 'react'
 
 export interface MenuProps {
@@ -72,6 +72,7 @@ export function MenuItem({
       data-disabled={disabled ? 'true' : undefined}
       data-danger={danger ? 'true' : undefined}
       onClick={disabled ? undefined : onClick}
+      onKeyDown={disabled ? undefined : clickOnActivationKey}
     >
       {icon && <span className="menu-item-icon" aria-hidden="true">{icon}</span>}
       <span className="menu-item-content">
