@@ -64,3 +64,123 @@ it('connects tooltip text to nested focusable controls and removes it when disab
   host.remove()
   expect(button.getAttribute('aria-describedby')).toBe('help')
 })
+
+it('hides decorative close, clear, stepper, and toggle icons from assistive technology', () => {
+  const alert = document.createElement('um-alert')
+  alert.setAttribute('dismissible', '')
+  const chip = document.createElement('um-chip')
+  chip.setAttribute('closeable', '')
+  chip.textContent = 'Tag'
+  const numberInput = document.createElement('um-number-input')
+  numberInput.setAttribute('label', 'Quantity')
+  const toggle = document.createElement('um-navbar-menu-toggle')
+  document.body.append(alert, chip, numberInput, toggle)
+
+  expect(alert.querySelector('.alert-close svg')?.getAttribute('aria-hidden')).toBe('true')
+  expect(chip.querySelector('.chip-close svg')?.getAttribute('aria-hidden')).toBe('true')
+  for (const svg of numberInput.querySelectorAll('.number-input-stepper svg')) {
+    expect(svg.getAttribute('aria-hidden')).toBe('true')
+  }
+  expect(toggle.querySelector('.navbar-toggle-icon')?.getAttribute('aria-hidden')).toBe('true')
+})
+
+it('keeps author ARIA attributes on um-textarea across label-placement and dynamic label changes', () => {
+  const host = document.createElement('um-textarea')
+  host.setAttribute('aria-label', 'Notes')
+  host.setAttribute('aria-describedby', 'external-help')
+  document.body.append(host)
+
+  host.setAttribute('label-placement', 'inside')
+  const textarea = host.querySelector('textarea')!
+  expect(textarea.getAttribute('aria-label')).toBe('Notes')
+  expect(textarea.getAttribute('aria-describedby')?.split(' ')).toContain('external-help')
+
+  host.setAttribute('label', 'Course notes')
+  const label = host.querySelector('label')
+  expect(label?.textContent).toBe('Course notes')
+  expect(label?.htmlFor).toBe(host.querySelector('textarea')!.id)
+
+  host.removeAttribute('label')
+  expect(host.querySelector('label')).toBeNull()
+})
+
+it('preserves author aria-describedby on um-checkbox when its parent checkbox-group updates', () => {
+  const group = document.createElement('um-checkbox-group')
+  group.setAttribute('label', 'Topics')
+  group.setAttribute('description', 'Choose at least one')
+  const checkbox = document.createElement('um-checkbox')
+  checkbox.setAttribute('value', 'math')
+  checkbox.setAttribute('aria-describedby', 'custom-hint')
+  checkbox.textContent = 'Math'
+  group.append(checkbox)
+  document.body.append(group)
+
+  const input = checkbox.querySelector<HTMLInputElement>('input[type="checkbox"]')!
+  expect(input.getAttribute('aria-describedby')?.split(' ')).toContain('custom-hint')
+
+  group.setAttribute('error-message', 'Pick one')
+  expect(input.getAttribute('aria-describedby')?.split(' ')).toContain('custom-hint')
+
+  group.removeAttribute('error-message')
+  group.removeAttribute('description')
+  expect(input.getAttribute('aria-describedby')?.split(' ')).toContain('custom-hint')
+})
+
+it('preserves author aria-describedby on um-upload when file validation updates the control', () => {
+  const host = document.createElement('um-upload')
+  host.setAttribute('label', 'Syllabus')
+  host.setAttribute('accept', '.pdf')
+  host.setAttribute('aria-describedby', 'upload-policy')
+  document.body.append(host)
+
+  const input = host.querySelector<HTMLInputElement>('input[type="file"]')!
+  expect(input.getAttribute('aria-describedby')?.split(' ')).toContain('upload-policy')
+
+  const rejected = new File(['hello'], 'notes.txt', { type: 'text/plain' })
+  Object.defineProperty(input, 'files', { configurable: true, value: [rejected] })
+  input.dispatchEvent(new Event('change', { bubbles: true }))
+  expect(input.getAttribute('aria-describedby')?.split(' ')).toContain('upload-policy')
+})
+
+it('hides closed um-navbar-menu with native hidden and reveals it when opened', () => {
+  const host = document.createElement('div')
+  host.innerHTML = `<um-navbar>
+    <um-navbar-menu-toggle></um-navbar-menu-toggle>
+    <um-navbar-menu><a href="#home">Home</a></um-navbar-menu>
+  </um-navbar>`
+  document.body.append(host)
+
+  const toggle = host.querySelector<HTMLButtonElement>('.navbar-toggle')!
+  const menu = host.querySelector<HTMLElement>('.navbar-menu')!
+  expect(menu.hidden).toBe(true)
+  toggle.click()
+  expect(menu.hidden).toBe(false)
+  toggle.click()
+  expect(menu.hidden).toBe(true)
+})
+
+it('disables breadcrumb links semantically when the item or breadcrumbs host is disabled', () => {
+  const nav = document.createElement('um-breadcrumbs')
+  const item = document.createElement('um-breadcrumb-item')
+  item.setAttribute('href', '/courses')
+  item.setAttribute('disabled', '')
+  item.textContent = 'Courses'
+  nav.append(item)
+  document.body.append(nav)
+
+  let link = item.querySelector<HTMLAnchorElement>('.breadcrumb-link')!
+  expect(link.hasAttribute('href')).toBe(false)
+  expect(link.getAttribute('aria-disabled')).toBe('true')
+  expect(link.tabIndex).toBe(-1)
+
+  item.removeAttribute('disabled')
+  link = item.querySelector<HTMLAnchorElement>('.breadcrumb-link')!
+  expect(link.getAttribute('href')).toBe('/courses')
+  expect(link.hasAttribute('aria-disabled')).toBe(false)
+
+  nav.setAttribute('disabled', '')
+  link = item.querySelector<HTMLAnchorElement>('.breadcrumb-link')!
+  expect(link.hasAttribute('href')).toBe(false)
+  expect(link.getAttribute('aria-disabled')).toBe('true')
+  expect(link.tabIndex).toBe(-1)
+})

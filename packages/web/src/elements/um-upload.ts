@@ -89,7 +89,11 @@ export class UmUpload extends HTMLElement {
     this.replaceChildren(wrapper)
     this._controller = new UploadController(input, {
       getOptions: () => this._options(),
-      onUpdate: () => { this._patch(); this._renderFiles() },
+      onUpdate: () => {
+        this._patch()
+        syncAriaAttributes(this, this._input ?? null)
+        this._renderFiles()
+      },
       onChange: files => this.dispatchEvent(new CustomEvent('files-change', { detail: { files }, bubbles: true, composed: true })),
       onReject: rejected => this.dispatchEvent(new CustomEvent('files-rejected', { detail: { rejected }, bubbles: true, composed: true })),
     })

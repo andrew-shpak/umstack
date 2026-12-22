@@ -38,8 +38,11 @@ export class UmTextarea extends HTMLElement {
       return
     }
 
-    if (name === 'label-placement') {
+    if (name === 'label-placement' || name === 'label') {
+      const currentValue = this._textarea.value
       this._buildDom()
+      this._textarea.value = currentValue
+      syncAriaAttributes(this, this.querySelector('textarea'))
       return
     }
 
@@ -171,6 +174,9 @@ export class UmTextarea extends HTMLElement {
 
     if (this._labelEl && label) {
       this._labelEl.textContent = label
+    } else if (this._labelEl && !label) {
+      this._labelEl.remove()
+      this._labelEl = null
     }
 
     textarea.value = value

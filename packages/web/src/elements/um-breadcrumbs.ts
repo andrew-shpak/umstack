@@ -51,6 +51,9 @@ export class UmBreadcrumbs extends HTMLElement {
     if (color) { ol.dataset.color = color } else { delete ol.dataset.color }
     if (underline) { ol.dataset.underline = underline } else { delete ol.dataset.underline }
     if (disabled) { ol.dataset.disabled = 'true' } else { delete ol.dataset.disabled }
+    for (const item of ol.querySelectorAll<UmBreadcrumbItem>('um-breadcrumb-item')) {
+      if (item.closest('um-breadcrumbs') === this) item.syncGroup?.()
+    }
   }
 }
 
@@ -58,6 +61,8 @@ export class UmBreadcrumbItem extends HTMLElement {
   static observedAttributes = [
     'href', 'current', 'separator', 'disabled',
   ]
+
+  private _content: Node[] | null = null
 
   connectedCallback() {
     this._render()
@@ -68,10 +73,22 @@ export class UmBreadcrumbItem extends HTMLElement {
     this._render()
   }
 
+  /** @internal Re-render when the enclosing breadcrumbs host changes disabled state. */
+  syncGroup() {
+    if (this.isConnected) this._render()
+  }
+
   private _render() {
     const href = this.getAttribute('href')
     const isCurrent = this.hasAttribute('current')
+    const isDisabled = this.hasAttribute('disabled') || Boolean(this.closest('um-breadcrumbs')?.hasAttribute('disabled'))
     const separator = this.getAttribute('separator')
+
+    if (!this._content) {
+      this._content = Array.from(this.childNodes).filter(
+        (n) => !(n instanceof HTMLElement && n.tagName === 'LI'),
+      )
+    }
 
     const li = document.createElement('li')
     li.className = 'breadcrumb-item'
@@ -80,27 +97,29 @@ export class UmBreadcrumbItem extends HTMLElement {
       li.dataset.current = ''
       li.setAttribute('aria-current', 'page')
     }
+    if (isDisabled) {
+      li.dataset.disabled = 'true'
+    }
 
     // Link or span
     if (href && !isCurrent) {
       const a = document.createElement('a')
       a.className = 'breadcrumb-link'
-      a.href = href
-      // Move slot children into the link
-      const childNodes = Array.from(this.childNodes).filter(
-        (n) => !(n instanceof HTMLElement && n.tagName === 'LI'),
-      )
-      for (const child of childNodes) {
-        a.appendChild(child.cloneNode(true))
+      if (isDisabled) {
+        a.setAttribute('aria-disabled', 'true')
+        a.dataset.disabled = 'true'
+        a.tabIndex = -1
+      } else {
+        a.href = href
+      }
+      for (const child of this._content) {
+        a.appendChild(child)
       }
       li.appendChild(a)
     } else {
       const span = document.createElement('span')
-      const childNodes = Array.from(this.childNodes).filter(
-        (n) => !(n instanceof HTMLElement && n.tagName === 'LI'),
-      )
-      for (const child of childNodes) {
-        span.appendChild(child.cloneNode(true))
+      for (const child of this._content) {
+        span.appendChild(child)
       }
       li.appendChild(span)
     }

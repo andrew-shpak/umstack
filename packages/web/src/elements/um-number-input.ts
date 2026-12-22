@@ -214,6 +214,7 @@ export class UmNumberInput extends HTMLElement {
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     svg.classList.add('number-input-stepper-icon')
+    svg.setAttribute('aria-hidden', 'true')
     svg.setAttribute('viewBox', '0 0 24 24')
     svg.setAttribute('fill', 'none')
     svg.setAttribute('stroke', 'currentColor')

@@ -39,7 +39,11 @@ export class UmCheckbox extends HTMLElement {
   }
 
   /** @internal Reapply group state without replacing the native input or label content. */
-  syncGroup() { if (this._input) this._patch() }
+  syncGroup() {
+    if (!this._input) return
+    this._patch()
+    syncAriaAttributes(this, this._input)
+  }
 
   private _buildDom() {
     const label = document.createElement('label')

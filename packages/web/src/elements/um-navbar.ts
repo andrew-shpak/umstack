@@ -170,6 +170,7 @@ export class UmNavbarMenuToggle extends NavbarPart<HTMLButtonElement> {
       node.nodeType === Node.ELEMENT_NODE || node.textContent?.trim())
     if (!hasChildren) {
       const icon = element('span', 'navbar-toggle-icon')
+      icon.setAttribute('aria-hidden', 'true')
       icon.textContent = '☰'
       btn.appendChild(icon)
     }
@@ -213,6 +214,7 @@ export class UmNavbarMenu extends NavbarPart {
   protected _patch() {
     const el = this._el!
     const open = this.hasAttribute('is-open')
+    el.hidden = !open
     if (open) { el.dataset.open = 'true' } else { delete el.dataset.open }
     const navbar = scopeOf(this)
     for (const toggle of ownToggles(navbar)) {
