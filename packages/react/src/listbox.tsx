@@ -1,7 +1,7 @@
 import '@umstack/core/css/listbox'
 import { cls } from '@umstack/core'
 import type { SelectionMode } from '@umstack/core'
-import type { ReactNode, Ref, MouseEventHandler } from 'react'
+import { useId, type ReactNode, type Ref, type MouseEventHandler } from 'react'
 
 export interface ListboxProps {
   'aria-label'?: string
@@ -68,11 +68,12 @@ export function ListboxItem({
       className={cls('listbox-item', className)}
       role="option"
       aria-selected={selected || undefined}
+      aria-disabled={disabled || undefined}
       data-selected={selected ? 'true' : undefined}
       data-active={active ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}
       tabIndex={disabled ? -1 : 0}
-      onClick={onClick}
+      onClick={disabled ? undefined : onClick}
     >
       {startContent && <span className="listbox-item-start">{startContent}</span>}
       <span className="listbox-item-content">
@@ -95,9 +96,14 @@ export function ListboxSection({
   className,
   children,
 }: ListboxSectionProps) {
+  const titleId = useId()
   return (
-    <div className={cls('listbox-section', className)} role="group">
-      {title && <div className="listbox-section-title">{title}</div>}
+    <div
+      className={cls('listbox-section', className)}
+      role="group"
+      aria-labelledby={title ? titleId : undefined}
+    >
+      {title && <div id={titleId} className="listbox-section-title">{title}</div>}
       {children}
     </div>
   )

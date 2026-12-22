@@ -1,10 +1,13 @@
 import '@umstack/core/css/autocomplete'
-import { cls, xIcon } from '@umstack/core'
+import { cls, mergeAriaIds, xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 import { useState, useRef, useCallback, useEffect, useId, type Ref, type ReactNode } from 'react'
 import { mergeRefs } from './merge-refs.js'
 
 export interface AutocompleteProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -38,6 +41,9 @@ const CHEVRON_SVG = (
 )
 
 export function Autocomplete({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   variant,
   color,
   size,
@@ -64,6 +70,8 @@ export function Autocomplete({
   onInputChange,
 }: AutocompleteProps) {
   const autoId = useId()
+  const inputId = `autocomplete-input-${autoId}`
+  const helperId = `autocomplete-helper-${autoId}`
   const listboxId = `autocomplete-listbox-${autoId}`
   const anchorName = `--autocomplete-anchor-${autoId}`
   const wrapperRef = useRef<HTMLDivElement>(null)
@@ -182,7 +190,7 @@ export function Autocomplete({
     }
   }, [isOpen, activeIndex, filteredItems, open, close, selectItem])
 
-  const labelEl = label ? <label className="autocomplete-label">{label}</label> : null
+  const labelEl = label ? <label className="autocomplete-label" htmlFor={inputId}>{label}</label> : null
 
   return (
     <div
@@ -211,6 +219,7 @@ export function Autocomplete({
               {startContent}
               <input
                 ref={inputRef}
+                id={inputId}
                 className="autocomplete-input"
                 type="text"
                 name={name}
@@ -220,6 +229,9 @@ export function Autocomplete({
                 readOnly={readOnly}
                 required={required}
                 role="combobox"
+                aria-label={ariaLabel}
+                aria-labelledby={ariaLabelledby}
+                aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? helperId : undefined)}
                 aria-autocomplete="list"
                 aria-expanded={isOpen}
                 aria-haspopup="listbox"
@@ -247,7 +259,7 @@ export function Autocomplete({
                   aria-label="Clear input"
                   tabIndex={-1}
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d={xIcon} />
                   </svg>
                 </button>
@@ -291,6 +303,7 @@ export function Autocomplete({
                   data-selected={selectedValue === item.value ? 'true' : undefined}
                   data-active={activeIndex === index ? 'true' : undefined}
                   aria-selected={selectedValue === item.value || undefined}
+                  aria-disabled={item.disabled || undefined}
                   onMouseDown={(e) => {
                     e.preventDefault()
                     selectItem(index)
@@ -310,7 +323,7 @@ export function Autocomplete({
           )}
         </div>
         {(errorMessage || description) && (
-          <div className="autocomplete-helper">
+          <div className="autocomplete-helper" id={helperId}>
             {errorMessage ? (
               <span className="autocomplete-error">{errorMessage}</span>
             ) : description ? (

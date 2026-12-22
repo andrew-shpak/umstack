@@ -7,6 +7,7 @@ import {
   getDatePickerMonthTitle,
   getDatePickerWeekdayLabels,
   getMonthStart,
+  mergeAriaIds,
   parseDatePickerValue,
   xIcon,
 } from '@umstack/core'
@@ -15,6 +16,9 @@ import { useState, useRef, useCallback, useEffect, useId, type Ref } from 'react
 import { mergeRefs } from './merge-refs.js'
 
 export interface DatePickerProps {
+  'aria-label'?: string
+  'aria-labelledby'?: string
+  'aria-describedby'?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -39,7 +43,7 @@ export interface DatePickerProps {
 }
 
 const CALENDAR_ICON = (
-  <svg className="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg aria-hidden="true" className="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="3" y="4" width="18" height="18" rx="2" />
     <line x1="16" y1="2" x2="16" y2="6" />
     <line x1="8" y1="2" x2="8" y2="6" />
@@ -48,6 +52,9 @@ const CALENDAR_ICON = (
 )
 
 export function DatePicker({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   variant,
   color,
   size,
@@ -71,6 +78,8 @@ export function DatePicker({
   onValueChange,
 }: DatePickerProps) {
   const autoId = useId()
+  const inputId = `date-picker-input-${autoId}`
+  const helperId = `date-picker-helper-${autoId}`
   const popoverId = `date-picker-popover-${autoId}`
   const anchorName = `--date-picker-anchor-${autoId}`
   const wrapperRef = useRef<HTMLDivElement>(null)
@@ -145,7 +154,7 @@ export function DatePicker({
   const weekdayLabels = isOpen ? getDatePickerWeekdayLabels() : []
   const calendarDays = isOpen ? getDatePickerDays(displayedMonth, selectedDate, minDate, maxDate) : []
 
-  const labelEl = label ? <label className="date-picker-label">{label}</label> : null
+  const labelEl = label ? <label className="date-picker-label" htmlFor={inputId}>{label}</label> : null
 
   return (
     <div
@@ -173,6 +182,7 @@ export function DatePicker({
           <div className="date-picker-field">
             <input type="hidden" name={name} value={resolvedValue} />
             <input
+              id={inputId}
               className="date-picker-input"
               type="text"
               value={resolvedValue}
@@ -181,6 +191,9 @@ export function DatePicker({
               readOnly
               required={required}
               autoComplete="off"
+              aria-label={ariaLabel}
+              aria-labelledby={ariaLabelledby}
+              aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? helperId : undefined)}
               aria-invalid={isInvalid || undefined}
               onClick={toggleOpen}
             />
@@ -194,7 +207,7 @@ export function DatePicker({
                   onMouseDown={(e) => { e.preventDefault(); e.stopPropagation() }}
                   onClick={(e) => { e.stopPropagation(); clearDate() }}
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d={xIcon} />
                   </svg>
                 </button>
@@ -221,6 +234,7 @@ export function DatePicker({
           className="date-picker-popover"
           popover="manual"
           role="dialog"
+          aria-label={label ? `${label} calendar` : 'Calendar'}
           style={{ positionAnchor: anchorName } as React.CSSProperties}
         >
           <div className="date-picker-calendar">
@@ -277,7 +291,7 @@ export function DatePicker({
         </div>
 
         {(errorMessage || description) && (
-          <div className="date-picker-helper">
+          <div className="date-picker-helper" id={helperId}>
             {errorMessage ? (
               <span className="date-picker-error">{errorMessage}</span>
             ) : description ? (

@@ -57,7 +57,7 @@ export function Alert({
       data-dismissing={dismissing ? 'true' : undefined}
       onAnimationEnd={handleAnimationEnd}
     >
-      {icon && <span className="alert-icon">{icon}</span>}
+      {icon && <span className="alert-icon" aria-hidden="true">{icon}</span>}
       <div className="alert-body">
         {title && <div className="alert-title">{title}</div>}
         {children && <div className="alert-description">{children}</div>}
@@ -69,7 +69,7 @@ export function Alert({
           aria-label="Dismiss"
           onClick={handleDismiss}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <path d={xIcon} />
           </svg>
         </button>

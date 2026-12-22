@@ -127,7 +127,7 @@ export function Textarea({
       tabIndex={-1}
       onClick={handleClear}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         <path d={xIcon} />
       </svg>
     </button>

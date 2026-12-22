@@ -90,6 +90,7 @@ export function TableColumn({
       data-pinned={pinned}
       data-sortable={sortable ? '' : undefined}
       data-sort-direction={sortDirection}
+      aria-sort={sortDirection === 'asc' ? 'ascending' : sortDirection === 'desc' ? 'descending' : undefined}
     >
       {children}
     </th>

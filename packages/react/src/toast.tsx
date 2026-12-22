@@ -64,18 +64,20 @@ export function Toast({
       data-color={color}
       data-exiting={exiting ? 'true' : undefined}
     >
-      {icon && <span className="toast-icon">{icon}</span>}
+      {icon && <span className="toast-icon" aria-hidden="true">{icon}</span>}
       <div className="toast-body">
         {title && <div className="toast-title">{title}</div>}
         {children && <div className="toast-description">{children}</div>}
       </div>
       {closeable && (
         <button
+          type="button"
           className="toast-close"
           aria-label="Dismiss"
           onClick={onClose}
         >
           <svg
+            aria-hidden="true"
             width="1em"
             height="1em"
             viewBox="0 0 24 24"

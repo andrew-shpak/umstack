@@ -104,10 +104,10 @@ export function NavbarMenuToggle({
       type="button"
       className={cls('navbar-toggle', className)}
       aria-label="Toggle navigation"
-      aria-expanded={isOpen || undefined}
+      aria-expanded={Boolean(isOpen)}
       onClick={handleClick}
     >
-      {children ?? <span className="navbar-toggle-icon">{'\u2630'}</span>}
+      {children ?? <span className="navbar-toggle-icon" aria-hidden="true">{'\u2630'}</span>}
     </button>
   )
 }

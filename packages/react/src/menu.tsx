@@ -1,6 +1,6 @@
 import '@umstack/core/css/menu'
 import { cls } from '@umstack/core'
-import type { ReactNode, Ref, MouseEventHandler } from 'react'
+import { useId, type ReactNode, type Ref, type MouseEventHandler } from 'react'
 
 export interface MenuProps {
   'aria-label'?: string
@@ -65,14 +65,15 @@ export function MenuItem({
       ref={ref}
       className={cls('menu-item', className)}
       role="menuitem"
+      aria-disabled={disabled || undefined}
       tabIndex={disabled ? -1 : 0}
       data-active={active ? 'true' : undefined}
       data-selected={selected ? 'true' : undefined}
       data-disabled={disabled ? 'true' : undefined}
       data-danger={danger ? 'true' : undefined}
-      onClick={onClick}
+      onClick={disabled ? undefined : onClick}
     >
-      {icon && <span className="menu-item-icon">{icon}</span>}
+      {icon && <span className="menu-item-icon" aria-hidden="true">{icon}</span>}
       <span className="menu-item-content">
         {children}
         {description && <span className="menu-item-description">{description}</span>}
@@ -93,9 +94,14 @@ export function MenuSection({
   className,
   children,
 }: MenuSectionProps) {
+  const titleId = useId()
   return (
-    <div className={cls('menu-section', className)} role="group">
-      {title && <div className="menu-section-title">{title}</div>}
+    <div
+      className={cls('menu-section', className)}
+      role="group"
+      aria-labelledby={title ? titleId : undefined}
+    >
+      {title && <div id={titleId} className="menu-section-title">{title}</div>}
       {children}
     </div>
   )
