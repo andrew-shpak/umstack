@@ -241,10 +241,8 @@ test('built stdio executable serves the bundled catalog from an unrelated workin
     const found = await client.callTool({ name: 'get_component', arguments: { slug: 'pagination', framework: 'remix' } })
     assert.notEqual(found.isError, true, textContent(found))
     assert.equal(JSON.parse(textContent(found)).implementation.importPath, '@umstack/remix/pagination')
-    for (const framework of ['react', 'angular']) {
-      const unavailable = await client.callTool({ name: 'get_component', arguments: { slug: 'pagination', framework } })
-      assert.equal(unavailable.isError, true)
-    }
+    const unavailable = await client.callTool({ name: 'get_component', arguments: { slug: 'counter', framework: 'react' } })
+    assert.equal(unavailable.isError, true)
     const searchInputs = await client.callTool({
       name: 'list_components', arguments: { query: 'search-input', framework: 'angular' },
     })

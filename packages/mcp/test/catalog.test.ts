@@ -7,13 +7,13 @@ const root = new URL('../../../', import.meta.url)
 const catalog: Catalog = JSON.parse(await readFile(new URL('../dist/catalog.json', import.meta.url), 'utf8'))
 
 test('catalog exposes real adapter coverage rather than the legacy CLI or planned entries', () => {
-  const pagination = catalog.components.find(component => component.slug === 'pagination')!
-  assert.deepEqual(Object.keys(pagination.implementations).sort(), ['remix', 'solid', 'svelte', 'vue', 'web'])
-  assert.equal(catalog.components.some(component => component.slug === 'counter'), false)
-  assert.equal(catalog.components.some(component => component.slug === 'floating-action'), false)
+  for (const component of catalog.components) {
+    assert.equal(Object.keys(component.implementations).length, 7, component.slug)
+  }
+  assert.equal(catalog.components.some(component => component.slug === 'floating-action'), true)
+  // The CLI template and the Chip-based demo are not adapter exports.
+  assert.equal(catalog.components.some(component => ['counter', 'tag'].includes(component.slug)), false)
   assert.equal(new Set(catalog.components.map(component => component.slug)).size, catalog.components.length)
-  const buttons = catalog.components.find(component => component.slug === 'button-group')!
-  assert.equal(Object.keys(buttons.implementations).length, 7)
 })
 
 test('all generated public imports exist and source payloads are exact repository text', async () => {
