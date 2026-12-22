@@ -84,6 +84,7 @@ export function DatePicker({
   const anchorName = `--date-picker-anchor-${autoId}`
   const wrapperRef = useRef<HTMLDivElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const isControlled = controlledValue !== undefined
   const [internalValue, setInternalValue] = useState(defaultValue ?? '')
@@ -131,6 +132,8 @@ export function DatePicker({
     if (!isControlled) setInternalValue(val)
     setDisplayedMonth(getMonthStart(date))
     setIsOpen(false)
+    // The activated day button leaves the page with the calendar.
+    inputRef.current?.focus()
     onValueChange?.(val)
   }, [isControlled, onValueChange])
 
@@ -183,6 +186,7 @@ export function DatePicker({
             <input type="hidden" name={name} value={resolvedValue} />
             <input
               id={inputId}
+              ref={inputRef}
               className="date-picker-input"
               type="text"
               value={resolvedValue}
@@ -277,10 +281,8 @@ export function DatePicker({
                     data-disabled={day.disabled ? 'true' : undefined}
                     disabled={day.disabled || disabled}
                     aria-label={day.key}
-                    onMouseDown={(e) => {
-                      e.preventDefault()
-                      selectDate(day.date)
-                    }}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => selectDate(day.date)}
                   >
                     {day.label}
                   </button>

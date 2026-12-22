@@ -304,10 +304,8 @@ export function Autocomplete({
                   data-active={activeIndex === index ? 'true' : undefined}
                   aria-selected={selectedValue === item.value || undefined}
                   aria-disabled={item.disabled || undefined}
-                  onMouseDown={(e) => {
-                    e.preventDefault()
-                    selectItem(index)
-                  }}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => selectItem(index)}
                 >
                   <span className="autocomplete-item-content">
                     {item.label}
