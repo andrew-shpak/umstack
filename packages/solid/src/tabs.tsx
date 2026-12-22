@@ -153,6 +153,7 @@ export function Tab(props: TabProps) {
     if (newIndex !== undefined) {
       e.preventDefault()
       const newTab = tabs[newIndex]
+      if (!newTab) return
       newTab.focus()
       const key = newTab.dataset.key
       if (key) ctx?.selectTab(key)

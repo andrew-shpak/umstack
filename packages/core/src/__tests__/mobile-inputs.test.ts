@@ -86,7 +86,7 @@ describe('mobile form and picker CSS contracts', () => {
     for (const [name, selector] of [
       ['number-input', '.number-input-stepper {'], ['input', '.input-clear-btn'],
       ['search-input', '.search-input-clear'], ['upload', '.upload-file-remove'],
-    ]) {
+    ] as const) {
       const rule = block(coarse(name), selector)
       expect(rule).toContain('min-inline-size: 2.75rem;')
       expect(rule).toContain('min-block-size: 2.75rem;')

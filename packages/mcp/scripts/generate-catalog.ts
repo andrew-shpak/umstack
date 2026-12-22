@@ -22,13 +22,14 @@ async function collectSources(entry: string): Promise<SourceFile[]> {
   const promise = (async () => {
     const files = new Map<string, SourceFile>()
     const queue = [entry]
-    for (let cursor = 0; cursor < queue.length; cursor++) {
-      const path = queue[cursor]
+    // Array iteration also visits paths pushed while the loop runs.
+    for (const path of queue) {
       if (files.has(path)) continue
       const content = await read(path)
       files.set(path, { path: relative(root, path).split(sep).join('/'), content })
       for (const match of content.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g)) {
-        if (match[1].startsWith('.')) queue.push(await resolveComponentModule(path, match[1]))
+        const specifier = match[1]
+        if (specifier?.startsWith('.')) queue.push(await resolveComponentModule(path, specifier))
       }
     }
     return [...files.values()]

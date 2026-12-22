@@ -74,7 +74,7 @@ describe('Button native form semantics', () => {
       const submitter = (event as SubmitEvent).submitter as HTMLButtonElement
       submitted.push(`${new FormData(form).get('title')}:${submitter.name}=${submitter.value}`)
     })
-    const [preview, publish] = Array.from(container.querySelectorAll('button'))
+    const [preview, publish] = Array.from(container.querySelectorAll('button')) as [HTMLButtonElement, HTMLButtonElement]
     preview.click()
     expect(submitted).toEqual([])
     publish.click()
@@ -101,7 +101,7 @@ describe('ButtonGroup', () => {
     </ButtonGroup>)
     const group = container.querySelector('.btn-group')!
     expect(group.getAttribute('role')).toBe('group')
-    const [a, b] = Array.from(container.querySelectorAll('button'))
+    const [a, b] = Array.from(container.querySelectorAll('button')) as [HTMLButtonElement, HTMLButtonElement]
     expect([a.dataset.variant, a.dataset.color, a.dataset.size, a.dataset.radius]).toEqual(['bordered', 'primary', 'sm', 'full'])
     expect([b.dataset.variant, b.dataset.color, b.dataset.size, b.dataset.radius]).toEqual(['solid', 'primary', 'lg', 'full'])
   })
@@ -126,7 +126,7 @@ describe('Table accessibility and empty state', () => {
       </TableRow></TableHeader>
     </Table>
     const container = mount(header('asc'))
-    const [name, role] = Array.from(container.querySelectorAll('th'))
+    const [name, role] = Array.from(container.querySelectorAll('th')) as [HTMLTableCellElement, HTMLTableCellElement]
     expect(name.getAttribute('aria-sort')).toBe('ascending')
     expect(role.hasAttribute('aria-sort')).toBe(false)
     rerender(header('desc'))

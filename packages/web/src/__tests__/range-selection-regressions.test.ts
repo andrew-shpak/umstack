@@ -27,7 +27,7 @@ describe('native range and selection state', () => {
     const inputs = [...form.querySelectorAll('input')]
     const labels = [...form.querySelectorAll('label')]
     expect(labels.map(label => label.control)).toEqual(inputs)
-    expect(inputs[0].id).not.toBe(inputs[1].id)
+    expect(inputs[0]!.id).not.toBe(inputs[1]!.id)
   })
 
   it('preserves a slider edit and focus when its presentation changes', () => {
@@ -116,10 +116,10 @@ describe('native range and selection state', () => {
     const inputs = [...form.querySelectorAll('input')]
     const onChange = vi.fn()
     group.addEventListener('um-change', onChange)
-    inputs[1].click()
+    inputs[1]!.click()
     group.setAttribute('color', 'danger')
-    radios[0].setAttribute('description', 'First option')
-    radios[1].setAttribute('size', 'lg')
+    radios[0]!.setAttribute('description', 'First option')
+    radios[1]!.setAttribute('size', 'lg')
     expect(inputs.map(input => input.checked)).toEqual([false, true])
     expect(new FormData(form).getAll('choice')).toEqual(['b'])
     expect(onChange).toHaveBeenCalledTimes(1)
@@ -177,7 +177,7 @@ describe('native range and selection state', () => {
     input.value = '20'
     input.dispatchEvent(new Event('input', { bubbles: true }))
     expect(onChange).toHaveBeenCalledOnce()
-    expect(onChange.mock.calls[0][0].detail).toEqual({ value: 20 })
+    expect(onChange.mock.calls[0]![0].detail).toEqual({ value: 20 })
   })
 
   it('keeps rich switch label content and the native input across reconnects', () => {
@@ -246,7 +246,7 @@ describe('native range and selection state', () => {
   it('treats a radio-group value attribute as the reset default and ignores disabled selection', () => {
     const form = mount('<um-radio-group name="choice" value="a"><um-radio value="a">A</um-radio><um-radio value="b">B</um-radio></um-radio-group>')
     const inputs = [...form.querySelectorAll('input')]
-    inputs[1].click()
+    inputs[1]!.click()
     expect(new FormData(form).getAll('choice')).toEqual(['b'])
     form.reset()
     expect(inputs.map(input => input.checked)).toEqual([true, false])

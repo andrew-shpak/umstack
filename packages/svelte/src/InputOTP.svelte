@@ -36,7 +36,7 @@
     const digit = target.value
 
     if (digit && !/^\d$/.test(digit)) {
-      target.value = cells()[index]
+      target.value = cells()[index] ?? ''
       return
     }
 

@@ -57,7 +57,7 @@ export class UmDateInput extends HTMLElement {
   set isDateUnavailable(value: DateFieldOptions['isDateUnavailable']) { this._predicate = value; if (this._state) this._patch() }
   checkValidity() { return this._proxy?.checkValidity() ?? true }
   reportValidity() { return this._proxy?.reportValidity() ?? true }
-  focus(options?: FocusOptions) { this._segments?.querySelector<HTMLInputElement>('input')?.focus(options) }
+  override focus(options?: FocusOptions) { this._segments?.querySelector<HTMLInputElement>('input')?.focus(options) }
 
   protected _options(): DateFieldOptions {
     let unavailableDates: string[] = []

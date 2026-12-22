@@ -33,7 +33,7 @@ export function dateCalendar(locale?: string, calendar?: CalendarIdentifier) {
 }
 export function calendarDate(value?: string | null, locale?: string, calendar?: CalendarIdentifier): CalendarDate | undefined {
   const date = parseDateValue(value)
-  if (date) return toCalendar(toCalendarDate(date), dateCalendar(locale, calendar))
+  return date ? toCalendar(toCalendarDate(date), dateCalendar(locale, calendar)) : undefined
 }
 export function currentDate(locale?: string, calendar?: CalendarIdentifier): CalendarDate {
   return toCalendar(today(getLocalTimeZone()), dateCalendar(locale, calendar))

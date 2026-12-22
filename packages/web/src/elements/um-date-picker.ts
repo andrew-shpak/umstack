@@ -4,21 +4,21 @@ import { UmDateInput } from './um-date-input.js'
 import type { UmCalendar } from './um-calendar.js'
 
 export class UmDatePicker extends UmDateInput {
-  static observedAttributes = [...UmDateInput.observedAttributes, 'first-day-of-week', 'visible-months', 'fixed-weeks', 'show-month-and-year-pickers']
+  static override observedAttributes = [...UmDateInput.observedAttributes, 'first-day-of-week', 'visible-months', 'fixed-weeks', 'show-month-and-year-pickers']
   private _popover: HTMLDivElement | undefined
   private _calendar: UmCalendar | undefined
   private _selector: HTMLButtonElement | undefined
   private _opened = false
 
-  disconnectedCallback() {
+  override disconnectedCallback() {
     super.disconnectedCallback()
     this._opened = false
   }
-  protected _changed(value: string) {
+  protected override _changed(value: string) {
     if (!value) this._close(false)
     super._changed(value)
   }
-  protected _build() {
+  protected override _build() {
     super._build()
     const selector = this._selector = document.createElement('button')
     selector.type = 'button'
@@ -80,7 +80,7 @@ export class UmDatePicker extends UmDateInput {
     })
     this._wrapper!.append(popover)
   }
-  protected _patch() {
+  protected override _patch() {
     super._patch()
     if (!this._calendar || !this._selector) return
     const options = this._options()

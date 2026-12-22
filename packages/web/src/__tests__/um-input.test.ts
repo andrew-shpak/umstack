@@ -41,6 +41,6 @@ describe('UmInput validation', () => {
     el.querySelector('button')!.click()
     expect(el.querySelector('input')!.value).toBe('')
     expect(change).toHaveBeenCalledOnce()
-    expect((change.mock.calls[0][0] as CustomEvent).detail.value).toBe('')
+    expect((change.mock.calls[0]![0] as CustomEvent).detail.value).toBe('')
   })
 })

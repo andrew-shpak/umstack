@@ -126,8 +126,8 @@ describe('UMSystem style parity: button recipe source', () => {
   })
 
   it('renders solid, shadow and hovered ghost danger on danger-600/300 with white text', () => {
-    const light = new Map([...block(theme, ':where(:root, [data-theme="light"], .light)').matchAll(/(--um-[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]))
-    const dark = new Map([...block(theme, ':where([data-theme="dark"], .dark)').matchAll(/(--um-[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]))
+    const light = new Map([...block(theme, ':where(:root, [data-theme="light"], .light)').matchAll(/(--um-[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2]!.trim()]))
+    const dark = new Map([...block(theme, ':where([data-theme="dark"], .dark)').matchAll(/(--um-[\w-]+)\s*:\s*([^;]+);/g)].map(m => [m[1], m[2]!.trim()]))
     expect(light.get('--um-danger-solid')).toBe('var(--um-danger-600)')
     expect(dark.get('--um-danger-solid')).toBe('var(--um-danger-300)')
     expect(light.get('--um-danger-solid-foreground')).toBe('hsl(0 0% 100%)')
@@ -183,7 +183,7 @@ describe('UMSystem style parity: field family source', () => {
       const inside = declaration(block(source, `.${field}-wrapper[data-label-placement="inside"] .${field}-label {`), 'color')
       if (inside !== 'var(--um-foreground-600)') offenders.push(`${field} inside label: ${inside}`)
       for (const match of source.matchAll(/(?:&::placeholder|&\.select-placeholder)\s*\{([^}]*)\}/g)) {
-        const color = declaration(match[1], 'color')
+        const color = declaration(match[1]!, 'color')
         if (color !== 'var(--um-foreground-600)') offenders.push(`${field} placeholder: ${color}`)
       }
       if (source.includes(`.${field}-description {`)) {
@@ -205,7 +205,7 @@ describe('UMSystem style parity: field family source', () => {
       const invalid = [...source.matchAll(/([^{}]*invalid[^{}]*-label)\s*\{([^}]*)\}/g)]
       if (invalid.length === 0) offenders.push(`${field}: no invalid label rule`)
       for (const match of invalid) {
-        const color = declaration(match[2], 'color')
+        const color = declaration(match[2]!, 'color')
         if (color !== 'var(--um-danger-700)') offenders.push(`${field} invalid label: ${color}`)
       }
     }

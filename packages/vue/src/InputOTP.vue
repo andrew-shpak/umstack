@@ -31,7 +31,7 @@ function onInput(index: number, event: Event) {
   const digit = target.value
 
   if (digit && !/^\d$/.test(digit)) {
-    target.value = cells.value[index]
+    target.value = cells.value[index] ?? ''
     return
   }
 

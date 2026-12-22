@@ -2,7 +2,7 @@ import '@umstack/core/css/drawer'
 import { UmDialogBase } from './dialog.js'
 
 export class UmDrawer extends UmDialogBase {
-  protected get kind(): 'drawer' { return 'drawer' }
+  protected override get kind(): 'drawer' { return 'drawer' }
 }
 
 export class UmDrawerHeader extends HTMLElement {

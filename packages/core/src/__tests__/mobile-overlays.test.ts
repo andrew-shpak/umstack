@@ -77,7 +77,7 @@ describe('mobile overlay presentation contracts', () => {
     for (const [name, selector] of [
       ['modal', '.modal-close-btn'], ['drawer', '.drawer-close'],
       ['toast', '.toast-close'], ['dropdown', '.dropdown-item'],
-    ]) {
+    ] as const) {
       const rules = block(css(name), '@media (pointer: coarse)')
       expect(block(rules, selector)).toContain('min-block-size: 2.75rem;')
     }

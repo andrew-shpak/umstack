@@ -44,8 +44,8 @@ describe('Button', () => {
     button.click()
     expect(first).not.toHaveBeenCalled()
     expect(latest).toHaveBeenCalledOnce()
-    expect(latest.mock.calls[0][0]).toBeInstanceOf(MouseEvent)
-    expect(latest.mock.calls[0][0].target).toBe(button)
+    expect(latest.mock.calls[0]![0]).toBeInstanceOf(MouseEvent)
+    expect(latest.mock.calls[0]![0].target).toBe(button)
 
     root.render(<Button disabled mix={on('click', latest)}>Save</Button>)
     root.flush()
@@ -119,7 +119,7 @@ describe('Link', () => {
     expect(link.target).toBe('_blank')
     expect(link.rel).toBe('noreferrer')
     expect(link.querySelector('.link-icon')!.getAttribute('aria-hidden')).toBe('true')
-    expect(container.querySelectorAll('a')[1].querySelector('.link-icon')).toBeNull()
+    expect(container.querySelectorAll('a')[1]!.querySelector('.link-icon')).toBeNull()
   })
 })
 

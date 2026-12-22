@@ -100,7 +100,7 @@ describe('UmTextarea', () => {
     textarea.dispatchEvent(new Event('input', { bubbles: true }))
 
     expect(handler).toHaveBeenCalledTimes(1)
-    expect(handler.mock.calls[0][0].detail).toEqual({ value: 'test' })
+    expect(handler.mock.calls[0]![0].detail).toEqual({ value: 'test' })
 
     el.remove()
   })

@@ -25,7 +25,7 @@ function block(source: string, selector: string): string {
 
 function tokens(source: string): Map<string, string> {
   return new Map([...source.matchAll(/(--um-[\w-]+)\s*:\s*([^;]+);/g)]
-    .map(match => [match[1], match[2].trim()]))
+    .map(match => [match[1]!, match[2]!.trim()]))
 }
 
 const light = tokens(block(theme, ':where(:root, [data-theme="light"], .light)'))
@@ -37,7 +37,7 @@ describe('UMSystem presentation contracts', () => {
     const missing: string[] = []
     for (const filename of componentFiles) {
       for (const reference of readCss(filename).matchAll(/var\((--um-[\w-]+)/g)) {
-        if (!defined.has(reference[1])) missing.push(`${filename}: ${reference[1]}`)
+        if (!defined.has(reference[1]!)) missing.push(`${filename}: ${reference[1]}`)
       }
     }
     expect([...new Set(missing)]).toEqual([])
@@ -100,7 +100,7 @@ describe('UMSystem presentation contracts', () => {
     const definitions = tokens(animations)
     const keyframes = new Set([...animations.matchAll(/@keyframes\s+([\w-]+)/g)].map(match => match[1]))
     const references = new Set(componentFiles.flatMap(filename =>
-      [...readCss(filename).matchAll(/var\((--um-animation-[\w-]+)/g)].map(match => match[1])))
+      [...readCss(filename).matchAll(/var\((--um-animation-[\w-]+)/g)].map(match => match[1]!)))
     expect(references.size).toBeGreaterThan(0)
     for (const name of references) expect(definitions.has(name), name).toBe(true)
     for (const [name, value] of definitions) {

@@ -32,7 +32,7 @@ it('retains indexed OTP inputs and applies a controlled update in the next batch
   const [value, setValue] = createSignal('')
   const notify = vi.fn((next: string) => setValue(next))
   disposers.push(render(() => <InputOTP length={length()} value={value()} onChange={notify} />, host))
-  const [first, second] = host.querySelectorAll('input')
+  const [first, second] = Array.from(host.querySelectorAll('input')) as [HTMLInputElement, HTMLInputElement]
   expect(first.inputMode).toBe('numeric')
   expect(first.maxLength).toBe(1)
 
@@ -49,5 +49,5 @@ it('retains indexed OTP inputs and applies a controlled update in the next batch
   expect(fields).toHaveLength(3)
   expect(fields[0]).toBe(first)
   expect(first.value).toBe('4')
-  expect(fields[2].getAttribute('aria-label')).toBe('Digit 3 of 3')
+  expect(fields[2]!.getAttribute('aria-label')).toBe('Digit 3 of 3')
 })

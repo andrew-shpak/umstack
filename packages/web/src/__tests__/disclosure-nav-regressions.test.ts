@@ -235,7 +235,7 @@ describe('UmAccordion regressions', () => {
 
   it('removes disabled summaries from the tab order and reverts disabled toggles', async () => {
     const host = mount(ACCORDION)
-    const [, locked] = triggers(host)
+    const locked = triggers(host)[1]!
     expect(locked.getAttribute('tabindex')).toBe('-1')
     expect(locked.getAttribute('aria-disabled')).toBe('true')
     const click = new MouseEvent('click', { bubbles: true, cancelable: true })
@@ -252,7 +252,7 @@ describe('UmAccordion regressions', () => {
 
   it('moves focus between enabled triggers with arrows, Home and End', () => {
     const host = mount(ACCORDION)
-    const [first, , last] = triggers(host)
+    const [first, , last] = triggers(host) as [HTMLElement, HTMLElement, HTMLElement]
     first.focus()
     expect(key(first, 'ArrowDown').defaultPrevented).toBe(true)
     expect(document.activeElement).toBe(last)
@@ -278,7 +278,7 @@ describe('UmAccordion regressions', () => {
       <um-accordion-item title="Outer B">Outer B body</um-accordion-item>
     </um-accordion>`)
     const details = Array.from(host.querySelectorAll('details'))
-    const [outerA, innerA, innerB, outerB] = details
+    const [outerA, innerA, innerB, outerB] = details as [HTMLDetailsElement, HTMLDetailsElement, HTMLDetailsElement, HTMLDetailsElement]
     const open = (el: HTMLDetailsElement) => { el.open = true; el.dispatchEvent(new Event('toggle')) }
     open(outerA)
     open(innerA)

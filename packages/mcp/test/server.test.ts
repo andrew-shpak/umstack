@@ -132,7 +132,7 @@ test('repeated guide searches reuse normalized catalog text', async () => {
 })
 
 test('independent servers keep search metadata and implementation source scoped to their catalogs', async () => {
-  const component = catalog.components[0]
+  const component = catalog.components[0]!
   const { slug, implementations: { remix } } = component
   assert.ok(remix)
   const replacementSource = 'export function Pagination() { return "replacement pagination" }'
@@ -144,7 +144,7 @@ test('independent servers keep search metadata and implementation source scoped 
       implementations: {
         remix: {
           ...remix,
-          files: [{ ...remix.files[0], content: replacementSource }],
+          files: [{ ...remix.files[0]!, content: replacementSource }],
         },
       },
     }],
@@ -204,23 +204,25 @@ test('guides, setup, and resources return catalog content through MCP', async ()
     const guides = await client.callTool({ name: 'list_guides', arguments: { query: 'accessible' } })
     assert.deepEqual(JSON.parse(textContent(guides)), [{ slug: 'pagination', title: 'Pagination contract' }])
     const guide = await client.callTool({ name: 'get_guide', arguments: { slug: 'pagination' } })
-    assert.equal(JSON.parse(textContent(guide)).content, catalog.guides[0].content)
+    assert.equal(JSON.parse(textContent(guide)).content, catalog.guides[0]!.content)
     const missing = await client.callTool({ name: 'get_guide', arguments: { slug: '../../etc/passwd' } })
     assert.equal(missing.isError, true)
 
     const listed = await client.listResources()
     assert.equal(listed.resources.length, 1 + frameworkIds.length + catalog.guides.length)
     const summary = await client.readResource({ uri: 'umstack://catalog' })
-    const summaryText = summary.contents[0]
+    const summaryText = summary.contents[0]!
     assert.ok('text' in summaryText)
     assert.ok(!summaryText.text.includes(source))
     assert.equal(JSON.parse(summaryText.text).components[0].slug, 'pagination')
     const setupResource = await client.readResource({ uri: 'umstack://setup/remix' })
-    assert.ok('text' in setupResource.contents[0])
-    assert.equal(JSON.parse(setupResource.contents[0].text).setup, 'Install @umstack/remix')
+    const setupContent = setupResource.contents[0]!
+    assert.ok('text' in setupContent)
+    assert.equal(JSON.parse(setupContent.text).setup, 'Install @umstack/remix')
     const guideResource = await client.readResource({ uri: 'umstack://guide/pagination' })
-    assert.ok('text' in guideResource.contents[0])
-    assert.equal(guideResource.contents[0].text, catalog.guides[0].content)
+    const guideContent = guideResource.contents[0]!
+    assert.ok('text' in guideContent)
+    assert.equal(guideContent.text, catalog.guides[0]!.content)
     await assert.rejects(() => client.readResource({ uri: 'umstack://guide/missing' }))
   })
 })

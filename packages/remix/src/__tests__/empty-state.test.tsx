@@ -76,7 +76,7 @@ describe('EmptyState', () => {
     const text = '<img src=x onerror=alert(1)>'
     const container = mount(<div><EmptyState title={text} description={text} /><EmptyState title="No messages" /></div>)
     const sections = [...container.querySelectorAll('section')]
-    expect(sections[0].getAttribute('aria-labelledby')).not.toBe(sections[1].getAttribute('aria-labelledby'))
+    expect(sections[0]!.getAttribute('aria-labelledby')).not.toBe(sections[1]!.getAttribute('aria-labelledby'))
     expect(container.querySelector('h3')!.textContent).toBe(text)
     expect(container.querySelector('p')!.textContent).toBe(text)
     expect(container.querySelector('img')).toBeNull()

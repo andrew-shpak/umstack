@@ -115,7 +115,7 @@ export function renderGettingStarted(container: HTMLElement): void {
     [t.vanilla, '@umstack/web'], ['Remix 3', '@umstack/remix'],
     ['React', '@umstack/react'], ['Vue', '@umstack/vue'],
     ['Svelte', '@umstack/svelte'], ['Solid', '@umstack/solid'], ['Angular', '@umstack/angular'],
-  ]
+  ] as const
   container.append(el('article', { className: 'getting-started' },
     el('header', null,
       el('a', { href: '#', className: 'getting-started-link' }, t.back),

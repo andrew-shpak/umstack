@@ -69,7 +69,7 @@ it('prioritizes custom fallback content and labels decorative avatars only once'
   const container = mount(<div><Avatar name="Named" fallback={<strong>Custom</strong>} alt="Portrait" /><Avatar decorative name="Hidden" /><Avatar /></div>)
   expect(container.querySelector('.avatar-fallback strong')!.textContent).toBe('Custom')
   expect(container.querySelector('[aria-label="Portrait"]')!.getAttribute('role')).toBe('img')
-  expect(container.querySelectorAll('.avatar')[1].getAttribute('aria-hidden')).toBe('true')
+  expect(container.querySelectorAll('.avatar')[1]!.getAttribute('aria-hidden')).toBe('true')
   expect(container.querySelector('.avatar-icon svg')).toBeTruthy()
 })
 

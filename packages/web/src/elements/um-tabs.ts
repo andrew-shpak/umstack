@@ -263,6 +263,7 @@ export class UmTabs extends HTMLElement {
     if (newIndex === undefined) return
     e.preventDefault()
     const newTab = tabs[newIndex]
+    if (!newTab) return
     newTab.focus()
     if (this.getAttribute('keyboard-activation') !== 'manual') this._select(newTab)
   }

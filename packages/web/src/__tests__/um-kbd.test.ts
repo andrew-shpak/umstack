@@ -28,10 +28,10 @@ describe('UmKbd', () => {
     const kbd = el.querySelector('.kbd') as HTMLElement
     const abbrs = kbd.querySelectorAll('.kbd-abbr')
     expect(abbrs.length).toBe(2)
-    expect(abbrs[0].textContent).toBe('\u2318') // command
-    expect(abbrs[0].getAttribute('title')).toBe('Command')
-    expect(abbrs[1].textContent).toBe('\u21E7') // shift
-    expect(abbrs[1].getAttribute('title')).toBe('Shift')
+    expect(abbrs[0]!.textContent).toBe('\u2318') // command
+    expect(abbrs[0]!.getAttribute('title')).toBe('Command')
+    expect(abbrs[1]!.textContent).toBe('\u21E7') // shift
+    expect(abbrs[1]!.getAttribute('title')).toBe('Shift')
 
     el.remove()
   })
@@ -68,7 +68,7 @@ describe('UmKbd', () => {
 
     let abbrs = el.querySelectorAll('.kbd-abbr')
     expect(abbrs.length).toBe(1)
-    expect(abbrs[0].textContent).toBe('\u2318')
+    expect(abbrs[0]!.textContent).toBe('\u2318')
 
     el.setAttribute('keys', 'shift,ctrl')
     abbrs = el.querySelectorAll('.kbd-abbr')

@@ -142,9 +142,10 @@ export function Accordion(handle: Handle<AccordionProps & { setup?: AccordionSet
           else if (event.key === 'ArrowUp') next = (index + triggers.length - 1) % triggers.length
           else if (event.key === 'Home') next = 0
           else if (event.key === 'End') next = triggers.length - 1
-          if (next === undefined || !triggers[next]) return
+          const target = next === undefined ? undefined : triggers[next]
+          if (!target) return
           event.preventDefault()
-          triggers[next].focus()
+          target.focus()
         })]}
       >
         {children}

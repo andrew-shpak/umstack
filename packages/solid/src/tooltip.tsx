@@ -67,7 +67,7 @@ export function Tooltip(props: TooltipProps) {
   }
 
   createEffect(() => props.isDisabled, disabled => {
-    if (triggerEl && !disabled) return describeTooltipTrigger(triggerEl, id)
+    return triggerEl && !disabled ? describeTooltipTrigger(triggerEl, id) : undefined
   })
 
   onCleanup(() => clearTimeouts())

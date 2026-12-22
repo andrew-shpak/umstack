@@ -42,7 +42,7 @@ describe('Accordion keyed selection', () => {
     root.addEventListener('selection-change', changed)
     click(root, 'b')
     expect(changed).toHaveBeenCalledOnce()
-    expect((changed.mock.calls[0][0] as CustomEvent).detail).toEqual({ keys: ['b'] })
+    expect((changed.mock.calls[0]![0] as CustomEvent).detail).toEqual({ keys: ['b'] })
     expect(details(root, 'a').open).toBe(true)
     expect(details(root, 'b').open).toBe(false)
     root.selectedKeys = ['b']

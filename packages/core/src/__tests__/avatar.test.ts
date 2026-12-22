@@ -82,7 +82,9 @@ it('manages overflow attributes, count labels, mutations, and cleanup in AvatarG
   }
   const ignored = document.createElement('span')
   ignored.textContent = 'separator'
-  const [a, b, c] = ['A', 'B', 'C'].map(makeAvatar)
+  const a = makeAvatar('A')
+  const b = makeAvatar('B')
+  const c = makeAvatar('C')
   root.append(a, ignored, b, c, count)
   document.body.append(root)
 

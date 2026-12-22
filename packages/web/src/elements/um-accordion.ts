@@ -174,7 +174,7 @@ export class UmAccordion extends HTMLElement {
     else if (event.key === 'End') next = triggers.length - 1
     if (next === undefined) return
     event.preventDefault()
-    triggers[next].focus()
+    triggers[next]?.focus()
   }
 }
 

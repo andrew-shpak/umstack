@@ -18,7 +18,7 @@ describe('UmForm', () => {
     el.querySelector('input')!.value = 'person@example.com'
     el.form!.requestSubmit(el.querySelector('button')!)
     expect(submit).toHaveBeenCalledOnce()
-    expect(Object.fromEntries((submit.mock.calls[0][0] as CustomEvent).detail.data)).toEqual({ email: 'person@example.com', action: 'save' })
+    expect(Object.fromEntries((submit.mock.calls[0]![0] as CustomEvent).detail.data)).toEqual({ email: 'person@example.com', action: 'save' })
   })
   it('propagates cancellation to the native submit event', () => {
     const el = mount()

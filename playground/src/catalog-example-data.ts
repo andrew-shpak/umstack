@@ -7,8 +7,9 @@ export type CatalogKind =
   | 'checkbox-group' | 'pagination' | 'hooks'
 
 /** One set of sample content, so the framework demos stay comparable. */
-export const courses = ['Algebra', 'Biology', 'Chemistry', 'History']
-export const milestones: { title: string; time: string; description: string; color: SemanticColor }[] = [
+export const courses: [string, ...string[]] = ['Algebra', 'Biology', 'Chemistry', 'History']
+type Milestone = { title: string; time: string; description: string; color: SemanticColor }
+export const milestones: [Milestone, Milestone, Milestone] = [
   { title: 'Draft created', time: '1 September', description: 'The syllabus was added.', color: 'default' },
   { title: 'Approved', time: '5 September', description: 'The department approved the plan.', color: 'success' },
   { title: 'Enrollment opens', time: '12 September', description: 'Students can join.', color: 'primary' },

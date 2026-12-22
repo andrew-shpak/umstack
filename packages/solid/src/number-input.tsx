@@ -7,7 +7,7 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { createUniqueId, omit } from 'solid-js'
+import { createUniqueId } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 
 export interface NumberInputProps {
@@ -42,13 +42,6 @@ export interface NumberInputProps {
 
 export function NumberInput(props: NumberInputProps) {
   const fieldId = createUniqueId()
-  const others = omit(props, 'aria-label', 'aria-labelledby', 'aria-describedby',
-    'variant', 'color', 'size', 'radius', 'labelPlacement',
-    'name', 'value', 'min', 'max', 'step', 'placeholder',
-    'label', 'description', 'errorMessage',
-    'disabled', 'readOnly', 'required', 'hideStepper', 'fullWidth',
-    'class', 'startContent', 'endContent', 'onValueChange', 'ref'
-  )
 
   let inputEl: HTMLInputElement | undefined
 

@@ -138,10 +138,11 @@ export function Tabs(handle: Handle<TabsProps & { setup?: TabsSetup }>) {
       else if (event.key === (vertical ? 'ArrowUp' : rtl ? 'ArrowRight' : 'ArrowLeft')) next = (index + items.length - 1) % items.length
       else if (event.key === 'Home') next = 0
       else if (event.key === 'End') next = items.length - 1
-      if (next === undefined || !items[next]) return
+      const target = next === undefined ? undefined : items[next]
+      if (!target) return
       event.preventDefault()
-      items[next].focus()
-      if (current.keyboardActivation !== 'manual') select(items[next])
+      target.focus()
+      if (current.keyboardActivation !== 'manual') select(target)
     }),
   ]
 

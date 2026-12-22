@@ -35,12 +35,14 @@ export async function readComponentExports(barrel: string): Promise<ComponentExp
   const source = await readFile(barrel, 'utf8')
   const results: ComponentExport[] = []
   for (const match of source.matchAll(/^export\s+(?:\{([^}]+)\}|\*)\s+from\s+['"](\.[^'"]+)['"]/gm)) {
-    const file = await resolveComponentModule(barrel, match[2])
-    if (match[1] === undefined) {
+    const [, declarations, specifier] = match
+    if (specifier === undefined) continue
+    const file = await resolveComponentModule(barrel, specifier)
+    if (declarations === undefined) {
       results.push(...await readComponentExports(file))
       continue
     }
-    for (const declaration of match[1].split(',')) {
+    for (const declaration of declarations.split(',')) {
       const item = declaration.trim()
       if (item.startsWith('type ')) continue
       const exportName = item.split(/\s+as\s+/).at(-1)!
@@ -48,7 +50,8 @@ export async function readComponentExports(barrel: string): Promise<ComponentExp
     }
   }
   for (const match of source.matchAll(/^export\s+(?:class|function|const)\s+([A-Z]\w*)/gm)) {
-    results.push({ exportName: match[1], file: barrel })
+    const exportName = match[1]
+    if (exportName) results.push({ exportName, file: barrel })
   }
   return results
 }

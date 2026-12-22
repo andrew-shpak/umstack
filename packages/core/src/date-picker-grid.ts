@@ -18,7 +18,9 @@ export function formatDatePickerValue(date: Date): string {
 
 export function parseDatePickerValue(value?: string): Date | undefined {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined
-  const [year, month, day] = value.split('-').map(Number)
+  const year = Number(value.slice(0, 4))
+  const month = Number(value.slice(5, 7))
+  const day = Number(value.slice(8))
   const parsed = new Date(year, month - 1, day)
   return parsed.getFullYear() === year && parsed.getMonth() === month - 1 && parsed.getDate() === day
     ? parsed

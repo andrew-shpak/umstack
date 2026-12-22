@@ -62,10 +62,10 @@ describe('CollectionState', () => {
     const options = { selectionMode: 'multiple' as const }
     state.update(options, items)
     expect(state.selectRange('a', 'b')).toEqual(['a', 'b'])
-    state.update(options, [items[3], items[1], items[0]])
+    state.update(options, [items[3]!, items[1]!, items[0]!])
     expect(state.selectRange('d', 'a', [])).toEqual(['d', 'b', 'a'])
     expect(state.selectRange('a', 'd', [])).toBeUndefined()
-    state.update(options, [items[0], { key: 'new', textValue: 'New' }])
+    state.update(options, [items[0]!, { key: 'new', textValue: 'New' }])
     expect(state.selectRange('d', 'a', [])).toBeUndefined()
     expect(state.selectRange('new', 'a', [])).toEqual(['a', 'new'])
   })

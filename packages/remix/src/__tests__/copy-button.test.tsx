@@ -191,7 +191,7 @@ describe('CopyButton', () => {
     button.click()
     root.flush()
     expect(button.dataset.state).toBe('error')
-    expect(latest.mock.calls[2][0]).toBeInstanceOf(Error)
+    expect(latest.mock.calls[2]![0]).toBeInstanceOf(Error)
   })
 
   it('cleans up reset timers and ignores completion and activation after disposal', async () => {

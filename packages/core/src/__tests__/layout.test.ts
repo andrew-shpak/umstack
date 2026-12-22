@@ -126,7 +126,7 @@ describe('scroll shadows', () => {
       for (const position of [2, 50, 100, 150]) { node.scrollTop = position; updateScrollShadow(node) }
       await Promise.resolve()
       expect(mutations).toHaveBeenCalledOnce()
-      expect(mutations.mock.calls[0][0]).toHaveLength(1)
+      expect(mutations.mock.calls[0]![0]).toHaveLength(1)
       expect(node.dataset.scroll).toBe('both')
     } finally { observer.disconnect() }
   })

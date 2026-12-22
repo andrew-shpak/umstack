@@ -160,7 +160,7 @@ export class DateFieldState {
     const { integer, padded, labels } = this.getLocaleFormatting()
     const hour12 = formatter.resolvedOptions().hour12 ?? false
     const nativeDate = this.nativeDate(candidate)
-    let periods: string[] | undefined
+    let periods: [am: string, pm: string] | undefined
     return formatter.formatToParts(nativeDate).map(part => {
       if (!numericParts.includes(part.type as typeof numericParts[number]) && part.type !== 'dayPeriod') return { type: part.type, text: part.value, editable: false }
       const type = part.type as DateSegmentType
@@ -168,7 +168,7 @@ export class DateFieldState {
       if (type === 'dayPeriod' && value !== undefined) value = value >= 12 ? 1 : 0
       else if (type === 'hour' && hour12 && !this.invalidHour && value !== undefined) value = value % 12 || 12
       const placeholder = type === 'year' ? 'yyyy' : type === 'month' ? 'mm' : type === 'day' ? 'dd' : type === 'dayPeriod' ? 'aa' : type === 'hour' ? 'hh' : type === 'minute' ? 'mm' : 'ss'
-      const text = value === undefined ? '' : type === 'dayPeriod' ? (periods ??= this.periodNames(formatter))[value] : type === 'year' ? integer.format(value) : padded.format(value)
+      const text = value === undefined ? '' : type === 'dayPeriod' ? (periods ??= this.periodNames(formatter))[value ? 1 : 0] : type === 'year' ? integer.format(value) : padded.format(value)
       return { type, text, value, editable: true, placeholder, label: labels.of(type), valueText: value === undefined ? 'Empty' : type === 'month' ? new DateFormatter(this.locale, { month: 'long', calendar: candidate.calendar.identifier, timeZone: this.zone(candidate) }).format(nativeDate) : text, ...this.range(type, false, hour12) }
     })
   }
@@ -239,8 +239,10 @@ export class DateFieldState {
     return new DateFormatter(this.locale, options)
   }
   private get hour12() { return this.formatter().resolvedOptions().hour12 ?? false }
-  private periodNames(formatter = this.formatter()) {
-    return [0, 12].map(hour => formatter.formatToParts(this.nativeDate(this.base.set({ hour }))).find(part => part.type === 'dayPeriod')?.value ?? (hour ? 'PM' : 'AM'))
+  private periodNames(formatter = this.formatter()): [am: string, pm: string] {
+    const name = (hour: number, fallback: string) =>
+      formatter.formatToParts(this.nativeDate(this.base.set({ hour }))).find(part => part.type === 'dayPeriod')?.value ?? fallback
+    return [name(0, 'AM'), name(12, 'PM')]
   }
   private getLocaleFormatting(): LocaleFormatting {
     const locale = this.locale
@@ -258,7 +260,7 @@ export class DateFieldState {
     const formatting = this.getLocaleFormatting()
     const digits = formatting.digits ??= Array.from({ length: 10 }, (_, digit) => formatting.integer.format(digit))
     let value = text.trim()
-    for (let digit = 0; digit < 10; digit++) value = value.replaceAll(digits[digit], String(digit))
+    for (const [digit, localized] of digits.entries()) value = value.replaceAll(localized, String(digit))
     return /^\d+$/.test(value) ? Number(value) : undefined
   }
 }

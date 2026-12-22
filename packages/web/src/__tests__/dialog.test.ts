@@ -101,7 +101,7 @@ describe.each(['modal', 'drawer', 'alert-dialog'])('%s lifecycle', kind => {
     expect(dialog.open).toBe(false)
     expect(dialog.returnValue).toBe('saved')
     expect(closed).toHaveBeenCalledTimes(1)
-    expect((closed.mock.calls[0][0] as CustomEvent).detail).toEqual({ reason: 'programmatic', returnValue: 'saved' })
+    expect((closed.mock.calls[0]![0] as CustomEvent).detail).toEqual({ reason: 'programmatic', returnValue: 'saved' })
   })
 
   it('submits dialog forms through the cancelable close contract', async () => {
@@ -121,7 +121,7 @@ describe.each(['modal', 'drawer', 'alert-dialog'])('%s lifecycle', kind => {
     expect(dialog.returnValue).toBe('confirmed')
     expect(requested).toHaveBeenCalledTimes(1)
     expect(closed).toHaveBeenCalledTimes(1)
-    expect((closed.mock.calls[0][0] as CustomEvent).detail).toEqual({ reason: 'action', returnValue: 'confirmed' })
+    expect((closed.mock.calls[0]![0] as CustomEvent).detail).toEqual({ reason: 'action', returnValue: 'confirmed' })
     host.showModal()
     expect(dialog.returnValue).toBe('')
     form.addEventListener('submit', event => event.preventDefault(), { once: true })
@@ -145,7 +145,7 @@ describe.each(['modal', 'drawer', 'alert-dialog'])('%s lifecycle', kind => {
     await Promise.resolve()
     expect(host.open).toBe(false)
     expect(closed).toHaveBeenCalledTimes(2)
-    expect((closed.mock.calls[1][0] as CustomEvent).detail).toEqual({ reason: 'native', returnValue: 'native-result' })
+    expect((closed.mock.calls[1]![0] as CustomEvent).detail).toEqual({ reason: 'native', returnValue: 'native-result' })
   })
 
   it('uses the current keyboard dismissal policy', () => {

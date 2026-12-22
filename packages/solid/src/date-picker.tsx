@@ -37,13 +37,6 @@ export interface DatePickerProps extends AccessibilityProps {
   onValueChange?: (value: string) => void
 }
 
-const LOCAL_KEYS = [
-  'variant', 'color', 'size', 'radius', 'labelPlacement',
-  'name', 'value', 'defaultValue', 'min', 'max', 'placeholder',
-  'label', 'description', 'errorMessage', 'disabled', 'required',
-  'clearable', 'fullWidth', 'class', 'ref', 'onValueChange',
-] as const
-
 export function DatePicker(props: DatePickerProps) {
 
   const autoId = createUniqueId()

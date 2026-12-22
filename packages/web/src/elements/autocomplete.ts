@@ -61,7 +61,7 @@ export class UmAutocompleteBase extends HTMLElement {
   set open(value: boolean) { if (this.state) { this.state.setOpen(value); this.patch() } else this.toggleAttribute('open', value) }
   checkValidity() { return this.input?.checkValidity() ?? true }
   reportValidity() { return this.input?.reportValidity() ?? true }
-  focus(options?: FocusOptions) { this.input?.focus(options) }
+  override focus(options?: FocusOptions) { this.input?.focus(options) }
 
   connectedCallback() {
     if (!this.state) {

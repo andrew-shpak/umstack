@@ -72,7 +72,7 @@ describe('UmToast', () => {
     vi.advanceTimersByTime(1)
     expect(toast.isConnected).toBe(false)
     expect(dismiss).toHaveBeenCalledOnce()
-    expect(dismiss.mock.calls[0][0].detail.reason).toBe('timeout')
+    expect(dismiss.mock.calls[0]![0].detail.reason).toBe('timeout')
     vi.runAllTimers()
     expect(dismiss).toHaveBeenCalledOnce()
   })

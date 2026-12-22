@@ -2,7 +2,7 @@ import '@umstack/core/css/alert-dialog'
 import { UmDialogBase } from './dialog.js'
 
 export class UmAlertDialog extends UmDialogBase {
-  protected get kind(): 'alert-dialog' { return 'alert-dialog' }
+  protected override get kind(): 'alert-dialog' { return 'alert-dialog' }
 }
 
 export class UmAlertDialogHeader extends HTMLElement {

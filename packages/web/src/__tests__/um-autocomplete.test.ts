@@ -181,7 +181,7 @@ describe('UmAutocomplete', () => {
     const el = createAutocomplete()
     const descriptions = el.querySelectorAll('.autocomplete-item-description')
     expect(descriptions.length).toBe(1)
-    expect(descriptions[0].textContent).toBe('A sweet fruit')
+    expect(descriptions[0]!.textContent).toBe('A sweet fruit')
     el.remove()
   })
 

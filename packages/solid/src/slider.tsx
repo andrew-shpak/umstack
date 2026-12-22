@@ -1,7 +1,7 @@
 import '@umstack/core/css/slider'
 import { cls, mergeAriaIds, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
-import { createUniqueId, omit, Show, createSignal, untrack } from 'solid-js'
+import { createUniqueId, Show, createSignal, untrack } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 
 export interface SliderProps {
@@ -25,21 +25,6 @@ export interface SliderProps {
 
 export function Slider(props: SliderProps) {
   const fieldId = createUniqueId()
-  const others = omit(props, 'aria-label', 'aria-labelledby', 'aria-describedby',
-    'color',
-    'size',
-    'min',
-    'max',
-    'step',
-    'value',
-    'defaultValue',
-    'label',
-    'showValue',
-    'disabled',
-    'name',
-    'class',
-    'onChange'
-  )
 
   const min = () => props.min ?? 0
   const max = () => props.max ?? 100

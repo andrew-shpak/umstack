@@ -75,6 +75,6 @@ test('distribution includes complete consumer skills and their referenced exampl
     assert.equal(content, await readFile(new URL(`skills/${name}/SKILL.md`, root), 'utf8'))
     const references = [...content.matchAll(/\]\((references\/[^)]+)\)/g)]
     assert.ok(references.length > 0)
-    for (const match of references) assert.ok((await readFile(new URL(match[1], skill), 'utf8')).length > 0)
+    for (const match of references) assert.ok((await readFile(new URL(match[1]!, skill), 'utf8')).length > 0)
   }
 })

@@ -25,7 +25,7 @@ describe('mobile layout contracts', () => {
       ['listbox', '.listbox-item-content'],
       ['menu', '.menu-item-content'],
       ['user', '.user-body'],
-    ]) {
+    ] as const) {
       const content = block(css(name), selector)
       expect(content, `${name} minimum size`).toContain('min-inline-size: 0;')
       expect(content, `${name} long content`).toContain('overflow-wrap: anywhere;')

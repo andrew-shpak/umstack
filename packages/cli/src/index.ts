@@ -33,23 +33,24 @@ function add(args: string[]) {
   let names: string[] = []
 
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === '-o' || args[i] === '--output') {
+    const arg = args[i] ?? ''
+    if (arg === '-o' || arg === '--output') {
       let value = args[i + 1]
       if (value === undefined || value === '') {
-        console.error(`Missing value for ${args[i]}`)
+        console.error(`Missing value for ${arg}`)
         console.error('Usage: library add <component...> [-o output-dir]')
         process.exit(1)
       }
       outputDir = value
       i++
-    } else if (args[i].startsWith('--output=')) {
-      outputDir = args[i].slice('--output='.length)
+    } else if (arg.startsWith('--output=')) {
+      outputDir = arg.slice('--output='.length)
       if (!outputDir) {
         console.error('Missing value for --output')
         process.exit(1)
       }
     } else {
-      names.push(args[i])
+      names.push(arg)
     }
   }
 

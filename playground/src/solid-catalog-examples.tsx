@@ -256,7 +256,7 @@ function FloatingActionDemo() {
 }
 
 function SidebarNavDemo() {
-  const [active, setActive] = createSignal(courses[0]!)
+  const [active, setActive] = createSignal(courses[0])
   const [groupOpen, setGroupOpen] = createSignal(false)
 
   return (
@@ -399,7 +399,7 @@ function CheckboxGroupDemo() {
           name="courses"
           label="Solid required courses"
           description="Select at least one course."
-          defaultValue={[courses[0]!]}
+          defaultValue={[courses[0]]}
           required
         >
           <For each={courses}>{course => <Checkbox value={course}>{course}</Checkbox>}</For>

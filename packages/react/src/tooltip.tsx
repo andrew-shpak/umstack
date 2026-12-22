@@ -89,7 +89,7 @@ export function Tooltip({
   }, [clearTimeouts])
 
   useEffect(() => {
-    if (triggerRef.current && !isDisabled) return describeTooltipTrigger(triggerRef.current, id)
+    return triggerRef.current && !isDisabled ? describeTooltipTrigger(triggerRef.current, id) : undefined
   }, [isDisabled, id])
 
   const setRef = mergeRefs(tooltipRef, ref)

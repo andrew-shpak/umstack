@@ -71,7 +71,7 @@ export class UmNavbar extends NavbarPart {
     toggle?.dispatchEvent(new CustomEvent('toggle', { detail: { isOpen: false }, bubbles: true }))
   }
 
-  connectedCallback() {
+  override connectedCallback() {
     super.connectedCallback()
     this.addEventListener('toggle', this._onToggle)
     this.addEventListener('keydown', this._onKeyDown)
@@ -90,7 +90,7 @@ export class UmNavbar extends NavbarPart {
     return el
   }
 
-  protected _patch() {
+  protected override _patch() {
     const el = this._el!
     const position = this.getAttribute('position')
     const maxWidth = this.getAttribute('max-width')
@@ -121,7 +121,7 @@ export class UmNavbarContent extends NavbarPart {
     return element('div', 'navbar-content')
   }
 
-  protected _patch() {
+  protected override _patch() {
     const el = this._el!
     const justify = this.getAttribute('justify')
     if (justify) { el.dataset.justify = justify } else { delete el.dataset.justify }
@@ -135,7 +135,7 @@ export class UmNavbarItem extends NavbarPart {
     return element('div', 'navbar-item')
   }
 
-  protected _patch() {
+  protected override _patch() {
     const el = this._el!
     if (this.hasAttribute('active')) { el.dataset.active = 'true' } else { delete el.dataset.active }
   }
@@ -144,7 +144,7 @@ export class UmNavbarItem extends NavbarPart {
 export class UmNavbarMenuToggle extends NavbarPart<HTMLButtonElement> {
   static observedAttributes = ['is-open']
 
-  connectedCallback() {
+  override connectedCallback() {
     const first = !this._el
     super.connectedCallback()
     if (first) {
@@ -177,7 +177,7 @@ export class UmNavbarMenuToggle extends NavbarPart<HTMLButtonElement> {
     return btn
   }
 
-  protected _patch() {
+  protected override _patch() {
     this._el!.setAttribute('aria-expanded', String(this.hasAttribute('is-open')))
   }
 
@@ -190,7 +190,7 @@ export class UmNavbarMenuToggle extends NavbarPart<HTMLButtonElement> {
 export class UmNavbarMenu extends NavbarPart {
   static observedAttributes = ['is-open']
 
-  connectedCallback() {
+  override connectedCallback() {
     super.connectedCallback()
     if (!this._el!.id) this._el!.id = `um-navbar-menu-${++menuIds}`
     for (const toggle of ownToggles(scopeOf(this))) {
@@ -211,7 +211,7 @@ export class UmNavbarMenu extends NavbarPart {
     return el
   }
 
-  protected _patch() {
+  protected override _patch() {
     const el = this._el!
     const open = this.hasAttribute('is-open')
     el.hidden = !open

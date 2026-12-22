@@ -25,7 +25,7 @@ it('selects suggestions on click only and never commits on pointer press', async
   const container = render(Autocomplete, { items, onSelectionChange: selection })
   const input = container.querySelector('input')!
   input.focus(); await flush()
-  const option = container.querySelectorAll<HTMLElement>('[role="option"]')[1]
+  const option = container.querySelectorAll<HTMLElement>('[role="option"]')[1]!
   option.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true }))
   expect(selection).not.toHaveBeenCalled()
   option.click(); await flush()

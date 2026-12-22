@@ -42,10 +42,10 @@ it('retains filtered order, disabled selection guards and current selection call
   const input = container.querySelector('input')!
   const options = container.querySelectorAll<HTMLElement>('[role="option"]')
   expect(Array.from(options, option => option.dataset.value)).toEqual(['blocked', 'beta', 'gamma'])
-  options[0].click(); await flush()
+  options[0]!.click(); await flush()
   expect(selection).not.toHaveBeenCalled()
   app.update({ onInputChange: inputChange }); await flush()
-  options[1].click(); await flush()
+  options[1]!.click(); await flush()
   expect(selection).toHaveBeenCalledExactlyOnceWith('beta', 'Beta')
   expect(inputChange).toHaveBeenCalledExactlyOnceWith('Beta')
   expect(input.value).toBe('Beta')

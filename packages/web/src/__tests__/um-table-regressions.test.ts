@@ -83,12 +83,12 @@ describe('UmTable reconnection', () => {
 describe('UmTableColumn sorting accessibility', () => {
   it('exposes aria-sort for sortable columns and follows dynamic changes', () => {
     const host = mount(TABLE)
-    const [name, role, status] = Array.from(host.querySelectorAll('th'))
+    const [name, role, status] = Array.from(host.querySelectorAll('th')) as [HTMLTableCellElement, HTMLTableCellElement, HTMLTableCellElement]
     expect(name.getAttribute('aria-sort')).toBe('ascending')
     expect(role.getAttribute('aria-sort')).toBe('none')
     expect(status.hasAttribute('aria-sort')).toBe(false)
 
-    const nameHost = host.querySelectorAll('um-table-column')[0]
+    const nameHost = host.querySelectorAll('um-table-column')[0]!
     nameHost.setAttribute('sort-direction', 'desc')
     expect(name.getAttribute('aria-sort')).toBe('descending')
     nameHost.removeAttribute('sort-direction')
@@ -101,7 +101,7 @@ describe('UmTableColumn sorting accessibility', () => {
 describe('UmTableCell dynamic attributes', () => {
   it('resets colspan when col-span is removed', () => {
     const host = mount(TABLE)
-    const cellHost = host.querySelectorAll('um-table-cell')[2]
+    const cellHost = host.querySelectorAll('um-table-cell')[2]!
     const td = cellHost.querySelector('td')!
     cellHost.setAttribute('col-span', '3')
     expect(td.colSpan).toBe(3)

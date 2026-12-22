@@ -60,7 +60,7 @@ describe('AutocompleteState', () => {
   it('keeps selected metadata across asynchronous results, toggles tags, and preserves disabled selections', () => {
     const state = new AutocompleteState({ items, selectionMode: 'multiple', defaultSelectedKeys: ['tea'], required: true })
     state.select('cafe')
-    state.sync({ ...state.options, items: [items[2]] })
+    state.sync({ ...state.options, items: [items[2]!] })
     expect(state.selectedItems.map(item => item.label)).toEqual(['Tea', 'Café'])
     expect(state.formValues).toEqual(['tea', 'cafe'])
     state.remove('tea')
@@ -113,7 +113,7 @@ describe('AutocompleteState', () => {
     expect(view.total).toBe(1000)
     expect(view.rows).toHaveLength(10)
     expect(keyReads).toBe(10)
-    expect(view.rows[0].position).toBe(499)
+    expect(view.rows[0]!.position).toBe(499)
   })
 
   it('preserves grouping, positions and spacer heights at every window boundary', () => {
@@ -149,7 +149,7 @@ describe('AutocompleteState', () => {
     const state = new AutocompleteState({ items, filter: false })
     state.input('server query')
     state.navigate('last')
-    state.sync({ ...state.options, items: [items[0]] })
+    state.sync({ ...state.options, items: [items[0]!] })
     expect(state.activeKey).toBe('cafe')
     expect(state.filteredItems).toHaveLength(1)
     state.sync({ ...state.options, items: [], loading: true })

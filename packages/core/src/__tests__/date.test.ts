@@ -22,11 +22,11 @@ it('validates inclusive day bounds, time bounds, required and unavailable dates'
 describe('CalendarState', () => {
   it('uses locale week starts and one focused cell across multiple months', () => {
     const state = new CalendarState({ defaultValue: '2026-09-15', locale: 'en-US', visibleMonths: 2 })
-    expect(state.months[0].weekdays[0].long).toBe('Sunday')
+    expect(state.months[0]!.weekdays[0]!.long).toBe('Sunday')
     expect(state.months.flatMap(month => month.weeks.flat()).filter(day => day.focused)).toHaveLength(1)
-    expect(state.months[1].title).toBe('October 2026')
+    expect(state.months[1]!.title).toBe('October 2026')
     state.sync({ locale: 'uk-UA', visibleMonths: 2 })
-    expect(state.months[0].weekdays[0].long).toBe('понеділок')
+    expect(state.months[0]!.weekdays[0]!.long).toBe('понеділок')
     expect(state.value).toBe('2026-09-15')
   })
 
@@ -88,7 +88,7 @@ describe('CalendarState', () => {
   it('renders non-Gregorian calendar years while emitting ISO Gregorian dates', () => {
     const state = new CalendarState({ defaultValue: '2026-09-15', locale: 'th-TH-u-ca-buddhist' })
     expect(state.year).toBe(2569)
-    expect(state.months[0].title).toContain('2569')
+    expect(state.months[0]!.title).toContain('2569')
     state.key('ArrowRight')
     expect(state.select(state.focusedValue)).toBe('2026-09-16')
     state.setMonthYear(2, 2567)

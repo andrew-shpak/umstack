@@ -21,7 +21,7 @@ describe('UmPagination', () => {
     expect(el.page).toBe(2)
     expect(button(el, 'Page 2').getAttribute('aria-current')).toBe('page')
     expect(change).toHaveBeenCalledOnce()
-    expect((change.mock.calls[0][0] as CustomEvent).detail).toEqual({ page: 2 })
+    expect((change.mock.calls[0]![0] as CustomEvent).detail).toEqual({ page: 2 })
   })
   it('does not emit changes for attribute updates or selecting the current page', () => {
     const el = mount()

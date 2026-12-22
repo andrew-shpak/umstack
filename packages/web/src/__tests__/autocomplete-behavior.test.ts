@@ -105,7 +105,7 @@ it('keeps multiple tags selected across async result replacement and removes the
   const { node, form, input } = mount(true)
   input.focus(); key(input, 'ArrowDown'); key(input, 'Enter')
   expect(node.open).toBe(true)
-  node.items = [items[2]]
+  node.items = [items[2]!]
   type(input, 'cake'); key(input, 'ArrowDown'); key(input, 'Enter')
   expect(new FormData(form).getAll('food')).toEqual(['cafe', 'cake'])
   expect(node.querySelectorAll('[data-remove-key]')).toHaveLength(2)

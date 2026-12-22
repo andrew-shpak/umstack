@@ -59,8 +59,8 @@ describe('UmCopyButton', () => {
     expect(button.hasAttribute('aria-busy')).toBe(false)
     expect(status.textContent).toBe('Copied')
     expect(success).toHaveBeenCalledOnce()
-    expect((success.mock.calls[0][0] as CustomEvent).detail).toEqual({ text: 'https://meet.example/room' })
-    expect((success.mock.calls[0][0] as CustomEvent).composed).toBe(true)
+    expect((success.mock.calls[0]![0] as CustomEvent).detail).toEqual({ text: 'https://meet.example/room' })
+    expect((success.mock.calls[0]![0] as CustomEvent).composed).toBe(true)
   })
 
   it('patches current labels and styles without replacing the focused button', async () => {
@@ -115,7 +115,7 @@ describe('UmCopyButton', () => {
     current.resolve()
     await Promise.resolve()
     expect(writeText).toHaveBeenLastCalledWith('current')
-    expect((success.mock.calls[0][0] as CustomEvent).detail).toEqual({ text: 'current' })
+    expect((success.mock.calls[0]![0] as CustomEvent).detail).toEqual({ text: 'current' })
   })
 
   it('guards disabled and empty values and suppresses completion after disabling', async () => {
@@ -176,14 +176,14 @@ describe('UmCopyButton', () => {
     expect(button.dataset.state).toBe('error')
     expect(button.disabled).toBe(false)
     expect(element.querySelector('[role="status"]')!.textContent).toBe('Cannot copy')
-    expect((failure.mock.calls[0][0] as CustomEvent).detail).toEqual({ text: 'room', error })
+    expect((failure.mock.calls[0]![0] as CustomEvent).detail).toEqual({ text: 'room', error })
     clipboard(() => { throw error })
     button.click()
     expect(failure).toHaveBeenCalledTimes(2)
     Reflect.deleteProperty(navigator, 'clipboard')
     button.click()
     expect(failure).toHaveBeenCalledTimes(3)
-    expect((failure.mock.calls[2][0] as CustomEvent).detail.error).toBeInstanceOf(Error)
+    expect((failure.mock.calls[2]![0] as CustomEvent).detail.error).toBeInstanceOf(Error)
   })
 
   it('cancels timers and late events on disconnect then reconnects with one live listener', async () => {

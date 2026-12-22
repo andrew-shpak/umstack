@@ -43,7 +43,7 @@
   })
 
   $effect(() => {
-    if (triggerRef && !isDisabled) return describeTooltipTrigger(triggerRef, id)
+    return triggerRef && !isDisabled ? describeTooltipTrigger(triggerRef, id) : undefined
   })
 
   const side = $derived(tooltipPlacementSide(placement))

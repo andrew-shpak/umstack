@@ -134,6 +134,7 @@ export class CollectionTypeahead {
       const item = items[(start + offset + items.length) % items.length]
       if (item && normalize(item.textValue.trim()).startsWith(query)) return item.key
     }
+    return undefined
   }
 }
 

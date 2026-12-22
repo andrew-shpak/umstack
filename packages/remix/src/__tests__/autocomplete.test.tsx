@@ -60,7 +60,7 @@ it('renders and removes multiple tags, preserving selected metadata through asyn
   const change = vi.fn()
   const { container, input } = mount(<form><MultiAutocomplete label="Food" items={items} name="food" onSelectionChange={change} /></form>)
   input.focus(); key(input, 'ArrowDown'); key(input, 'Enter')
-  root.render(<form><MultiAutocomplete label="Food" items={[items[2]]} name="food" onSelectionChange={change} /></form>); root.flush()
+  root.render(<form><MultiAutocomplete label="Food" items={[items[2]!]} name="food" onSelectionChange={change} /></form>); root.flush()
   type(input, 'cafe'); key(input, 'ArrowDown'); key(input, 'Enter')
   const form = container.querySelector('form')!
   expect(new FormData(form).getAll('food')).toEqual(['a', 'c'])
@@ -104,7 +104,7 @@ it('honors controlled open state and recovers the active descendant after option
   expect(input.getAttribute('aria-expanded')).toBe('false')
   root.render(<Autocomplete items={items} open onOpenChange={open} />); root.flush()
   key(input, 'End')
-  root.render(<Autocomplete items={[items[0]]} open onOpenChange={open} />); root.flush()
+  root.render(<Autocomplete items={[items[0]!]} open onOpenChange={open} />); root.flush()
   const active = document.getElementById(input.getAttribute('aria-activedescendant')!)!
   expect(active.dataset.optionKey).toBe('a')
   expect(container.querySelectorAll('[role="option"]')).toHaveLength(1)
