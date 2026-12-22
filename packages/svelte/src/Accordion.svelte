@@ -20,6 +20,17 @@
     disableAnimation,
     children,
   }: Props = $props()
+
+  // `toggle` does not bubble, so the root listens in the capture phase.
+  function closeSiblings(event: Event & { currentTarget: HTMLElement }) {
+    const opened = event.target
+    const root = event.currentTarget
+    if (selectionMode !== 'single' || !(opened instanceof HTMLDetailsElement) || !opened.open) return
+    if (opened.closest('.accordion') !== root) return
+    for (const item of root.querySelectorAll<HTMLDetailsElement>('.accordion-item')) {
+      if (item !== opened && item.closest('.accordion') === root) item.open = false
+    }
+  }
 </script>
 
 <div
@@ -28,6 +39,7 @@
   data-show-divider={showDivider ? 'true' : undefined}
   data-compact={compact ? 'true' : undefined}
   data-disable-animation={disableAnimation ? '' : undefined}
+  ontogglecapture={closeSiblings}
 >
   {#if children}{@render children()}{/if}
 </div>

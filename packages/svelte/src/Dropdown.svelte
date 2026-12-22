@@ -12,8 +12,8 @@
   }
 
   let {
-    open = $bindable(false),
     defaultOpen = false,
+    open = $bindable(defaultOpen),
     disableAnimation = false,
     trigger,
     children,

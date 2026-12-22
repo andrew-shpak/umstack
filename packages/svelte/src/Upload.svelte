@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { mergeAriaIds } from '@umstack/core'
+  import { formatFileSize, mergeAriaIds, selectUploadFiles, syncUploadInput, uploadRejectionMessage } from '@umstack/core'
   import '@umstack/core/css/upload'
   import type { Snippet } from 'svelte'
 
@@ -40,15 +40,24 @@
     maxFiles,
     disabled,
     required,
-    children,
   }: Props = $props()
+
+  let rejection = $state('')
+  const error = $derived(errorMessage || rejection)
+
+  function applyLimits(event: Event & { currentTarget: HTMLInputElement }) {
+    const input = event.currentTarget
+    const { files, rejected } = selectUploadFiles([], Array.from(input.files ?? []), { accept, multiple, maxFiles, maxSize })
+    rejection = uploadRejectionMessage(rejected)
+    if (rejected.length) syncUploadInput(input, files)
+  }
 </script>
 
 <div
   class="upload-wrapper"
   data-disabled={disabled ? 'true' : undefined}
   data-required={required ? 'true' : undefined}
-  data-invalid={errorMessage ? 'true' : undefined}
+  data-invalid={error ? 'true' : undefined}
 >
   {#if label}
     <label for={fieldId} class="upload-label">{label}</label>
@@ -62,14 +71,15 @@
         id={fieldId}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
-        aria-describedby={mergeAriaIds(ariaDescribedby, description ? `${fieldId}-description` : undefined, errorMessage ? `${fieldId}-error` : undefined)}
-        aria-invalid={!!errorMessage || undefined}
+        aria-describedby={mergeAriaIds(ariaDescribedby, description ? `${fieldId}-description` : undefined, error ? `${fieldId}-error` : undefined)}
+        aria-invalid={!!error || undefined}
       type="file"
       {name}
       {accept}
       {multiple}
       {disabled}
       {required}
+      onchange={applyLimits}
     />
     <svg
       aria-hidden="true"
@@ -89,12 +99,15 @@
     {#if hint || accept}
       <p class="upload-dropzone-hint">{hint ?? accept}</p>
     {/if}
+    {#if maxSize}
+      <p class="upload-dropzone-hint">Max size: {formatFileSize(maxSize)}</p>
+    {/if}
   </div>
 
   {#if description}
     <p class="upload-description" id={`${fieldId}-description`}>{description}</p>
   {/if}
-  {#if errorMessage}
-    <p class="upload-error-message" id={`${fieldId}-error`}>{errorMessage}</p>
+  {#if error}
+    <p class="upload-error-message" id={`${fieldId}-error`}>{error}</p>
   {/if}
 </div>
