@@ -6,7 +6,7 @@ Applies to `packages/vue/`. Follow the repository [AGENTS.md](../../AGENTS.md) a
 
 - This adapter renders native HTML with Vue single-file components and shared `@umstack/core` styles and helpers.
 - Public implementations are flat `src/*.vue` files. Lowercase `src/*.ts` barrels export them; `src/index.ts` collects the public API.
-- Follow the imports from those barrels before editing. For example, `src/button.ts` exports `src/Button.vue`; the similarly named files under `src/components/` are not its public implementation.
+- Follow the imports from those barrels before editing. For example, `src/button.ts` exports `src/Button.vue`.
 - For a new component or subpath, update its barrel, `src/index.ts`, `package.json` exports, and `vite.config.ts` entry map together. Export public prop types where applicable.
 - Parity, layout, application, and composable modules:
   - `src/calendar.ts` (`Calendar.vue`), `src/date-input.ts` (`DateInput.vue`), and `src/multi-autocomplete.ts` (`MultiAutocomplete.vue`) wrap `CalendarState`, `DateFieldState`, and `AutocompleteState` + `AutocompleteController` with a non-reactive class instance + version ref, syncing native form inputs before emitting updates. Shared prop types live in `src/date-collection-types.ts`.

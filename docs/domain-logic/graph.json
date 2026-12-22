@@ -487,7 +487,7 @@
       "severity": "low",
       "docAnchor": "packages/mcp/README.md:5",
       "codeAnchor": "package.json:23",
-      "summary": "Root package.json requires Node >=24.15.0 while packages/mcp/package.json:21 and packages/mcp/README.md:5 retain Node >=24.12.0; additionally packages/vue/src/components/ still contains 7 unused legacy SFCs not referenced by packages/vue/src/index.ts."
+      "summary": "Root package.json requires Node >=24.15.0 while packages/mcp/package.json:21 and packages/mcp/README.md:5 retain Node >=24.12.0."
     }
   ],
   "crossProjectLinks": [

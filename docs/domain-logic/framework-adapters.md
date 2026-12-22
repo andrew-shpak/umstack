@@ -92,8 +92,7 @@ and historical AlertDialog dismissal defaults
 
 ### `@umstack/vue` (Vue 3.5+) & `@umstack/svelte` (Svelte 5)
 - **Vue:** Flat `packages/vue/src/*.vue` SFCs with explicit imports from `vue`, re-exported via
-  lowercase `src/*.ts` barrels and typechecked with `vue-tsc`. (Ignore the 7 unused legacy SFCs
-  under `packages/vue/src/components/`.) Accessibility props declare `ariaLabel`,
+  lowercase `src/*.ts` barrels and typechecked with `vue-tsc`. Accessibility props declare `ariaLabel`,
   `ariaLabelledby`, `ariaDescribedby` (kebab-case usable in templates). Bindings follow
   component conventions: `Input` uses `defineModel()`, `Modal` uses `defineModel('open')`,
   `Checkbox`/`Switch` use `modelValue` + `update:modelValue`.
