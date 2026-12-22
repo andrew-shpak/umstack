@@ -22,6 +22,8 @@ import type {
 
 export type { CalendarCell, CalendarIdentifier, CalendarMonth, CalendarOptions, DayOfWeek }
 
+let nextCalendarId = 0
+
 @Component({
   selector: 'um-calendar',
   standalone: true,
@@ -33,6 +35,7 @@ export type { CalendarCell, CalendarIdentifier, CalendarMonth, CalendarOptions, 
       [class]="cls('calendar', class())"
       role="group"
       [attr.aria-label]="label() || 'Calendar'"
+      [attr.aria-describedby]="errorMessage() || description() ? helperId : null"
       [attr.aria-disabled]="disabled() ? 'true' : 'false'"
       [attr.data-color]="color() || 'primary'"
       (keydown)="onKeydown($event)"
@@ -122,7 +125,7 @@ export type { CalendarCell, CalendarIdentifier, CalendarMonth, CalendarOptions, 
         }
       </div>
       @if (errorMessage() || description()) {
-        <p class="calendar-helper" [attr.data-invalid]="errorMessage() ? '' : null">{{ errorMessage() || description() }}</p>
+        <p [id]="helperId" class="calendar-helper" [attr.data-invalid]="errorMessage() ? '' : null">{{ errorMessage() || description() }}</p>
       }
     </div>
   `,
@@ -154,6 +157,7 @@ export class UmCalendar {
   readonly focusChange = output<string>()
 
   protected readonly cls = cls
+  protected readonly helperId = `um-calendar-${++nextCalendarId}-helper`
   private readonly rootEl = viewChild<ElementRef<HTMLElement>>('rootEl')
   private readonly version = signal(0)
   private state: CalendarState | undefined

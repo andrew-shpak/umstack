@@ -1,12 +1,13 @@
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type FocusEvent,
   type KeyboardEvent,
   type Ref,
 } from 'react'
-import { CalendarState, cls } from '@umstack/core'
+import { CalendarState, cls, mergeAriaIds } from '@umstack/core'
 import type { CalendarOptions, SemanticColor } from '@umstack/core'
 import { mergeRefs } from './merge-refs.js'
 import '@umstack/core/css/calendar'
@@ -14,6 +15,7 @@ import '@umstack/core/css/calendar'
 export interface CalendarProps extends CalendarOptions {
   label?: string
   'aria-label'?: string
+  'aria-describedby'?: string
   color?: SemanticColor
   description?: string
   errorMessage?: string
@@ -28,6 +30,7 @@ export function Calendar(props: CalendarProps) {
   const {
     label,
     'aria-label': ariaLabel,
+    'aria-describedby': ariaDescribedby,
     color = 'primary',
     description,
     errorMessage,
@@ -39,6 +42,8 @@ export function Calendar(props: CalendarProps) {
     ...calendarOptions
   } = props
 
+  const helperId = `um-cal-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}-helper`
+  const helper = errorMessage || description
   const [state] = useState(() => new CalendarState(calendarOptions))
   const [, setTick] = useState(0)
   const rootRef = useRef<HTMLDivElement | null>(null)
@@ -110,6 +115,7 @@ export function Calendar(props: CalendarProps) {
       className={cls('calendar', className)}
       role="group"
       aria-label={ariaLabel ?? label ?? 'Calendar'}
+      aria-describedby={mergeAriaIds(ariaDescribedby, helper ? helperId : undefined)}
       aria-disabled={calendarOptions.disabled || undefined}
       data-color={color}
       onKeyDown={handleKeyDown}
@@ -211,9 +217,9 @@ export function Calendar(props: CalendarProps) {
           </table>
         ))}
       </div>
-      {(errorMessage || description) && (
-        <p className="calendar-helper" data-invalid={errorMessage ? '' : undefined}>
-          {errorMessage || description}
+      {helper && (
+        <p id={helperId} className="calendar-helper" data-invalid={errorMessage ? '' : undefined}>
+          {helper}
         </p>
       )}
     </div>

@@ -61,3 +61,15 @@ it('preserves selection on reconnect, supports value assignment and locale/picke
   expect(node.querySelectorAll('[role="grid"]')).toHaveLength(2)
   expect(node.querySelectorAll('[data-date][tabindex="0"]')).toHaveLength(1)
 })
+
+it('describes the group with the description, then with the error', () => {
+  const node = mount({ locale: 'en-US', description: 'Weekdays only' })
+  const root = node.querySelector('[role="group"]')!
+  const described = () => document.getElementById(root.getAttribute('aria-describedby')!)?.textContent
+  expect(described()).toBe('Weekdays only')
+  node.setAttribute('error-message', 'Choose a date')
+  expect(described()).toBe('Choose a date')
+  node.removeAttribute('error-message')
+  node.removeAttribute('description')
+  expect(root.hasAttribute('aria-describedby')).toBe(false)
+})

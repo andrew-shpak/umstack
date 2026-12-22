@@ -46,6 +46,8 @@ Component({
         [disabled]="props().disabled"
         [readOnly]="props().readOnly"
         [label]="props().label"
+        [description]="props().description"
+        [errorMessage]="props().errorMessage"
         [showMonthAndYearPickers]="props().showMonthAndYearPickers"
         (valueChange)="onValueChange($event)"
       />

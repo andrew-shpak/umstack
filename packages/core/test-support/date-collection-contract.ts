@@ -12,6 +12,8 @@ interface FieldProps {
 }
 export interface CalendarContractProps extends CalendarOptions {
   label?: string
+  description?: string
+  errorMessage?: string
   showMonthAndYearPickers?: boolean
   onValueChange?: (value: string) => void
 }
@@ -129,6 +131,19 @@ export function dateCollectionContract(
       await calendar.update({ ...props, value: '2026-09-17' })
       await settle()
       expect(selected()).toEqual(['2026-09-17'])
+    })
+
+    it('Calendar describes its group with the description, then with the error', async () => {
+      const props = { locale: 'en-US', defaultValue: '2026-09-15', description: 'Weekdays only' }
+      const describedBy = () => host.querySelector('.calendar')!.getAttribute('aria-describedby')
+      const calendar = await start('calendar', props)
+      expect(document.getElementById(describedBy()!)?.textContent).toBe('Weekdays only')
+      await calendar.update({ ...props, errorMessage: 'Choose a date' })
+      await settle()
+      expect(document.getElementById(describedBy()!)?.textContent).toBe('Choose a date')
+      await calendar.update({ locale: 'en-US', defaultValue: '2026-09-15' })
+      await settle()
+      expect(describedBy()).toBeNull()
     })
 
     it('Calendar pages months from its buttons and pickers without submitting the form', async () => {

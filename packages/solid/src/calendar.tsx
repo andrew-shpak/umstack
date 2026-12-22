@@ -1,12 +1,13 @@
-import { createMemo, createSignal, flush, For, omit, onCleanup, Show, untrack } from 'solid-js'
+import { createMemo, createSignal, createUniqueId, flush, For, omit, onCleanup, Show, untrack } from 'solid-js'
 import type { JSX } from '@solidjs/web'
-import { CalendarState } from '@umstack/core'
+import { CalendarState, mergeAriaIds } from '@umstack/core'
 import type { CalendarCell, CalendarMonth, CalendarOptions, SemanticColor } from '@umstack/core'
 import { callHandler } from './events.js'
 import '@umstack/core/css/calendar'
 
-export interface CalendarProps extends CalendarOptions, Omit<JSX.HTMLAttributes<HTMLDivElement>, 'color' | 'children' | 'onKeyDown' | 'onFocusIn'> {
+export interface CalendarProps extends CalendarOptions, Omit<JSX.HTMLAttributes<HTMLDivElement>, 'color' | 'children' | 'aria-describedby' | 'onKeyDown' | 'onFocusIn'> {
   label?: string
+  'aria-describedby'?: string
   color?: SemanticColor
   description?: string
   errorMessage?: string
@@ -46,8 +47,9 @@ export function Calendar(props: CalendarProps) {
     'min', 'max', 'unavailableDates', 'isDateUnavailable', 'disabled', 'readOnly', 'required',
     'label', 'color', 'description', 'errorMessage', 'showMonthAndYearPickers',
     'onValueChange', 'onFocusChange', 'onKeyDown', 'onFocusIn',
-    'aria-label', 'class', 'ref',
+    'aria-label', 'aria-describedby', 'class', 'ref',
   )
+  const helperId = `${createUniqueId().replace(/[^a-zA-Z0-9_-]/g, '-')}-calendar-helper`
 
   const state = untrack(() => new CalendarState(readCalendarOptions(props)))
   const [version, setVersion] = createSignal(0)
@@ -151,6 +153,7 @@ export function Calendar(props: CalendarProps) {
       class={['calendar', props.class]}
       role="group"
       aria-label={props['aria-label'] ?? props.label ?? 'Calendar'}
+      aria-describedby={mergeAriaIds(props['aria-describedby'], props.errorMessage || props.description ? helperId : undefined)}
       aria-disabled={props.disabled ? 'true' : undefined}
       data-color={props.color || 'primary'}
       onKeyDown={handleKeyDown}
@@ -266,7 +269,7 @@ export function Calendar(props: CalendarProps) {
       </div>
 
       <Show when={props.errorMessage || props.description}>
-        <p class="calendar-helper" data-invalid={props.errorMessage ? '' : undefined}>
+        <p id={helperId} class="calendar-helper" data-invalid={props.errorMessage ? '' : undefined}>
           {props.errorMessage || props.description}
         </p>
       </Show>

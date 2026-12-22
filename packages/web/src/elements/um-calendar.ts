@@ -2,6 +2,8 @@ import '@umstack/core/css/calendar'
 import { CalendarState } from '@umstack/core'
 import type { CalendarOptions, CalendarIdentifier, DayOfWeek } from '@umstack/core'
 
+let calendarId = 0
+
 export class UmCalendar extends HTMLElement {
   static observedAttributes = ['value', 'default-value', 'focused-value', 'locale', 'calendar', 'first-day-of-week', 'visible-months', 'fixed-weeks', 'min', 'max', 'unavailable-dates', 'disabled', 'readonly', 'show-month-and-year-pickers', 'label', 'aria-label', 'color', 'description', 'error-message']
   private _state: CalendarState | undefined
@@ -94,6 +96,7 @@ export class UmCalendar extends HTMLElement {
     this._months.className = 'calendar-months'
     this._helper = document.createElement('p')
     this._helper.className = 'calendar-helper'
+    this._helper.id = `um-calendar-${++calendarId}-helper`
     root.append(header, this._picker, this._months, this._helper)
     root.addEventListener('keydown', event => {
       if (!(event.target instanceof HTMLElement) || !event.target.hasAttribute('data-date')) return
@@ -138,6 +141,8 @@ export class UmCalendar extends HTMLElement {
     this._month!.disabled = this._year!.disabled = this.hasAttribute('disabled')
     this._helper!.textContent = this.getAttribute('error-message') || this.getAttribute('description') || ''
     this._helper!.hidden = !this._helper!.textContent
+    if (this._helper!.hidden) root.removeAttribute('aria-describedby')
+    else root.setAttribute('aria-describedby', this._helper!.id)
     this._helper!.toggleAttribute('data-invalid', this.hasAttribute('error-message'))
     const signature = JSON.stringify([months, this.hasAttribute('readonly')])
     if (signature === this._signature) return

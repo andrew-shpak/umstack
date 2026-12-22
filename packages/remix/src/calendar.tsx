@@ -17,6 +17,7 @@ export interface CalendarProps extends CalendarOptions {
 }
 
 export function Calendar(handle: Handle<CalendarProps>) {
+  const helperId = `${handle.id}-calendar-helper`
   let state: CalendarState | undefined
   let props: CalendarProps = {}
   let root: HTMLDivElement | undefined
@@ -46,8 +47,9 @@ export function Calendar(handle: Handle<CalendarProps>) {
     if (!state) state = new CalendarState(props)
     else state.sync(props)
     const months = state.months
+    const helper = props.errorMessage || props.description
     return (
-      <div class={cls('calendar', props.class)} role="group" aria-label={props.label || 'Calendar'} aria-disabled={!!props.disabled} data-color={props.color || 'primary'}
+      <div class={cls('calendar', props.class)} role="group" aria-label={props.label || 'Calendar'} aria-describedby={helper ? helperId : undefined} aria-disabled={!!props.disabled} data-color={props.color || 'primary'}
         mix={[bind, on('keydown', event => {
           if (!(event.target instanceof HTMLElement) || !event.target.hasAttribute('data-date')) return
           if (state!.key(event.key, event.shiftKey, getComputedStyle(event.currentTarget).direction === 'rtl')) {
@@ -87,7 +89,7 @@ export function Calendar(handle: Handle<CalendarProps>) {
             ))}</tr>)}</tbody>
           </table>
         ))}</div>
-        {(props.errorMessage || props.description) && <p class="calendar-helper" data-invalid={props.errorMessage ? '' : undefined}>{props.errorMessage || props.description}</p>}
+        {helper && <p id={helperId} class="calendar-helper" data-invalid={props.errorMessage ? '' : undefined}>{helper}</p>}
       </div>
     )
   }
