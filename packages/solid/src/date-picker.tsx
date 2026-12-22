@@ -62,6 +62,7 @@ export function DatePicker(props: DatePickerProps) {
 
   let wrapperEl!: HTMLDivElement
   let popoverEl!: HTMLDivElement
+  let inputEl!: HTMLInputElement
 
   function syncPopover(show: boolean) {
     if (!popoverEl) return
@@ -89,6 +90,8 @@ export function DatePicker(props: DatePickerProps) {
     if (!isControlled()) setInternalValue(val)
     setDisplayedMonth(getMonthStart(date))
     setIsOpen(false)
+    // The activated day button leaves the page with the calendar.
+    inputEl.focus()
     syncPopover(false)
     props.onValueChange?.(val)
   }
@@ -142,6 +145,7 @@ export function DatePicker(props: DatePickerProps) {
           <div class="date-picker-field">
             <input type="hidden" name={props.name} value={resolvedValue()} />
             <input
+              ref={inputEl!}
               id={inputId}
               class="date-picker-input"
               type="text"
@@ -239,7 +243,8 @@ export function DatePicker(props: DatePickerProps) {
                     data-disabled={day.disabled ? 'true' : undefined}
                     disabled={day.disabled || props.disabled}
                     aria-label={day.key}
-                    onMouseDown={(e: MouseEvent) => { e.preventDefault(); selectDate(day.date) }}
+                    onMouseDown={(e: MouseEvent) => e.preventDefault()}
+                    onClick={() => selectDate(day.date)}
                   >
                     {day.label}
                   </button>
