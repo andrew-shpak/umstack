@@ -3,7 +3,10 @@
   "compilerOptions": {
     "resolveJsonModule": true,
     "outDir": "./dist",
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "paths": {
+      "@umstack/core": ["../packages/core/dist/index.d.ts"]
+    }
   },
   "include": ["src"]
 }

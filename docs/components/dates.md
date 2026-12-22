@@ -1,8 +1,6 @@
 # Calendar, DateInput, and DatePicker
 
-Available through the main `@umstack/remix` and `@umstack/web` exports and their `/calendar`, `/date-input`, and `/date-picker` subpaths. Import `@umstack/web` to register all custom elements. When registering individual classes yourself, register `UmCalendar` as `um-calendar` before using `UmDatePicker`. Styles are included with the components and exposed through the corresponding `@umstack/core/css/*` subpaths.
-
-These implementations are currently available in Web Components and Remix. Other framework adapters retain their previous DatePicker behavior.
+`Calendar` and `DateInput` are exported from `@umstack/web`, `@umstack/remix`, `@umstack/react`, `@umstack/svelte`, and `@umstack/solid` (with Vue and Angular root-barrel exports pending). `DatePicker` is available through `@umstack/remix` and `@umstack/web` and their `/date-picker` subpaths; other framework adapters retain their previous DatePicker behavior. Import `@umstack/web` to register all custom elements. When registering individual classes yourself, register `UmCalendar` as `um-calendar` before using `UmDatePicker`. Styles are included with the components and exposed through the corresponding `@umstack/core/css/*` subpaths.
 
 ## Date values and display
 

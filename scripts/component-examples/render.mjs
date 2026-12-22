@@ -33,7 +33,10 @@ export function renderMarkup(source, grammar, getComponent) {
     const component = /^[A-Z]/.test(name) ? getComponent(componentSlug(name)) : undefined
     if (/^[A-Z]/.test(name) && !component) throw new Error(`Component ${name} is unavailable for ${grammar}`)
     if (component) used.set(component.exportName, component)
-    output += `${source.slice(cursor, match.index)}<${closing}${component?.tag ?? name}`
+    let tag = component?.tag ?? name
+    const attrSelector = component ? /^([a-z][\w-]*)\[([a-z][\w-]*)\]$/.exec(tag) : null
+    if (attrSelector) tag = closing ? attrSelector[1] : `${attrSelector[1]} ${attrSelector[2]}`
+    output += `${source.slice(cursor, match.index)}<${closing}${tag}`
     cursor = tagStart.lastIndex
     while (!closing) {
       attribute.lastIndex = cursor

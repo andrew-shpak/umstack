@@ -196,4 +196,76 @@ export const examples = [
       remix: `<Alert title="Draft could not be saved" setup={{ color: 'danger' }}>Check your connection and try again.</Alert>`,
     },
   },
+  {
+    components: ['stack'],
+    notes: 'Arrange children in a vertical or horizontal flex stack with shared gap, alignment, distribution, and wrapping. Defaults to vertical with a 1rem gap.',
+    markup: `<Stack direction="horizontal" gap={12} align="center" justify="between" wrap>
+  <span>Linear Algebra</span>
+  <button type="button">Enroll</button>
+</Stack>`,
+  },
+  {
+    components: ['grid'],
+    notes: 'Use columns for a fixed track count or minItemWidth (min-item-width in Web) for an auto-fitting responsive grid. When minItemWidth is set, it takes precedence over columns.',
+    markup: `<Grid minItemWidth={240} gap="1rem">
+  <div>Module 1</div>
+  <div>Module 2</div>
+</Grid>`,
+  },
+  {
+    components: ['container'],
+    notes: 'Center page content within a maximum width (sm, md, lg, xl, 2xl, or full; defaults to lg). Set flush to remove responsive inline padding.',
+    markup: `<Container size="md">
+  <p>Course syllabus overview.</p>
+</Container>`,
+  },
+  {
+    components: ['aspect-ratio'],
+    notes: 'Constrain media children to a numeric ratio or CSS aspect-ratio expression (defaults to 16 / 9). Provide meaningful alt text on images.',
+    markup: `<AspectRatio ratio="4 / 3">
+  <img src="/avatar-demo.svg" alt="Course cover" />
+</AspectRatio>`,
+  },
+  {
+    components: ['timeline', 'timeline-item'],
+    notes: 'Give the timeline an accessible label; the rendered ordered list keeps role="list" for Safari. Mark the active step with current (aria-current="step") and supply dateTime (date-time in Web) when showing dates.',
+    markup: `<Timeline label="Course history">
+  <TimelineItem title="Created" time="1 September" dateTime="2026-09-01">Draft saved.</TimelineItem>
+  <TimelineItem title="Review" color="primary" current>Waiting for faculty approval.</TimelineItem>
+</Timeline>`,
+  },
+  {
+    components: ['key-value', 'key-value-item'],
+    notes: 'Pair semantic labels (<dt>) with values (<dd>) in a description list. Use vertical orientation for narrow containers and divided to separate rows.',
+    markup: `<KeyValue divided>
+  <KeyValueItem label="Credits">5 ECTS</KeyValueItem>
+  <KeyValueItem label="Format">Hybrid</KeyValueItem>
+</KeyValue>`,
+  },
+  {
+    components: ['banner'],
+    notes: 'Use Banner for static announcements (role="region"), not live alerts. Give the region a specific label; dismissing hides it and fires the dismiss callback once.',
+    markup: `<Banner label="Maintenance" color="warning" dismissible closeLabel="Hide notice">
+  Scheduled maintenance tonight at 23:00 UTC.
+</Banner>`,
+  },
+  {
+    components: ['floating-action'],
+    notes: 'Use a fixed-position native button for a primary screen action. label is required: it renders as visible text when extended and as aria-label otherwise. Place the preview inside a transformed or contain: layout ancestor to scope fixed positioning locally.',
+    markup: '<FloatingAction label="Add course" extended placement="bottom-end" color="primary" icon="+"></FloatingAction>',
+    variants: {
+      web: `<FloatingAction label="Add course" extended placement="bottom-end" color="primary">
+  <span slot="icon">+</span>
+</FloatingAction>`,
+      vue: `<FloatingAction label="Add course" extended placement="bottom-end" color="primary">
+  <template #icon>+</template>
+</FloatingAction>`,
+      svelte: `<FloatingAction label="Add course" extended placement="bottom-end" color="primary">
+  {#snippet icon()}+{/snippet}
+</FloatingAction>`,
+      angular: `<FloatingAction label="Add course" extended placement="bottom-end" color="primary">
+  <span icon>+</span>
+</FloatingAction>`,
+    },
+  },
 ]

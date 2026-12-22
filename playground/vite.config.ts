@@ -19,6 +19,7 @@ export default defineConfig({
     alias: [
       { find: /^@umstack\/core\/css\/(.+)$/, replacement: cssAlias('$1') },
       { find: '@umstack/core/css', replacement: cssAlias('index') },
+      { find: /^@umstack\/core$/, replacement: resolve(import.meta.dirname, '../packages/core/dist/index.js') },
     ],
   },
 })

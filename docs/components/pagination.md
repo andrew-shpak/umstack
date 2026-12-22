@@ -1,6 +1,6 @@
 # Pagination
 
-Available from `@umstack/web`, `@umstack/remix/pagination`, `@umstack/vue/pagination`, `@umstack/svelte/pagination`, and `@umstack/solid/pagination`, with root-barrel exports in each adapter. Vue, Svelte, and Solid export `PaginationProps`, `PaginationControl`, and `PaginationControlValue` from both entry points.
+Available from `@umstack/web`, `@umstack/remix/pagination`, `@umstack/react`, `@umstack/vue/pagination`, `@umstack/svelte/pagination`, and `@umstack/solid/pagination`, with root-barrel exports in each adapter. Vue, Svelte, and Solid export `PaginationProps`, `PaginationControl`, and `PaginationControlValue` from both entry points.
 
 ## State and navigation
 
@@ -111,4 +111,4 @@ Content slots/snippets and Remix/Solid render callbacks customize the inside of 
 
 When a changed page window removes the focused button, the adapters move focus to the current page. Compact navigation retains a usable control when a boundary disables the focused button. Programmatic updates do not take focus from outside the component. Modified keyboard shortcuts are left to the browser; a consumer keydown handler can cancel navigation with `preventDefault()`.
 
-The shared page/count model is in `@umstack/core`. Web, Remix, Vue, Svelte, and Solid use its control descriptors and keyboard targets. Angular and React Pagination adapters remain to be added. Web custom content, variants, and cursor animation remain parity work. Local HeroUI references: `packages/components/pagination/src/{pagination,use-pagination}.tsx`, its component tests, and controlled/custom-items examples.
+The shared page/count model is in `@umstack/core`. Web, Remix, React, Vue, Svelte, and Solid use its control descriptors and keyboard targets. Angular Pagination root-barrel export remains pending. Web custom content, variants, and cursor animation remain parity work. Local HeroUI references: `packages/components/pagination/src/{pagination,use-pagination}.tsx`, its component tests, and controlled/custom-items examples.

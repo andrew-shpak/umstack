@@ -4,6 +4,20 @@ import '@umstack/web'
 import { workflowPreview } from './workflow-example'
 import { mountRemixDialog } from './remix-dialogs'
 import { copyButtonPreview, emptyStatePreview, navLinkPreview, searchInputPreview, statPreview, stepperPreview } from './umsystem-examples'
+import {
+  aspectRatioPreview,
+  bannerPreview,
+  containerPreview,
+  counterPreview,
+  floatingActionPreview,
+  gridPreview,
+  keyValuePreview,
+  sidebarNavPreview,
+  stackPreview,
+  tagPreview,
+  timelinePreview,
+} from './layout-previews'
+import { hooksPreview } from './hooks-preview'
 import { item, section, showcase } from './showcase'
 import type { UmAccordion, UmPagination, UmToastOptions, UmToastRegion } from '@umstack/web'
 
@@ -2267,6 +2281,18 @@ const previews: Record<string, (container: HTMLElement) => void | (() => void)> 
   list: listPreview,
   menu: menuPreview,
   'scroll-area': scrollAreaPreview,
+  stack: stackPreview,
+  grid: gridPreview,
+  container: containerPreview,
+  'aspect-ratio': aspectRatioPreview,
+  timeline: timelinePreview,
+  'key-value': keyValuePreview,
+  banner: bannerPreview,
+  'sidebar-nav': sidebarNavPreview,
+  'floating-action': floatingActionPreview,
+  tag: tagPreview,
+  counter: counterPreview,
+  hooks: hooksPreview,
 }
 
 let activeCleanup: (() => void) | undefined

@@ -182,4 +182,14 @@ export const examples = [
       remix: keyedMenu,
     },
   },
+  {
+    components: ['sidebar-nav', 'sidebar-nav-group'],
+    notes: 'Name the navigation landmark and organize links inside native <details> disclosure groups. Compose with NavLink and mark the active destination.',
+    markup: `<SidebarNav label="Course sections">
+  <SidebarNavGroup title="Settings" defaultOpen>
+    <NavLink href="/courses/roles" active>Roles</NavLink>
+    <NavLink href="/courses/billing">Billing</NavLink>
+  </SidebarNavGroup>
+</SidebarNav>`,
+  },
 ]

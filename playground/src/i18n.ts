@@ -124,6 +124,7 @@ const categoryNames: Record<string, string> = {
   Feedback: 'Зворотний зв’язок',
   Navigation: 'Навігація',
   Overlay: 'Накладки',
+  Hooks: 'Хуки',
 }
 
 const storageKey = 'umstack-playground-locale'

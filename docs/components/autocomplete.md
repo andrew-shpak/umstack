@@ -1,6 +1,6 @@
 # Autocomplete and MultiAutocomplete
 
-The Web and Remix components share keyed selection, filtering, active-suggestion navigation, validation, native form values, and popup lifecycle behavior. Import them from each package's main export or the `/autocomplete` and `/multi-autocomplete` subpaths. Both use `@umstack/core/css/autocomplete`. Import `@umstack/web` to register the custom elements.
+The Web and Remix components share keyed selection, filtering, active-suggestion navigation, validation, native form values, and popup lifecycle behavior. Import them from each package's main export or the `/autocomplete` and `/multi-autocomplete` subpaths. `MultiAutocomplete` is also exported from `@umstack/react`, `@umstack/svelte`, and `@umstack/solid` (with Vue and Angular root-barrel exports pending). Both use `@umstack/core/css/autocomplete`. Import `@umstack/web` to register the custom elements.
 
 MultiAutocomplete is the multiple-selection entry point, with removable tags. The local HeroUI checkout contains the older single-selection implementation; [current HeroUI documentation](https://heroui.com/en/docs/react/components/autocomplete) presents multiple selection as an Autocomplete mode. This library keeps its existing editable combobox layout and shares behavior across its two entry points.
 

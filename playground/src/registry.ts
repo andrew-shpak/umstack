@@ -23,6 +23,7 @@ export const categories = [
   'Feedback',
   'Navigation',
   'Overlay',
+  'Hooks',
 ] as const
 
 const dialogLifecycleProps: PropEntry[] = [
@@ -84,18 +85,23 @@ form.addEventListener('submit', event => {
     status: 'stable',
     props: [
       { name: 'aria-label / aria-labelledby / aria-describedby', type: 'string', description: 'Name the native action and attach supplementary descriptions; required for icon-only actions without visible text.' },
-      { name: 'variant', type: "'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'ghost'", default: "'flat'", description: 'Visual style variant.' },
+      { name: 'variant', type: "'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'ghost'", default: "'solid'", description: 'Visual style variant.' },
       { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Border radius scale.' },
+      { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'Native button type inside forms.' },
+      { name: 'icon-only', type: 'boolean', default: 'false', description: 'Square icon-only button layout. Requires an accessible name such as aria-label.' },
       { name: 'full-width', type: 'boolean', default: 'false', description: 'Fill the available container width. Long labels wrap within the button.' },
       { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the button.' },
       { name: 'loading', type: 'boolean', default: 'false', description: 'Shows spinner and disables interaction.' },
+      { name: 'spinner-placement', type: "'start' | 'end'", default: "'start'", description: 'Where to place the loading spinner relative to button content.' },
+      { name: 'disable-ripple / disable-animation', type: 'boolean', default: 'false', description: 'Disable pointer ripple or visual transitions.' },
       { name: 'href', type: 'string', description: 'Renders as anchor element when provided.' },
     ],
     example: `import '@umstack/web'
 
-// Web components auto-register when @umstack/web is imported
-// <um-button variant="solid" color="primary">Click me</um-button>`,
+// <um-button variant="solid" color="primary">Click me</um-button>
+// <um-button variant="bordered" color="danger" loading spinner-placement="end">Deleting</um-button>`,
   },
   {
     name: 'IconButton',
@@ -104,10 +110,18 @@ form.addEventListener('submit', event => {
     description: 'Compact button that displays only an icon.',
     status: 'stable',
     props: [
-      { name: 'icon', type: 'string', description: 'Icon name or SVG string.' },
-      { name: 'label', type: 'string', description: 'Accessible label.' },
+      { name: 'icon-only', type: 'boolean', default: 'false', description: 'Square icon-only button layout. Requires an accessible name such as aria-label.' },
+      { name: 'aria-label', type: 'string', description: 'Required accessible name for an icon-only button.' },
+      { name: 'variant', type: "'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'ghost'", default: "'solid'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
       { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Border radius scale.' },
+      { name: 'disabled / loading', type: 'boolean', default: 'false', description: 'Disable interaction or show a loading spinner.' },
     ],
+    example: `import '@umstack/web'
+
+// Icon buttons use <um-button icon-only> with a required accessible name
+// <um-button variant="flat" color="primary" icon-only aria-label="Favorite">&#9825;</um-button>`,
   },
   {
     name: 'Toggle',
@@ -116,12 +130,16 @@ form.addEventListener('submit', event => {
     description: 'A boolean toggle button component.',
     status: 'stable',
     props: [
-      { name: 'defaultActive', type: 'boolean', default: 'false', description: 'Initial active state.' },
-      { name: 'onToggle', type: '(active: boolean) => void', description: 'Callback fired when the toggle state changes.' },
+      { name: 'selected', type: 'boolean', default: 'false', description: 'Pressed state reflected to aria-pressed. Framework adapters: isSelected.' },
+      { name: 'variant', type: "'default' | 'ghost'", default: "'default'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },
+      { name: 'icon-only', type: 'boolean', default: 'false', description: 'Square icon-only toggle layout. Provide aria-label when text is omitted.' },
+      { name: 'disabled / disable-animation', type: 'boolean', default: 'false', description: 'Prevent activation or disable visual transitions.' },
     ],
     example: `import '@umstack/web'
 
-// <um-toggle-button>Toggle me</um-toggle-button>`,
+// <um-toggle-button selected color="primary">Show archived</um-toggle-button>`,
   },
   {
     name: 'ButtonGroup',
@@ -129,6 +147,20 @@ form.addEventListener('submit', event => {
     category: 'Actions',
     description: 'Groups related buttons with shared styling and spacing.',
     status: 'stable',
+    props: [
+      { name: 'variant', type: "'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'ghost'", description: 'Shared visual variant inherited by child buttons unless overridden.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", description: 'Shared semantic color inherited by child buttons.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", description: 'Shared size inherited by child buttons.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Shared border radius inherited by child buttons.' },
+      { name: 'full-width', type: 'boolean', default: 'false', description: 'Stretch the button group across the container width.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable every button in the group and set aria-disabled="true".' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-button-group variant="bordered" color="primary">
+//   <um-button>Previous</um-button>
+//   <um-button>Next</um-button>
+// </um-button-group>`,
   },
   {
     name: 'CopyButton',
@@ -156,7 +188,21 @@ form.addEventListener('submit', event => {
     slug: 'floating-action',
     category: 'Actions',
     description: 'Fixed-position action button for primary app actions.',
-    status: 'planned',
+    status: 'stable',
+    props: [
+      { name: 'label', type: 'string', description: 'Required accessible name, also displayed as visible text when extended.' },
+      { name: 'extended', type: 'boolean', default: 'false', description: 'Show the label text alongside the optional icon.' },
+      { name: 'placement', type: "'bottom-end' | 'bottom-start' | 'top-end' | 'top-start'", default: "'bottom-end'", description: 'Corner placement using logical inset properties for RTL support.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'primary'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the button.' },
+      { name: 'slot="icon"', type: 'content', description: 'Decorative icon marked aria-hidden="true". Framework adapters accept icon prop or slot.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-floating-action label="Add course" extended placement="bottom-end" color="primary">
+//   <span slot="icon">+</span>
+// </um-floating-action>`,
   },
 
   {
@@ -169,6 +215,13 @@ form.addEventListener('submit', event => {
       { name: 'inline', type: 'boolean', default: 'false', description: 'Arrange the fields horizontally.' },
       { name: 'um-submit', type: 'CustomEvent<{ event: SubmitEvent; data: FormData }>', description: 'Cancel this event to prevent native navigation. Includes the submit button value.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-form aria-label="Course search">
+//   <um-input name="query" label="Course title" required></um-input>
+//   <um-button type="submit" color="primary">Search</um-button>
+//   <um-button type="reset">Reset</um-button>
+// </um-form>`,
   },
   // ── Forms ────────────────────────────────────────────────
   {
@@ -195,6 +248,23 @@ form.addEventListener('submit', event => {
     category: 'Forms',
     description: 'Multi-line text input with auto-resize support.',
     status: 'stable',
+    props: [
+      { name: 'variant', type: "'flat' | 'bordered' | 'faded' | 'underlined'", default: "'flat'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Field size.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", default: "'md'", description: 'Border radius scale.' },
+      { name: 'label-placement', type: "'inside' | 'outside' | 'outside-left'", default: "'outside'", description: 'Visible label position.' },
+      { name: 'label / placeholder / description / error-message', type: 'string', description: 'Accessible field label, hint, and validation message. Framework adapters: errorMessage.' },
+      { name: 'name / value / rows', type: 'string / string / number', description: 'Native form name, text value, and visible row count.' },
+      { name: 'minlength / maxlength', type: 'number', description: 'Native minimum and maximum character length constraints.' },
+      { name: 'clearable', type: 'boolean', default: 'true', description: 'Shows clear button unless clearable="false".' },
+      { name: 'disabled / readonly / required', type: 'boolean', default: 'false', description: 'Native editing and validation constraints.' },
+      { name: 'um-value-change / um-clear', type: 'CustomEvent<{ value: string }> / CustomEvent', description: 'Dispatched on text input and when cleared.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-textarea variant="bordered" name="notes" label="Course notes"
+//   description="Include module goals." rows="4" required></um-textarea>`,
   },
   {
     name: 'Select',
@@ -217,7 +287,7 @@ form.addEventListener('submit', event => {
     name: 'CheckboxGroup',
     slug: 'checkbox-group',
     category: 'Forms',
-    description: 'Multiple checkbox selection with shared labels, validation, and native form support in Web, Remix, Vue, and Svelte.',
+    description: 'Multiple checkbox selection with shared labels, validation, and native form support.',
     status: 'stable',
     props: [
       { name: 'label', type: 'string', description: 'Accessible group legend. Use aria-label when the visible label is omitted.' },
@@ -249,6 +319,21 @@ form.addEventListener('submit', event => {
     category: 'Forms',
     description: 'Boolean checkbox with indeterminate state support.',
     status: 'stable',
+    props: [
+      { name: 'checked / indeterminate', type: 'boolean', default: 'false', description: 'Checked state (also defaultChecked in Web) and mixed indeterminate state.' },
+      { name: 'name / value', type: 'string', description: 'Native form name and submitted value when checked.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'primary'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Checkbox size.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Border radius scale.' },
+      { name: 'line-through / disable-animation', type: 'boolean', default: 'false', description: 'Strike through the label when checked or disable animations.' },
+      { name: 'disabled / readonly / required', type: 'boolean', default: 'false', description: 'Native interaction and validation constraints.' },
+      { name: 'um-change', type: 'CustomEvent<{ checked: boolean }>', description: 'Dispatched when toggled outside a CheckboxGroup.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-checkbox name="updates" value="weekly" color="primary" checked>
+//   Send weekly course updates
+// </um-checkbox>`,
   },
   {
     name: 'Radio',
@@ -261,6 +346,12 @@ form.addEventListener('submit', event => {
       { name: 'RadioGroup.onValueChange', type: '(value: string) => void', description: 'Remix user selection request. Controlled owners accept changes by updating value.' },
       { name: 'RadioGroup.name / required / disabled', type: 'string / boolean', description: 'Shared native form name and selection constraints. Disabled options cannot request changes.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-radio-group name="format" aria-label="Class format" value="online">
+//   <um-radio value="online">Online</um-radio>
+//   <um-radio value="campus">On campus</um-radio>
+// </um-radio-group>`,
   },
   {
     name: 'Switch',
@@ -275,6 +366,11 @@ form.addEventListener('submit', event => {
       { name: 'name / value', type: 'string', description: 'Native form entry name and checked value (default: on). Unchecked switches omit their entry.' },
       { name: 'aria-describedby / ariaDescribedby', type: 'string', description: 'IDs of external helper text. Use ariaDescribedby in Angular/Vue/Svelte, aria-describedby in React/Solid/Remix/Web.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-switch name="notifications" value="enabled" color="primary" checked>
+//   Course notifications
+// </um-switch>`,
   },
   {
     name: 'Slider',
@@ -288,6 +384,9 @@ form.addEventListener('submit', event => {
       { name: 'min / max / step', type: 'number', default: '0 / 100 / 1', description: 'Native range bounds and increment.' },
       { name: 'name / label / disabled', type: 'string / JSX / boolean', description: 'Native form name, accessible label, and interaction state.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-slider label="Study hours per week" name="hours" min="1" max="20" step="1" value="8"></um-slider>`,
   },
   {
     name: 'NumberInput',
@@ -301,6 +400,9 @@ form.addEventListener('submit', event => {
       { name: 'min / max / step', type: 'number', description: 'Numeric bounds and decimal step size.' },
       { name: 'disabled / readOnly', type: 'boolean', default: 'false', description: 'Prevent editing and stepper activation.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-number-input variant="bordered" label="Credits" name="credits" min="1" max="30" step="1" value="5"></um-number-input>`,
   },
   {
     name: 'ToggleButton',
@@ -308,6 +410,21 @@ form.addEventListener('submit', event => {
     category: 'Forms',
     description: 'Toggle button with selected/unselected state and group support.',
     status: 'stable',
+    props: [
+      { name: 'selected', type: 'boolean', default: 'false', description: 'Pressed state reflected to aria-pressed. Framework adapters: isSelected.' },
+      { name: 'variant', type: "'default' | 'ghost'", default: "'default'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Button size.' },
+      { name: 'icon-only', type: 'boolean', default: 'false', description: 'Square icon-only toggle layout. Provide aria-label when text is omitted.' },
+      { name: 'disabled / disable-animation', type: 'boolean', default: 'false', description: 'Prevent activation or disable visual transitions.' },
+      { name: 'ToggleButtonGroup: orientation / disabled', type: "'horizontal' | 'vertical' / boolean", default: "'horizontal' / false", description: 'Group layout axis and shared disabled state.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-toggle-button-group aria-label="Text style">
+//   <um-toggle-button selected>Bold</um-toggle-button>
+//   <um-toggle-button>Italic</um-toggle-button>
+// </um-toggle-button-group>`,
   },
   {
     name: 'InputOTP',
@@ -321,6 +438,9 @@ form.addEventListener('submit', event => {
       { name: 'length', type: 'number', default: '6', description: 'Number of digit cells.' },
       { name: 'disabled / readOnly', type: 'boolean', default: 'false', description: 'Prevent typing, pasting, and deleting digits.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-input-otp length="6" aria-label="Verification code"></um-input-otp>`,
   },
   {
     name: 'Autocomplete', slug: 'autocomplete', category: 'Forms', status: 'stable',
@@ -333,6 +453,10 @@ form.addEventListener('submit', event => {
       { name: 'um-selection-change', type: 'CustomEvent<{ value, label }>', description: 'Selection changes, including clearing. Remix: onSelectionChange(value, label).' },
       { name: 'um-input-change / um-open-change', type: 'CustomEvent', description: 'Query and popup changes. Remix also supports controlled inputValue and open.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-autocomplete label="Home city" name="city"
+//   items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-autocomplete>`,
   },
   {
     name: 'MultiAutocomplete', slug: 'multi-autocomplete', category: 'Forms', status: 'stable',
@@ -343,6 +467,10 @@ form.addEventListener('submit', event => {
       { name: 'required / name / clearable', type: 'boolean / string / boolean', description: 'Require a selection, submit repeated values, and enable clearing.' },
       { name: 'um-selection-change', type: 'CustomEvent<{ selectedKeys: string[] }>', description: 'Multiple selection changes. Remix: onSelectionChange(keys).' },
     ],
+    example: `import '@umstack/web'
+
+// <um-multi-autocomplete label="Destinations" name="destinations"
+//   items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-multi-autocomplete>`,
   },
   {
     name: 'Calendar', slug: 'calendar', category: 'Forms', status: 'stable',
@@ -355,6 +483,10 @@ form.addEventListener('submit', event => {
       { name: 'show-month-and-year-pickers', type: 'boolean', description: 'Show direct month and year navigation controls.' },
       { name: 'um-value-change', type: 'CustomEvent<{ value: string }>', description: 'Selected date. Remix: onValueChange.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-calendar label="Travel dates" default-value="2026-09-15" locale="en-US"
+//   show-month-and-year-pickers></um-calendar>`,
   },
   {
     name: 'DateInput', slug: 'date-input', category: 'Forms', status: 'stable',
@@ -367,6 +499,9 @@ form.addEventListener('submit', event => {
       { name: 'min / max / unavailable-dates', type: 'string / JSON string[]', description: 'Validation constraints; date-only bounds include the whole day.' },
       { name: 'um-value-change', type: 'CustomEvent<{ value: string }>', description: 'Completed date edits and explicit clearing. Remix: onValueChange.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-date-input label="Start date" name="startDate" locale="uk-UA" required></um-date-input>`,
   },
   {
     name: 'DatePicker',
@@ -380,6 +515,9 @@ form.addEventListener('submit', event => {
       { name: 'granularity / hour-cycle / time-zone', type: 'string / number', description: 'Time entry; calendar selection preserves time and zone.' },
       { name: 'um-value-change', type: 'CustomEvent<{ value: string }>', description: 'One completed edit or selection event. Remix: onValueChange.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-date-picker label="Booking date" name="booking" min="2026-09-10" max="2026-10-20" required></um-date-picker>`,
     status: 'stable',
   },
   {
@@ -388,6 +526,19 @@ form.addEventListener('submit', event => {
     category: 'Forms',
     description: 'Drag-and-drop file upload with progress indicators.',
     status: 'stable',
+    props: [
+      { name: 'name / label / description / error-message', type: 'string', description: 'Native form name, visible label, helper text, and validation error. Framework adapters: errorMessage.' },
+      { name: 'placeholder / hint', type: 'string', description: 'Dropzone prompt text and secondary format hint.' },
+      { name: 'accept', type: 'string', description: 'Comma-separated MIME types or extensions accepted by the file input.' },
+      { name: 'multiple', type: 'boolean', default: 'false', description: 'Allow selecting and dropping multiple files.' },
+      { name: 'max-size / max-files', type: 'number', description: 'Maximum file size in bytes and maximum total file count.' },
+      { name: 'disabled / required', type: 'boolean', default: 'false', description: 'Disable file selection or require at least one file.' },
+      { name: 'files-change / files-rejected', type: 'CustomEvent<{ files: File[] }> / CustomEvent<{ rejected: RejectedFile[] }>', description: 'Emitted when accepted files change or files fail validation.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-upload label="Course outline" name="outline" accept="application/pdf"
+//   max-size="5242880" description="Select a PDF up to 5 MB." required></um-upload>`,
   },
   {
     name: 'SearchInput',
@@ -421,26 +572,54 @@ form.addEventListener('submit', event => {
     slug: 'stack',
     category: 'Layout',
     description: 'Vertical or horizontal flex layout with gap control.',
-    status: 'planned',
+    status: 'stable',
     props: [
-      { name: 'direction', type: "'horizontal' | 'vertical'", default: "'vertical'", description: 'Stack direction.' },
-      { name: 'gap', type: 'string | number', default: '8', description: 'Gap between children in pixels.' },
-      { name: 'align', type: "'start' | 'center' | 'end' | 'stretch'", default: "'stretch'", description: 'Cross-axis alignment.' },
+      { name: 'direction', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Stack direction.' },
+      { name: 'gap', type: 'number | string', default: "'1rem'", description: 'Gap between children as pixels or any CSS length.' },
+      { name: 'align', type: "'start' | 'center' | 'end' | 'stretch' | 'baseline'", description: 'Cross-axis alignment.' },
+      { name: 'justify', type: "'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'", description: 'Main-axis distribution.' },
+      { name: 'wrap', type: 'boolean', default: 'false', description: 'Allow items to wrap onto multiple lines.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-stack direction="horizontal" gap="12" align="center" justify="between" wrap>
+//   <span>Linear Algebra</span>
+//   <um-button size="sm" color="primary">Enroll</um-button>
+// </um-stack>`,
   },
   {
     name: 'Grid',
     slug: 'grid',
     category: 'Layout',
     description: 'CSS grid layout with responsive column control.',
-    status: 'planned',
+    status: 'stable',
+    props: [
+      { name: 'columns', type: 'number', default: '1', description: 'Fixed column count. Ignored when min-item-width is set.' },
+      { name: 'min-item-width', type: 'number | string', description: 'Fit as many columns as space allows, each at least this wide. Framework adapters: minItemWidth.' },
+      { name: 'gap', type: 'number | string', default: "'1rem'", description: 'Gap between grid cells as pixels or any CSS length.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-grid min-item-width="220" gap="1rem">
+//   <um-card><um-card-body>Module 1</um-card-body></um-card>
+//   <um-card><um-card-body>Module 2</um-card-body></um-card>
+// </um-grid>`,
   },
   {
     name: 'Container',
     slug: 'container',
     category: 'Layout',
     description: 'Centered content container with max-width constraints.',
-    status: 'planned',
+    status: 'stable',
+    props: [
+      { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'", default: "'lg'", description: 'Maximum inline width of the centered container.' },
+      { name: 'flush', type: 'boolean', default: 'false', description: 'Remove inline padding.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-container size="md">
+//   <p>Course syllabus overview.</p>
+// </um-container>`,
   },
   {
     name: 'Divider',
@@ -448,6 +627,14 @@ form.addEventListener('submit', event => {
     category: 'Layout',
     description: 'Horizontal or vertical divider line.',
     status: 'stable',
+    props: [
+      { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Separator orientation reflected to aria-orientation.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", description: 'Optional semantic divider color.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-divider></um-divider>
+// <um-divider orientation="vertical"></um-divider>`,
   },
   {
     name: 'Spacer',
@@ -455,13 +642,31 @@ form.addEventListener('submit', event => {
     category: 'Layout',
     description: 'Flexible space filler for flex layouts.',
     status: 'stable',
+    props: [
+      { name: 'x', type: 'number | string', description: 'Horizontal spacing in pixels or any CSS length.' },
+      { name: 'y', type: 'number | string', description: 'Vertical spacing in pixels or any CSS length.' },
+      { name: 'inline', type: 'boolean', default: 'false', description: 'Render as an inline-block spacer.' },
+    ],
+    example: `import '@umstack/web'
+
+// <p>Account settings</p>
+// <um-spacer y="1rem"></um-spacer>
+// <p>Notification preferences</p>`,
   },
   {
     name: 'AspectRatio',
     slug: 'aspect-ratio',
     category: 'Layout',
     description: 'Constrains children to a specific aspect ratio.',
-    status: 'planned',
+    status: 'stable',
+    props: [
+      { name: 'ratio', type: 'number | string', default: "'16 / 9'", description: 'Numeric ratio or CSS aspect-ratio expression such as "4 / 3".' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-aspect-ratio ratio="4 / 3">
+//   <img src="/avatar-demo.svg" alt="Course cover" />
+// </um-aspect-ratio>`,
   },
   {
     name: 'ScrollArea',
@@ -469,6 +674,17 @@ form.addEventListener('submit', event => {
     category: 'Layout',
     description: 'Custom-styled scrollable container with shadow hints.',
     status: 'stable',
+    props: [
+      { name: 'orientation', type: "'vertical' | 'horizontal'", default: "'vertical'", description: 'Scroll axis monitored for overflow shadows.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg' | number | string", description: 'Shadow edge size token or CSS length.' },
+      { name: 'hide-scrollbar', type: 'boolean', default: 'false', description: 'Visually hide the scrollbar while keeping scroll interaction.' },
+      { name: 'label / aria-label', type: 'string', description: 'When set, exposes the scrollable region with role="region" and an accessible name.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-scroll-shadow label="Course list" style="height: 8rem">
+//   <ul><li>Linear Algebra</li><li>Physics</li><li>Academic Writing</li></ul>
+// </um-scroll-shadow>`,
   },
 
   // ── Data Display ─────────────────────────────────────────
@@ -479,9 +695,20 @@ form.addEventListener('submit', event => {
     description: 'Versatile content container with header, body, and footer sections.',
     status: 'stable',
     props: [
-      { name: 'variant', type: "'elevated' | 'outlined' | 'filled'", default: "'elevated'", description: 'Card visual style.' },
-      { name: 'padding', type: 'string | number', default: '16', description: 'Internal padding.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg'", default: "'lg'", description: 'Card corner radius.' },
+      { name: 'shadow', type: "'none' | 'sm' | 'md' | 'lg'", default: "'md'", description: 'Card elevation shadow.' },
+      { name: 'full-width', type: 'boolean', default: 'false', description: 'Fill the available container width.' },
+      { name: 'hoverable / pressable', type: 'boolean', default: 'false', description: 'Enable hover elevation or press feedback.' },
+      { name: 'blurred / footer-blurred', type: 'boolean', default: 'false', description: 'Apply backdrop blur to the card surface or footer.' },
+      { name: 'disabled / disable-animation', type: 'boolean', default: 'false', description: 'Disable card interaction styles or motion.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-card shadow="sm" radius="lg">
+//   <um-card-header>Linear Algebra</um-card-header>
+//   <um-card-body>12 learning modules.</um-card-body>
+//   <um-card-footer><um-button size="sm" color="primary">Open</um-button></um-card-footer>
+// </um-card>`,
   },
   {
     name: 'Avatar',
@@ -497,6 +724,9 @@ form.addEventListener('submit', event => {
       { name: 'um-load / um-error', type: 'CustomEvent', description: 'Image request result. Remix: onLoad / onError.' },
       { name: 'AvatarGroup: max / total / grid', type: 'number / number / boolean', description: 'Visible member limit, explicit additional member count, and grid layout. Omit max to show all members.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-avatar src="/avatar-demo.svg" name="Olena Kovalenko" alt="Olena Kovalenko"></um-avatar>`,
   },
   {
     name: 'User',
@@ -512,6 +742,9 @@ form.addEventListener('submit', event => {
       { name: 'focusable / disabled', type: 'boolean', description: 'Optional container tab stop and disabled state.' },
       { name: 'um-avatar-load / um-avatar-error', type: 'CustomEvent', description: 'Built-in avatar image result. Remix: avatarProps.onLoad / onError.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-user name="Olena Kovalenko" description="Course coordinator" avatar-src="/avatar-demo.svg"></um-user>`,
   },
   {
     name: 'Badge',
@@ -519,6 +752,21 @@ form.addEventListener('submit', event => {
     category: 'Data Display',
     description: 'Small status indicator for counts or labels.',
     status: 'stable',
+    props: [
+      { name: 'content', type: 'string', description: 'Short text or count rendered inside the badge.' },
+      { name: 'variant', type: "'solid' | 'flat' | 'faded' | 'shadow'", default: "'solid'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Badge size.' },
+      { name: 'placement', type: "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'", default: "'top-right'", description: 'Corner placement over the wrapped child.' },
+      { name: 'shape', type: "'rectangle' | 'circle'", default: "'rectangle'", description: 'Offsets placement for rectangular or circular targets.' },
+      { name: 'dot / invisible / disable-animation', type: 'boolean', default: 'false', description: 'Show a dot indicator, hide the badge, or disable transitions.' },
+      { name: 'show-outline', type: "'true' | 'false'", description: 'Control the contrasting outline ring around the badge.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-badge content="3" color="danger">
+//   <um-avatar name="Olena Kovalenko"></um-avatar>
+// </um-badge>`,
   },
   {
     name: 'Chip',
@@ -526,6 +774,18 @@ form.addEventListener('submit', event => {
     category: 'Data Display',
     description: 'Compact element for tags, labels, and status indicators.',
     status: 'stable',
+    props: [
+      { name: 'variant', type: "'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'dot'", default: "'solid'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Chip size.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", default: "'full'", description: 'Border radius scale.' },
+      { name: 'closeable', type: 'boolean', default: 'false', description: 'Render a dismiss button that emits um-close.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable styling and the close button.' },
+      { name: 'um-close', type: 'CustomEvent', description: 'Dispatched when the close button is clicked.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-chip variant="flat" color="primary" closeable>Evening class</um-chip>`,
   },
   {
     name: 'Code',
@@ -533,6 +793,14 @@ form.addEventListener('submit', event => {
     category: 'Data Display',
     description: 'Inline code display with semantic color coding.',
     status: 'stable',
+    props: [
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Text size.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Border radius scale.' },
+    ],
+    example: `import '@umstack/web'
+
+// <p>Run <um-code color="primary">pnpm test</um-code> to verify your changes.</p>`,
   },
   {
     name: 'Kbd',
@@ -540,6 +808,13 @@ form.addEventListener('submit', event => {
     category: 'Data Display',
     description: 'Keyboard key display for shortcuts and key combinations.',
     status: 'stable',
+    props: [
+      { name: 'keys', type: 'string (comma-separated KbdKey)', description: 'Modifier or special key names such as "command,shift" rendered with accessible <abbr> titles.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Keycap size.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-kbd keys="command,shift">K</um-kbd>`,
   },
   {
     name: 'Snippet',
@@ -547,6 +822,17 @@ form.addEventListener('submit', event => {
     category: 'Data Display',
     description: 'Code snippet with copy-to-clipboard functionality.',
     status: 'stable',
+    props: [
+      { name: 'variant', type: "'flat' | 'solid' | 'bordered' | 'shadow'", default: "'flat'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Snippet size.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Border radius scale.' },
+      { name: 'symbol', type: 'string', default: "'$'", description: 'Leading prompt symbol; pass empty string to hide it.' },
+      { name: 'hide-copy-button', type: 'boolean', default: 'false', description: 'Hide the built-in copy button.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-snippet variant="bordered" color="primary">pnpm add @umstack/web</um-snippet>`,
   },
   {
     name: 'Image',
@@ -554,28 +840,52 @@ form.addEventListener('submit', event => {
     category: 'Data Display',
     description: 'Image display with loading states and fallback support.',
     status: 'stable',
+    props: [
+      { name: 'src / alt', type: 'string', description: 'Image URL and alternative text.' },
+      { name: 'fallback', type: 'string', description: 'Fallback text shown if the image fails to load.' },
+      { name: 'width / height', type: 'number', description: 'Intrinsic image dimensions to reserve layout space.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", default: "'lg'", description: 'Corner radius applied to the frame and image.' },
+      { name: 'shadow', type: "'none' | 'sm' | 'md' | 'lg'", description: 'Frame elevation shadow.' },
+      { name: 'loading', type: "'eager' | 'lazy'", description: 'Native image loading strategy.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-image src="/avatar-demo.svg" alt="Course instructor" width="120" height="120" radius="lg"></um-image>`,
   },
   {
     name: 'Tag',
     slug: 'tag',
     category: 'Data Display',
-    description: 'Removable label for categorization and filtering (see Chip).',
-    status: 'planned',
+    description: 'Removable label for categorization and filtering (composed with Chip).',
+    status: 'stable',
+    props: [
+      { name: 'variant', type: "'solid' | 'bordered' | 'light' | 'flat' | 'faded' | 'shadow' | 'dot'", default: "'flat'", description: 'Chip style variant used for tag presentation.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'size / radius', type: "'sm' | 'md' | 'lg' / Radius", default: "'sm' / 'sm'", description: 'Compact tag sizing and corner radius.' },
+      { name: 'closeable', type: 'boolean', default: 'false', description: 'Enable removal by listening to um-close on the underlying Chip.' },
+      { name: 'um-close', type: 'CustomEvent', description: 'Fired by <um-chip closeable> when the user removes a tag.' },
+    ],
+    example: `import '@umstack/web'
+
+// Tag is composed from <um-chip> with closeable removal
+// <um-chip variant="flat" color="primary" radius="sm" closeable>TypeScript</um-chip>`,
   },
   {
     name: 'Counter',
     slug: 'counter',
     category: 'Data Display',
-    description: 'An increment/decrement counter component (see NumberInput).',
-    status: 'planned',
+    description: 'An increment/decrement counter composition built with NumberInput.',
+    status: 'stable',
     props: [
-      { name: 'initial', type: 'number', default: '0', description: 'Starting count value.' },
-      { name: 'step', type: 'number', default: '1', description: 'Amount to increment or decrement by.' },
+      { name: 'value', type: 'string', default: "'0'", description: 'Starting count value on <um-number-input>.' },
+      { name: 'min / max / step', type: 'number', description: 'Numeric bounds and increment step.' },
+      { name: 'label', type: 'string', description: 'Accessible name for the counter field.' },
+      { name: 'disabled / readonly', type: 'boolean', default: 'false', description: 'Prevent editing and stepper activation.' },
     ],
     example: `import '@umstack/web'
 
-// Counter is available as <um-number-input> web component
-// <um-number-input variant="bordered" min="0" step="1" value="0"></um-number-input>`,
+// Counter is composed from <um-number-input>
+// <um-number-input variant="bordered" label="Seats" min="0" max="50" step="1" value="1"></um-number-input>`,
   },
   {
     name: 'List',
@@ -597,6 +907,32 @@ form.addEventListener('submit', event => {
     category: 'Data Display',
     description: 'Data table with sorting, selection, and pagination.',
     status: 'stable',
+    props: [
+      { name: 'aria-label / aria-labelledby', type: 'string', description: 'Accessible name forwarded to the native <table> element.' },
+      { name: 'striped / compact / sticky-header', type: 'boolean', default: 'false', description: 'Alternating row striping, dense padding, or sticky column headers.' },
+      { name: 'layout', type: "'auto' | 'fixed'", description: 'CSS table-layout mode.' },
+      { name: 'TableColumn: sortable / sort-direction / pinned / width', type: "boolean / 'asc' | 'desc' / string / string", description: 'Column sorting state (maps to aria-sort), pinning, and explicit column width.' },
+      { name: 'TableBody: empty-content / col-span', type: 'string / number', description: 'Fallback message row rendered when the table body has no rows.' },
+      { name: 'TableRow: selected / disabled', type: 'boolean', default: 'false', description: 'Visual selected or disabled row state.' },
+      { name: 'TableCell: pinned / col-span', type: 'string / number', description: 'Cell pinning and native colspan.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-table aria-label="Course enrollment" striped>
+//   <um-table-header>
+//     <um-table-row>
+//       <um-table-column sortable sort-direction="asc">Course</um-table-column>
+//       <um-table-column>Students</um-table-column>
+//     </um-table-row>
+//   </um-table-header>
+//   <um-table-body>
+//     <um-table-row>
+//       <um-table-cell>Algorithms</um-table-cell>
+//       <um-table-cell>24</um-table-cell>
+//     </um-table-row>
+//   </um-table-body>
+//   <um-table-footer>1 course</um-table-footer>
+// </um-table>`,
   },
   {
     name: 'Stat',
@@ -622,14 +958,38 @@ form.addEventListener('submit', event => {
     slug: 'timeline',
     category: 'Data Display',
     description: 'Vertical timeline of sequential events.',
-    status: 'planned',
+    status: 'stable',
+    props: [
+      { name: 'label / aria-label / aria-labelledby', type: 'string', default: "'Timeline'", description: 'Accessible name for the ordered list.' },
+      { name: 'TimelineItem: title', type: 'string', description: 'Visible event heading.' },
+      { name: 'TimelineItem: time / date-time', type: 'string', description: 'Visible timestamp text and optional machine-readable datetime attribute. Framework adapters: dateTime.' },
+      { name: 'TimelineItem: color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", description: 'Semantic marker color.' },
+      { name: 'TimelineItem: current', type: 'boolean', default: 'false', description: 'Mark the active step with aria-current="step".' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-timeline label="Course history">
+//   <um-timeline-item title="Created" time="1 September" date-time="2026-09-01">Draft saved.</um-timeline-item>
+//   <um-timeline-item title="In review" color="primary" current>Waiting for faculty approval.</um-timeline-item>
+// </um-timeline>`,
   },
   {
     name: 'KeyValue',
     slug: 'key-value',
     category: 'Data Display',
     description: 'Key-value pair display for metadata and details.',
-    status: 'planned',
+    status: 'stable',
+    props: [
+      { name: 'orientation', type: "'horizontal' | 'vertical'", default: "'horizontal'", description: 'Place labels beside values or stack them above.' },
+      { name: 'divided', type: 'boolean', default: 'false', description: 'Add dividers between description list rows.' },
+      { name: 'KeyValueItem: label', type: 'string', description: 'Term label rendered inside <dt> and paired with child content in <dd>.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-key-value divided>
+//   <um-key-value-item label="Credits">5 ECTS</um-key-value-item>
+//   <um-key-value-item label="Format">Hybrid</um-key-value-item>
+// </um-key-value>`,
   },
 
   // ── Feedback ─────────────────────────────────────────────
@@ -640,10 +1000,18 @@ form.addEventListener('submit', event => {
     description: 'Contextual message for success, warning, error, or info.',
     status: 'stable',
     props: [
-      { name: 'variant', type: "'info' | 'success' | 'warning' | 'error'", default: "'info'", description: 'Alert type.' },
+      { name: 'variant', type: "'solid' | 'bordered' | 'flat' | 'faded'", default: "'solid'", description: 'Visual style variant.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", default: "'lg'", description: 'Border radius scale.' },
       { name: 'title', type: 'string', description: 'Alert heading.' },
       { name: 'dismissible', type: 'boolean', default: 'false', description: 'Shows close button.' },
+      { name: 'um-dismiss', type: 'CustomEvent', description: 'Dispatched after dismissal completes.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-alert variant="flat" color="warning" title="Unsaved draft" dismissible>
+//   Save your changes before leaving this page.
+// </um-alert>`,
   },
   {
     name: 'Toast',
@@ -651,6 +1019,20 @@ form.addEventListener('submit', event => {
     category: 'Feedback',
     description: 'Temporary notification popup with auto-dismiss.',
     status: 'stable',
+    props: [
+      { name: 'ToastRegion: placement', type: "'top-right' | 'top-left' | 'top-center' | 'bottom-right' | 'bottom-left' | 'bottom-center'", default: "'bottom-right'", description: 'Viewport corner or edge where toasts stack.' },
+      { name: 'ToastRegion: label', type: 'string', default: "'Notifications'", description: 'Accessible name for the toast region.' },
+      { name: 'title / description', type: 'string', description: 'Toast heading and supporting message.' },
+      { name: 'color / variant', type: "SemanticColor / 'solid' | 'bordered' | 'flat' | 'faded'", default: "'default' / 'flat'", description: 'Semantic color and surface style.' },
+      { name: 'closeable', type: 'boolean', default: 'false', description: 'Show a dismiss button on the toast.' },
+      { name: 'duration', type: 'number', default: '5000', description: 'Auto-dismiss delay in milliseconds; 0 keeps the toast open.' },
+      { name: 'um-dismiss', type: "CustomEvent<{ reason: 'close' | 'timeout' }>", description: 'Cancelable dismissal notification.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-toast-region placement="bottom-right" label="Course notifications">
+//   <um-toast title="Course saved" description="Draft updated." color="success" closeable duration="5000"></um-toast>
+// </um-toast-region>`,
   },
   {
     name: 'Progress',
@@ -658,6 +1040,16 @@ form.addEventListener('submit', event => {
     category: 'Feedback',
     description: 'Determinate or indeterminate progress indicator.',
     status: 'stable',
+    props: [
+      { name: 'value / min / max', type: 'number', default: '0 / 0 / 100', description: 'Current progress value and numeric range.' },
+      { name: 'label / value-label / show-value-label', type: 'string / string / boolean', description: 'Visible and accessible task label, custom value text, and percentage display.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'primary'", description: 'Semantic color.' },
+      { name: 'size / radius', type: "'sm' | 'md' | 'lg' / Radius", default: "'md' / 'full'", description: 'Track thickness and corner radius.' },
+      { name: 'striped / indeterminate / disable-animation', type: 'boolean', default: 'false', description: 'Striped fill, unknown total state, or disable motion.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-progress label="Importing courses" value="65" color="primary" show-value-label></um-progress>`,
   },
   {
     name: 'Spinner',
@@ -665,6 +1057,16 @@ form.addEventListener('submit', event => {
     category: 'Feedback',
     description: 'Loading spinner with size and color options.',
     status: 'stable',
+    props: [
+      { name: 'variant', type: "'default' | 'gradient' | 'spinner' | 'simple' | 'wave' | 'dots'", default: "'default'", description: 'Spinner animation style.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'primary'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Spinner size.' },
+      { name: 'label', type: 'string', default: "'Loading'", description: 'Visible label and accessible name for role="status".' },
+      { name: 'disable-animation', type: 'boolean', default: 'false', description: 'Disable spinner animation.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-spinner color="primary" label="Loading courses"></um-spinner>`,
   },
   {
     name: 'ProgressCircle',
@@ -672,6 +1074,17 @@ form.addEventListener('submit', event => {
     category: 'Feedback',
     description: 'Circular progress indicator with customizable value and color.',
     status: 'stable',
+    props: [
+      { name: 'value / min / max', type: 'number', default: '0 / 0 / 100', description: 'Current progress value and numeric range.' },
+      { name: 'stroke-width', type: 'number', default: '3', description: 'SVG ring stroke width.' },
+      { name: 'label', type: 'string', default: "'Progress'", description: 'Accessible name for the native progress element.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'primary'", description: 'Semantic color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Ring diameter scale.' },
+      { name: 'indeterminate / disable-animation', type: 'boolean', default: 'false', description: 'Unknown total state or disable transitions.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-progress-circle label="Indexing files" value="72" color="success">72%</um-progress-circle>`,
   },
   {
     name: 'Skeleton',
@@ -679,13 +1092,35 @@ form.addEventListener('submit', event => {
     category: 'Feedback',
     description: 'Content placeholder with shimmer animation.',
     status: 'stable',
+    props: [
+      { name: 'loaded', type: 'boolean', default: 'false', description: 'Reveal wrapped content once loading completes. Framework adapters: isLoaded.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Placeholder corner radius.' },
+      { name: 'disable-animation', type: 'boolean', default: 'false', description: 'Disable shimmer motion.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-skeleton radius="md"><p>12 courses available.</p></um-skeleton>`,
   },
   {
     name: 'Banner',
     slug: 'banner',
     category: 'Feedback',
-    description: 'Full-width announcement or status bar (see Alert).',
-    status: 'planned',
+    description: 'Full-width static announcement or status bar with optional actions and dismissal.',
+    status: 'stable',
+    props: [
+      { name: 'label / aria-label / aria-labelledby', type: 'string', default: "'Announcement'", description: 'Accessible name for the banner region landmark.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Semantic color.' },
+      { name: 'dismissible', type: 'boolean', default: 'false', description: 'Show a native close button that hides the banner once.' },
+      { name: 'close-label', type: 'string', default: "'Dismiss'", description: 'Accessible label for the close button. Framework adapters: closeLabel.' },
+      { name: 'slot="actions"', type: 'content', description: 'Optional action controls rendered beside the banner message.' },
+      { name: 'um-dismiss', type: 'CustomEvent', description: 'Cancelable event dispatched once before hiding. Framework adapters: onDismiss.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-banner label="Maintenance" color="warning" dismissible close-label="Hide notice">
+//   Scheduled maintenance tonight at 23:00 UTC.
+//   <um-button slot="actions" size="sm" variant="bordered">Status</um-button>
+// </um-banner>`,
   },
   {
     name: 'EmptyState',
@@ -723,6 +1158,16 @@ form.addEventListener('submit', event => {
       { name: 'TabList: vertical / aria-label', type: 'boolean / string', description: 'Choose vertical arrow navigation and name the tab list. Remix: vertical / ariaLabel.' },
       { name: 'Tab: tab-id / disabled', type: 'string / boolean', description: 'Stable panel key and unavailable state. Remix: id / disabled. Horizontal arrow navigation respects RTL.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-tabs default-selected-key="summary">
+//   <um-tab-list aria-label="Course sections">
+//     <um-tab tab-id="summary">Summary</um-tab>
+//     <um-tab tab-id="schedule">Schedule</um-tab>
+//   </um-tab-list>
+//   <um-tab-panel tab-id="summary">Course overview.</um-tab-panel>
+//   <um-tab-panel tab-id="schedule">Sessions and deadlines.</um-tab-panel>
+// </um-tabs>`,
   },
   {
     name: 'Accordion',
@@ -741,6 +1186,12 @@ form.addEventListener('submit', event => {
       { name: 'AccordionItem.onOpenChange', type: '(open: boolean) => void', description: 'Remix expansion request from pointer or keyboard activation. Controlled owners accept changes by updating open.' },
       { name: 'AccordionItem.disabled', type: 'boolean', default: 'false', description: 'Prevent expansion requests and exclude the trigger from arrow-key navigation.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-accordion>
+//   <um-accordion-item title="Course dates" default-open>Starts September 8.</um-accordion-item>
+//   <um-accordion-item title="Assessment">Final project due December 4.</um-accordion-item>
+// </um-accordion>`,
   },
   {
     name: 'Breadcrumb',
@@ -748,6 +1199,20 @@ form.addEventListener('submit', event => {
     category: 'Navigation',
     description: 'Hierarchical navigation path indicator.',
     status: 'stable',
+    props: [
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Breadcrumb text size.' },
+      { name: 'color', type: "'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", description: 'Semantic link color.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", description: 'Corner radius for bordered breadcrumb styles.' },
+      { name: 'underline', type: "'always' | 'hover' | 'active' | 'focus'", description: 'Link underline behavior.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Visually disable the breadcrumb trail.' },
+      { name: 'BreadcrumbItem: href / current / separator / disabled', type: 'string / boolean / string / boolean', description: 'Link destination, aria-current="page" marker, custom separator text, and item disabled state.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-breadcrumbs>
+//   <um-breadcrumb-item href="/courses">Courses</um-breadcrumb-item>
+//   <um-breadcrumb-item current>Linear Algebra</um-breadcrumb-item>
+// </um-breadcrumbs>`,
   },
   {
     name: 'Navbar',
@@ -755,6 +1220,24 @@ form.addEventListener('submit', event => {
     category: 'Navigation',
     description: 'Top navigation bar with brand, content, and responsive menu.',
     status: 'stable',
+    props: [
+      { name: 'position', type: "'static' | 'sticky'", description: 'Header positioning mode.' },
+      { name: 'max-width', type: "'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full'", default: "'lg'", description: 'Maximum width of the inner navbar container.' },
+      { name: 'bordered / blurred', type: 'boolean', default: 'false', description: 'Add a bottom border or translucent backdrop blur.' },
+      { name: 'NavbarContent: justify', type: "'start' | 'center' | 'end'", description: 'Alignment of a navbar content group.' },
+      { name: 'NavbarItem: active', type: 'boolean', default: 'false', description: 'Highlight the active navigation item.' },
+      { name: 'NavbarMenuToggle / NavbarMenu: is-open', type: 'boolean', default: 'false', description: 'Open state synchronized within the same navbar; Escape closes and returns focus.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-navbar bordered>
+//   <um-navbar-brand><a href="/">Course portal</a></um-navbar-brand>
+//   <um-navbar-content justify="end">
+//     <um-navbar-item active><a href="/courses" aria-current="page">Courses</a></um-navbar-item>
+//     <um-navbar-menu-toggle></um-navbar-menu-toggle>
+//   </um-navbar-content>
+//   <um-navbar-menu><a href="/reports" role="menuitem">Reports</a></um-navbar-menu>
+// </um-navbar>`,
   },
   {
     name: 'Link',
@@ -762,9 +1245,20 @@ form.addEventListener('submit', event => {
     category: 'Navigation',
     description: 'Styled anchor link with color, underline, and external support.',
     status: 'stable',
-    props: [...remixNavigationProps,
+    props: [
+      { name: 'href', type: 'string', description: 'Native anchor destination. Omitted while disabled.' },
+      { name: 'color', type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'foreground'", default: "'primary'", description: 'Link color.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Link text size.' },
+      { name: 'underline', type: "'none' | 'always' | 'hover' | 'active' | 'focus'", default: "'none'", description: 'Underline behavior.' },
+      { name: 'block / disabled / disable-animation', type: 'boolean', default: 'false', description: 'Padded block hover surface, disabled state, or motion opt-out.' },
+      { name: 'external / show-anchor-icon', type: 'boolean', default: 'false / true', description: 'Open in a new tab with rel="noreferrer" and optional external-link icon.' },
+      ...remixNavigationProps,
       { name: 'prefetch', type: "'intent' | 'viewport'", description: 'Remix: opt-in frame prefetching when the host application runs the Remix navigation runtime.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-link href="/courses" underline="hover">Browse courses</um-link>
+// <um-link href="https://example.com" external>Documentation</um-link>`,
   },
   {
     name: 'Menu',
@@ -787,7 +1281,7 @@ form.addEventListener('submit', event => {
     name: 'Pagination',
     slug: 'pagination',
     category: 'Navigation',
-    description: 'Page navigation with keyboard controls, ellipsis jumps, and compact mode. Web, Remix, Vue, Svelte, and Solid adapters.',
+    description: 'Page navigation with keyboard controls, ellipsis jumps, and compact mode.',
     status: 'stable',
     props: [
       { name: 'total', type: 'number', default: '1', description: 'Total pages (at least one).' },
@@ -807,6 +1301,9 @@ form.addEventListener('submit', event => {
       { name: 'classNames', type: '{ base?, item?, previous?, next?, summary? }', description: 'Remix/Vue/Svelte/Solid: classes for navigation, native buttons, and compact summary.' },
       { name: 'item / summary', type: 'Vue scoped slots / Svelte snippets', description: 'Customize button content or the compact live summary. Remix/Solid: renderItem / renderSummary. Native button behavior remains in the adapter.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-pagination label="Course results" total="12" page="3" show-controls></um-pagination>`,
   },
   {
     name: 'Stepper',
@@ -864,7 +1361,20 @@ form.addEventListener('submit', event => {
     slug: 'sidebar-nav',
     category: 'Navigation',
     description: 'Vertical sidebar navigation with nested groups.',
-    status: 'planned',
+    status: 'stable',
+    props: [
+      { name: 'label / aria-label / aria-labelledby', type: 'string', default: "'Navigation'", description: 'Accessible name for the navigation landmark.' },
+      { name: 'SidebarNavGroup: title', type: 'string', description: 'Visible disclosure summary label for the group.' },
+      { name: 'SidebarNavGroup: default-open', type: 'boolean', default: 'false', description: 'Initial open state of the native <details> group. Framework adapters: defaultOpen.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-sidebar-nav label="Course sections">
+//   <um-sidebar-nav-group title="Curriculum" default-open>
+//     <um-nav-link href="/courses" active>Courses</um-nav-link>
+//     <um-nav-link href="/modules">Modules</um-nav-link>
+//   </um-sidebar-nav-group>
+// </um-sidebar-nav>`,
   },
 
   // ── Overlay ──────────────────────────────────────────────
@@ -899,6 +1409,13 @@ form.addEventListener('submit', event => {
       { name: 'placement', type: "'left' | 'right' | 'top' | 'bottom'", default: "'right'", description: 'Drawer edge.' },
       { name: 'dismissable / keyboardDismissDisabled', type: 'boolean', description: 'Current backdrop and Escape policy; both are enabled by default.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-drawer placement="right" size="md">
+//   <um-drawer-header>Course filters</um-drawer-header>
+//   <um-drawer-body>Filter options.</um-drawer-body>
+//   <um-drawer-footer><um-button data-dialog-close="done">Done</um-button></um-drawer-footer>
+// </um-drawer>`,
   },
   {
     name: 'AlertDialog',
@@ -910,6 +1427,19 @@ form.addEventListener('submit', event => {
       ...dialogLifecycleProps,
       { name: 'dismissable / keyboardDismissDisabled', type: 'boolean', description: 'Web and Remix require opt-in for backdrop and Escape dismissal. Framework defaults vary.' },
     ],
+    example: `import '@umstack/web'
+
+// <um-alert-dialog initial-focus="#keep-draft">
+//   <um-alert-dialog-header>
+//     <um-alert-dialog-icon>!</um-alert-dialog-icon>
+//     <um-alert-dialog-heading>Delete draft?</um-alert-dialog-heading>
+//   </um-alert-dialog-header>
+//   <um-alert-dialog-body>This action cannot be undone.</um-alert-dialog-body>
+//   <um-alert-dialog-footer>
+//     <um-button id="keep-draft" data-dialog-close="cancel">Keep draft</um-button>
+//     <um-button color="danger" data-dialog-close="delete">Delete</um-button>
+//   </um-alert-dialog-footer>
+// </um-alert-dialog>`,
   },
   {
     name: 'Popover',
@@ -917,6 +1447,21 @@ form.addEventListener('submit', event => {
     category: 'Overlay',
     description: 'Floating content panel anchored to a trigger.',
     status: 'stable',
+    props: [
+      { name: 'open', type: 'boolean', default: 'false', description: 'Presence switches the popover to controlled mode (popover="manual").' },
+      { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", default: "'bottom'", description: 'Preferred anchor side for the popup.' },
+      { name: 'show-arrow', type: 'boolean', default: 'false', description: 'Render a decorative directional arrow.' },
+      { name: 'role', type: 'string', default: "'dialog'", description: 'ARIA role on the popup and matching aria-haspopup on the trigger.' },
+      { name: 'disable-animation', type: 'boolean', default: 'false', description: 'Disable enter and exit transitions.' },
+      { name: 'slot="trigger"', type: 'content', description: 'Trigger element; defaults to the first child element when omitted.' },
+      { name: 'um-open-change', type: 'CustomEvent<{ open: boolean }>', description: 'Dispatched when the popover opens, closes, or requests dismissal.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-popover placement="bottom" show-arrow>
+//   <um-button slot="trigger" variant="bordered">Course details</um-button>
+//   <p>Enrollment closes on Friday.</p>
+// </um-popover>`,
   },
   {
     name: 'Tooltip',
@@ -924,6 +1469,19 @@ form.addEventListener('submit', event => {
     category: 'Overlay',
     description: 'Contextual text popup on hover or focus.',
     status: 'stable',
+    props: [
+      { name: 'content', type: 'string', description: 'Brief noninteractive tooltip text.' },
+      { name: 'placement', type: 'TooltipPlacement', default: "'top'", description: 'Anchor placement such as top, bottom-start, left, or right-end.' },
+      { name: 'color', type: "'default' | 'foreground' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger'", default: "'default'", description: 'Tooltip surface color.' },
+      { name: 'radius', type: "'none' | 'sm' | 'md' | 'lg' | 'full'", default: "'sm'", description: 'Tooltip corner radius.' },
+      { name: 'delay / close-delay', type: 'number', default: '0 / 0', description: 'Hover/focus open and close delays in milliseconds.' },
+      { name: 'show-arrow / is-disabled / disable-animation', type: 'boolean', default: 'false', description: 'Display an arrow, suppress the tooltip, or disable transitions.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-tooltip content="Downloads a CSV file" placement="top" show-arrow>
+//   <um-button variant="bordered">Export roster</um-button>
+// </um-tooltip>`,
   },
   {
     name: 'Dropdown',
@@ -931,6 +1489,54 @@ form.addEventListener('submit', event => {
     category: 'Overlay',
     description: 'Dropdown menu triggered by a button click.',
     status: 'stable',
+    props: [
+      { name: 'open', type: 'boolean', default: 'false', description: 'Presence switches the menu to controlled mode.' },
+      { name: 'placement', type: "'top' | 'bottom' | 'left' | 'right'", description: 'Preferred anchor side for the menu.' },
+      { name: 'disable-animation', type: 'boolean', default: 'false', description: 'Disable menu transitions.' },
+      { name: 'slot="trigger"', type: 'content', description: 'Trigger element; non-item children form the trigger when omitted.' },
+      { name: 'DropdownItem: active / disabled / danger', type: 'boolean', default: 'false', description: 'Menu item visual state and native disabled behavior.' },
+      { name: 'um-open-change', type: 'CustomEvent<{ open: boolean }>', description: 'Dispatched when the menu opens, closes, or requests dismissal.' },
+    ],
+    example: `import '@umstack/web'
+
+// <um-dropdown>
+//   <um-button slot="trigger" variant="bordered">Course actions</um-button>
+//   <um-dropdown-item>View syllabus</um-dropdown-item>
+//   <um-dropdown-item danger>Archive course</um-dropdown-item>
+// </um-dropdown>`,
+  },
+
+  // ── Hooks ────────────────────────────────────────────────
+  {
+    name: 'Hooks',
+    slug: 'hooks',
+    category: 'Hooks',
+    description: 'Shared interaction and browser hooks built on @umstack/core primitives with automatic cleanup across every adapter.',
+    status: 'stable',
+    props: [
+      { name: 'useDisclosure / injectDisclosure', type: '({ defaultOpen?, onOpenChange? }) => { isOpen, open, close, toggle, setOpen }', default: 'defaultOpen: false', description: 'Manage open/closed state with explicit helpers.' },
+      { name: 'useCopy / injectCopy', type: '(text, { resetDelay?, disabled?, onCopy?, onCopyError? }) => { state, copy }', default: 'CopyController (2000 ms)', description: 'Copy text to the clipboard with idle, pending, copied, and error states.' },
+      { name: 'useDebouncedValue / injectDebouncedValue', type: '(value, delay) => debouncedValue', default: 'Debouncer', description: 'Publish only the latest value after updates pause for the delay.' },
+      { name: 'useHotkey / injectHotkey', type: '(hotkey, listener, options?) => void', default: 'bindHotkey', description: 'Bind keyboard shortcuts like mod+k with non-Latin physical-key fallback.' },
+      { name: 'useInteractOutside / injectInteractOutside', type: '(targets, listener, { disabled? }) => void', default: 'observeInteractOutside', description: 'Detect completed pointer presses outside target elements without firing on scroll.' },
+      { name: 'useElementSize / injectElementSize', type: '(target) => { width, height }', default: 'observeElementSize (0x0)', description: 'Observe an element border-box size with ResizeObserver.' },
+      { name: 'useAnnouncer / injectAnnouncer', type: '() => announce(message, politeness?)', default: 'Announcer (polite)', description: 'Announce screen-reader status messages, relocating into open modal dialogs.' },
+      { name: 'useMediaQuery / useReducedMotion', type: '(query, fallback?) => boolean', default: 'createMediaQuery', description: 'Track CSS media queries and prefers-reduced-motion safely during SSR.' },
+    ],
+    example: `import {
+  Announcer,
+  CopyController,
+  Debouncer,
+  bindHotkey,
+  createMediaQuery,
+  observeElementSize,
+  observeInteractOutside,
+  reducedMotionQuery,
+} from '@umstack/core'
+
+// Framework packages expose matching hooks (e.g. useDisclosure, useCopy,
+// useDebouncedValue, useHotkey, useInteractOutside, useElementSize, useAnnouncer,
+// useMediaQuery, useReducedMotion; Angular uses inject* names).`,
   },
 ]
 
