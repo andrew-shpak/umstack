@@ -49,6 +49,9 @@
     aria-describedby={ariaDescribedby}
   class="radio-group"
   role="radiogroup"
+  aria-orientation={orientation === 'horizontal' ? 'horizontal' : 'vertical'}
+  aria-disabled={disabled ? 'true' : undefined}
+  aria-required={required ? 'true' : undefined}
   data-orientation={orientation}
   data-disabled={disabled ? 'true' : undefined}
 >

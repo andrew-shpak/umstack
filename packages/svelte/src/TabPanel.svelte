@@ -18,6 +18,7 @@
   aria-labelledby={`tab-${tabId}`}
   data-key={tabId}
   data-hidden={hidden ? 'true' : undefined}
+  hidden={hidden || undefined}
 >
   {#if children}{@render children()}{/if}
 </div>

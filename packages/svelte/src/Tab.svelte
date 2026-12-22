@@ -13,10 +13,11 @@
 </script>
 
 <button
+  type="button"
   class="tab"
   role="tab"
   id={`tab-${tabId}`}
-  aria-selected={selected || undefined}
+  aria-selected={Boolean(selected)}
   aria-controls={`panel-${tabId}`}
   data-key={tabId}
   data-selected={selected ? 'true' : undefined}

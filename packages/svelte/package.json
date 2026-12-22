@@ -286,6 +286,16 @@
       "types": "./dist/hooks.d.ts",
       "svelte": "./dist/hooks.js",
       "import": "./dist/hooks.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/autocomplete.d.ts",
+      "svelte": "./dist/autocomplete.js",
+      "import": "./dist/autocomplete.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker.d.ts",
+      "svelte": "./dist/date-picker.js",
+      "import": "./dist/date-picker.js"
     }
   },
   "files": [

@@ -1,12 +1,15 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import '@umstack/core/css/autocomplete'
-  import { xIcon } from '@umstack/core'
+  import { mergeAriaIds, xIcon } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 
   const fieldId = $props.id()
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     variant?: InputVariant
     color?: SemanticColor
     size?: Size
@@ -30,6 +33,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant,
     color,
     size,
@@ -205,6 +211,9 @@
         <div class="autocomplete-inner-wrapper">
           <input
         id={fieldId}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledby}
+            aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${fieldId}-helper` : undefined)}
             bind:this={inputRef}
             class="autocomplete-input"
             type="text"
@@ -233,7 +242,7 @@
               onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
               onclick={(e) => { e.stopPropagation(); clearInput() }}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d={xIcon} />
               </svg>
             </button>
@@ -302,7 +311,7 @@
       {/if}
     </div>
     {#if errorMessage || description}
-      <div class="autocomplete-helper">
+      <div class="autocomplete-helper" id={`${fieldId}-helper`}>
         {#if errorMessage}
           <span class="autocomplete-error">{errorMessage}</span>
         {:else if description}

@@ -54,7 +54,7 @@
     onanimationend={handleAnimationEnd}
   >
     {#if icon}
-      <span class="alert-icon">{@render icon()}</span>
+      <span class="alert-icon" aria-hidden="true">{@render icon()}</span>
     {/if}
     <div class="alert-body">
       {#if title}
@@ -71,7 +71,7 @@
         aria-label="Dismiss"
         onclick={handleDismiss}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={xIcon} /></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={xIcon} /></svg>
       </button>
     {/if}
   </div>

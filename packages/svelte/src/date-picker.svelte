@@ -8,12 +8,16 @@
     getDatePickerMonthTitle,
     getDatePickerWeekdayLabels,
     getMonthStart,
+    mergeAriaIds,
     parseDatePickerValue,
     xIcon,
   } from '@umstack/core'
   import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
   interface Props {
+    'aria-label'?: string
+    'aria-labelledby'?: string
+    'aria-describedby'?: string
     variant?: InputVariant
     color?: SemanticColor
     size?: Size
@@ -36,6 +40,9 @@
   }
 
   let {
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    'aria-describedby': ariaDescribedby,
     variant,
     color,
     size,
@@ -162,6 +169,9 @@
           bind:this={inputRef}
           class="date-picker-input"
           {id}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          aria-describedby={mergeAriaIds(ariaDescribedby, (errorMessage || description) ? `${id}-helper` : undefined)}
           type="text"
           {value}
           {placeholder}
@@ -178,7 +188,7 @@
               onmousedown={(e) => { e.preventDefault(); e.stopPropagation() }}
               onclick={(e) => { e.stopPropagation(); clearDate() }}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d={xIcon} />
               </svg>
             </button>
@@ -190,11 +200,12 @@
           aria-label="Open calendar"
           aria-controls={popoverId}
           aria-haspopup="dialog"
+          aria-expanded={isOpen}
           tabindex="-1"
           {disabled}
           onclick={toggleOpen}
         >
-          <svg class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" />
             <line x1="16" y1="2" x2="16" y2="6" />
             <line x1="8" y1="2" x2="8" y2="6" />
@@ -246,7 +257,7 @@
     </div>
 
     {#if errorMessage || description}
-      <div class="date-picker-helper">
+      <div class="date-picker-helper" id={`${id}-helper`}>
         {#if errorMessage}
           <span class="date-picker-error">{errorMessage}</span>
         {:else if description}

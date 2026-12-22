@@ -45,7 +45,7 @@
   data-closeable={closeable ? '' : undefined}
 >
   {#if isDot}
-    <span class="chip-dot"></span>
+    <span class="chip-dot" aria-hidden="true"></span>
   {/if}
   {#if avatar}{@render avatar()}{/if}
   {#if start}{@render start()}{/if}
@@ -61,7 +61,7 @@
       disabled={disabled || undefined}
       onclick={onClose}
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={xIcon} /></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={xIcon} /></svg>
     </button>
   {/if}
 </span>
