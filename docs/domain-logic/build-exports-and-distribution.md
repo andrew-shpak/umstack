@@ -1,8 +1,8 @@
 # Build, Exports, CI & Distribution
 
 > **Back to atlas:** [README.md](README.md) · **Scope:** Root workspace, `scripts/`,
-> `packages/{cli,mcp}/`, `skills/`, `playground/`, `.github/` · **Verified at HEAD:** `b413d8e`
-> (`2026-12-14`)
+> `packages/{cli,mcp}/`, `skills/`, `playground/`, `.github/` · **Verified at HEAD:** `d2494ac`
+> (`2026-12-22`)
 
 ## Workspace Topology & Compiler Toolchain
 
@@ -32,12 +32,12 @@
 
 | Package | Build Pipeline | Typecheck Command | Declaration Output |
 | --- | --- | --- | --- |
-| `@umstack/core` | `vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly && cp src/css/*.css dist/` (`packages/core/package.json:92`) | `tsgo --noEmit` | `tsgo` + `vite-plugin-dts` |
+| `@umstack/core` | `vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly && cp src/css/*.css dist/` (`packages/core/package.json:98`) | `tsgo --noEmit` | `tsgo` + `vite-plugin-dts` |
 | `@umstack/web`, `@umstack/remix` | `vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly` | `tsgo --noEmit` | `tsgo` |
 | `@umstack/react`, `@umstack/solid` | `tsgo --noEmit && vite build` | `tsgo --noEmit` (Solid also checks `tsconfig.test.json`) | `vite-plugin-dts` |
 | `@umstack/vue` | `vue-tsc --noEmit && vite build` | `vue-tsc --noEmit -p tsconfig.test.json` | `vite-plugin-dts` |
-| `@umstack/svelte` | `svelte-package -i src -o dist` (`packages/svelte/package.json:245`) | `svelte-check --tsgo --tsconfig ./tsconfig.test.json --fail-on-warnings` | `svelte-package` |
-| `@umstack/angular` | `ngc -p tsconfig.build.json && vite build && node scripts/copy-compiled-types.mjs` (`packages/angular/package.json:228`) | `tsgo --noEmit` | `ngc` partial `.d.ts` copied from `.angular-build/` |
+| `@umstack/svelte` | `svelte-package -i src -o dist` (`packages/svelte/package.json:295`) | `svelte-check --tsgo --tsconfig ./tsconfig.test.json --fail-on-warnings` | `svelte-package` |
+| `@umstack/angular` | `ngc -p tsconfig.build.json && vite build && node scripts/copy-compiled-types.mjs` (`packages/angular/package.json:276`) | `tsgo --noEmit` | `ngc` partial `.d.ts` copied from `.angular-build/` |
 | `library-cli` | `vite build && tsgo --emitDeclarationOnly` (`packages/cli/package.json:14`) | `tsgo --noEmit` | `tsgo` |
 | `@umstack/mcp` | `vite build && tsgo --emitDeclarationOnly && node --experimental-strip-types scripts/generate-catalog.ts` (`packages/mcp/package.json:24`) | `tsgo -p tsconfig.check.json --noEmit` | `tsgo` + consumer `NodeNext` check in `test` |
 | `playground` | `pnpm typecheck && vite build` (`playground/package.json:7`) | `tsgo --noEmit && svelte-check --tsgo --tsconfig ./tsconfig.json --fail-on-warnings` | None (app bundle) |
@@ -47,8 +47,8 @@
 | Script / Action | Code Anchor | Contract Enforced |
 | --- | --- | --- |
 | `scripts/workspace-packages.mjs` | `scripts/workspace-packages.mjs:4-18` | Shared package discovery across `packages/*`; skips non-package dirs, throws on malformed `package.json`. |
-| `scripts/check-package-exports.mjs` | `scripts/check-package-exports.mjs:6-24` | Runs at end of `pnpm build` (`package.json:10`). Verifies every `./`-prefixed `exports` target and every unprefixed `main`, `module`, `types`, `svelte`, `bin` path resolves to an existing **file** on disk (**885 entry targets** across the 10 public packages; [2026-12-02-verify-package-entry-files.md](../decisions/2026-12-02-verify-package-entry-files.md)). |
-| `scripts/generate-component-guides.mjs` + `scripts/component-exports.ts` | `scripts/generate-component-guides.mjs:19-120`, `scripts/component-exports.ts:34-54` | Parses all 7 adapter `src/index.ts` barrels as plain text (supporting wildcard barrels), checks 100% coverage against `scripts/component-examples/*.mjs`, and verifies all **100** `docs/components/<slug>/AGENTS.md` files match generated output (`pnpm docs:components --check`). |
+| `scripts/check-package-exports.mjs` | `scripts/check-package-exports.mjs:6-24` | Runs at end of `pnpm build` (`package.json:10`). Verifies every `./`-prefixed `exports` target and every unprefixed `main`, `module`, `types`, `svelte`, `bin` path resolves to an existing **file** on disk (**957 entry targets** across the 10 public packages; [2026-12-02-verify-package-entry-files.md](../decisions/2026-12-02-verify-package-entry-files.md)). |
+| `scripts/generate-component-guides.mjs` + `scripts/component-exports.ts` | `scripts/generate-component-guides.mjs:19-120`, `scripts/component-exports.ts:34-54` | Parses all 7 adapter `src/index.ts` barrels as plain text (supporting wildcard barrels), checks 100% coverage against `scripts/component-examples/*.mjs`, and verifies that one `docs/components/<slug>/AGENTS.md` per component (100 on disk) matches generated output (`pnpm docs:components --check`). The check fails at this HEAD (`DRIFT-06`). |
 | `scripts/check-release.mjs` | `scripts/check-release.mjs:9-26` | Validates `vMAJOR.MINOR.PATCH[-prerelease]` tag (rejects build metadata / leading zeros), requires all **10** non-private packages to share that exact version (lockstep versioning), and outputs `dist-tag` (`latest` for stable, `next` for prerelease). |
 | `scripts/prepare-nightly.mjs` | `scripts/prepare-nightly.mjs:11-87` | Plans & rewrites disposable CI checkout manifests to `<base>-nightly.<UTC YYYYMMDDHHmmss>.<runId>.<attempt>`, rewriting internal `workspace:*` specs to `workspace:<version>` so published nightlies pin matching internal versions without touching Git or the lockfile. |
 
@@ -108,7 +108,7 @@ All workflows share `.github/actions/setup` (SHA-pinned `actions/setup-node` +
 
 ### `playground` (`playground/`)
 - Private Vite 8 multi-framework demo & EN/UK documentation site (`pnpm dev`, port `3000`;
-  `playground/vite.config.ts:8-24`).
+  `playground/vite.config.ts:8-25`).
 - `playground/src/registry.ts` is the shared catalog metadata source consumed by both the site
   and `@umstack/mcp`.
 - Mounts real adapter roots lazily via `playground/src/previews.ts` with mandatory navigation

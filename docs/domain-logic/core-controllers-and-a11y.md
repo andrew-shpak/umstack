@@ -1,14 +1,14 @@
 # Core Controllers, State Machines & Accessibility
 
 > **Back to atlas:** [README.md](README.md) · **Package:** `@umstack/core`
-> (`packages/core/src/`) · **Verified at HEAD:** `b413d8e` (`2026-12-14`)
+> (`packages/core/src/`) · **Verified at HEAD:** `d2494ac` (`2026-12-22`)
 
 ## Architectural Boundary
 
 `@umstack/core` owns all framework-independent types (`packages/core/src/types.ts`), state
 models, DOM controllers, accessibility helpers, media-query subscriptions, and shared
 test-support contracts (`packages/core/test-support/`). Its sole runtime dependency is
-`@internationalized/date@3.12.4` (`packages/core/package.json:104-106`). Core contains **zero**
+`@internationalized/date@3.12.4` (`packages/core/package.json:110-112`). Core contains **zero**
 custom elements (legacy elements were removed in commit `6a4cfe6`;
 [2026-12-02-remove-legacy-dead-code.md](../decisions/2026-12-02-remove-legacy-dead-code.md)) and
 zero framework imports.
@@ -29,6 +29,8 @@ zero framework imports.
 | `UploadController`, `selectUploadFiles`, `formatFileSize` | `packages/core/src/upload.ts:9-147` | MIME/extension/size/count validation (`maxSize=0` and `maxFiles=0` reject all files; `upload.ts:11-12`), nested `dragDepth` counter (`upload.ts:64,92-109`), `DataTransfer` input sync (`upload.ts:45-50`), unit-promotion formatting (`1048575 B` → `1 MB`; `upload.ts:33`). |
 | `AvatarImageController`, `AvatarGroupController` | `packages/core/src/avatar.ts:3-96` | `Intl.Segmenter` grapheme-safe initials (`avatar.ts:2-6`), cached-image load/error tracking (`empty` → `loading` → `loaded`/`error`), non-destructive `data-avatar-overflow` hiding via `MutationObserver`. |
 | `bindStepper`, `pagination*`, `stepNumberValue`, `progressPercent`, `triggerRipple` | `packages/core/src/stepper.ts:14-202`, `packages/core/src/pagination.ts:35-104`, `packages/core/src/number-input.ts:8-30`, `packages/core/src/progress.ts:2-6`, `packages/core/src/ripple.ts:7-50` | Roving-focus Arrow/Home/End stepper navigation; bounded pagination window descriptors; decimal-preserving numeric stepping from 0 (`1.25 + 1 = 2.25`); 0–100 native `<progress>` & slider clamping; reduced-motion-safe ripple with `animationend` + `animationcancel` + deadline cleanup (`ripple.ts:34-38`). |
+| Hook primitives | `packages/core/src/debounce.ts:2-31`, `packages/core/src/hotkey.ts:62-76`, `packages/core/src/interact-outside.ts:7-28`, `packages/core/src/element-size.ts:7-26`, `packages/core/src/announcer.ts:6-47` | `Debouncer` commits the last value after a pause. `bindHotkey` maps `mod` to Cmd or Ctrl, matches the physical key when the layout gives a non-Latin letter, and ignores repeats, IME input and plain keys typed in a field. `observeInteractOutside` reports only a press that starts and ends outside, so a scroll does not count. `observeElementSize` reports the border box. `Announcer` moves its live region into the open modal dialog, because everything outside one is inert. Every one returns or exposes its cleanup and is safe on the server. |
+| Layout helpers | `packages/core/src/layout-components.ts:80-93` | `stackStyle`, `gridStyle` and `aspectRatioStyle` turn the shared layout options into inline custom properties. |
 
 ## State-Machine Transition Summary
 
@@ -94,6 +96,7 @@ zero framework imports.
   JS animations never flash before browser preferences resolve ([docs/hooks.md](../hooks.md)).
 - **Reusable cross-adapter contract test suites (`packages/core/test-support/`):**
 `accordion-disabled.ts`, `application-components-contract.ts`, `checkbox-group-contract.ts`,
+`date-collection-contract.ts`, `hooks-contract.ts`, `layout-components-contract.ts`,
 `media-query-contract.ts`, `pagination-contract.ts`, and `snippet-contract.ts` — shared across
 adapter Vitest suites so parity fixes stay locked in across frameworks.
 
@@ -104,4 +107,5 @@ adapter Vitest suites so parity fixes stay locked in across frameworks.
   [2026-11-13-core-lookup-efficiency.md](../decisions/2026-11-13-core-lookup-efficiency.md) ·
   [2026-11-21-cross-adapter-dialogs.md](../decisions/2026-11-21-cross-adapter-dialogs.md) ·
   [2026-11-22-media-query-hooks.md](../decisions/2026-11-22-media-query-hooks.md) ·
-  [2026-12-02-adapter-parity-fixes.md](../decisions/2026-12-02-adapter-parity-fixes.md)
+  [2026-12-02-adapter-parity-fixes.md](../decisions/2026-12-02-adapter-parity-fixes.md) ·
+  [2026-12-22-component-and-hook-expansion.md](../decisions/2026-12-22-component-and-hook-expansion.md)

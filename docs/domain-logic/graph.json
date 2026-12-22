@@ -1,7 +1,7 @@
 {
   "project": "library",
-  "verifiedHead": "a660a29",
-  "verifiedDate": "2026-12-14",
+  "verifiedHead": "d2494ac",
+  "verifiedDate": "2026-12-22",
   "role": "Multi-framework UMStack UI component system (@umstack/*), light-DOM Web Components, layered CSS design tokens, Remix starter CLI (library-cli), read-only MCP catalog server (@umstack/mcp), portable consumer skills, and interactive playground.",
   "stack": "lib-ts",
   "domains": [
@@ -14,7 +14,7 @@
       ],
       "anchors": [
         "packages/core/src/css/theme.css:29-305",
-        "packages/core/src/css/index.css:1-61",
+        "packages/core/src/css/index.css:1-67",
         "packages/core/src/css/a11y.css:1-72",
         "packages/core/src/css/animations.css:29-411",
         "packages/core/src/css/preflight.css:12-275",
@@ -29,7 +29,7 @@
         "@umstack/core/css/animations",
         "@umstack/core/css/a11y",
         "@umstack/core/css/preflight",
-        "@umstack/core/css/<component> (58 component stylesheets)"
+        "@umstack/core/css/<component> (64 component stylesheets)"
       ],
       "decisions": [
         "docs/decisions/2026-11-13-modern-css.md",
@@ -75,6 +75,8 @@
         "packages/core/src/stepper.ts:14-202",
         "packages/core/src/a11y.ts:9-59",
         "packages/core/src/media-query.ts:1-26",
+        "packages/core/src/hotkey.ts:62-76",
+        "packages/core/src/announcer.ts:6-47",
         "packages/core/src/ripple.ts:7-50"
       ],
       "exports": [
@@ -115,7 +117,7 @@
         "@umstack/angular"
       ],
       "anchors": [
-        "packages/web/src/register.ts:60-169",
+        "packages/web/src/register.ts:60-187",
         "packages/web/src/elements/dialog.ts:6-90",
         "packages/remix/src/dialog.ts:26-65",
         "packages/remix/src/media-query.ts:7-25",
@@ -134,13 +136,13 @@
         "packages/angular/tsconfig.build.json:8-11"
       ],
       "exports": [
-        "@umstack/web (100 components, 61 subpaths)",
+        "@umstack/web (112 components, 67 subpaths)",
         "@umstack/remix (100 components, 59 subpaths)",
         "@umstack/vue (97 components, 54 subpaths)",
-        "@umstack/svelte (97 components, 54 subpaths)",
+        "@umstack/svelte (112 components, 64 subpaths)",
         "@umstack/solid (97 components, 56 subpaths)",
         "@umstack/react (95 components, 52 subpaths)",
-        "@umstack/angular (95 components, 53 subpaths)"
+        "@umstack/angular (112 components, 65 subpaths)"
       ],
       "decisions": [
         "docs/decisions/2026-11-13-framework-support.md",
@@ -182,7 +184,7 @@
         "packages/mcp/scripts/generate-catalog.ts:19-112",
         "packages/cli/src/index.ts:31-103",
         "packages/cli/src/registry.ts:8-93",
-        "playground/vite.config.ts:8-24",
+        "playground/vite.config.ts:8-25",
         ".github/actions/verify/action.yml:1-40",
         ".github/workflows/ci.yml:1-40",
         ".github/workflows/publish.yml:1-43",
@@ -191,7 +193,7 @@
       "exports": [
         "library-cli (bin: library)",
         "@umstack/mcp (bin: umstack-mcp, dist/skills/*, createServer)",
-        "885 verified manifest entry targets across 10 public packages"
+        "957 manifest entry targets across 10 public packages"
       ],
       "decisions": [
         "docs/decisions/2026-11-13-shared-ci-and-release-validation.md",
@@ -215,15 +217,15 @@
       "domain": "core-controllers-and-a11y",
       "category": "dependency-boundary",
       "rule": "@umstack/core must have zero framework dependencies and zero custom elements; @internationalized/date is its sole runtime dependency.",
-      "anchor": "packages/core/package.json:104-106",
+      "anchor": "packages/core/package.json:110-112",
       "decision": "docs/decisions/2026-12-02-remove-legacy-dead-code.md"
     },
     {
       "id": "INV-02",
       "domain": "tokens-and-styling",
       "category": "css-cascade",
-      "rule": "Theme tokens stay in @layer base, component and a11y rules stay in @layer components, index.css aggregates 61 stylesheets while excluding optional preflight.css, and sideEffects preserves *.css.",
-      "anchor": "packages/core/src/css/index.css:1-61",
+      "rule": "Theme tokens stay in @layer base, component and a11y rules stay in @layer components, index.css aggregates 67 stylesheets while excluding optional preflight.css, and sideEffects preserves *.css.",
+      "anchor": "packages/core/src/css/index.css:1-67",
       "decision": "docs/decisions/2026-11-13-component-accessibility.md"
     },
     {
@@ -263,7 +265,7 @@
       "domain": "framework-adapters",
       "category": "remix-runtime",
       "rule": "Remix 3 (@umstack/remix) uses @remix-run/component Handle<Props> + zero-arg render closure + mix/ref and must never import react/react-dom; non-Remix packages must override tsconfig.base.json's jsxImportSource.",
-      "anchor": "tsconfig.base.json:5-6",
+      "anchor": "tsconfig.base.json:6-7",
       "decision": "docs/decisions/2026-11-13-remix-1.2.md"
     },
     {
@@ -294,7 +296,7 @@
       "id": "INV-11",
       "domain": "build-exports-and-distribution",
       "category": "export-and-release-gating",
-      "rule": "Every manifest entry target across all 10 public packages (885 paths) must exist as a file on disk after pnpm build, and v* releases fail closed unless all 10 public packages match the tag version.",
+      "rule": "Every manifest entry target across all 10 public packages (957 paths) must exist as a file on disk after pnpm build, and v* releases fail closed unless all 10 public packages match the tag version.",
       "anchor": "scripts/check-package-exports.mjs:6-24",
       "decision": "docs/decisions/2026-12-02-verify-package-entry-files.md"
     },
@@ -476,7 +478,7 @@
     {
       "id": "DRIFT-03",
       "severity": "low",
-      "docAnchor": "playground/AGENTS.md:43",
+      "docAnchor": "playground/AGENTS.md:44",
       "codeAnchor": "playground/package.json:9",
       "summary": "playground/AGENTS.md states there is no playground unit-test script, whereas playground/package.json defines \"test\": \"node --test tests/*.test.mjs\" (i18n.test.mjs and theme.test.mjs), run by root pnpm test."
     },
@@ -493,6 +495,13 @@
       "docAnchor": "packages/mcp/README.md:5",
       "codeAnchor": "package.json:23",
       "summary": "Root package.json requires Node >=24.15.0 while packages/mcp/package.json:21 and packages/mcp/README.md:5 retain Node >=24.12.0; additionally packages/vue/src/components/ still contains 7 unused legacy SFCs not referenced by packages/vue/src/index.ts."
+    },
+    {
+      "id": "DRIFT-06",
+      "severity": "medium",
+      "docAnchor": "docs/hooks.md:3-18",
+      "codeAnchor": "packages/svelte/src/hooks.svelte.ts; packages/angular/src/hooks.ts; .github/actions/verify/action.yml:13-15",
+      "summary": "docs/hooks.md says every framework package exports the seven interaction hooks, but only Svelte and Angular do; the 12 new components exist only in Web, Svelte and Angular; and pnpm docs:components --check, a CI step, fails on 17 missing or stale guides. The rest of the 2026-12-22 expansion closes this."
     }
   ],
   "crossProjectLinks": [
@@ -547,8 +556,8 @@
       "targetVerifiedHead": "779fea49",
       "localAnchors": [
         "docs/domain-logic/chat-logic.md",
-        "packages/web/src/register.ts:60-169",
-        "packages/core/src/css/index.css:1-61"
+        "packages/web/src/register.ts:60-187",
+        "packages/core/src/css/index.css:1-67"
       ],
       "notes": "2026-12-13 ai-chat Rust/Leptos rewrite thread (dae434fe, CHAT-13) asked for a Rust UI component option alongside Svelte/Angular or reusing existing. No Rust/Leptos crate exists in library; browser reuse requires @umstack/web + @umstack/core/css."
     },
@@ -561,7 +570,7 @@
       "targetVerifiedHead": "30fcaa1",
       "localAnchors": [
         "docs/domain-logic/chat-logic.md",
-        "packages/web/src/register.ts:60-169"
+        "packages/web/src/register.ts:60-187"
       ],
       "notes": "Completed Rust/Leptos 0.8 + PG19 cutover; shares the same CHAT-13 Rust/Leptos component reuse consideration with ai-chat and has no @umstack/* manifest dependency."
     },
@@ -661,12 +670,12 @@
       "threadId": "d498d0d4-3adb-4777-8ea8-c37c113e7214",
       "topic": "angular-partial-metadata",
       "quote": "fix angular metadata issues and commit",
-      "rule": "Compile all 95 Angular standalone components via ngc in partial mode with strictTemplates, drive Vite entries from package.json exports, copy compiled .d.ts, and test compiled dist/.",
+      "rule": "Compile all Angular standalone components via ngc in partial mode with strictTemplates, drive Vite entries from package.json exports, copy compiled .d.ts, and test compiled dist/.",
       "status": "enforced",
       "anchors": [
         "packages/angular/tsconfig.build.json:8-11",
         "packages/angular/vite.config.ts:5-8",
-        "packages/angular/package.json:228-230"
+        "packages/angular/package.json:276-278"
       ],
       "decisions": [
         "docs/decisions/2026-11-27-angular-package-metadata.md"
@@ -684,7 +693,7 @@
       "anchors": [
         "packages/core/src/media-query.ts:1-26",
         "packages/angular/src/media-query.ts:6-17",
-        "docs/hooks.md:1-102"
+        "docs/hooks.md"
       ],
       "decisions": [
         "docs/decisions/2026-11-22-media-query-hooks.md"
@@ -697,7 +706,7 @@
       "threadId": "a08dd4ac-aeb0-4b71-b509-bf24c2c53433",
       "topic": "package-and-component-agent-guides",
       "quote": "agents.md add into each component with example to each fraimwork",
-      "rule": "Keep flat component files with per-package AGENTS.md guides and generate 100 per-component multi-framework guides at docs/components/<slug>/AGENTS.md verified in CI by pnpm docs:components --check.",
+      "rule": "Keep flat component files with per-package AGENTS.md guides and generate per-component multi-framework guides at docs/components/<slug>/AGENTS.md verified in CI by pnpm docs:components --check.",
       "status": "enforced",
       "anchors": [
         "scripts/generate-component-guides.mjs:19-120",
@@ -815,8 +824,8 @@
       "status": "unimplemented",
       "anchors": [
         "pnpm-workspace.yaml:1-3",
-        "packages/web/src/register.ts:60-169",
-        "packages/core/src/css/index.css:1-61"
+        "packages/web/src/register.ts:60-187",
+        "packages/core/src/css/index.css:1-67"
       ],
       "decisions": []
     }

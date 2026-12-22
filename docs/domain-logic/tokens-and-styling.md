@@ -1,22 +1,22 @@
 # Tokens, CSS Layers & Theme System
 
 > **Back to atlas:** [README.md](README.md) · **Package:** `@umstack/core`
-> (`packages/core/src/css/`) · **Verified at HEAD:** `b413d8e` (`2026-12-14`)
+> (`packages/core/src/css/`) · **Verified at HEAD:** `d2494ac` (`2026-12-22`)
 
 ## Stylesheet Inventory & Export Surface
 
-`@umstack/core` ships **63 CSS files** (`packages/core/src/css/*.css`) copied verbatim into
-`dist/` by `cp src/css/*.css dist/` (`packages/core/package.json:92`) and exposed as **63 CSS
-exports** (`./css` → `./dist/index.css` plus 62 individual `./css/<name>` subpaths;
-`packages/core/package.json:17-83`).
+`@umstack/core` ships **69 CSS files** (`packages/core/src/css/*.css`) copied verbatim into
+`dist/` by `cp src/css/*.css dist/` (`packages/core/package.json:98`) and exposed as **69 CSS
+exports** (`./css` → `./dist/index.css` plus 68 individual `./css/<name>` subpaths;
+`packages/core/package.json:17-89`).
 
-- **Aggregate stylesheet (`packages/core/src/css/index.css:1-61`):** Imports `a11y.css`,
-  `theme.css`, `animations.css`, and all 58 component stylesheets (61 total).
-  `packages/core/src/index.ts:6-70,154-163` mirrors the exact same 61 imports.
+- **Aggregate stylesheet (`packages/core/src/css/index.css:1-67`):** Imports `a11y.css`,
+  `theme.css`, `animations.css`, and all 64 component stylesheets (67 total).
+  `packages/core/src/index.ts` mirrors the same 67 imports.
 - **Opt-in reset (`packages/core/src/css/preflight.css:12-275`):** Intentionally excluded from
   `index.css` and `src/index.ts`; consumers import `@umstack/core/css/preflight` only when they
   want the Tailwind-inspired reset.
-- **Tree-shaking & side effects:** `packages/core/package.json:85-87` declares
+- **Tree-shaking & side effects:** `packages/core/package.json:91-93` declares
   `"sideEffects": ["*.css"]` so bundlers preserve CSS side-effect imports inside adapter
   components.
 
@@ -39,7 +39,7 @@ import the shared foundations once beforehand:
 | Layer | Files | Responsibility & Host Interaction |
 | --- | --- | --- |
 | `@layer base` | `theme.css:29-305`, `preflight.css:12-275`, `animations.css:29-44` | Low-specificity (`:where(...)`) theme tokens, animation duration tokens, and optional HTML reset. |
-| `@layer components` | `a11y.css:2-72`, `animations.css:317-411`, all 58 component `.css` files | Component styling via semantic class names and `data-*` state/variant selectors. **Unlayered host resets override this layer** — applications and `playground` must layer or scope their resets. |
+| `@layer components` | `a11y.css:2-72`, `animations.css:317-411`, all 64 component `.css` files | Component styling via semantic class names and `data-*` state/variant selectors. **Unlayered host resets override this layer** — applications and `playground` must layer or scope their resets. |
 | Unlayered keyframes & helpers | `animations.css:46-315` | `um-`-prefixed `@keyframes` (`um-shimmer`, `um-spinner-spin`, `um-drip-expand`, `um-popover-enter/exit`, `um-toast-progress`, etc.) plus `.um-popover-motion` and `.um-toast-progress`. |
 
 ### Theme Boundary Selectors (`packages/core/src/css/theme.css`)
