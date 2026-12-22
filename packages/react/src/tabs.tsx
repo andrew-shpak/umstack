@@ -20,6 +20,7 @@ interface TabsContextValue {
   selectTab: (key: string) => void
   registerTab: (key: string, el: HTMLButtonElement) => void
   unregisterTab: (key: string) => void
+  cursorRef: Ref<HTMLSpanElement>
   variant?: TabsVariant
 }
 
@@ -102,21 +103,31 @@ export function Tabs({
     tabsRef.current.delete(key)
   }, [])
 
-  // Update cursor position
+  // Keep the cursor behind the selected tab, also after tabs change or resize.
   useEffect(() => {
-    if (variant === 'underlined' || variant === 'light') return
-    if (!selectedKey || !cursorRef.current) return
-    const tab = tabsRef.current.get(selectedKey)
-    if (!tab) return
-    cursorRef.current.style.left = `${tab.offsetLeft}px`
-    cursorRef.current.style.top = `${tab.offsetTop}px`
-    cursorRef.current.style.width = `${tab.offsetWidth}px`
-    cursorRef.current.style.height = `${tab.offsetHeight}px`
-    requestAnimationFrame(() => cursorRef.current?.setAttribute('data-animated', 'true'))
-  }, [selectedKey, variant])
+    const cursor = cursorRef.current
+    if (!cursor) return
+    const tab = selectedKey === undefined ? undefined : tabsRef.current.get(selectedKey)
+    if (!tab) {
+      delete cursor.dataset.animated
+      return
+    }
+    const place = () => {
+      cursor.style.left = `${tab.offsetLeft}px`
+      cursor.style.top = `${tab.offsetTop}px`
+      cursor.style.width = `${tab.offsetWidth}px`
+      cursor.style.height = `${tab.offsetHeight}px`
+      cursor.dataset.animated = 'true'
+    }
+    place()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(place)
+    for (const registered of tabsRef.current.values()) observer.observe(registered)
+    return () => observer.disconnect()
+  }, [enabledKeys, selectedKey, variant])
 
   return (
-    <TabsContext value={{ selectedKey, tabStopKey, selectTab, registerTab, unregisterTab, variant }}>
+    <TabsContext value={{ selectedKey, tabStopKey, selectTab, registerTab, unregisterTab, cursorRef, variant }}>
       <div
         ref={mergeRefs(rootRef, ref)}
         className={cls('tabs', className)}
@@ -140,11 +151,10 @@ export interface TabListProps {
 
 export function TabList({ ariaLabel, className, children }: TabListProps) {
   const ctx = useContext(TabsContext)
-  const needsCursor = ctx?.variant !== 'underlined' && ctx?.variant !== 'light'
 
   return (
     <div className={cls('tabs-list', className)} role="tablist" aria-label={ariaLabel}>
-      {needsCursor && <span className="tab-cursor" ref={undefined} />}
+      {ctx && ctx.variant !== 'underlined' && <span className="tab-cursor" aria-hidden="true" ref={ctx.cursorRef} />}
       {children}
     </div>
   )

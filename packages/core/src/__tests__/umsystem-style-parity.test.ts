@@ -253,6 +253,24 @@ describe('UMSystem style parity: tabs and card source', () => {
     expect(declaration(hover, 'opacity')).toBeUndefined()
   })
 
+  it('paints the selected tab itself when the list has no moving cursor element', () => {
+    // The selected text color is chosen for the cursor background, so without either
+    // one a primary tab is white text on the pale list.
+    const css = readCss('tabs.css')
+    const selected = block(block(css, '.tab {'), '&[data-selected="true"] {')
+    expect(declaration(selected, 'background-color')).toBe('var(--tabs-selected-bg)')
+    expect(declaration(block(css, '.tabs {'), '--tabs-selected-bg')).toBe('var(--tabs-cursor-bg)')
+    for (const rule of ['&[data-variant="underlined"] {', '&:has(> .tab-cursor[data-animated="true"]) {']) {
+      expect(declaration(block(css, rule), '--tabs-selected-bg'), rule).toBe('transparent')
+    }
+  })
+
+  it('takes the selected background from the nearest Tabs, so nested underlined Tabs keep none', () => {
+    // `.tabs:not(…) .tab` would also match through the outer Tabs and paint a primary label primary.
+    const tab = block(readCss('tabs.css'), '.tab {')
+    expect(tab).not.toMatch(/\.tabs:not\(\[data-variant="underlined"\]\)[^{]*\[data-selected="true"\] \{/)
+  })
+
   it('pads card slots with the recipe p-3 spacing without host tokens', () => {
     const card = readCss('card.css')
     expect(card).not.toMatch(/var\(--space-/)

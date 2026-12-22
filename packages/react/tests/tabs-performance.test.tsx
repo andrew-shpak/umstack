@@ -150,3 +150,19 @@ it('keeps a keyboard tab stop while the owner selects an unavailable tab', () =>
   expect(container.querySelector('[role="tabpanel"]:not([hidden])')).toBeNull()
   expect(change).not.toHaveBeenCalled()
 })
+
+it('moves the selected-tab cursor to the selected tab and hides it without a selection', () => {
+  vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(function (this: HTMLElement) {
+    return this.dataset.key === 'last' ? 120 : 4
+  })
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) {
+    return this.dataset.key === 'last' ? 60 : 80
+  })
+  const { container, update } = mount({ selectedKey: 'first' })
+  const cursor = container.querySelector<HTMLElement>('.tab-cursor')!
+  expect([cursor.style.left, cursor.style.width, cursor.dataset.animated]).toEqual(['4px', '80px', 'true'])
+  update({ selectedKey: 'last' })
+  expect([cursor.style.left, cursor.style.width, cursor.dataset.animated]).toEqual(['120px', '60px', 'true'])
+  update({ selectedKey: 'blocked' })
+  expect(cursor.dataset.animated).toBeUndefined()
+})

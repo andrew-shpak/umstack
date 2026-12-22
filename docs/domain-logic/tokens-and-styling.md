@@ -85,9 +85,11 @@ Key UMSystem deviations guarded by
 - **Fields & choice controls (`umsystem-style-parity.test.ts:174-242`):** Labels, placeholders,
   and descriptions use `foreground-600`; errors and invalid labels use `danger-700`; Checkbox
   radii scale `radius-medium × 0.5/0.6/0.7`.
-- **Tabs & Card (`umsystem-style-parity.test.ts:244-263`):** Tabs keep `px-3`, `default-600`
-  text, `0.3` disabled opacity, and `default-100` unselected hover; Card slots use `p-3`
-  (`0.75rem`) with retained borders and dividers.
+- **Tabs & Card (`umsystem-style-parity.test.ts:244-271`):** Tabs keep `px-3`, `default-600`
+  text, `0.3` disabled opacity, and `default-100` unselected hover. The selected tab has the
+  cursor background: from the moving `.tab-cursor` in Web, Remix and React, from the tab itself
+  where no positioned cursor exists. Card slots use `p-3` (`0.75rem`) with retained borders and
+  dividers.
 - **Zero unresolved custom properties (`umsystem-style-parity.test.ts:70-88`):** Static test
   verifies every fallback-free `--*` variable resolves inside core CSS except the 3
   adapter-written inline properties.

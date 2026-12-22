@@ -8,6 +8,18 @@
 		--tabs-cursor-bg: var(--um-tabs-default-cursor);
 		/* selected tab text on top of cursor */
 		--tabs-cursor-fg: var(--um-default-foreground);
+		/* What the selected tab paints itself while no positioned cursor exists (other adapters, server
+		   HTML). Set on each Tabs, so nested Tabs do not take them from the outer one. */
+		--tabs-selected-bg: var(--tabs-cursor-bg);
+		--tabs-selected-shadow: none;
+
+		&:is(:not([data-color]), [data-color="default"]) {
+			--tabs-selected-shadow: var(--um-shadow-small);
+		}
+		&[data-variant="underlined"] {
+			--tabs-selected-bg: transparent;
+			--tabs-selected-shadow: none;
+		}
 
 		&[data-color="primary"] {
 			--tabs-color: var(--um-primary);
@@ -46,6 +58,11 @@
 		gap: 0.5rem;
 		overflow-x: auto;
 		scrollbar-width: none;
+
+		&:has(> .tab-cursor[data-animated="true"]) {
+			--tabs-selected-bg: transparent;
+			--tabs-selected-shadow: none;
+		}
 
 		.tabs:not([data-variant]) &,
 		.tabs[data-variant="solid"] & {
@@ -165,6 +182,8 @@
 
 		&[data-selected="true"] {
 			color: var(--tabs-cursor-fg);
+			background-color: var(--tabs-selected-bg);
+			box-shadow: var(--tabs-selected-shadow);
 			font-weight: 500;
 
 			.tabs[data-variant="underlined"] & {
