@@ -24,6 +24,7 @@ export function Image(handle: Handle<ImageProps & { setup?: ImageSetup }>) {
   const setup = handle.props.setup ?? {}
 
   const { shadow, radius } = setup
+  let failed = false
 
   return () => {
     const { src, alt = '', fallback, width, height, loading, class: className, mix } = handle.props
@@ -52,12 +53,15 @@ export function Image(handle: Handle<ImageProps & { setup?: ImageSetup }>) {
             }, { signal })
             node.addEventListener('error', () => {
               node.style.display = 'none'
+              failed = true
+              void handle.update()
               const frame = node.closest('.img-frame') as HTMLElement | null
               if (frame) frame.dataset.loading = 'false'
             }, { signal })
           }),
         ]}
       />
+      {failed && fallback && <span class="img-fallback">{fallback}</span>}
     </div>
   )
   }
