@@ -7,12 +7,13 @@ import {
   getDatePickerMonthTitle,
   getDatePickerWeekdayLabels,
   getMonthStart,
+  mergeAriaIds,
   parseDatePickerValue,
   xIcon,
 } from '@umstack/core'
-import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
+import type { AccessibilityProps, InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
-export interface DatePickerProps {
+export interface DatePickerProps extends AccessibilityProps {
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -46,6 +47,8 @@ const LOCAL_KEYS = [
 export function DatePicker(props: DatePickerProps) {
 
   const autoId = createUniqueId()
+  const inputId = `date-picker-input-${autoId}`
+  const helperId = `date-picker-helper-${autoId}`
   const popoverId = `date-picker-popover-${autoId}`
   const anchorName = `--date-picker-anchor-${autoId}`
 
@@ -55,7 +58,7 @@ export function DatePicker(props: DatePickerProps) {
 
   const [isOpen, setIsOpen] = createSignal(false)
   const [displayedMonth, setDisplayedMonth] = createSignal(
-    getMonthStart(parseDatePickerValue(resolvedValue()) ?? new Date())
+    getMonthStart(parseDatePickerValue(untrack(resolvedValue)) ?? new Date())
   )
 
   const selectedDate = createMemo(() => parseDatePickerValue(resolvedValue()))
@@ -121,7 +124,7 @@ export function DatePicker(props: DatePickerProps) {
   )
   const monthTitle = createMemo(() => getDatePickerMonthTitle(displayedMonth()))
 
-  const labelEl = () => props.label ? <label class="date-picker-label">{props.label}</label> : null
+  const labelEl = () => props.label ? <label for={inputId} class="date-picker-label">{props.label}</label> : null
 
   return (
     <div
@@ -146,6 +149,7 @@ export function DatePicker(props: DatePickerProps) {
           <div class="date-picker-field">
             <input type="hidden" name={props.name} value={resolvedValue()} />
             <input
+              id={inputId}
               class="date-picker-input"
               type="text"
               value={resolvedValue()}
@@ -154,6 +158,9 @@ export function DatePicker(props: DatePickerProps) {
               readonly
               required={props.required}
               autocomplete="off"
+              aria-label={props['aria-label']}
+              aria-labelledby={props['aria-labelledby']}
+              aria-describedby={mergeAriaIds(props['aria-describedby'], (props.errorMessage || props.description) ? helperId : undefined)}
               aria-invalid={isInvalid() ? 'true' : undefined}
               onClick={toggleOpen}
             />
@@ -167,7 +174,7 @@ export function DatePicker(props: DatePickerProps) {
                   onMouseDown={(e: MouseEvent) => { e.preventDefault(); e.stopPropagation() }}
                   onClick={(e: MouseEvent) => { e.stopPropagation(); clearDate() }}
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d={xIcon} />
                   </svg>
                 </button>
@@ -179,11 +186,12 @@ export function DatePicker(props: DatePickerProps) {
               aria-label="Open calendar"
               aria-controls={popoverId}
               aria-haspopup="dialog"
+              aria-expanded={isOpen() ? 'true' : 'false'}
               tabindex={-1}
               disabled={props.disabled}
               onClick={toggleOpen}
             >
-              <svg class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <line x1="16" y1="2" x2="16" y2="6" />
                 <line x1="8" y1="2" x2="8" y2="6" />
@@ -249,7 +257,7 @@ export function DatePicker(props: DatePickerProps) {
         </div>
 
         {(props.errorMessage || props.description) && (
-          <div class="date-picker-helper">
+          <div id={helperId} class="date-picker-helper">
             {props.errorMessage ? (
               <span class="date-picker-error">{props.errorMessage}</span>
             ) : props.description ? (

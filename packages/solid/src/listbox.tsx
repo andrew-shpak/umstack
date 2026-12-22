@@ -2,6 +2,7 @@ import '@umstack/core/css/listbox'
 import { omit } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import type { JSX } from '@solidjs/web'
+import { callHandler } from './events.js'
 
 export interface ListboxProps extends ParentProps {
   'aria-label'?: string
@@ -57,12 +58,19 @@ export function ListboxItem(props: ListboxItemProps) {
       ref={props.ref}
       class={props.class ? `listbox-item ${props.class}` : 'listbox-item'}
       role="option"
-      aria-selected={props.selected ? 'true' : undefined}
+      aria-selected={props.selected ? 'true' : 'false'}
+      aria-disabled={props.disabled ? 'true' : undefined}
       data-selected={props.selected ? 'true' : undefined}
       data-active={props.active ? 'true' : undefined}
       data-disabled={props.disabled ? 'true' : undefined}
       tabindex={props.disabled ? -1 : 0}
-      onClick={props.onClick}
+      onClick={event => {
+        if (props.disabled) {
+          event.preventDefault()
+          return
+        }
+        callHandler(props.onClick, event)
+      }}
       {...rest}
     >
       {props.startContent && <span class="listbox-item-start">{props.startContent}</span>}
@@ -77,11 +85,12 @@ export function ListboxItem(props: ListboxItemProps) {
 
 export interface ListboxSectionProps extends ParentProps {
   title?: string
+  'aria-label'?: string
   class?: string
 }
 
 const LISTBOX_SECTION_LOCAL_KEYS = [
-  'children', 'class', 'title',
+  'children', 'class', 'title', 'aria-label',
 ] as const
 
 export function ListboxSection(props: ListboxSectionProps) {
@@ -91,6 +100,7 @@ export function ListboxSection(props: ListboxSectionProps) {
     <div
       class={props.class ? `listbox-section ${props.class}` : 'listbox-section'}
       role="group"
+      aria-label={props['aria-label'] ?? props.title}
       {...rest}
     >
       {props.title && <div class="listbox-section-title">{props.title}</div>}

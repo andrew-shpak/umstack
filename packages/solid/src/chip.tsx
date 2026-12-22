@@ -38,14 +38,14 @@ export function Chip(props: ChipProps) {
       {...(isCloseable() ? { 'data-closeable': '' } : {})}
       {...others}
     >
-      {isDot() && <span class="chip-dot" />}
+      {isDot() && <span class="chip-dot" aria-hidden="true" />}
       {props.avatar && <span class="chip-avatar">{props.avatar}</span>}
       {props.startContent}
       <span class="chip-content">{props.children}</span>
       {props.endContent}
       {isCloseable() && (
         <button type="button" class="chip-close" aria-label="Close" disabled={props.disabled} onClick={props.onClose}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d={xIcon} />
           </svg>
         </button>

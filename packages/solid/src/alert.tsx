@@ -48,14 +48,14 @@ export function Alert(props: AlertProps) {
           onAnimationEnd={handleAnimationEnd}
           {...others}
         >
-          {props.icon && <span class="alert-icon">{props.icon}</span>}
+          {props.icon && <span class="alert-icon" aria-hidden="true">{props.icon}</span>}
           <div class="alert-body">
             {props.title && <div class="alert-title">{props.title}</div>}
             {props.children && <div class="alert-description">{props.children}</div>}
           </div>
           {props.dismissible && (
             <button type="button" class="alert-close" aria-label="Dismiss" onClick={handleDismiss}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d={xIcon} />
               </svg>
             </button>

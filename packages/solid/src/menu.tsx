@@ -2,6 +2,7 @@ import '@umstack/core/css/menu'
 import { omit } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import type { JSX } from '@solidjs/web'
+import { callHandler } from './events.js'
 
 export interface MenuProps extends ParentProps {
   'aria-label'?: string
@@ -56,15 +57,22 @@ export function MenuItem(props: MenuItemProps) {
       ref={props.ref}
       class={props.class ? `menu-item ${props.class}` : 'menu-item'}
       role="menuitem"
+      aria-disabled={props.disabled ? 'true' : undefined}
       tabindex={props.disabled ? -1 : 0}
       data-active={props.active ? 'true' : undefined}
       data-selected={props.selected ? 'true' : undefined}
       data-disabled={props.disabled ? 'true' : undefined}
       data-danger={props.danger ? 'true' : undefined}
-      onClick={props.onClick}
+      onClick={event => {
+        if (props.disabled) {
+          event.preventDefault()
+          return
+        }
+        callHandler(props.onClick, event)
+      }}
       {...rest}
     >
-      {props.icon && <span class="menu-item-icon">{props.icon}</span>}
+      {props.icon && <span class="menu-item-icon" aria-hidden="true">{props.icon}</span>}
       <span class="menu-item-content">
         {props.children}
         {props.description && <span class="menu-item-description">{props.description}</span>}
@@ -76,11 +84,12 @@ export function MenuItem(props: MenuItemProps) {
 
 export interface MenuSectionProps extends ParentProps {
   title?: string
+  'aria-label'?: string
   class?: string
 }
 
 const MENU_SECTION_LOCAL_KEYS = [
-  'children', 'class', 'title',
+  'children', 'class', 'title', 'aria-label',
 ] as const
 
 export function MenuSection(props: MenuSectionProps) {
@@ -90,6 +99,7 @@ export function MenuSection(props: MenuSectionProps) {
     <div
       class={props.class ? `menu-section ${props.class}` : 'menu-section'}
       role="group"
+      aria-label={props['aria-label'] ?? props.title}
       {...rest}
     >
       {props.title && <div class="menu-section-title">{props.title}</div>}

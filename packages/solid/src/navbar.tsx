@@ -98,11 +98,11 @@ export function NavbarMenuToggle(props: NavbarMenuToggleProps) {
       type="button"
       class={cls('navbar-toggle', props.class)}
       aria-label="Toggle navigation"
-      aria-expanded={props.isOpen ? 'true' : undefined}
+      aria-expanded={props.isOpen ? 'true' : 'false'}
       onClick={handleClick}
       {...others}
     >
-      {props.children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
+      {props.children ?? <span class="navbar-toggle-icon" aria-hidden="true">{'\u2630'}</span>}
     </button>
   )
 }
@@ -120,6 +120,7 @@ export function NavbarMenu(props: NavbarMenuProps) {
       class={cls('navbar-menu', props.class)}
       role="menu"
       data-open={props.isOpen ? 'true' : undefined}
+      hidden={!props.isOpen || undefined}
       {...others}
     >
       {props.children}
