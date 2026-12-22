@@ -267,6 +267,14 @@
     "./hooks": {
       "types": "./dist/hooks.d.ts",
       "import": "./dist/hooks.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/autocomplete.component.d.ts",
+      "import": "./dist/autocomplete.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker.component.d.ts",
+      "import": "./dist/date-picker.js"
     }
   },
   "files": [
