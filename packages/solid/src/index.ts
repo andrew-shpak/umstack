@@ -140,7 +140,16 @@ export { Select } from './select.js'
 export type { SelectProps } from './select.js'
 
 export { Autocomplete } from './autocomplete.js'
-export type { AutocompleteProps } from './autocomplete.js'
+export type { AutocompleteProps, AutocompleteFieldProps } from './autocomplete.js'
+
+export { MultiAutocomplete } from './multi-autocomplete.js'
+export type { MultiAutocompleteProps } from './multi-autocomplete.js'
+
+export { Calendar } from './calendar.js'
+export type { CalendarProps } from './calendar.js'
+
+export { DateInput } from './date-input.js'
+export type { DateInputProps } from './date-input.js'
 
 export { DatePicker } from './date-picker.js'
 export type { DatePickerProps } from './date-picker.js'
@@ -225,4 +234,59 @@ export * from './nav-link.js'
 export * from './copy-button.js'
 export * from './search-input.js'
 export * from './stepper.js'
-export { useMediaQuery, useReducedMotion } from './media-query.js'
+
+export { Stack, Grid, Container, AspectRatio } from './layout.js'
+export type { StackProps, GridProps, ContainerProps, AspectRatioProps } from './layout.js'
+
+export { Timeline, TimelineItem } from './timeline.js'
+export type { TimelineProps, TimelineItemProps } from './timeline.js'
+
+export { KeyValue, KeyValueItem } from './key-value.js'
+export type { KeyValueProps, KeyValueItemProps } from './key-value.js'
+
+export { Banner } from './banner.js'
+export type { BannerProps } from './banner.js'
+
+export { FloatingAction } from './floating-action.js'
+export type { FloatingActionProps } from './floating-action.js'
+
+export { SidebarNav, SidebarNavGroup } from './sidebar-nav.js'
+export type { SidebarNavProps, SidebarNavGroupProps } from './sidebar-nav.js'
+
+export {
+  useMediaQuery,
+  useReducedMotion,
+  useDisclosure,
+  useCopy,
+  useDebouncedValue,
+  useHotkey,
+  useInteractOutside,
+  useElementSize,
+  useAnnouncer,
+} from './hooks.js'
+export type {
+  MaybeAccessor,
+  UseDisclosureOptions,
+  DisclosureState,
+  UseCopyOptions,
+  CopyHandle,
+  UseHotkeyOptions,
+  OutsideTarget,
+  OutsideTargets,
+  UseInteractOutsideOptions,
+  AnnouncerHandle,
+  CopyState,
+  ElementSize,
+  AnnouncementPoliteness,
+} from './hooks.js'
+
+export type {
+  LayoutAlign,
+  LayoutJustify,
+  ContainerSize,
+  FloatingActionPlacement,
+  CalendarOptions,
+  DateFieldOptions,
+  DateGranularity,
+  DateSegmentType,
+} from '@umstack/core'
