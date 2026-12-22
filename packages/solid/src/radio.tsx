@@ -1,7 +1,7 @@
 import '@umstack/core/css/radio'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size, Orientation } from '@umstack/core'
-import { omit, createContext, useContext, Show } from 'solid-js'
+import { omit, createContext, onSettled, untrack, useContext, Show } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 
 interface RadioGroupContextValue {
@@ -89,16 +89,6 @@ export interface RadioProps {
 }
 
 export function Radio(props: RadioProps) {
-  const others = omit(props,
-    'value',
-    'color',
-    'size',
-    'disabled',
-    'description',
-    'class',
-    'children'
-  )
-
   const group = useContext(RadioGroupContext)
 
   const resolvedColor = () => props.color ?? group.color
@@ -113,6 +103,14 @@ export function Radio(props: RadioProps) {
       ? group.defaultValue === props.value
       : undefined
 
+  // The `checked` property stays unset for an uncontrolled group, so apply its default once.
+  let input: HTMLInputElement | undefined
+  onSettled(() => untrack(() => {
+    if (!input || !resolvedDefaultChecked()) return
+    input.defaultChecked = true
+    input.checked = true
+  }))
+
   return (
     <label
       class={cls('radio', props.class)}
@@ -120,6 +118,7 @@ export function Radio(props: RadioProps) {
       data-size={resolvedSize()}
     >
       <input
+        ref={input}
         aria-label={props['aria-label']}
         aria-labelledby={props['aria-labelledby']}
         aria-describedby={props['aria-describedby']}
