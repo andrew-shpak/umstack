@@ -484,3 +484,83 @@ export function counterPreview(c: HTMLElement) {
     status.textContent = `Current count: ${value || '(empty)'}`
   })
 }
+
+/* ── Divider ──────────────────────────────────── */
+
+export function dividerPreview(c: HTMLElement) {
+  const COLORS = ['default', 'primary', 'secondary', 'success', 'warning', 'danger'] as const
+
+  c.innerHTML = showcase(
+    section('Horizontal',
+      `<div style="width:100%">
+        <p style="margin:0 0 8px 0">Above the divider</p>
+        <um-divider></um-divider>
+        <p style="margin:8px 0 0 0">Below the divider</p>
+      </div>`
+    ),
+    section('Vertical',
+      `<div style="display:flex;align-items:center;height:40px;gap:12px">
+        <span>Left</span>
+        <um-divider orientation="vertical"></um-divider>
+        <span>Center</span>
+        <um-divider orientation="vertical"></um-divider>
+        <span>Right</span>
+      </div>`
+    ),
+    section('Colors',
+      COLORS.map(color =>
+        item(color, `<div style="width:180px"><um-divider color="${color}"></um-divider></div>`)
+      ).join('')
+    ),
+  )
+}
+
+/* ── Spacer ───────────────────────────────────── */
+
+export function spacerPreview(c: HTMLElement) {
+  c.innerHTML = showcase(
+    section('Block spacer (y)',
+      `<div style="display:flex;flex-direction:column;align-items:stretch;background:var(--bg-surface);border:1px dashed var(--border);border-radius:8px;padding:8px">
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Above</div>
+        <um-spacer y="24"></um-spacer>
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Below (24px)</div>
+      </div>`
+    ),
+    section('Inline spacer (x)',
+      `<div style="display:flex;align-items:center;background:var(--bg-surface);border:1px dashed var(--border);border-radius:8px;padding:8px">
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Left</div>
+        <um-spacer x="40" inline></um-spacer>
+        <div style="background:var(--bg-raised);padding:8px;border-radius:4px">Right (40px gap)</div>
+      </div>`
+    ),
+  )
+}
+
+/* ── ScrollArea (scroll-shadow) ───────────────── */
+
+export function scrollAreaPreview(c: HTMLElement) {
+  const tallContent = Array.from({length: 30}, (_, i) =>
+    `<div style="padding:8px 12px;border-bottom:1px solid var(--border)">Row ${i + 1}</div>`
+  ).join('')
+  const wideContent = Array.from({length: 30}, (_, i) =>
+    `<div style="padding:8px 12px;border-right:1px solid var(--border);min-width:120px">Col ${i + 1}</div>`
+  ).join('')
+
+  c.innerHTML = showcase(
+    section('Vertical',
+      `<um-scroll-shadow label="Scrollable rows" style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+        ${tallContent}
+      </um-scroll-shadow>`
+    ),
+    section('Horizontal',
+      `<um-scroll-shadow label="Scrollable columns" orientation="horizontal" style="height:60px;width:360px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+        <div style="display:flex">${wideContent}</div>
+      </um-scroll-shadow>`
+    ),
+    section('Custom shadow size',
+      `<um-scroll-shadow label="Custom shadow rows" size="60" style="height:180px;width:240px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px">
+        ${tallContent}
+      </um-scroll-shadow>`
+    ),
+  )
+}

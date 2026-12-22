@@ -8,6 +8,7 @@ This guide covers `playground/`, the Vite documentation and demo site. Read the 
 - [src/views/getting-started.ts](src/views/getting-started.ts) and [src/views/getting-started.css](src/views/getting-started.css) own the consumer setup guide at `#getting-started`, linked from the home page.
 - [src/registry.ts](src/registry.ts) owns component slugs, categories, status, prop tables, and displayed source examples.
 - [src/previews.ts](src/previews.ts) maps slugs to live preview renderers and manages preview cleanup.
+- `src/*-previews.ts` hold the preview renderers by category (action, form, autocomplete, date, data display, collection, layout, feedback, navigation, overlay); [src/showcase.ts](src/showcase.ts) holds their shared markup helpers.
 - [src/views/component-page.ts](src/views/component-page.ts), the other views, and [src/ui.ts](src/ui.ts) render the site using DOM helpers.
 - `src/remix-*.tsx`, `src/solid-examples.tsx`, `src/framework-*.ts`, and `src/Svelte*Example.svelte` mount actual adapter demos. [src/umsystem-examples.ts](src/umsystem-examples.ts) and [src/workflow-example.ts](src/workflow-example.ts) cover composed workflows.
 - [vite.config.ts](vite.config.ts) configures Svelte, the `solid-*.tsx` compiler include, shared CSS source aliases, and port 3000.
@@ -17,7 +18,7 @@ This guide covers `playground/`, the Vite documentation and demo site. Read the 
 - Keep registry slugs and preview keys aligned. Update props, defaults, status, and code examples against the actual exported adapter API, not assumptions about another framework.
 - Add a registry entry and a working preview for new demonstrated components. Keep relevant [component docs](../docs/components) and [parity notes](../docs/heroui-parity.md) synchronized. A rendered code snippet is not an executed framework demo.
 - Use the real package/runtime in framework demos. Remix examples must use `@remix-run/component` handles and its lifecycle, with no React APIs. Solid examples must retain the filename pattern selected by Vite.
-- Return a cleanup callback from previews that mount framework roots, observers, timers, or listeners. Guard asynchronous imports against navigation away before they resolve; follow the disposed flag pattern in `previews.ts`.
+- Return a cleanup callback from previews that mount framework roots, observers, timers, or listeners. Guard asynchronous imports against navigation away before they resolve; follow the disposed flag pattern in `navigation-previews.ts`.
 - Preserve native form submit/reset/validation, keyboard behavior, focus return, and controlled-owner acceptance/rejection in interactive examples. Keep labels and selectors specific enough to distinguish Web and framework versions on the same page.
 - Shared visual changes belong in core CSS. Scope playground styles and preserve cascade layers so site resets do not override component styles. Keep the `cssTarget: 'esnext'` setting that preserves native direction selectors for RTL demos.
 - Prefer checked-in assets such as [public/avatar-demo.svg](public/avatar-demo.svg) for deterministic image demos.

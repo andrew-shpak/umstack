@@ -15,3 +15,7 @@ export function item(label: string, content: string): string {
     ${content}
   </div>`
 }
+
+export function grid(content: string): string {
+  return `<div class="showcase__grid">${content}</div>`
+}
