@@ -47,7 +47,7 @@ function handleAnimationEnd() {
     :data-dismissing="dismissing ? 'true' : undefined"
     @animationend="handleAnimationEnd"
   >
-    <span v-if="$slots.icon" class="alert-icon"><slot name="icon" /></span>
+    <span v-if="$slots.icon" class="alert-icon" aria-hidden="true"><slot name="icon" /></span>
     <div class="alert-body">
       <div v-if="title" class="alert-title">{{ title }}</div>
       <div class="alert-description"><slot /></div>
@@ -59,7 +59,7 @@ function handleAnimationEnd() {
       aria-label="Dismiss"
       @click="handleDismiss"
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="xIcon" /></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="xIcon" /></svg>
     </button>
   </div>
 </template>

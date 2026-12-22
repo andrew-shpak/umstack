@@ -53,6 +53,7 @@ withDefaults(defineProps<{
         :required="required"
       />
       <svg
+        aria-hidden="true"
         class="upload-dropzone-icon"
         viewBox="0 0 24 24"
         fill="none"

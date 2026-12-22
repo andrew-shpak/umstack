@@ -74,6 +74,7 @@ function onPointerDown(e: PointerEvent) {
     :data-icon-only="iconOnly || undefined"
     :data-disable-animation="disableAnimation || undefined"
     :disabled="isDisabled || undefined"
+    :aria-busy="loading || undefined"
     :type="type"
     :name="name"
     :value="value"

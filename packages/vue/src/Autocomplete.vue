@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import '@umstack/core/css/autocomplete'
 import { ref, computed, onMounted, useId } from 'vue'
-import { xIcon } from '@umstack/core'
+import { mergeAriaIds, xIcon } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement, AutocompleteItem } from '@umstack/core'
 
 const props = withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -35,6 +38,8 @@ const emit = defineEmits<{
 }>()
 
 const autoId = useId()
+const inputId = `autocomplete-input-${autoId}`
+const helperId = `autocomplete-helper-${autoId}`
 const listboxId = `autocomplete-listbox-${autoId}`
 const anchorName = `--autocomplete-anchor-${autoId}`
 
@@ -178,17 +183,18 @@ function handleKeyDown(e: KeyboardEvent) {
     :data-has-value="inputValue ? 'true' : undefined"
     @focusout="handleFocusOut"
   >
-    <label v-if="label && !isInside" class="autocomplete-label">{{ label }}</label>
+    <label v-if="label && !isInside" class="autocomplete-label" :for="inputId">{{ label }}</label>
     <div class="autocomplete-main-wrapper">
       <div
         class="autocomplete-input-wrapper"
         :style="{ anchorName }"
       >
-        <label v-if="label && isInside" class="autocomplete-label">{{ label }}</label>
+        <label v-if="label && isInside" class="autocomplete-label" :for="inputId">{{ label }}</label>
         <div class="autocomplete-control-row">
           <div class="autocomplete-inner-wrapper">
             <slot name="startContent" />
             <input
+              :id="inputId"
               ref="inputRef"
               class="autocomplete-input"
               type="text"
@@ -198,6 +204,9 @@ function handleKeyDown(e: KeyboardEvent) {
               :disabled="disabled"
               :readonly="readOnly"
               :required="required"
+              :aria-label="ariaLabel"
+              :aria-labelledby="ariaLabelledby"
+              :aria-describedby="mergeAriaIds(ariaDescribedby, (errorMessage || description) ? helperId : undefined)"
               role="combobox"
               aria-autocomplete="list"
               :aria-expanded="isOpen"
@@ -219,7 +228,7 @@ function handleKeyDown(e: KeyboardEvent) {
             @click.stop="clearInput"
           >
             <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabindex="-1">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path :d="xIcon" />
               </svg>
             </button>
@@ -275,7 +284,7 @@ function handleKeyDown(e: KeyboardEvent) {
         </div>
         <div v-else class="autocomplete-empty">{{ emptyContent }}</div>
       </div>
-      <div v-if="errorMessage || description" class="autocomplete-helper">
+      <div v-if="errorMessage || description" :id="helperId" class="autocomplete-helper">
         <span v-if="errorMessage" class="autocomplete-error">{{ errorMessage }}</span>
         <span v-else-if="description" class="autocomplete-description">{{ description }}</span>
       </div>

@@ -19,11 +19,11 @@ function handleClick() {
     type="button"
     class="navbar-toggle"
     aria-label="Toggle navigation"
-    :aria-expanded="isOpen || undefined"
+    :aria-expanded="isOpen ? 'true' : 'false'"
     @click="handleClick"
   >
     <slot>
-      <span class="navbar-toggle-icon">&#x2630;</span>
+      <span class="navbar-toggle-icon" aria-hidden="true">&#x2630;</span>
     </slot>
   </button>
 </template>

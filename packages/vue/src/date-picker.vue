@@ -8,12 +8,16 @@ import {
   getDatePickerMonthTitle,
   getDatePickerWeekdayLabels,
   getMonthStart,
+  mergeAriaIds,
   parseDatePickerValue,
   xIcon,
 } from '@umstack/core'
 import type { InputVariant, SemanticColor, Size, Radius, LabelPlacement } from '@umstack/core'
 
 const props = withDefaults(defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  ariaDescribedby?: string
   variant?: InputVariant
   color?: SemanticColor
   size?: Size
@@ -42,6 +46,8 @@ const emit = defineEmits<{
 }>()
 
 const autoId = useId()
+const inputId = `date-picker-input-${autoId}`
+const helperId = `date-picker-helper-${autoId}`
 const popoverId = `date-picker-popover-${autoId}`
 const anchorName = `--date-picker-anchor-${autoId}`
 
@@ -134,13 +140,14 @@ function nextMonth() { displayedMonth.value = addDatePickerMonths(displayedMonth
     :data-full-width="fullWidth ? 'true' : undefined"
     @focusout="handleFocusOut"
   >
-    <label v-if="label && !isInside" class="date-picker-label">{{ label }}</label>
+    <label v-if="label && !isInside" class="date-picker-label" :for="inputId">{{ label }}</label>
     <div class="date-picker-main-wrapper">
       <div class="date-picker-field-wrapper" :style="{ anchorName }">
-        <label v-if="label && isInside" class="date-picker-label">{{ label }}</label>
+        <label v-if="label && isInside" class="date-picker-label" :for="inputId">{{ label }}</label>
         <div class="date-picker-field">
           <input type="hidden" :name="name" :value="value" />
           <input
+            :id="inputId"
             ref="inputRef"
             class="date-picker-input"
             type="text"
@@ -150,6 +157,9 @@ function nextMonth() { displayedMonth.value = addDatePickerMonths(displayedMonth
             readonly
             :required="required"
             autocomplete="off"
+            :aria-label="ariaLabel"
+            :aria-labelledby="ariaLabelledby"
+            :aria-describedby="mergeAriaIds(ariaDescribedby, (errorMessage || description) ? helperId : undefined)"
             :aria-invalid="isInvalid || undefined"
             @click="toggleOpen"
           />
@@ -162,7 +172,7 @@ function nextMonth() { displayedMonth.value = addDatePickerMonths(displayedMonth
               @mousedown.prevent.stop
               @click.stop="clearDate"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path :d="xIcon" />
               </svg>
             </button>
@@ -177,7 +187,7 @@ function nextMonth() { displayedMonth.value = addDatePickerMonths(displayedMonth
             :disabled="disabled"
             @click="toggleOpen"
           >
-            <svg class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="18" height="18" rx="2" />
               <line x1="16" y1="2" x2="16" y2="6" />
               <line x1="8" y1="2" x2="8" y2="6" />
@@ -226,7 +236,7 @@ function nextMonth() { displayedMonth.value = addDatePickerMonths(displayedMonth
         </div>
       </div>
 
-      <div v-if="errorMessage || description" class="date-picker-helper">
+      <div v-if="errorMessage || description" :id="helperId" class="date-picker-helper">
         <span v-if="errorMessage" class="date-picker-error">{{ errorMessage }}</span>
         <span v-else-if="description" class="date-picker-description">{{ description }}</span>
       </div>

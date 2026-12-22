@@ -10,10 +10,11 @@ const props = withDefaults(defineProps<{
 
 <template>
   <button
+    type="button"
     class="tab"
     role="tab"
     :id="'tab-' + props.tabId"
-    :aria-selected="props.selected || undefined"
+    :aria-selected="props.selected ? 'true' : 'false'"
     :aria-controls="'panel-' + props.tabId"
     :data-key="props.tabId"
     :data-selected="props.selected ? 'true' : undefined"

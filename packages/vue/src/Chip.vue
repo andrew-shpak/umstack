@@ -43,7 +43,7 @@ const isDot = computed(() => props.variant === 'dot')
       :disabled="disabled || undefined"
       @click="emit('close')"
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="xIcon" /></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path :d="xIcon" /></svg>
     </button>
   </span>
 </template>
