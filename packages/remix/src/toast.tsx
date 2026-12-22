@@ -95,7 +95,7 @@ export function Toast(handle: Handle<ToastProps & { setup?: ToastSetup }>) {
       data-variant={variant}
       data-color={color}
     >
-      {icon && <span class="toast-icon">{icon}</span>}
+      {icon && <span class="toast-icon" aria-hidden="true">{icon}</span>}
       <div class="toast-body">
         {title && <div class="toast-title">{title}</div>}
         {children && <div class="toast-description">{children}</div>}
@@ -108,6 +108,7 @@ export function Toast(handle: Handle<ToastProps & { setup?: ToastSetup }>) {
           mix={[on('click', dismiss)]}
         >
           <svg
+            aria-hidden="true"
             width="1em"
             height="1em"
             viewBox="0 0 24 24"

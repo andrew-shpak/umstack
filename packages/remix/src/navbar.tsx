@@ -122,7 +122,7 @@ export function NavbarMenuToggle(handle: Handle<NavbarMenuToggleProps & { setup?
       aria-controls={menuId}
       mix={on('click', () => onChange?.(!isOpen))}
     >
-      {children ?? <span class="navbar-toggle-icon">{'\u2630'}</span>}
+      {children ?? <span class="navbar-toggle-icon" aria-hidden="true">{'\u2630'}</span>}
     </button>
   )
   }

@@ -85,7 +85,7 @@ export function MenuItem(handle: Handle<MenuItemProps & { setup?: {} }>) {
       data-danger={danger ? 'true' : undefined}
       mix={[collectionAction(onAction)]}
     >
-      {icon && <span class="menu-item-icon">{icon}</span>}
+      {icon && <span class="menu-item-icon" aria-hidden="true">{icon}</span>}
       <span class="menu-item-content">
         {children}
         {description && <span class="menu-item-description">{description}</span>}

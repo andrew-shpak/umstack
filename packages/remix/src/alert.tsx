@@ -72,13 +72,14 @@ export function Alert(handle: Handle<AlertProps & { setup?: AlertSetup }>) {
           }),
         ]}
       >
-        {icon && <span class="alert-icon">{icon}</span>}
+        {icon && <span class="alert-icon" aria-hidden="true">{icon}</span>}
         <div class="alert-body">
           {title && <div class="alert-title">{title}</div>}
           {children && <div class="alert-description">{children}</div>}
         </div>
         {dismissible && (
           <button
+            type="button"
             class="alert-close"
             aria-label="Dismiss"
             mix={[on('click', handleDismiss)]}
