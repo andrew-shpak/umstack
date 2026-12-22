@@ -10,6 +10,8 @@ Check the chosen adapter's exports and [parity notes](docs/heroui-parity.md):
 component availability and catalog status do not guarantee identical behavior
 across frameworks.
 
+New to the repository? Follow the [onboarding guide](docs/onboarding.md).
+
 ## Run the playground
 
 Use the **Node.js** engine and **pnpm** version specified in
