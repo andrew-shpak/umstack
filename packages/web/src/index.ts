@@ -95,3 +95,26 @@ export type { CopyButtonEventDetail, CopyButtonErrorEventDetail } from './elemen
 export { UmSearchInput } from './elements/um-search-input.js'
 export { UmStepper, UmStepperItem } from './elements/um-stepper.js'
 export { UmNavLink } from './elements/um-nav-link.js'
+export { UmStack, UmGrid, UmContainer, UmAspectRatio } from './elements/um-layout.js'
+export { UmTimeline, UmTimelineItem } from './elements/um-timeline.js'
+export { UmKeyValue, UmKeyValueItem } from './elements/um-key-value.js'
+export { UmBanner } from './elements/um-banner.js'
+export { UmFloatingAction } from './elements/um-floating-action.js'
+export { UmSidebarNav, UmSidebarNavGroup } from './elements/um-sidebar-nav.js'
+export type {
+  LayoutAlign,
+  LayoutJustify,
+  ContainerSize,
+  FloatingActionPlacement,
+  StackOptions,
+  GridOptions,
+  ContainerOptions,
+  AspectRatioOptions,
+  TimelineItemOptions,
+  KeyValueOptions,
+  KeyValueItemOptions,
+  BannerOptions,
+  FloatingActionOptions,
+  SidebarNavOptions,
+  SidebarNavGroupOptions,
+} from '@umstack/core'

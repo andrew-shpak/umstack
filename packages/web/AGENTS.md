@@ -5,7 +5,11 @@ native custom elements backed by `@umstack/core` styles and shared behavior.
 
 ## Source map
 
-- `src/elements/um-<component>.ts`: `HTMLElement` subclasses and compound parts.
+- `src/elements/um-<component>.ts`: `HTMLElement` subclasses and compound parts,
+  including layout primitives (`um-layout.ts`: `um-stack`, `um-grid`,
+  `um-container`, `um-aspect-ratio`) and application/navigation elements
+  (`um-timeline.ts`, `um-key-value.ts`, `um-banner.ts`, `um-floating-action.ts`,
+  `um-sidebar-nav.ts`).
 - `src/elements/dialog.ts`, `collection.ts`, `autocomplete.ts`, and `avatar.ts`:
   Web-specific integration shared by related elements.
 - `src/index.ts`: public classes/types, shared CSS, and registration import.

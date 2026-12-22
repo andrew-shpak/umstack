@@ -159,6 +159,12 @@ import { UmCopyButton } from './elements/um-copy-button.js'
 import { UmSearchInput } from './elements/um-search-input.js'
 import { UmStepper, UmStepperItem } from './elements/um-stepper.js'
 import { UmNavLink } from './elements/um-nav-link.js'
+import { UmStack, UmGrid, UmContainer, UmAspectRatio } from './elements/um-layout.js'
+import { UmTimeline, UmTimelineItem } from './elements/um-timeline.js'
+import { UmKeyValue, UmKeyValueItem } from './elements/um-key-value.js'
+import { UmBanner } from './elements/um-banner.js'
+import { UmFloatingAction } from './elements/um-floating-action.js'
+import { UmSidebarNav, UmSidebarNavGroup } from './elements/um-sidebar-nav.js'
 
 customElements.define('um-empty-state', UmEmptyState)
 customElements.define('um-stat', UmStat)
@@ -167,3 +173,15 @@ customElements.define('um-search-input', UmSearchInput)
 customElements.define('um-stepper', UmStepper)
 customElements.define('um-stepper-item', UmStepperItem)
 customElements.define('um-nav-link', UmNavLink)
+customElements.define('um-stack', UmStack)
+customElements.define('um-grid', UmGrid)
+customElements.define('um-container', UmContainer)
+customElements.define('um-aspect-ratio', UmAspectRatio)
+customElements.define('um-timeline', UmTimeline)
+customElements.define('um-timeline-item', UmTimelineItem)
+customElements.define('um-key-value', UmKeyValue)
+customElements.define('um-key-value-item', UmKeyValueItem)
+customElements.define('um-banner', UmBanner)
+customElements.define('um-floating-action', UmFloatingAction)
+customElements.define('um-sidebar-nav', UmSidebarNav)
+customElements.define('um-sidebar-nav-group', UmSidebarNavGroup)

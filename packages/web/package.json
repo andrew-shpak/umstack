@@ -250,6 +250,30 @@
     "./nav-link": {
       "types": "./dist/elements/um-nav-link.d.ts",
       "import": "./dist/elements/um-nav-link.js"
+    },
+    "./layout": {
+      "types": "./dist/elements/um-layout.d.ts",
+      "import": "./dist/elements/um-layout.js"
+    },
+    "./timeline": {
+      "types": "./dist/elements/um-timeline.d.ts",
+      "import": "./dist/elements/um-timeline.js"
+    },
+    "./key-value": {
+      "types": "./dist/elements/um-key-value.d.ts",
+      "import": "./dist/elements/um-key-value.js"
+    },
+    "./banner": {
+      "types": "./dist/elements/um-banner.d.ts",
+      "import": "./dist/elements/um-banner.js"
+    },
+    "./floating-action": {
+      "types": "./dist/elements/um-floating-action.d.ts",
+      "import": "./dist/elements/um-floating-action.js"
+    },
+    "./sidebar-nav": {
+      "types": "./dist/elements/um-sidebar-nav.d.ts",
+      "import": "./dist/elements/um-sidebar-nav.js"
     }
   },
   "sideEffects": [
