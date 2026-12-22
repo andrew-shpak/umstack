@@ -47,6 +47,13 @@ pnpm --filter @umstack/angular build
 
 The EmptyState, Stat, CopyButton, SearchInput, Stepper/StepperItem, and NavLink additions are native standalone components. `tests/application-components.test.ts` mounts the emitted package under jsdom using the shared core contract.
 
+## Parity, layout, and interaction hooks
+
+- Parity native standalone components: `calendar.component.ts` (`UmCalendar`), `date-input.component.ts` (`UmDateInput`), `multi-autocomplete.component.ts` (`UmMultiAutocomplete`), `pagination.component.ts` (`UmPagination`), and `checkbox-group.component.ts` (`UmCheckboxGroup`, integrated with `UmCheckbox` via `CHECKBOX_GROUP_BINDING`). Controlled components expose `input()` + `output()` pairs (`value`/`valueChange`, `value`/`selectionChange`, `page`/`pageChange`) so owners can reject changes cleanly while still supporting two-way binding (`[(value)]`, `[(page)]`).
+- Layout and application components: `layout.component.ts` (`UmStack`, `UmGrid`, `UmContainer`, `UmAspectRatio`), `timeline.component.ts` (`UmTimeline` on `ol[um-timeline]`, `UmTimelineItem` on `li[um-timeline-item]`), `key-value.component.ts` (`UmKeyValue` on `dl[um-key-value]`, `UmKeyValueItem` on `div[um-key-value-item]`), `banner.component.ts` (`UmBanner`, named `[actions]` projection), `floating-action.component.ts` (`UmFloatingAction`, named `[icon]` projection), and `sidebar-nav.component.ts` (`UmSidebarNav`, `UmSidebarNavGroup`). Attribute selectors preserve native list/definition-list ownership and `:last-child` selectors without extra wrapper nodes.
+- Shared interaction hooks live in `src/hooks.ts` (exported from root and `./hooks`, including `injectMediaQuery` and `injectReducedMotion` from `media-query.ts`): `injectDisclosure`, `injectCopy`, `injectDebouncedValue`, `injectHotkey`, `injectInteractOutside`, `injectElementSize`, `injectAnnouncer`.
+- Shared contract suites in `tests/`: `hooks.test.ts`, `layout-components.test.ts`, `date-collection.test.ts`, `pagination.test.ts`, and `checkbox-group.test.ts`.
+
 ## Native dialogs
 
 Modal, Drawer, and AlertDialog use the core `DialogController`. `dialog-binding.ts` synchronizes Angular's `open` model after rendering and releases the controller on destruction. Modal sections use their Angular host elements for styling and content projection. Angular compiles these components through the same partial-compilation path as the application components. `tests/dialog.test.ts` exercises the output, projected content, and cleanup of the emitted package. The dialog browser tests exercise native focus, backdrop clicks, and form validation.
