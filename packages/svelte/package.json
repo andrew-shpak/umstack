@@ -236,6 +236,56 @@
       "types": "./dist/stepper.d.ts",
       "svelte": "./dist/stepper.js",
       "default": "./dist/stepper.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "svelte": "./dist/calendar.js",
+      "import": "./dist/calendar.js"
+    },
+    "./date-input": {
+      "types": "./dist/date-input.d.ts",
+      "svelte": "./dist/date-input.js",
+      "import": "./dist/date-input.js"
+    },
+    "./multi-autocomplete": {
+      "types": "./dist/multi-autocomplete.d.ts",
+      "svelte": "./dist/multi-autocomplete.js",
+      "import": "./dist/multi-autocomplete.js"
+    },
+    "./layout": {
+      "types": "./dist/layout.d.ts",
+      "svelte": "./dist/layout.js",
+      "import": "./dist/layout.js"
+    },
+    "./timeline": {
+      "types": "./dist/timeline.d.ts",
+      "svelte": "./dist/timeline.js",
+      "import": "./dist/timeline.js"
+    },
+    "./key-value": {
+      "types": "./dist/key-value.d.ts",
+      "svelte": "./dist/key-value.js",
+      "import": "./dist/key-value.js"
+    },
+    "./banner": {
+      "types": "./dist/banner.d.ts",
+      "svelte": "./dist/banner.js",
+      "import": "./dist/banner.js"
+    },
+    "./floating-action": {
+      "types": "./dist/floating-action.d.ts",
+      "svelte": "./dist/floating-action.js",
+      "import": "./dist/floating-action.js"
+    },
+    "./sidebar-nav": {
+      "types": "./dist/sidebar-nav.d.ts",
+      "svelte": "./dist/sidebar-nav.js",
+      "import": "./dist/sidebar-nav.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks.d.ts",
+      "svelte": "./dist/hooks.js",
+      "import": "./dist/hooks.js"
     }
   },
   "files": [
