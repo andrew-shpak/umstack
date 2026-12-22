@@ -98,10 +98,13 @@ export function useReducedMotion(): Readonly<Ref<boolean>> {
 }
 
 export function useDisclosure(options: UseDisclosureOptions = {}): UseDisclosureReturn {
-  const state = ref(Boolean(options.defaultOpen))
+  // Plain copy for the actions, so an effect that opens the disclosure does not track it.
+  let current = Boolean(options.defaultOpen)
+  const state = ref(current)
   const setOpen = (next: boolean) => {
     const value = Boolean(next)
-    if (state.value === value) return
+    if (current === value) return
+    current = value
     state.value = value
     options.onOpenChange?.(value)
   }
@@ -109,7 +112,7 @@ export function useDisclosure(options: UseDisclosureOptions = {}): UseDisclosure
     isOpen: readonly(state),
     open: () => setOpen(true),
     close: () => setOpen(false),
-    toggle: () => setOpen(!state.value),
+    toggle: () => setOpen(!current),
     setOpen,
   }
 }

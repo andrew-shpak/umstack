@@ -3,6 +3,7 @@ import {
   Component,
   createComponent,
   createEnvironmentInjector,
+  effect,
   ElementRef,
   inject,
   provideZonelessChangeDetection,
@@ -88,6 +89,26 @@ hooksContract('Angular', async (host) => {
 })
 
 describe('Angular hooks reactivity', () => {
+  it('stays closed after an effect opened the disclosure', async () => {
+    const app = await createApplication({ providers: [provideZonelessChangeDetection()] })
+    const ready = signal(false)
+    const disclosure = runInInjectionContext(app.injector, () => {
+      const state = injectDisclosure()
+      effect(() => { if (ready()) state.open() })
+      return state
+    })
+    try {
+      ready.set(true)
+      app.tick()
+      expect(disclosure.isOpen()).toBe(true)
+      disclosure.close()
+      app.tick()
+      expect(disclosure.isOpen()).toBe(false)
+    } finally {
+      app.destroy()
+    }
+  })
+
   it('resets copy state when the source signal changes and respects reactive hotkey disabled', async () => {
     const writeText = vi.fn(async () => {})
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })

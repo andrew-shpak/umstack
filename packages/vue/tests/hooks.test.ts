@@ -1,4 +1,4 @@
-import { createApp, createSSRApp, h, nextTick, ref } from 'vue'
+import { createApp, createSSRApp, effectScope, h, nextTick, ref, watchEffect } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { hooksContract } from '../../core/test-support/hooks-contract.js'
@@ -76,6 +76,23 @@ describe('Vue hooks specifics', () => {
     const html = await renderToString(app)
     expect(html).toBe('<div>true:initial:idle:0x0</div>')
     expect(document.querySelector('[data-um-announcer]')).toBeNull()
+  })
+
+  it('stays closed after an effect opened it', async () => {
+    const scope = effectScope()
+    cleanups.push(() => scope.stop())
+    const ready = ref(false)
+    const disclosure = scope.run(() => {
+      const state = useDisclosure()
+      watchEffect(() => { if (ready.value) state.open() })
+      return state
+    })!
+    ready.value = true
+    await nextTick()
+    expect(disclosure.isOpen.value).toBe(true)
+    disclosure.close()
+    await nextTick()
+    expect(disclosure.isOpen.value).toBe(false)
   })
 
   it('calls the latest ref listener without resubscribing and respects reactive disabled', async () => {

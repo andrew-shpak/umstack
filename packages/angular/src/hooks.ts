@@ -106,7 +106,7 @@ function collectElements(targets: InteractOutsideTargets): Element[] {
 export function injectDisclosure(options: InjectDisclosureOptions = {}): DisclosureState {
   const state = signal(Boolean(options.defaultOpen))
   const setOpen = (next: boolean) => {
-    if (state() === next) return
+    if (untracked(state) === next) return
     state.set(next)
     options.onOpenChange?.(next)
   }
@@ -114,7 +114,7 @@ export function injectDisclosure(options: InjectDisclosureOptions = {}): Disclos
     isOpen: state.asReadonly(),
     open: () => setOpen(true),
     close: () => setOpen(false),
-    toggle: () => setOpen(!state()),
+    toggle: () => setOpen(!untracked(state)),
     setOpen,
   }
 }
