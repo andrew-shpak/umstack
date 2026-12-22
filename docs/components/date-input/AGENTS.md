@@ -38,18 +38,16 @@ export function Example(handle: Handle) {
 
 ## React
 
-[adapter instructions](../../../packages/react/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/react/AGENTS.md) · [DateInput source](../../../packages/react/src/date-input.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { DateInput } from '@umstack/react'
 
 export function Example() {
   return (
     <>
-      <um-date-input label="Start date" name="startDate" locale="uk-UA" required></um-date-input>
+      <DateInput label="Start date" name="startDate" locale="uk-UA" required></DateInput>
     </>
   )
 }
@@ -57,52 +55,44 @@ export function Example() {
 
 ## Vue
 
-[adapter instructions](../../../packages/vue/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-Configure Vue’s compiler `isCustomElement` to recognize `um-*` tags in this template.
+[adapter instructions](../../../packages/vue/AGENTS.md) · [DateInput source](../../../packages/vue/src/DateInput.vue).
 
 ```vue
 <script setup lang="ts">
 import '@umstack/core/css'
-import '@umstack/web'
+import { DateInput } from '@umstack/vue'
 </script>
 
 <template>
-  <um-date-input label="Start date" name="startDate" locale="uk-UA" required></um-date-input>
+  <DateInput label="Start date" name="startDate" locale="uk-UA" required></DateInput>
 </template>
 ```
 
 ## Svelte
 
-[adapter instructions](../../../packages/svelte/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/svelte/AGENTS.md) · [DateInput source](../../../packages/svelte/src/DateInput.svelte).
 
 ```svelte
 <script lang="ts">
 import '@umstack/core/css'
-import '@umstack/web'
+import { DateInput } from '@umstack/svelte'
 </script>
 
-<um-date-input label="Start date" name="startDate" locale="uk-UA" required></um-date-input>
+<DateInput label="Start date" name="startDate" locale="uk-UA" required></DateInput>
 ```
 
 ## Solid
 
-[adapter instructions](../../../packages/solid/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/solid/AGENTS.md) · [DateInput source](../../../packages/solid/src/date-input.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { DateInput } from '@umstack/solid'
 
 export function Example() {
   return (
     <>
-      <um-date-input label="Start date" name="startDate" locale="uk-UA" required></um-date-input>
+      <DateInput label="Start date" name="startDate" locale="uk-UA" required></DateInput>
     </>
   )
 }
@@ -110,21 +100,19 @@ export function Example() {
 
 ## Angular
 
-[adapter instructions](../../../packages/angular/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/angular/AGENTS.md) · [UmDateInput source](../../../packages/angular/src/date-input.component.ts).
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmDateInput } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmDateInput],
   template: `
-    <um-date-input label="Start date" name="startDate" locale="uk-UA" required></um-date-input>
+    <um-date-input label="Start date" name="startDate" locale="uk-UA" [required]="true"></um-date-input>
   `,
 })
 export class ExampleComponent {}

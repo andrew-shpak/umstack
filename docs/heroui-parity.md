@@ -34,18 +34,18 @@ Shared surface already present in Umstack and HeroUI:
 - `accordion`
 - `alert`
 - `autocomplete`
-- `multi-autocomplete` (Remix and Web Components)
+- `multi-autocomplete`
 - `avatar`
 - `badge`
 - `breadcrumbs`
 - `button`
 - `card`
-- `calendar` (Remix and Web Components)
+- `calendar`
 - `checkbox`
-- `checkbox-group` (Remix, Web Components, Vue, Svelte, and Solid)
+- `checkbox-group`
 - `chip`
 - `code`
-- `date-input` (Remix and Web Components)
+- `date-input`
 - `date-picker`
 - `divider`
 - `drawer`
@@ -85,7 +85,7 @@ Names present only in Umstack relative to that local reference:
 - `toggle-button`
 - `upload`
 
-The original missing component-family checkpoint (Calendar, DateInput, MultiAutocomplete) now has Web and Remix exports. Remaining adapters still require these additions. The local HeroUI checkout has no standalone MultiAutocomplete package; current HeroUI documents multiple selection within Autocomplete, which informs our shared implementation.
+The original missing component-family checkpoint (Calendar, DateInput, MultiAutocomplete) now has exports in every adapter. The local HeroUI checkout has no standalone MultiAutocomplete package; current HeroUI documents multiple selection within Autocomplete, which informs our shared implementation.
 
 ## Highest-Priority Gaps
 
@@ -110,7 +110,7 @@ The originally identified missing families are implemented in Web and Remix. Fin
 | Component | Current local signal | Main missing HeroUI behaviors |
 | --- | --- | --- |
 | `select` | local preview has 5 sections vs HeroUI 35 examples | multiple selection, chips, sections, disabled keys, render value, async loading, virtualization, open-state control |
-| `autocomplete` | shared Web/Remix state, seven demos, and six MultiAutocomplete demos, including native auto-save | remaining adapters, scroll-indicator customization, richer overlay placement |
+| `autocomplete` | shared Web/Remix state, seven demos, and six MultiAutocomplete demos, including native auto-save | scroll-indicator customization, richer overlay placement |
 | `table` | local preview has 3 sections vs HeroUI 26 examples | sorting, controlled selection, row actions, async pagination, load-more, virtualization, wrapper/header variants |
 | `date-picker` | Web/Remix now compose Calendar and DateInput; six preview sections | presets, range selection, custom calendar slots, controlled popup state, propagation to other adapters |
 | `slider` | local preview has 2 sections vs HeroUI 27 examples | range mode, vertical mode, marks, tooltips, formatting, visible steps, hide thumb/value |
@@ -190,9 +190,7 @@ Completed and verified in this checkpoint:
 - Updated CI actions and Node 24; corrected publishing to target the actual workspace packages instead of the private root package.
 
 Remaining work required by the active objective:
-- Complete Calendar, DateInput, and MultiAutocomplete in the remaining adapters; Web/Remix now have exports, API docs, demos, and behavior tests.
-- Complete CheckboxGroup in Angular and React; core, Remix, Web, Vue, Svelte, and Solid now cover grouped selection, validation, form serialization/reset, child styles, disabled/readonly behavior, and dynamic children.
-- Complete Pagination in Angular and React. Vue/Svelte/Solid now have runtime coverage, content customization, semantic colors/radii, labels, and configurable jumps; Web/Remix now share labels, configurable jumps, colors/radii, and focus recovery; finish variants/cursor animation and Web custom content.
+- Calendar, DateInput, MultiAutocomplete, CheckboxGroup, and Pagination are complete in every adapter and mounted against shared contracts ([decision](decisions/2026-12-22-component-and-hook-expansion.md)). Finish Pagination variants/cursor animation and Web custom content.
 - Deepen interaction assertions in the existing smoke-heavy specs; the formerly missing User and AlertDialog families now have dedicated Web workflows. Listbox, Menu, Toast, and Upload now have interaction workflows for their current features; ScrollShadow and Spacer have browser layout regressions.
 - Expand Remix and other adapter runtime unit coverage beyond the first Form/Input/Pagination tests.
 - Address the existing behavioral gaps and shared field/collection contracts identified above; a green current suite is not evidence of full HeroUI parity.
@@ -321,7 +319,7 @@ Umstack's native Web/Remix structure rather than duplicating that API.
 | --- | --- | --- |
 | Accordion | Controlled/default expanded keys, stable item identity, disabled keys, optional nonempty selection, nested ownership, preserved native details/content | Other adapter behavior, custom indicators/start content and broader styling parity |
 | Tabs | Optional manual keyboard activation, RTL arrows, dynamic disabled/removed focus recovery, scoped tab/panel IDs, controlled request handling and preserved inactive content | Other adapter parity, overflow controls, richer placement and rendering options |
-| Pagination | Shared core descriptors, configurable ellipsis jumps, localized labels, colors/radii, compact focus recovery and stable controls; Remix custom item/summary rendering | React/Angular family, Web custom content, variants and cursor animation |
+| Pagination | Shared core descriptors, configurable ellipsis jumps, localized labels, colors/radii, compact focus recovery and stable controls; Remix custom item/summary rendering | Web custom content, variants and cursor animation |
 
 Updated playground examples show controlled Accordion acceptance/rejection,
 initial/disabled keys, manual and RTL Tabs, and styled/localized Pagination.

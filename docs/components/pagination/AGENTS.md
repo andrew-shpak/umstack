@@ -38,18 +38,16 @@ export function Example(handle: Handle) {
 
 ## React
 
-[adapter instructions](../../../packages/react/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/react/AGENTS.md) · [Pagination source](../../../packages/react/src/pagination.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { Pagination } from '@umstack/react'
 
 export function Example() {
   return (
     <>
-      <um-pagination label="Course results" total="12" page="3" show-controls></um-pagination>
+      <Pagination label="Course results" total={12} defaultPage={3} showControls></Pagination>
     </>
   )
 }
@@ -102,21 +100,19 @@ export function Example() {
 
 ## Angular
 
-[adapter instructions](../../../packages/angular/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/angular/AGENTS.md) · [UmPagination source](../../../packages/angular/src/pagination.component.ts).
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmPagination } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmPagination],
   template: `
-    <um-pagination label="Course results" total="12" page="3" show-controls></um-pagination>
+    <um-pagination label="Course results" [total]="12" [defaultPage]="3" [showControls]="true"></um-pagination>
   `,
 })
 export class ExampleComponent {}

@@ -44,21 +44,19 @@ export function Example(handle: Handle) {
 
 ## React
 
-[adapter instructions](../../../packages/react/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/react/AGENTS.md) · [CheckboxGroup source](../../../packages/react/src/checkbox-group.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { CheckboxGroup, Checkbox } from '@umstack/react'
 
 export function Example() {
   return (
     <>
-      <um-checkbox-group label="Destinations" name="destinations" required>
-        <um-checkbox value="kyiv">Kyiv</um-checkbox>
-        <um-checkbox value="lviv">Lviv</um-checkbox>
-      </um-checkbox-group>
+      <CheckboxGroup label="Destinations" name="destinations" required>
+        <Checkbox value="kyiv">Kyiv</Checkbox>
+        <Checkbox value="lviv">Lviv</Checkbox>
+      </CheckboxGroup>
     </>
   )
 }
@@ -120,21 +118,19 @@ export function Example() {
 
 ## Angular
 
-[adapter instructions](../../../packages/angular/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/angular/AGENTS.md) · [UmCheckboxGroup source](../../../packages/angular/src/checkbox-group.component.ts).
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmCheckboxGroup, UmCheckbox } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmCheckboxGroup, UmCheckbox],
   template: `
-    <um-checkbox-group label="Destinations" name="destinations" required>
+    <um-checkbox-group label="Destinations" name="destinations" [required]="true">
       <um-checkbox value="kyiv">Kyiv</um-checkbox>
       <um-checkbox value="lviv">Lviv</um-checkbox>
     </um-checkbox-group>

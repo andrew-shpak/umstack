@@ -12,29 +12,23 @@ ranges verified by `pnpm peers check` ([docs/framework-support.md](../framework-
 | Package | Runtime Peer Range | Component Exports (`src/index.ts`) | Manifest Subpaths (`exports`) | Rendering Model | Remaining `um-*` Wrappers | Dialog Binding Anchor | Media Query API |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `@umstack/web` | None (browser APIs) | **112** | 67 (136 targets) | Light-DOM `HTMLElement` (`um-*`) | N/A (defines all 112 `um-*`) | `packages/web/src/elements/dialog.ts:6-90` (`UmDialogBase`) | Use `@umstack/core` `createMediaQuery` |
-| `@umstack/remix` | `@remix-run/component ^1.4.0` | **100** | 59 (121 targets) | 100% native HTML (`Handle<Props>`) | **0** | `packages/remix/src/dialog.ts:26-65` (`createDialogBinding`) | `useMediaQuery(handle, q)`, `useReducedMotion(handle)` (`packages/remix/src/media-query.ts:7-25`) |
-| `@umstack/vue` | `vue ^3.5.47` | **97** | 54 (111 targets) | 100% native HTML SFCs (`<script setup>`) | **0** | `packages/vue/src/dialog-binding.ts:9-76` | `useMediaQuery`, `useReducedMotion` (`packages/vue/src/media-query.ts:6-18`) |
-| `@umstack/svelte` | `svelte ^5.61.0` | **112** | 64 (154 targets, `svelte` cond.) | 100% native HTML Svelte 5 runes | **0** | `packages/svelte/src/dialog.svelte.ts:16-35` (`attachDialog`) | `useMediaQuery`, `useReducedMotion` (`Readable<boolean>`; `packages/svelte/src/media-query.ts:7-15`) |
-| `@umstack/solid` | `solid-js ^2.0.5`, `@solidjs/web ^2.0.5` | **97** | 56 (115 targets) | Native Solid 2 + 2 legacy wrappers | **2:** `button.tsx`, `input.tsx` | `packages/solid/src/dialog.tsx:24-76` (`bindDialog`) | `useMediaQuery`, `useReducedMotion` (`packages/solid/src/media-query.ts:5-13`) |
-| `@umstack/react` | `react ^19.3.1`, `react-dom ^19.3.1` | **95** | 52 (107 targets) | Native React 19 + 2 legacy wrappers | **2:** `button.tsx`, `input.tsx` | `packages/react/src/dialog.ts:26-80` (`useDialog`) | `useMediaQuery`, `useReducedMotion` (`useSyncExternalStore`; `packages/react/src/media-query.ts:5-12`) |
-| `@umstack/angular` | `@angular/core ^22.3.3`, `@angular/common ^22.3.3` | **112** | 65 (133 targets) | Standalone signal components + 2 legacy wrappers | **2:** `button.component.ts`, `input.component.ts` | `packages/angular/src/dialog-binding.ts:8-30` (`bindDialog`) | `injectMediaQuery`, `injectReducedMotion` (`Signal<boolean>`; `packages/angular/src/media-query.ts:6-17`) |
+| `@umstack/remix` | `@remix-run/component ^1.4.0` | **112** | 66 (135 targets) | 100% native HTML (`Handle<Props>`) | **0** | `packages/remix/src/dialog.ts:26-65` (`createDialogBinding`) | `useMediaQuery(handle, q)`, `useReducedMotion(handle)` (`packages/remix/src/media-query.ts:7-25`) |
+| `@umstack/vue` | `vue ^3.5.47` | **112** | 66 (135 targets) | 100% native HTML SFCs (`<script setup>`) | **0** | `packages/vue/src/dialog-binding.ts:9-76` | `useMediaQuery`, `useReducedMotion` (`packages/vue/src/media-query.ts:6-18`) |
+| `@umstack/svelte` | `svelte ^5.61.0` | **112** | 66 (160 targets, `svelte` cond.) | 100% native HTML Svelte 5 runes | **0** | `packages/svelte/src/dialog.svelte.ts:16-35` (`attachDialog`) | `useMediaQuery`, `useReducedMotion` (`Readable<boolean>`; `packages/svelte/src/media-query.ts:7-15`) |
+| `@umstack/solid` | `solid-js ^2.0.5`, `@solidjs/web ^2.0.5` | **112** | 66 (135 targets) | Native Solid 2 + 2 legacy wrappers | **2:** `button.tsx`, `input.tsx` | `packages/solid/src/dialog.tsx:24-76` (`bindDialog`) | `useMediaQuery`, `useReducedMotion` (`packages/solid/src/media-query.ts:5-13`) |
+| `@umstack/react` | `react ^19.3.1`, `react-dom ^19.3.1` | **112** | 66 (135 targets) | Native React 19 + 2 legacy wrappers | **2:** `button.tsx`, `input.tsx` | `packages/react/src/dialog.ts:26-80` (`useDialog`) | `useMediaQuery`, `useReducedMotion` (`useSyncExternalStore`; `packages/react/src/media-query.ts:5-12`) |
+| `@umstack/angular` | `@angular/core ^22.3.3`, `@angular/common ^22.3.3` | **112** | 67 (137 targets) | Standalone signal components + 2 legacy wrappers | **2:** `button.component.ts`, `input.component.ts` | `packages/angular/src/dialog-binding.ts:8-30` (`bindDialog`) | `injectMediaQuery`, `injectReducedMotion` (`Signal<boolean>`; `packages/angular/src/media-query.ts:6-17`) |
 
 ## Component Family & Subpath Asymmetry
 
-The 2026-12-22 expansion ([decision](../decisions/2026-12-22-component-and-hook-expansion.md)) is part-way: Web,
-Svelte and Angular have its components, and Svelte and Angular also have its hooks (`DRIFT-06`).
+Since the 2026-12-22 expansion ([decision](../decisions/2026-12-22-component-and-hook-expansion.md)) all 7
+adapters export the same 112 components, and the 6 framework adapters export the same hooks.
 
-52 subpaths are common to all 7 adapters (including all 6 UMSystem application families:
-`empty-state`, `stat`, `copy-button`, `search-input`, `stepper`, `nav-link`). The remaining 16
-subpaths differ:
+64 subpaths are common to all 7 adapters. The remaining 3 differ:
 
 | Subpath | Present in `package.json` `exports` | Missing from `exports` | Notes |
 | --- | --- | --- | --- |
-| `./calendar`, `./date-input`, `./multi-autocomplete` | `web`, `remix`, `svelte`, `angular` | `react`, `vue`, `solid` | Not yet implemented in the other 3 adapters. |
-| `./layout`, `./timeline`, `./key-value`, `./banner`, `./floating-action`, `./sidebar-nav` | `web`, `svelte`, `angular` | `remix`, `react`, `vue`, `solid` | 12 components: `Stack`, `Grid`, `Container`, `AspectRatio`, `Timeline`, `TimelineItem`, `KeyValue`, `KeyValueItem`, `Banner`, `FloatingAction`, `SidebarNav`, `SidebarNavGroup`. |
-| `./hooks` | `svelte`, `angular` | `remix`, `react`, `vue`, `solid` (Web needs none) | Disclosure, copy, debounced value, hotkey, interact outside, element size, announcer. |
-| `./checkbox-group`, `./pagination` | `web`, `remix`, `vue`, `svelte`, `solid`, `angular` | `react` | Not yet implemented in React. |
-| `./autocomplete`, `./date-picker` | `web`, `remix`, `solid` | `react`, `vue`, `svelte`, `angular` | **Drift (`DRIFT-04`):** Exported from `src/index.ts` in all 7 adapters, but omitted from subpath `exports` in React, Vue, Svelte, and Angular. |
+| `./hooks` | All 6 framework adapters | `web` | Web Components use the `@umstack/core` primitives directly. |
 | `./radio-group` | `web`, `angular` | `remix`, `react`, `vue`, `svelte`, `solid` | Co-exported from `./radio` and root `src/index.ts` in the other 5. |
 | `./toggle-button-group` | `web` | All 6 framework adapters | Co-exported from `./toggle-button` and root `src/index.ts` in the 6 adapters. |
 

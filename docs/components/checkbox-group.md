@@ -1,6 +1,6 @@
 # CheckboxGroup
 
-Available from `@umstack/remix/checkbox-group`, `@umstack/web/checkbox-group`, `@umstack/react`, `@umstack/vue/checkbox-group`, `@umstack/svelte/checkbox-group`, and `@umstack/solid/checkbox-group`, and from each package's main export. Import `@umstack/web` to register the custom elements. The shared styles are available at `@umstack/core/css/checkbox-group`. Vue/Svelte/Solid also export `CheckboxGroupProps` and `CheckboxProps` from their component subpaths and main exports.
+Available in every adapter from the `/checkbox-group` subpath and the main export (`UmCheckboxGroup` in Angular). Import `@umstack/web` to register the custom elements. The shared styles are available at `@umstack/core/css/checkbox-group`. React/Vue/Svelte/Solid also export `CheckboxGroupProps` and `CheckboxProps` from their component subpaths and main exports.
 
 ## Remix
 
@@ -125,5 +125,3 @@ Standalone Solid Checkbox supports controlled `checked`/`onValueChange` or uncon
 - Standalone Vue Checkbox supports `v-model`, `defaultChecked`, and `@value-change`. Its controlled model is restored if the owner declines a toggle or a native form reset occurs.
 - Standalone Svelte Checkbox supports `bind:checked`, `defaultChecked`, and `onValueChange`. An undefined binding initializes from the default. Native reset restores the initial default in both the input and its binding, following [Svelte's native checkbox binding semantics](https://svelte.dev/docs/svelte/bind#input-bind:checked).
 - Standalone uncontrolled defaults are read once. Readonly activation is cancelled rather than relying on the native checkbox `readonly` attribute. `indeterminate` remains reactive and is restored after a user toggle. Vue's `icon` slot and Svelte's `icon` snippet remain available.
-
-Angular CheckboxGroup root-barrel export remains pending.

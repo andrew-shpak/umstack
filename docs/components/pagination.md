@@ -1,6 +1,6 @@
 # Pagination
 
-Available from `@umstack/web`, `@umstack/remix/pagination`, `@umstack/react`, `@umstack/vue/pagination`, `@umstack/svelte/pagination`, and `@umstack/solid/pagination`, with root-barrel exports in each adapter. Vue, Svelte, and Solid export `PaginationProps`, `PaginationControl`, and `PaginationControlValue` from both entry points.
+Available in every adapter from the `/pagination` subpath and the main export (`UmPagination` in Angular). React, Vue, Svelte, and Solid export `PaginationProps`, `PaginationControl`, and `PaginationControlValue` from both entry points.
 
 ## State and navigation
 
@@ -10,7 +10,7 @@ Available from `@umstack/web`, `@umstack/remix/pagination`, `@umstack/react`, `@
 
 Web attributes use kebab-case (`show-controls`). Its mutable `.page` property and `page` attribute reflect selection, and each user change emits one bubbling `um-change` event with `{ page }` detail.
 
-Remix, Vue, Svelte, and Solid accept `defaultPage` for uncontrolled state. It is read once; subsequent prop updates preserve selection. Supplying `page` makes the owner responsible for accepting requests. Updating `total` clamps the displayed page without firing a user-change callback. Remix/Svelte/Solid call `onPageChange`; Vue emits `page-change` and `update:page`. A rejected request keeps the current controlled page.
+Every framework adapter accepts `defaultPage` for uncontrolled state. It is read once; subsequent prop updates preserve selection. Supplying `page` makes the owner responsible for accepting requests. Updating `total` clamps the displayed page without firing a user-change callback. Remix/Svelte/Solid call `onPageChange`; Vue emits `page-change` and `update:page`. A rejected request keeps the current controlled page.
 
 ## Web and Remix customization
 
@@ -103,7 +103,7 @@ Solid reads current props and callbacks, retains keyed native buttons, and suppo
 | `dotsJump` | Positive integer jump distance, default 5. Ellipsis jumps clamp even when previous/next controls loop. |
 | `color`, `radius`, `size` | Shared semantic colors, radii, and sizes. |
 | `getItemAriaLabel(value, destination)` | Current accessible label for a number, `previous`, `next`, `start-ellipsis`, or `end-ellipsis`. |
-| `classNames` | Remix/Vue/Svelte/Solid: optional `base`, `item`, `previous`, `next`, and `summary` classes. Root `class`, `style`, `dir`, and ARIA attributes also pass through. |
+| `classNames` | Every framework adapter: optional `base`, `item`, `previous`, `next`, and `summary` classes. Root `class`, `style`, `dir`, and ARIA attributes also pass through. |
 | `item` | Vue scoped slot receives `{ item }`; Svelte snippet receives the item directly. The model contains `value`, destination `page`, `text`, `label`, `selected`, and `disabled`. |
 | `summary` | Receives `{ page, total }` to customize the compact live summary. |
 
@@ -111,4 +111,4 @@ Content slots/snippets and Remix/Solid render callbacks customize the inside of 
 
 When a changed page window removes the focused button, the adapters move focus to the current page. Compact navigation retains a usable control when a boundary disables the focused button. Programmatic updates do not take focus from outside the component. Modified keyboard shortcuts are left to the browser; a consumer keydown handler can cancel navigation with `preventDefault()`.
 
-The shared page/count model is in `@umstack/core`. Web, Remix, React, Vue, Svelte, and Solid use its control descriptors and keyboard targets. Angular Pagination root-barrel export remains pending. Web custom content, variants, and cursor animation remain parity work. Local HeroUI references: `packages/components/pagination/src/{pagination,use-pagination}.tsx`, its component tests, and controlled/custom-items examples.
+The shared page/count model is in `@umstack/core`. Every adapter uses its control descriptors and keyboard targets. Web custom content, variants, and cursor animation remain parity work. Local HeroUI references: `packages/components/pagination/src/{pagination,use-pagination}.tsx`, its component tests, and controlled/custom-items examples.

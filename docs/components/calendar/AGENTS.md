@@ -38,18 +38,16 @@ export function Example(handle: Handle) {
 
 ## React
 
-[adapter instructions](../../../packages/react/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/react/AGENTS.md) · [Calendar source](../../../packages/react/src/calendar.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { Calendar } from '@umstack/react'
 
 export function Example() {
   return (
     <>
-      <um-calendar label="Travel dates" default-value="2026-09-15" locale="en-US"></um-calendar>
+      <Calendar label="Travel dates" defaultValue="2026-09-15" locale="en-US"></Calendar>
     </>
   )
 }
@@ -57,52 +55,44 @@ export function Example() {
 
 ## Vue
 
-[adapter instructions](../../../packages/vue/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-Configure Vue’s compiler `isCustomElement` to recognize `um-*` tags in this template.
+[adapter instructions](../../../packages/vue/AGENTS.md) · [Calendar source](../../../packages/vue/src/Calendar.vue).
 
 ```vue
 <script setup lang="ts">
 import '@umstack/core/css'
-import '@umstack/web'
+import { Calendar } from '@umstack/vue'
 </script>
 
 <template>
-  <um-calendar label="Travel dates" default-value="2026-09-15" locale="en-US"></um-calendar>
+  <Calendar label="Travel dates" defaultValue="2026-09-15" locale="en-US"></Calendar>
 </template>
 ```
 
 ## Svelte
 
-[adapter instructions](../../../packages/svelte/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/svelte/AGENTS.md) · [Calendar source](../../../packages/svelte/src/Calendar.svelte).
 
 ```svelte
 <script lang="ts">
 import '@umstack/core/css'
-import '@umstack/web'
+import { Calendar } from '@umstack/svelte'
 </script>
 
-<um-calendar label="Travel dates" default-value="2026-09-15" locale="en-US"></um-calendar>
+<Calendar label="Travel dates" defaultValue="2026-09-15" locale="en-US"></Calendar>
 ```
 
 ## Solid
 
-[adapter instructions](../../../packages/solid/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/solid/AGENTS.md) · [Calendar source](../../../packages/solid/src/calendar.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { Calendar } from '@umstack/solid'
 
 export function Example() {
   return (
     <>
-      <um-calendar label="Travel dates" default-value="2026-09-15" locale="en-US"></um-calendar>
+      <Calendar label="Travel dates" defaultValue="2026-09-15" locale="en-US"></Calendar>
     </>
   )
 }
@@ -110,21 +100,19 @@ export function Example() {
 
 ## Angular
 
-[adapter instructions](../../../packages/angular/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/angular/AGENTS.md) · [UmCalendar source](../../../packages/angular/src/calendar.component.ts).
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmCalendar } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmCalendar],
   template: `
-    <um-calendar label="Travel dates" default-value="2026-09-15" locale="en-US"></um-calendar>
+    <um-calendar label="Travel dates" defaultValue="2026-09-15" locale="en-US"></um-calendar>
   `,
 })
 export class ExampleComponent {}

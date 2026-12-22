@@ -38,18 +38,16 @@ export function Example(handle: Handle) {
 
 ## React
 
-[adapter instructions](../../../packages/react/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/react/AGENTS.md) · [MultiAutocomplete source](../../../packages/react/src/multi-autocomplete.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { MultiAutocomplete } from '@umstack/react'
 
 export function Example() {
   return (
     <>
-      <um-multi-autocomplete label="Destinations" name="destinations" items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-multi-autocomplete>
+      <MultiAutocomplete label="Destinations" name="destinations" items={[{ value: 'kyiv', label: 'Kyiv' }, { value: 'lviv', label: 'Lviv' }]}></MultiAutocomplete>
     </>
   )
 }
@@ -57,52 +55,44 @@ export function Example() {
 
 ## Vue
 
-[adapter instructions](../../../packages/vue/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-Configure Vue’s compiler `isCustomElement` to recognize `um-*` tags in this template.
+[adapter instructions](../../../packages/vue/AGENTS.md) · [MultiAutocomplete source](../../../packages/vue/src/MultiAutocomplete.vue).
 
 ```vue
 <script setup lang="ts">
 import '@umstack/core/css'
-import '@umstack/web'
+import { MultiAutocomplete } from '@umstack/vue'
 </script>
 
 <template>
-  <um-multi-autocomplete label="Destinations" name="destinations" items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-multi-autocomplete>
+  <MultiAutocomplete label="Destinations" name="destinations" :items="[{ value: 'kyiv', label: 'Kyiv' }, { value: 'lviv', label: 'Lviv' }]"></MultiAutocomplete>
 </template>
 ```
 
 ## Svelte
 
-[adapter instructions](../../../packages/svelte/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/svelte/AGENTS.md) · [MultiAutocomplete source](../../../packages/svelte/src/MultiAutocomplete.svelte).
 
 ```svelte
 <script lang="ts">
 import '@umstack/core/css'
-import '@umstack/web'
+import { MultiAutocomplete } from '@umstack/svelte'
 </script>
 
-<um-multi-autocomplete label="Destinations" name="destinations" items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-multi-autocomplete>
+<MultiAutocomplete label="Destinations" name="destinations" items={[{ value: 'kyiv', label: 'Kyiv' }, { value: 'lviv', label: 'Lviv' }]}></MultiAutocomplete>
 ```
 
 ## Solid
 
-[adapter instructions](../../../packages/solid/AGENTS.md) · no dedicated package export.
+[adapter instructions](../../../packages/solid/AGENTS.md) · [MultiAutocomplete source](../../../packages/solid/src/multi-autocomplete.tsx).
 
-This example uses the Web Component inside the framework. Load its registration on the client.
-
-```jsx
+```tsx
 import '@umstack/core/css'
-import '@umstack/web'
+import { MultiAutocomplete } from '@umstack/solid'
 
 export function Example() {
   return (
     <>
-      <um-multi-autocomplete label="Destinations" name="destinations" items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-multi-autocomplete>
+      <MultiAutocomplete label="Destinations" name="destinations" items={[{ value: 'kyiv', label: 'Kyiv' }, { value: 'lviv', label: 'Lviv' }]}></MultiAutocomplete>
     </>
   )
 }
@@ -110,21 +100,19 @@ export function Example() {
 
 ## Angular
 
-[adapter instructions](../../../packages/angular/AGENTS.md) · no dedicated package export.
-
-This example uses the Web Component inside the framework. Load its registration on the client.
+[adapter instructions](../../../packages/angular/AGENTS.md) · [UmMultiAutocomplete source](../../../packages/angular/src/multi-autocomplete.component.ts).
 
 ```ts
-import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
+import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
+import { UmMultiAutocomplete } from '@umstack/angular'
 
 @Component({
   selector: 'app-example',
   standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [UmMultiAutocomplete],
   template: `
-    <um-multi-autocomplete label="Destinations" name="destinations" items='[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv"}]'></um-multi-autocomplete>
+    <um-multi-autocomplete label="Destinations" name="destinations" [items]="[{ value: 'kyiv', label: 'Kyiv' }, { value: 'lviv', label: 'Lviv' }]"></um-multi-autocomplete>
   `,
 })
 export class ExampleComponent {}

@@ -47,8 +47,8 @@
 | Script / Action | Code Anchor | Contract Enforced |
 | --- | --- | --- |
 | `scripts/workspace-packages.mjs` | `scripts/workspace-packages.mjs:4-18` | Shared package discovery across `packages/*`; skips non-package dirs, throws on malformed `package.json`. |
-| `scripts/check-package-exports.mjs` | `scripts/check-package-exports.mjs:6-24` | Runs at end of `pnpm build` (`package.json:10`). Verifies every `./`-prefixed `exports` target and every unprefixed `main`, `module`, `types`, `svelte`, `bin` path resolves to an existing **file** on disk (**957 entry targets** across the 10 public packages; [2026-12-02-verify-package-entry-files.md](../decisions/2026-12-02-verify-package-entry-files.md)). |
-| `scripts/generate-component-guides.mjs` + `scripts/component-exports.ts` | `scripts/generate-component-guides.mjs:19-120`, `scripts/component-exports.ts:34-54` | Parses all 7 adapter `src/index.ts` barrels as plain text (supporting wildcard barrels), checks 100% coverage against `scripts/component-examples/*.mjs`, and verifies that one `docs/components/<slug>/AGENTS.md` per component (100 on disk) matches generated output (`pnpm docs:components --check`). The check fails at this HEAD (`DRIFT-06`). |
+| `scripts/check-package-exports.mjs` | `scripts/check-package-exports.mjs:6-24` | Runs at end of `pnpm build` (`package.json:10`). Verifies every `./`-prefixed `exports` target and every unprefixed `main`, `module`, `types`, `svelte`, `bin` path resolves to an existing **file** on disk (**1053 entry targets** across the 10 public packages; [2026-12-02-verify-package-entry-files.md](../decisions/2026-12-02-verify-package-entry-files.md)). |
+| `scripts/generate-component-guides.mjs` + `scripts/component-exports.ts` | `scripts/generate-component-guides.mjs:19-120`, `scripts/component-exports.ts:34-54` | Parses all 7 adapter `src/index.ts` barrels as plain text (supporting wildcard barrels), checks 100% coverage against `scripts/component-examples/*.mjs`, and verifies that one `docs/components/<slug>/AGENTS.md` per component (112 on disk) matches generated output (`pnpm docs:components --check`). |
 | `scripts/check-release.mjs` | `scripts/check-release.mjs:9-26` | Validates `vMAJOR.MINOR.PATCH[-prerelease]` tag (rejects build metadata / leading zeros), requires all **10** non-private packages to share that exact version (lockstep versioning), and outputs `dist-tag` (`latest` for stable, `next` for prerelease). |
 | `scripts/prepare-nightly.mjs` | `scripts/prepare-nightly.mjs:11-87` | Plans & rewrites disposable CI checkout manifests to `<base>-nightly.<UTC YYYYMMDDHHmmss>.<runId>.<attempt>`, rewriting internal `workspace:*` specs to `workspace:<version>` so published nightlies pin matching internal versions without touching Git or the lockfile. |
 
@@ -91,7 +91,7 @@ All workflows share `.github/actions/setup` (SHA-pinned `actions/setup-node` +
   `umstack://guide/<slug>`).
 - **Intentional boundaries
   ([2026-12-02-adapter-parity-fixes.md](../decisions/2026-12-02-adapter-parity-fixes.md)):**
-  Bundles flat `docs/components/*.md` guides (not the 100 generated `<slug>/AGENTS.md` files);
+  Bundles flat `docs/components/*.md` guides (not the 112 generated `<slug>/AGENTS.md` files);
   whitespace-only `category` in `list_components` intentionally returns empty results; consumers
   must keep copied skills and the MCP snapshot aligned with their installed `@umstack/*`
   release.

@@ -137,12 +137,12 @@
       ],
       "exports": [
         "@umstack/web (112 components, 67 subpaths)",
-        "@umstack/remix (100 components, 59 subpaths)",
-        "@umstack/vue (97 components, 54 subpaths)",
-        "@umstack/svelte (112 components, 64 subpaths)",
-        "@umstack/solid (97 components, 56 subpaths)",
-        "@umstack/react (95 components, 52 subpaths)",
-        "@umstack/angular (112 components, 65 subpaths)"
+        "@umstack/remix (112 components, 66 subpaths)",
+        "@umstack/vue (112 components, 66 subpaths)",
+        "@umstack/svelte (112 components, 66 subpaths)",
+        "@umstack/solid (112 components, 66 subpaths)",
+        "@umstack/react (112 components, 66 subpaths)",
+        "@umstack/angular (112 components, 67 subpaths)"
       ],
       "decisions": [
         "docs/decisions/2026-11-13-framework-support.md",
@@ -193,7 +193,7 @@
       "exports": [
         "library-cli (bin: library)",
         "@umstack/mcp (bin: umstack-mcp, dist/skills/*, createServer)",
-        "957 manifest entry targets across 10 public packages"
+        "1053 manifest entry targets across 10 public packages"
       ],
       "decisions": [
         "docs/decisions/2026-11-13-shared-ci-and-release-validation.md",
@@ -296,7 +296,7 @@
       "id": "INV-11",
       "domain": "build-exports-and-distribution",
       "category": "export-and-release-gating",
-      "rule": "Every manifest entry target across all 10 public packages (957 paths) must exist as a file on disk after pnpm build, and v* releases fail closed unless all 10 public packages match the tag version.",
+      "rule": "Every manifest entry target across all 10 public packages (1053 paths) must exist as a file on disk after pnpm build, and v* releases fail closed unless all 10 public packages match the tag version.",
       "anchor": "scripts/check-package-exports.mjs:6-24",
       "decision": "docs/decisions/2026-12-02-verify-package-entry-files.md"
     },
@@ -476,18 +476,11 @@
       "summary": "docs/components/remix.md:1,3 and docs/heroui-parity.md:361 still document @remix-run/component 1.3.0 / ^1.3.0, whereas packages/remix/package.json requires ^1.4.0 after the 2026-12-13 dependency refresh."
     },
     {
-      "id": "DRIFT-03",
-      "severity": "low",
-      "docAnchor": "playground/AGENTS.md:44",
-      "codeAnchor": "playground/package.json:9",
-      "summary": "playground/AGENTS.md states there is no playground unit-test script, whereas playground/package.json defines \"test\": \"node --test tests/*.test.mjs\" (i18n.test.mjs and theme.test.mjs), run by root pnpm test."
-    },
-    {
       "id": "DRIFT-04",
-      "severity": "medium",
-      "docAnchor": "packages/react/src/index.ts:141-145",
-      "codeAnchor": "packages/react/package.json:7-219",
-      "summary": "Autocomplete and DatePicker are exported from src/index.ts (and built by Vite/Svelte) in React, Vue, Svelte, and Angular, yet ./autocomplete and ./date-picker are omitted from package.json exports in those 4 packages (exposed only in web, remix, solid); similarly packages/core/vite.config.ts:13 emits dist/pagination.js without a ./pagination export in packages/core/package.json."
+      "severity": "low",
+      "docAnchor": "scripts/check-package-exports.mjs:6-24",
+      "codeAnchor": "packages/core/vite.config.ts:13",
+      "summary": "The export check proves that manifest targets exist, but not that built files are exported: packages/core/vite.config.ts:13 emits dist/pagination.js without a ./pagination export in packages/core/package.json."
     },
     {
       "id": "DRIFT-05",
@@ -495,13 +488,6 @@
       "docAnchor": "packages/mcp/README.md:5",
       "codeAnchor": "package.json:23",
       "summary": "Root package.json requires Node >=24.15.0 while packages/mcp/package.json:21 and packages/mcp/README.md:5 retain Node >=24.12.0; additionally packages/vue/src/components/ still contains 7 unused legacy SFCs not referenced by packages/vue/src/index.ts."
-    },
-    {
-      "id": "DRIFT-06",
-      "severity": "medium",
-      "docAnchor": "docs/hooks.md:3-18",
-      "codeAnchor": "packages/svelte/src/hooks.svelte.ts; packages/angular/src/hooks.ts; .github/actions/verify/action.yml:13-15",
-      "summary": "docs/hooks.md says every framework package exports the seven interaction hooks, but only Svelte and Angular do; the 12 new components exist only in Web, Svelte and Angular; and pnpm docs:components --check, a CI step, fails on 17 missing or stale guides. The rest of the 2026-12-22 expansion closes this."
     }
   ],
   "crossProjectLinks": [
@@ -532,7 +518,7 @@
         "e2e/umsystem-style-parity.spec.ts",
         "docs/decisions/2026-11-13-shared-application-adapters.md"
       ],
-      "notes": "Upstream provenance for NextUI v2 (@heroui/theme@2.4.26) + UMSystem visual recipes and 6 shared application components (EmptyState, Stat, Stepper, CopyButton, SearchInput, NavLink) across all 7 adapters; open gaps DRIFT-01 and DRIFT-04."
+      "notes": "Upstream provenance for NextUI v2 (@heroui/theme@2.4.26) + UMSystem visual recipes and 6 shared application components (EmptyState, Stat, Stepper, CopyButton, SearchInput, NavLink) across all 7 adapters; open gap DRIFT-01."
     },
     {
       "targetProject": "documents-ui",
