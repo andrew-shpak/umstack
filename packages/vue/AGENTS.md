@@ -8,6 +8,10 @@ Applies to `packages/vue/`. Follow the repository [AGENTS.md](../../AGENTS.md) a
 - Public implementations are flat `src/*.vue` files. Lowercase `src/*.ts` barrels export them; `src/index.ts` collects the public API.
 - Follow the imports from those barrels before editing. For example, `src/button.ts` exports `src/Button.vue`; the similarly named files under `src/components/` are not its public implementation.
 - For a new component or subpath, update its barrel, `src/index.ts`, `package.json` exports, and `vite.config.ts` entry map together. Export public prop types where applicable.
+- Parity, layout, application, and composable modules:
+  - `src/calendar.ts` (`Calendar.vue`), `src/date-input.ts` (`DateInput.vue`), and `src/multi-autocomplete.ts` (`MultiAutocomplete.vue`) wrap `CalendarState`, `DateFieldState`, and `AutocompleteState` + `AutocompleteController` with a non-reactive class instance + version ref, syncing native form inputs before emitting updates. Shared prop types live in `src/date-collection-types.ts`.
+  - `src/layout.ts` (`Stack.vue`, `Grid.vue`, `Container.vue`, `AspectRatio.vue`), `src/timeline.ts` (`Timeline.vue`, `TimelineItem.vue`), `src/key-value.ts` (`KeyValue.vue`, `KeyValueItem.vue`), `src/banner.ts` (`Banner.vue`), `src/floating-action.ts` (`FloatingAction.vue`), and `src/sidebar-nav.ts` (`SidebarNav.vue`, `SidebarNavGroup.vue`) use shared core CSS and `src/layout-types.ts`.
+  - `src/hooks.ts` (exported from root and `./hooks`) provides `useMediaQuery`, `useReducedMotion`, `useDisclosure`, `useCopy`, `useDebouncedValue`, `useHotkey`, `useInteractOutside`, `useElementSize`, and `useAnnouncer`. `src/media-query.ts` re-exports the media-query hooks.
 - Keep framework-neutral behavior and shared types in `@umstack/core`. Import component CSS from `@umstack/core/css/<name>` rather than copying styles into SFCs.
 
 ## Component conventions
