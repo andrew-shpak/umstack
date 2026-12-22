@@ -23,7 +23,7 @@ hooksContract('Vue', host => {
       const debounced = useDebouncedValue(query, 200)
       const { state: copyState, copy } = useCopy('course-42')
       const { width, height } = useElementSize(measuredRef)
-      const announce = useAnnouncer()
+      const { announce } = useAnnouncer()
 
       useInteractOutside([panelRef, toggleRef], () => disclosure.close())
       useHotkey('mod+k', () => disclosure.open())
@@ -66,7 +66,7 @@ describe('Vue hooks specifics', () => {
         const { state } = useCopy(() => 'course-42')
         const box = ref<HTMLElement | null>(null)
         const { width, height } = useElementSize(box)
-        const announce = useAnnouncer()
+        const { announce } = useAnnouncer()
         useHotkey('mod+k', () => disclosure.close())
         useInteractOutside(box, () => disclosure.close())
         announce('Ignored during SSR')

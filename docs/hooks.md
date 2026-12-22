@@ -216,7 +216,7 @@ export class InviteCopy {
 
 ### Debounced value (`useDebouncedValue` / `injectDebouncedValue`)
 
-Wraps `Debouncer` and publishes only the latest value after updates pause for `delay` ms. Pass an explicit delay; default is `200` ms in React and `300` ms in Remix, Solid, Vue, Svelte, and Angular.
+Wraps `Debouncer` and publishes only the latest value after updates pause for `delay` ms. `delay` defaults to `300` ms.
 
 #### Web Components and vanilla JavaScript
 
@@ -679,8 +679,6 @@ export class MeasuredCard {
 
 Wraps `Announcer` to announce `'polite'` (default, `role="status"`) or `'assertive'` (`role="alert"`) messages to screen readers. When focus is inside an open modal `<dialog>`, `Announcer` moves its live region into that dialog so it is not made inert. Live regions are removed on unmount.
 
-> Note: React and Vue return the `announce` function directly; Remix, Solid, Svelte, and Angular return `{ announce }`.
-
 #### Web Components and vanilla JavaScript
 
 ```ts
@@ -703,7 +701,7 @@ export function bindSaveAnnouncement(button: HTMLButtonElement) {
 import { useAnnouncer } from '@umstack/react'
 
 export function SaveAction() {
-  const announce = useAnnouncer()
+  const { announce } = useAnnouncer()
   return <button type="button" onClick={() => announce('Saved')}>Save</button>
 }
 ```
@@ -737,7 +735,7 @@ export function SaveAction() {
 <script setup lang="ts">
 import { useAnnouncer } from '@umstack/vue'
 
-const announce = useAnnouncer()
+const { announce } = useAnnouncer()
 </script>
 
 <template>

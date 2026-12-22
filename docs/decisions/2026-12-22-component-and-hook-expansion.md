@@ -40,11 +40,11 @@ NumberInput. They get demos, not new exports.
 | --- | --- | --- |
 | `useDisclosure({ defaultOpen, onOpenChange })` | none | open state with `open`, `close`, `toggle`, `setOpen` |
 | `useCopy(text, { resetDelay, disabled, onCopy, onCopyError })` | `CopyController` | current `CopyState` and `copy()` |
-| `useDebouncedValue(value, delay)` | `Debouncer` | the last value after a pause |
+| `useDebouncedValue(value, delay = 300)` | `Debouncer` | the last value after a pause |
 | `useHotkey(hotkey, listener, options)` | `bindHotkey` | cleanup on unmount |
 | `useInteractOutside(targets, listener, { disabled })` | `observeInteractOutside` | cleanup on unmount |
 | `useElementSize(target)` | `observeElementSize` | `{ width, height }`, `0` before measurement |
-| `useAnnouncer()` | `Announcer` | `announce(message, politeness)` |
+| `useAnnouncer()` | `Announcer` | `{ announce(message, politeness) }` |
 
 Names follow the framework: Angular uses `inject*` functions that return signals,
 and Remix hooks take the handle first. Listeners always call the latest callback

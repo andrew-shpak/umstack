@@ -292,7 +292,11 @@ export function useElementSize(target: MaybeRefOrGetter<Element | null | undefin
   }
 }
 
-export function useAnnouncer(): (message: string, politeness?: AnnouncementPoliteness) => void {
+export interface UseAnnouncerReturn {
+  announce: (message: string, politeness?: AnnouncementPoliteness) => void
+}
+
+export function useAnnouncer(): UseAnnouncerReturn {
   let announcer: Announcer | undefined
   onMounted(() => {
     announcer = new Announcer()
@@ -301,7 +305,7 @@ export function useAnnouncer(): (message: string, politeness?: AnnouncementPolit
     announcer?.dispose()
     announcer = undefined
   })
-  return (message: string, politeness?: AnnouncementPoliteness) => {
-    announcer?.announce(message, politeness)
+  return {
+    announce: (message, politeness) => { announcer?.announce(message, politeness) },
   }
 }
