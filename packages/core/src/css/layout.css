@@ -1,0 +1,72 @@
+/* Layout primitives. The prefixed class names avoid the utility names stack, grid and container. */
+@layer components {
+  :is(um-stack, um-grid, um-container, um-aspect-ratio) { display: contents; }
+
+  .layout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, 1rem);
+    min-inline-size: 0;
+
+    &[data-direction="horizontal"] { flex-direction: row; }
+    &[data-wrap] { flex-wrap: wrap; }
+
+    &[data-align="start"] { align-items: flex-start; }
+    &[data-align="center"] { align-items: center; }
+    &[data-align="end"] { align-items: flex-end; }
+    &[data-align="stretch"] { align-items: stretch; }
+    &[data-align="baseline"] { align-items: baseline; }
+
+    &[data-justify="start"] { justify-content: flex-start; }
+    &[data-justify="center"] { justify-content: center; }
+    &[data-justify="end"] { justify-content: flex-end; }
+    &[data-justify="between"] { justify-content: space-between; }
+    &[data-justify="around"] { justify-content: space-around; }
+    &[data-justify="evenly"] { justify-content: space-evenly; }
+  }
+
+  .layout-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns, 1), minmax(0, 1fr));
+    gap: var(--grid-gap, 1rem);
+    min-inline-size: 0;
+
+    &[data-auto-fit] {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+    }
+  }
+
+  .layout-container {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 64rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+
+    &[data-size="sm"] { max-inline-size: 40rem; }
+    &[data-size="md"] { max-inline-size: 48rem; }
+    &[data-size="xl"] { max-inline-size: 80rem; }
+    &[data-size="2xl"] { max-inline-size: 96rem; }
+    &[data-size="full"] { max-inline-size: none; }
+    &[data-flush] { padding-inline: 0; }
+
+    @media (min-width: 640px) {
+      &:not([data-flush]) { padding-inline: 1.5rem; }
+    }
+  }
+
+  .aspect-ratio {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: var(--aspect-ratio, 16 / 9);
+    overflow: hidden;
+
+    & > :is(img, video, iframe, canvas, svg) {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+  }
+}

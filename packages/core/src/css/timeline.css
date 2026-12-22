@@ -1,0 +1,62 @@
+@layer components {
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--um-foreground);
+  }
+
+  .timeline-item {
+    --timeline-color: var(--um-default-500);
+    position: relative;
+    min-inline-size: 0;
+    padding-block-end: 1.5rem;
+    padding-inline-start: 1.75rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 1.25rem -0.25rem;
+      inset-inline-start: 0.3125rem;
+      inline-size: 2px;
+      background: var(--um-divider);
+    }
+    &:last-child {
+      padding-block-end: 0;
+      &::before { display: none; }
+    }
+
+    &[data-color="primary"] { --timeline-color: var(--um-primary); }
+    &[data-color="secondary"] { --timeline-color: var(--um-secondary); }
+    &[data-color="success"] { --timeline-color: var(--um-success); }
+    &[data-color="warning"] { --timeline-color: var(--um-warning); }
+    &[data-color="danger"] { --timeline-color: var(--um-danger); }
+
+    &[aria-current] .timeline-marker {
+      background: var(--um-background);
+      box-shadow: 0 0 0 4px color-mix(in oklch, var(--timeline-color) 25%, transparent);
+    }
+  }
+
+  .timeline-marker {
+    position: absolute;
+    inset-block-start: 0.375rem;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border: 2px solid var(--timeline-color);
+    border-radius: 9999px;
+    background: var(--timeline-color);
+  }
+  .timeline-title { margin: 0; font-size: var(--um-font-size-medium); font-weight: 600; line-height: 1.5rem; overflow-wrap: anywhere; }
+  .timeline-time { display: block; color: var(--um-default-600); font-size: var(--um-font-size-tiny); line-height: 1.5; }
+  .timeline-content { margin-block-start: 0.25rem; color: var(--um-default-700); font-size: var(--um-font-size-small); line-height: 1.5; overflow-wrap: anywhere; }
+
+  @media (forced-colors: active) {
+    .timeline-item::before { background: CanvasText; }
+    .timeline-item[aria-current] .timeline-marker { outline: 2px solid Highlight; outline-offset: 2px; }
+  }
+}

@@ -7,7 +7,7 @@
     "skipLibCheck": true,
     "declaration": true,
     "declarationDir": "dist",
-    "rootDir": "src",
+    "rootDir": "..",
     "outDir": "dist",
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },

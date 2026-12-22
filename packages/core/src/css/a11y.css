@@ -2,13 +2,13 @@
 @layer components {
   :is(
     .accordion, .alert, .alert-dialog, .autocomplete-wrapper, .avatar, .avatar-group,
-    .badge, .breadcrumbs, .btn, .btn-group, .calendar, .card, .checkbox,
+    .badge, .banner, .breadcrumbs, .btn, .btn-group, .calendar, .card, .checkbox,
     .checkbox-group, .chip, .code, .copy-button, .date-input, .date-picker,
-    .date-picker-wrapper, .drawer, .dropdown, .empty-state, .form, .img,
+    .date-picker-wrapper, .drawer, .dropdown, .empty-state, .floating-action, .form, .img,
     .input-otp, .input-wrapper, .kbd, .link, .listbox, .menu, .modal, .navbar,
     .nav-link, .number-input-wrapper, .pagination, .popover, .progress,
     .progress-circle, .radio, .radio-group, .scroll-shadow, .search-input,
-    .search-input-wrapper, .select-wrapper, .skeleton, .slider, .snippet,
+    .search-input-wrapper, .select-wrapper, .sidebar-nav, .skeleton, .slider, .snippet,
     .spacer, .spinner, .stat, .stepper, .switch, .table, .table-root, .tabs,
     .textarea-wrapper, .toast, .toast-region, .toggle-btn, .toggle-btn-group,
     .tooltip, .tooltip-trigger, .upload-wrapper, .user

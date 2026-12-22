@@ -80,7 +80,13 @@
     "./css/copy-button": "./dist/copy-button.css",
     "./css/search-input": "./dist/search-input.css",
     "./css/stepper": "./dist/stepper.css",
-    "./css/nav-link": "./dist/nav-link.css"
+    "./css/nav-link": "./dist/nav-link.css",
+    "./css/layout": "./dist/layout.css",
+    "./css/timeline": "./dist/timeline.css",
+    "./css/key-value": "./dist/key-value.css",
+    "./css/banner": "./dist/banner.css",
+    "./css/floating-action": "./dist/floating-action.css",
+    "./css/sidebar-nav": "./dist/sidebar-nav.css"
   },
   "sideEffects": [
     "*.css"

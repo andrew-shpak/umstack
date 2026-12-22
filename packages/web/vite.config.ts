@@ -4,7 +4,7 @@ import dts from 'vite-plugin-dts'
 
 export default defineConfig({
   plugins: [
-    dts({ include: ['src'], exclude: ['src/**/__tests__/**'] }),
+    dts({ tsconfigPath: './tsconfig.build.json', include: ['src'], exclude: ['src/**/__tests__/**'] }),
   ],
   build: {
     lib: {

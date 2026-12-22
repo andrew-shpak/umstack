@@ -1,0 +1,29 @@
+@layer components {
+  .key-value {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    color: var(--um-foreground);
+    font-size: var(--um-font-size-small);
+    line-height: 1.5;
+
+    &[data-divided] {
+      gap: 0;
+      & .key-value-item { padding-block: 0.75rem; }
+      & .key-value-item:not(:last-child) { border-block-end: 1px solid var(--um-divider); }
+    }
+    &[data-orientation="vertical"] .key-value-item { flex-direction: column; gap: 0.125rem; }
+  }
+
+  .key-value-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    min-inline-size: 0;
+  }
+  .key-value-label { flex: 0 1 12rem; color: var(--um-default-600); overflow-wrap: anywhere; }
+  .key-value[data-orientation="vertical"] .key-value-label { flex-basis: auto; }
+  .key-value-value { flex: 1 1 12rem; min-inline-size: 0; margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+  .key-value[data-orientation="vertical"] .key-value-value { flex-basis: auto; }
+}

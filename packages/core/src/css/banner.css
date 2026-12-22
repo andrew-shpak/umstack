@@ -1,0 +1,58 @@
+@layer components {
+  .banner {
+    --banner-background: var(--um-default-100);
+    --banner-color: var(--um-default-800);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: 0.625rem 1rem;
+    background: var(--banner-background);
+    color: var(--banner-color);
+    font-size: var(--um-font-size-small);
+    line-height: 1.5;
+
+    &[data-color="primary"] { --banner-background: var(--um-primary-100); --banner-color: var(--um-primary-800); }
+    &[data-color="secondary"] { --banner-background: var(--um-secondary-100); --banner-color: var(--um-secondary-800); }
+    &[data-color="success"] { --banner-background: var(--um-success-100); --banner-color: var(--um-success-800); }
+    &[data-color="warning"] { --banner-background: var(--um-warning-100); --banner-color: var(--um-warning-800); }
+    &[data-color="danger"] { --banner-background: var(--um-danger-100); --banner-color: var(--um-danger-800); }
+
+    &[data-dismissible] { position: relative; padding-inline-end: 3rem; }
+    &[hidden] { display: none; }
+  }
+
+  .banner-content { min-inline-size: 0; overflow-wrap: anywhere; }
+  .banner-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; &[hidden] { display: none; } }
+  .banner-close {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--um-radius-small);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    &:hover { background: color-mix(in oklch, currentColor 12%, transparent); }
+    & svg { inline-size: 1rem; block-size: 1rem; }
+  }
+
+  @media (pointer: coarse) {
+    .banner[data-dismissible] { padding-inline-end: 3.75rem; }
+    .banner-close { inline-size: 2.75rem; block-size: 2.75rem; }
+  }
+  @media (forced-colors: active) {
+    .banner { border: 1px solid CanvasText; }
+  }
+}
