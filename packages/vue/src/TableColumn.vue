@@ -20,7 +20,7 @@ const style = computed(() => {
   <th
     class="table-column-header"
     scope="col"
-    :col-span="colSpan"
+    :colspan="colSpan"
     :style="style"
     :data-pinned="pinned"
     :data-sortable="sortable ? '' : undefined"

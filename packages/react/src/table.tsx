@@ -1,7 +1,7 @@
 import '@umstack/core/css/table'
 import { cls } from '@umstack/core'
 import type { TableLayout } from '@umstack/core'
-import type { ReactNode, Ref } from 'react'
+import { Children, type ReactNode, type Ref } from 'react'
 
 export interface TableProps {
   'aria-label'?: string
@@ -105,9 +105,11 @@ export interface TableBodyProps {
 }
 
 export function TableBody({ emptyContent, colSpan = 1, className, children }: TableBodyProps) {
+  // Mapped rows arrive as an array, and an empty array is truthy.
+  const hasRows = Children.toArray(children).length > 0
   return (
     <tbody className={cls('table-body', className)}>
-      {children ? (
+      {hasRows ? (
         children
       ) : emptyContent ? (
         <tr className="table-row table-empty-row">

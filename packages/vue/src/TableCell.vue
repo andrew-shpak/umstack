@@ -10,7 +10,7 @@ withDefaults(defineProps<{
 <template>
   <td
     class="table-cell"
-    :col-span="colSpan"
+    :colspan="colSpan"
     :data-pinned="pinned"
   >
     <slot />

@@ -1,7 +1,7 @@
 import '@umstack/core/css/table'
 import { cls } from '@umstack/core'
 import type { TableLayout } from '@umstack/core'
-import { omit, type ParentProps } from 'solid-js'
+import { children, omit, Show, type ParentProps } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 
 export interface TableProps extends ParentProps {
@@ -94,18 +94,20 @@ export interface TableBodyProps extends ParentProps {
 
 export function TableBody(props: TableBodyProps) {
   const others = omit(props, 'emptyContent', 'colSpan', 'class', 'children')
+  // Resolved once: a list of no rows is an empty array or an accessor, and both are truthy.
+  const rows = children(() => props.children)
+  const isEmpty = () => rows.toArray().every(row => row == null || typeof row === 'boolean' || row === '')
 
   return (
     <tbody class={cls('table-body', props.class)} {...others}>
-      {props.children ? (
-        props.children
-      ) : props.emptyContent ? (
+      {rows()}
+      <Show when={isEmpty() && props.emptyContent}>
         <tr class="table-row table-empty-row">
           <td class="table-cell table-empty" colspan={props.colSpan ?? 1}>
             {props.emptyContent}
           </td>
         </tr>
-      ) : null}
+      </Show>
     </tbody>
   )
 }
