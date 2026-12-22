@@ -94,3 +94,23 @@ it('does not show a drag state while disabled', async () => {
   expect(disabled.dropzone.hasAttribute('data-dragging')).toBe(false)
   ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = false
 })
+
+it('drops the listed files when the form is reset', async () => {
+  const change = vi.fn()
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  flushSync(() => root.render(<StrictMode><form><Upload label="Files" required onFilesChange={change} /></form></StrictMode>))
+  cleanup = () => flushSync(() => root.unmount())
+  const input = container.querySelector<HTMLInputElement>('input[type="file"]')!
+  Object.defineProperty(input, 'files', { value: [], writable: true })
+  const drop = new Event('drop', { bubbles: true, cancelable: true })
+  Object.defineProperty(drop, 'dataTransfer', { value: { files: [file('a.txt')] } })
+  flushSync(() => input.dispatchEvent(drop))
+  expect([container.querySelectorAll('.upload-file-item').length, input.required]).toEqual([1, false])
+  container.querySelector('form')!.reset()
+  await vi.waitFor(() => expect(container.querySelectorAll('.upload-file-item')).toHaveLength(0))
+  // The emptied required field is checked again before the next submit.
+  expect(input.required).toBe(true)
+  expect(change).toHaveBeenCalledOnce()
+})

@@ -80,3 +80,23 @@ it('does not show a drag state while disabled', () => {
   disabled.drag('dragenter', [file('a.txt')])
   expect(disabled.dropzone.hasAttribute('data-dragging')).toBe(false)
 })
+
+it('drops the listed files when the form is reset', async () => {
+  const change = vi.fn()
+  const container = document.createElement('div')
+  document.body.append(container)
+  disposers.push(render(() => <form><Upload label="Files" required onFilesChange={change} /></form>, container))
+  flush()
+  const input = container.querySelector<HTMLInputElement>('input[type="file"]')!
+  Object.defineProperty(input, 'files', { value: [], writable: true })
+  const drop = new Event('drop', { bubbles: true, cancelable: true })
+  Object.defineProperty(drop, 'dataTransfer', { value: { files: [file('a.txt')] } })
+  input.dispatchEvent(drop)
+  flush()
+  expect([container.querySelectorAll('.upload-file-item').length, input.required]).toEqual([1, false])
+  container.querySelector('form')!.reset()
+  await vi.waitFor(() => { flush(); expect(container.querySelectorAll('.upload-file-item')).toHaveLength(0) })
+  // The emptied required field is checked again before the next submit.
+  expect(input.required).toBe(true)
+  expect(change).toHaveBeenCalledOnce()
+})

@@ -1,6 +1,7 @@
 import '@umstack/core/css/upload'
 import { cls, formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
-import { useId, useState, useRef, useCallback, type Ref } from 'react'
+import { useEffect, useId, useState, useRef, useCallback, type Ref } from 'react'
+import { observeFormReset } from './form-reset.js'
 
 export interface UploadProps {
   'aria-label'?: string
@@ -71,6 +72,12 @@ export function Upload({
     },
     [files, accept, multiple, maxFiles, maxSize, syncInput, onFilesChange],
   )
+
+  // The browser empties the input on reset, so the list must not keep showing the files.
+  useEffect(() => {
+    const form = inputRef.current?.form
+    return form ? observeFormReset(form, () => setFiles([])) : undefined
+  }, [])
 
   const removeFile = useCallback(
     (index: number) => {

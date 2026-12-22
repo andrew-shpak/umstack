@@ -1,6 +1,7 @@
 import '@umstack/core/css/upload'
 import { cls, formatFileSize, mergeAriaIds, selectUploadFiles } from '@umstack/core'
-import { createUniqueId, omit, createSignal, For } from 'solid-js'
+import { createUniqueId, omit, createSignal, For, onSettled } from 'solid-js'
+import { observeFormReset } from './form-reset.js'
 
 export interface UploadProps {
   'aria-label'?: string
@@ -54,6 +55,12 @@ export function Upload(props: UploadProps) {
     setFiles(newFiles)
     props.onFilesChange?.(newFiles)
   }
+
+  // The browser empties the input on reset, so the list must not keep showing the files.
+  onSettled(() => {
+    const form = inputRef.form
+    return form ? observeFormReset(form, () => setFiles([])) : undefined
+  })
 
   function removeFile(index: number) {
     const newFiles = files().filter((_, i) => i !== index)
