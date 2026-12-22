@@ -32,6 +32,7 @@ export class UmMenu {
       class="menu-item"
       role="menuitem"
       [tabIndex]="disabled() ? -1 : 0"
+      [attr.aria-disabled]="disabled() ? 'true' : null"
       [attr.data-active]="active() ? 'true' : null"
       [attr.data-selected]="selected() ? 'true' : null"
       [attr.data-disabled]="disabled() ? 'true' : null"
@@ -53,7 +54,7 @@ export class UmMenuItem {
   standalone: true,
   styles: [`:host { display: contents; }`],
   template: `
-    <div class="menu-section" role="group">
+    <div class="menu-section" role="group" [attr.aria-label]="ariaLabel() ?? title() ?? null">
       @if (title()) {
         <div class="menu-section-title">{{ title() }}</div>
       }
@@ -62,6 +63,7 @@ export class UmMenuItem {
   `,
 })
 export class UmMenuSection {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
   title = input<string>()
 }
 

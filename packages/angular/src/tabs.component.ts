@@ -64,10 +64,11 @@ export class UmTabList {
   },
   template: `
     <button
+      type="button"
       class="tab"
       role="tab"
       [id]="'tab-' + tabId()"
-      [attr.aria-selected]="selected() || null"
+      [attr.aria-selected]="selected() ? 'true' : 'false'"
       [attr.aria-controls]="'panel-' + tabId()"
       [attr.data-key]="tabId()"
       [attr.data-selected]="selected() ? 'true' : null"
@@ -100,6 +101,7 @@ export class UmTab {
       [attr.aria-labelledby]="'tab-' + tabId()"
       [attr.data-key]="tabId()"
       [attr.data-hidden]="hidden() ? 'true' : null"
+      [hidden]="hidden()"
     >
       <ng-content />
     </div>

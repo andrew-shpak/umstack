@@ -42,7 +42,7 @@ import type { AlertVariant, SemanticColor, Radius } from '@umstack/core'
             aria-label="Dismiss"
             (click)="handleDismiss()"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path [attr.d]="xIcon" />
             </svg>
           </button>

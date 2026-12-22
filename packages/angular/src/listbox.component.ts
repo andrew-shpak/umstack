@@ -36,7 +36,8 @@ export class UmListbox {
     <div
       class="listbox-item"
       role="option"
-      [attr.aria-selected]="selected() || null"
+      [attr.aria-selected]="selected() ? 'true' : 'false'"
+      [attr.aria-disabled]="disabled() ? 'true' : null"
       [attr.data-selected]="selected() ? 'true' : null"
       [attr.data-active]="active() ? 'true' : null"
       [attr.data-disabled]="disabled() ? 'true' : null"
@@ -57,7 +58,7 @@ export class UmListboxItem {
   standalone: true,
   styles: [`:host { display: contents; }`],
   template: `
-    <div class="listbox-section" role="group">
+    <div class="listbox-section" role="group" [attr.aria-label]="ariaLabel() ?? title() ?? null">
       @if (title()) {
         <div class="listbox-section-title">{{ title() }}</div>
       }
@@ -66,5 +67,6 @@ export class UmListboxItem {
   `,
 })
 export class UmListboxSection {
+  readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' })
   title = input<string>()
 }

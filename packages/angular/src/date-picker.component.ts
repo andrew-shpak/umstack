@@ -47,17 +47,18 @@ let datePickerCounter = 0
       (focusout)="handleFocusOut($event)"
     >
       @if (label() && labelPlacement() !== 'inside') {
-        <label class="date-picker-label">{{ label() }}</label>
+        <label class="date-picker-label" [for]="inputId">{{ label() }}</label>
       }
       <div class="date-picker-main-wrapper">
         <div class="date-picker-field-wrapper" [style]="'anchor-name: ' + anchorName">
           @if (label() && labelPlacement() === 'inside') {
-            <label class="date-picker-label">{{ label() }}</label>
+            <label class="date-picker-label" [for]="inputId">{{ label() }}</label>
           }
           <div class="date-picker-field">
             <input type="hidden" [name]="name()" [value]="value()" />
             <input
               #inputEl
+              [id]="inputId"
               class="date-picker-input"
               type="text"
               [value]="value()"
@@ -66,6 +67,7 @@ let datePickerCounter = 0
               readonly
               [required]="required()"
               autocomplete="off"
+              [attr.aria-describedby]="(errorMessage() || description()) ? helperId : null"
               [attr.aria-invalid]="errorMessage() ? true : null"
               (click)="toggleOpen()"
             />
@@ -79,7 +81,7 @@ let datePickerCounter = 0
                   (mousedown)="$event.preventDefault(); $event.stopPropagation()"
                   (click)="$event.stopPropagation(); clearDate()"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
@@ -91,12 +93,13 @@ let datePickerCounter = 0
               class="date-picker-selector-button"
               aria-label="Open calendar"
               [attr.aria-controls]="popoverId"
+              [attr.aria-expanded]="isOpen() ? 'true' : 'false'"
               aria-haspopup="dialog"
               tabindex="-1"
               [disabled]="disabled()"
               (click)="toggleOpen()"
             >
-              <svg class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg aria-hidden="true" class="date-picker-selector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <line x1="16" y1="2" x2="16" y2="6" />
                 <line x1="8" y1="2" x2="8" y2="6" />
@@ -148,7 +151,7 @@ let datePickerCounter = 0
         </div>
 
         @if (errorMessage() || description()) {
-          <div class="date-picker-helper">
+          <div class="date-picker-helper" [id]="helperId">
             @if (errorMessage()) {
               <span class="date-picker-error">{{ errorMessage() }}</span>
             } @else if (description()) {
@@ -188,6 +191,8 @@ export class UmDatePicker {
   isOpen = signal(false)
   displayedMonth = signal(getMonthStart(new Date()))
 
+  readonly inputId: string
+  readonly helperId: string
   readonly popoverId: string
   readonly anchorName: string
 
@@ -202,6 +207,8 @@ export class UmDatePicker {
 
   constructor() {
     const count = datePickerCounter++
+    this.inputId = `um-date-picker-input-${count}`
+    this.helperId = `um-date-picker-helper-${count}`
     this.popoverId = `um-date-picker-popover-${count}`
     this.anchorName = `--date-picker-anchor-${count}`
 

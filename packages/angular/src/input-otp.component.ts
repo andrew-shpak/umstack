@@ -67,6 +67,10 @@ export class UmInputOtp {
 
   onInput(index: number, event: Event): void {
     const target = event.target as HTMLInputElement
+    if (this.disabled() || this.readOnly()) {
+      target.value = this.cells()[index]
+      return
+    }
     const digit = target.value
 
     if (digit && !/^\d$/.test(digit)) {

@@ -36,7 +36,7 @@ let autocompleteCounter = 0
       (focusout)="handleFocusOut($event)"
     >
       @if (label() && labelPlacement() !== 'inside') {
-        <label class="autocomplete-label">{{ label() }}</label>
+        <label class="autocomplete-label" [for]="inputId">{{ label() }}</label>
       }
       <div class="autocomplete-main-wrapper">
         <div
@@ -44,13 +44,14 @@ let autocompleteCounter = 0
           [style]="'anchor-name: ' + anchorName"
         >
           @if (label() && labelPlacement() === 'inside') {
-            <label class="autocomplete-label">{{ label() }}</label>
+            <label class="autocomplete-label" [for]="inputId">{{ label() }}</label>
           }
           <div class="autocomplete-control-row">
             <div class="autocomplete-inner-wrapper">
               <ng-content select="[startContent]" />
               <input
                 #inputEl
+                [id]="inputId"
                 class="autocomplete-input"
                 type="text"
                 [name]="name()"
@@ -64,6 +65,7 @@ let autocompleteCounter = 0
                 [attr.aria-expanded]="isOpen()"
                 aria-haspopup="listbox"
                 [attr.aria-controls]="listboxId"
+                [attr.aria-describedby]="(errorMessage() || description()) ? helperId : null"
                 [attr.aria-invalid]="errorMessage() ? true : null"
                 [attr.aria-activedescendant]="activeIndex() >= 0 ? listboxId + '-option-' + activeIndex() : null"
                 autocomplete="off"
@@ -80,7 +82,7 @@ let autocompleteCounter = 0
                 (click)="$event.stopPropagation(); clearInput()"
               >
                 <button type="button" class="autocomplete-clear-btn" aria-label="Clear input" tabindex="-1">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
@@ -99,7 +101,7 @@ let autocompleteCounter = 0
                 (mousedown)="$event.preventDefault()"
                 (click)="toggleFromButton()"
               >
-                <svg viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" width="1em" height="1em">
                   <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" />
                 </svg>
               </button>
@@ -147,7 +149,7 @@ let autocompleteCounter = 0
           }
         </div>
         @if (errorMessage() || description()) {
-          <div class="autocomplete-helper">
+          <div class="autocomplete-helper" [id]="helperId">
             @if (errorMessage()) {
               <span class="autocomplete-error">{{ errorMessage() }}</span>
             } @else if (description()) {
@@ -189,6 +191,8 @@ export class UmAutocomplete {
   activeIndex = signal(-1)
   selectedValue = signal('')
 
+  readonly inputId: string
+  readonly helperId: string
   readonly listboxId: string
   readonly anchorName: string
 
@@ -201,6 +205,8 @@ export class UmAutocomplete {
 
   constructor() {
     const count = autocompleteCounter++
+    this.inputId = `um-autocomplete-input-${count}`
+    this.helperId = `um-autocomplete-helper-${count}`
     this.listboxId = `um-autocomplete-listbox-${count}`
     this.anchorName = `--autocomplete-anchor-${count}`
   }

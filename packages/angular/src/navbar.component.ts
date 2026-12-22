@@ -96,11 +96,11 @@ export class UmNavbarItem {
       type="button"
       class="navbar-toggle"
       aria-label="Toggle navigation"
-      [attr.aria-expanded]="isOpen() || null"
+      [attr.aria-expanded]="isOpen() ? 'true' : 'false'"
       (click)="handleClick()"
     >
       <ng-content>
-        <span class="navbar-toggle-icon">&#x2630;</span>
+        <span class="navbar-toggle-icon" aria-hidden="true">&#x2630;</span>
       </ng-content>
     </button>
   `,
@@ -126,6 +126,7 @@ export class UmNavbarMenuToggle {
       class="navbar-menu"
       role="menu"
       [attr.data-open]="isOpen() ? 'true' : null"
+      [hidden]="!isOpen()"
     >
       <ng-content />
     </div>

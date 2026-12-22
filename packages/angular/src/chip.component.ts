@@ -27,7 +27,7 @@ import type { ChipVariant, SemanticColor, Size, Radius } from '@umstack/core'
       [attr.data-closeable]="closeable() ? '' : null"
     >
       @if (isDot()) {
-        <span class="chip-dot"></span>
+        <span class="chip-dot" aria-hidden="true"></span>
       }
       <ng-content select="[avatar]" />
       <ng-content select="[startContent]" />
@@ -41,7 +41,7 @@ import type { ChipVariant, SemanticColor, Size, Radius } from '@umstack/core'
           [disabled]="disabled()"
           (click)="close.emit()"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path [attr.d]="xIcon" />
           </svg>
         </button>
