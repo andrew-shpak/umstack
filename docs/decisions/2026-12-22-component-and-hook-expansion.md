@@ -55,3 +55,26 @@ letter, so `mod+k` works on a Ukrainian keyboard. `Announcer` moves its region
 into the dialog that has focus, because content outside a modal dialog is inert.
 `observeInteractOutside` waits for a completed press, so scrolling a touch screen
 does not dismiss a panel.
+
+Disclosure actions read their state untracked, so an effect that opens a panel
+does not subscribe to it and reopen the panel when the user closes it.
+
+## Demos
+
+The main preview of each page stays a Web Components demo. A framework selector
+below it mounts the same example with React, Vue, Svelte, Solid, or Angular
+(`playground/src/framework-catalog.ts`). Nothing mounts until a framework is
+chosen, so existing page-wide E2E queries still match one component.
+
+Status outputs sit outside their form: a native reset replaces the content of an
+`output` and detaches the text a framework is updating.
+
+## Result
+
+All seven adapters export the same 112 components, and the six framework adapters
+export the same hooks. React, Vue, Svelte, and Angular also gained the missing
+`./autocomplete` and `./date-picker` subpaths.
+
+The workspace build, type checks, unit and contract tests, guide check, and peer
+check pass. No browser or E2E run was requested, so layout, native popover and
+dialog behavior, and screen-reader output are not verified here.

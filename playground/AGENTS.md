@@ -10,7 +10,7 @@ This guide covers `playground/`, the Vite documentation and demo site. Read the 
 - [src/previews.ts](src/previews.ts) maps slugs to live preview renderers and manages preview cleanup.
 - `src/*-previews.ts` hold the preview renderers by category (action, form, autocomplete, date, data display, collection, layout, feedback, navigation, overlay); [src/showcase.ts](src/showcase.ts) holds their shared markup helpers.
 - [src/views/component-page.ts](src/views/component-page.ts), the other views, and [src/ui.ts](src/ui.ts) render the site using DOM helpers.
-- `src/remix-*.tsx`, `src/solid-examples.tsx`, `src/framework-*.ts`, and `src/Svelte*Example.svelte` mount actual adapter demos. [src/umsystem-examples.ts](src/umsystem-examples.ts) and [src/workflow-example.ts](src/workflow-example.ts) cover composed workflows.
+- `src/remix-*.tsx`, `src/solid-examples.tsx`, `src/framework-*.ts`, and `src/Svelte*Example.svelte` mount actual adapter demos. [src/framework-catalog.ts](src/framework-catalog.ts) loads the `*-catalog-examples` module of the chosen framework for layout, date, collection, pagination, and hook demos; [src/catalog-example-data.ts](src/catalog-example-data.ts) lists the kinds and holds their shared sample content. [src/umsystem-examples.ts](src/umsystem-examples.ts) and [src/workflow-example.ts](src/workflow-example.ts) cover composed workflows.
 - [vite.config.ts](vite.config.ts) configures Svelte, the `solid-*.tsx` compiler include, shared CSS source aliases, and port 3000.
 
 ## Component examples
@@ -41,6 +41,6 @@ pnpm --filter playground typecheck
 
 `pnpm --filter playground build` runs the playground's own typecheck and Vite build. It does not rebuild its workspace dependencies. The typecheck includes both `tsgo` and the native Svelte checker; preserve both.
 
-For explicitly requested interactive work, `pnpm dev` starts the site and `pnpm test:e2e` runs the root [Playwright suite](../e2e). Do not launch local E2E or browser automation without a request. There is no playground unit-test script. Report static checks separately from browser verification; a build does not prove pointer reachability, layout, native dialog/popover behavior, or form interaction.
+For explicitly requested interactive work, `pnpm dev` starts the site and `pnpm test:e2e` runs the root [Playwright suite](../e2e). Do not launch local E2E or browser automation without a request. `pnpm --filter playground test` runs the Node tests for locale and theme preferences. Report static checks separately from browser verification; a build does not prove pointer reachability, layout, native dialog/popover behavior, or form interaction.
 
 Keep video and playback artifacts for UI changes out of Git (the repository ignores `ui-demos/`). Documentation-only changes do not need a video.

@@ -1,4 +1,5 @@
 import { withFrameworkPreview } from './framework-application-components'
+import { withCatalogPreview } from './framework-catalog'
 import { withDialogFrameworkPreview } from './framework-dialogs'
 import '@umstack/web'
 import { workflowPreview } from './workflow-example'
@@ -66,11 +67,11 @@ const previews: Record<string, (container: HTMLElement) => void | (() => void)> 
   stepper: withFrameworkPreview(stepperPreview, 'stepper'),
   'nav-link': withFrameworkPreview(navLinkPreview, 'nav-link'),
   autocomplete: autocompletePreview,
-  "multi-autocomplete": multiAutocompletePreview,
-  calendar: calendarPreview,
-  "date-input": dateInputPreview,
-  'checkbox-group': checkboxGroupPreview,
-  pagination: paginationPreview,
+  'multi-autocomplete': withCatalogPreview(multiAutocompletePreview, 'multi-autocomplete'),
+  calendar: withCatalogPreview(calendarPreview, 'calendar'),
+  'date-input': withCatalogPreview(dateInputPreview, 'date-input'),
+  'checkbox-group': withCatalogPreview(checkboxGroupPreview, 'checkbox-group'),
+  pagination: withCatalogPreview(paginationPreview, 'pagination'),
   form: formPreview,
   button: buttonPreview,
   input: inputPreview,
@@ -120,18 +121,18 @@ const previews: Record<string, (container: HTMLElement) => void | (() => void)> 
   list: listPreview,
   menu: menuPreview,
   'scroll-area': scrollAreaPreview,
-  stack: stackPreview,
-  grid: gridPreview,
-  container: containerPreview,
-  'aspect-ratio': aspectRatioPreview,
-  timeline: timelinePreview,
-  'key-value': keyValuePreview,
-  banner: bannerPreview,
-  'sidebar-nav': sidebarNavPreview,
-  'floating-action': floatingActionPreview,
+  stack: withCatalogPreview(stackPreview, 'stack'),
+  grid: withCatalogPreview(gridPreview, 'grid'),
+  container: withCatalogPreview(containerPreview, 'container'),
+  'aspect-ratio': withCatalogPreview(aspectRatioPreview, 'aspect-ratio'),
+  timeline: withCatalogPreview(timelinePreview, 'timeline'),
+  'key-value': withCatalogPreview(keyValuePreview, 'key-value'),
+  banner: withCatalogPreview(bannerPreview, 'banner'),
+  'sidebar-nav': withCatalogPreview(sidebarNavPreview, 'sidebar-nav'),
+  'floating-action': withCatalogPreview(floatingActionPreview, 'floating-action'),
   tag: tagPreview,
   counter: counterPreview,
-  hooks: hooksPreview,
+  hooks: withCatalogPreview(hooksPreview, 'hooks'),
 }
 
 let activeCleanup: (() => void) | undefined
