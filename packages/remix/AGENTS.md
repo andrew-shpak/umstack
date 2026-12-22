@@ -14,6 +14,8 @@ Applies to this package and every component in `src/`. Also read the [root guida
 ## Source map and shared contracts
 
 - `src/<component>.tsx` contains components and public setup/props types; `src/index.ts` is the public barrel.
+- `src/layout.tsx` exports `Stack`, `Grid`, `Container`, and `AspectRatio` (`./layout`); `src/timeline.tsx`, `src/key-value.tsx`, `src/banner.tsx`, `src/floating-action.tsx`, and `src/sidebar-nav.tsx` provide the matching application components with direct props (no `setup` wrapper) and forwarded `class`/`mix`.
+- `src/hooks.ts` (`./hooks` and root barrel) exports `useDisclosure`, `useCopy`, `useDebouncedValue`, `useHotkey`, `useInteractOutside`, `useElementSize`, `useAnnouncer`, and re-exports `useMediaQuery` and `useReducedMotion` from `src/media-query.ts`. Hooks take `handle` first, read changing inputs via accessors, schedule browser work in `handle.queueTask`, and clean up on `handle.signal` abort.
 - `src/dialog.ts` binds native dialogs to the shared `DialogController`; `src/collection.ts` adapts shared collection behavior. Reuse these seams when changing their consumers.
 - Behavior shared across adapters belongs in `@umstack/core`: selection, pagination, dates, autocomplete, uploads, timers, and dialog control already have shared helpers/controllers.
 - Import styles through `@umstack/core/css/<component>`. Preserve shared classes, `data-*` attributes, slots, and CSS variables instead of adding adapter-specific copies of the stylesheet.
