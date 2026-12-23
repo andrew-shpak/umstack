@@ -277,8 +277,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsgo --noEmit && vite build",
-    "typecheck": "tsgo --noEmit && tsgo -p tsconfig.test.json --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
@@ -289,7 +289,7 @@
     "@solidjs/web": "^2.0.5"
   },
   "devDependencies": {
-    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "solid-js": "^2.0.6",
     "@solidjs/web": "^2.0.6",
     "vite": "^8.4.5",

@@ -39,7 +39,7 @@ pnpm build
 pnpm --filter playground typecheck
 ```
 
-`pnpm --filter playground build` runs the playground's own typecheck and Vite build. It does not rebuild its workspace dependencies. The typecheck includes both `tsgo` and the native Svelte checker; preserve both.
+`pnpm --filter playground build` runs the playground's own typecheck and Vite build. It does not rebuild its workspace dependencies. The typecheck includes both `tsc` and the native Svelte checker; preserve both.
 
 For explicitly requested interactive work, `pnpm dev` starts the site and `pnpm test:e2e` runs the root [Playwright suite](../e2e). Do not launch local E2E or browser automation without a request. `pnpm --filter playground test` runs the Node tests for locale and theme preferences. Report static checks separately from browser verification; a build does not prove pointer reachability, layout, native dialog/popover behavior, or form interaction.
 

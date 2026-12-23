@@ -282,7 +282,7 @@
   ],
   "scripts": {
     "build": "ngc -p tsconfig.build.json && vite build && node scripts/copy-compiled-types.mjs",
-    "typecheck": "tsgo --noEmit",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
@@ -298,7 +298,7 @@
     "@angular/compiler-cli": "22.3.4",
     "@angular/core": "^22.3.4",
     "@angular/platform-browser": "22.3.4",
-    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "jsdom": "^31.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.5",

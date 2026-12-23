@@ -42,7 +42,7 @@ pnpm --filter @umstack/solid test
 pnpm --filter @umstack/solid build
 ```
 
-- `typecheck` checks both source and test fixtures with `tsgo`.
+- `typecheck` checks both source and test fixtures with `tsc`.
 - A focused run is `pnpm --filter @umstack/solid test -- tests/checkbox.test.tsx` (or the affected test file).
 - Run `pnpm build` for changes to exports or shared package contracts; it also checks emitted export paths.
 - jsdom proves rendering, events, and lifecycle contracts, not actual layout or browser focus behavior. See [verification guidance](../../docs/verification.md) and the [parity backlog](../../docs/heroui-parity.md); do not infer complete adapter parity from a passing build.

@@ -47,6 +47,6 @@ For ordinary submit actions, set `Button`'s setup `type` to `submit`; the defaul
 
 ## Verify
 
-Run the application's normal build and typecheck. In this library's own workspace, use pnpm and `tsgo`, not npm/yarn or `tsc`. For behavior changes, run the relevant focused tests and task-authorized browser checks. Confirm setup values, value round-trips, submission, disabled/loading behavior, and dialog focus/close behavior.
+Run the application's normal build and typecheck. In this library's own workspace, use pnpm and the package scripts, not npm/yarn or a globally installed `tsc`. For behavior changes, run the relevant focused tests and task-authorized browser checks. Confirm setup values, value round-trips, submission, disabled/loading behavior, and dialog focus/close behavior.
 
 Keep evidence precise: source lookup and typechecking validate APIs, while user interactions require runtime verification. Preserve the host project's instructions and do not rewrite its architecture solely to fit an example.

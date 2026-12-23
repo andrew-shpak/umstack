@@ -46,4 +46,4 @@ Run `pnpm build` for public entry-point changes; it also checks the workspace pa
 - `vitest.config.ts` uses the Remix JSX runtime, aliases core to source, and runs in jsdom. Tests mount via `createRoot()` and dispose the root afterward.
 - `src/__tests__/setup.ts` provides only missing stylesheet-adoption support; individual suites stub other missing browser APIs where needed.
 - jsdom checks do not establish layout, native top-layer behavior, or actual focus/pointer behavior. Browser coverage lives in `../../e2e/`; run it only when requested and report it separately.
-- Use `pnpm` and the existing `tsgo` scripts. Do not edit generated `dist/` files or replace the individual `@remix-run/*` dependencies with the `remix` meta-package.
+- Use `pnpm` and the existing `tsc` scripts. Do not edit generated `dist/` files or replace the individual `@remix-run/*` dependencies with the `remix` meta-package.

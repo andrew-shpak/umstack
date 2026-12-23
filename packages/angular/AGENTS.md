@@ -38,7 +38,7 @@ pnpm --filter @umstack/angular typecheck
 pnpm --filter @umstack/angular build
 ```
 
-- `typecheck` uses `tsgo`. `build` runs strict Angular template checking and partial compilation on all `src` files before Vite bundles the result. Declarations come from the same Angular compilation.
+- `typecheck` uses `tsc`. `build` runs strict Angular template checking and partial compilation on all `src` files before Vite bundles the result. Declarations come from the same Angular compilation.
 - `test` checks standalone, factory, signal, and output metadata on the built package and mounts selected compiled components under jsdom. Build Angular before running its tests.
 - Run `pnpm build` after public export changes to validate emitted runtime/declaration paths across the workspace.
 - Document the actual runtime verification performed when changing Angular behavior; distinguish it from type/build checks. See [verification guidance](../../docs/verification.md) and the [parity backlog](../../docs/heroui-parity.md).

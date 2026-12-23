@@ -43,7 +43,7 @@ the Web Components and framework adapters.
   the corresponding `package.json` CSS subpath. For public utilities/types,
   update the barrel and any required build entries or export mappings.
 - Change source files, not generated `dist/` output. Build configuration uses
-  Vite's `rolldownOptions`; declaration emission uses `tsgo`.
+  Vite's `rolldownOptions`; declaration emission uses `tsc`.
 
 ## Validation
 

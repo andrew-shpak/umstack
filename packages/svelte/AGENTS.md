@@ -40,7 +40,7 @@ pnpm --filter @umstack/svelte test
 pnpm --filter @umstack/svelte build
 ```
 
-- Typechecking uses `svelte-check --tsgo` with `tsconfig.test.json` and fails on warnings; use the package script rather than plain `tsc`.
+- Typechecking uses `svelte-check` (TypeScript 6 alias) with `tsconfig.test.json` and fails on warnings; use the package script rather than plain `tsc`.
 - Focus a regression run with `pnpm --filter @umstack/svelte test -- tests/checkbox.test.ts` (or the relevant existing test file).
 - Tests live in `tests/` with `.svelte` harnesses. Vitest uses jsdom, browser resolution, the Svelte plugin, and core source aliases. Follow existing `mount`/`unmount`, `flushSync`, and `tick` patterns.
 - Reuse matching pagination and checkbox-group contracts from `packages/core/test-support/`.

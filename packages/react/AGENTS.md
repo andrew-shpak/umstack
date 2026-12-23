@@ -42,7 +42,7 @@ Run `pnpm build` when public entry points change; it checks the workspace's emit
 - `pnpm --filter @umstack/react test` mounts shared application components and the dialog family in React StrictMode under jsdom. Dialog tests simulate the native methods. Use Chromium E2E for browser modality, keyboard focus, and real form validation.
 - Use React-specific runtime regressions when adding behavioral coverage; Web/Remix suites do not mount these React components.
 - `tsconfig.json` owns the React JSX settings instead of inheriting the root Remix JSX configuration. Keep React and React DOM external in the Vite library build.
-- Use `pnpm` and the existing `tsgo` scripts. Do not edit generated `dist/` output or add browser/E2E runs unless requested.
+- Use `pnpm` and the existing `tsc` scripts. Do not edit generated `dist/` output or add browser/E2E runs unless requested.
 
 ## Shared application components
 

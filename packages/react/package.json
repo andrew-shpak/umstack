@@ -277,8 +277,8 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsgo --noEmit && vite build",
-    "typecheck": "tsgo --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
@@ -291,7 +291,7 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite": "^8.4.5",

@@ -284,15 +284,15 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly",
-    "typecheck": "tsgo --noEmit",
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
     "@umstack/core": "workspace:*"
   },
   "devDependencies": {
-    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "jsdom": "^31.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.5",

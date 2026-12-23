@@ -21,9 +21,9 @@
     "node": ">=24.12.0"
   },
   "scripts": {
-    "build": "vite build && tsgo --emitDeclarationOnly && node --experimental-strip-types scripts/generate-catalog.ts",
-    "typecheck": "tsgo -p tsconfig.check.json --noEmit",
-    "test": "pnpm build && tsgo -p tsconfig.consumer.json && node --experimental-strip-types --test test/*.test.ts"
+    "build": "vite build && tsc --emitDeclarationOnly && node --experimental-strip-types scripts/generate-catalog.ts",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "test": "pnpm build && tsc -p tsconfig.consumer.json && node --experimental-strip-types --test test/*.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
@@ -32,7 +32,7 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "2.6.0",
     "@types/node": "^26.6.12",
-    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "vite": "^8.4.5"
   }
 }
