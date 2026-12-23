@@ -1,6 +1,6 @@
 import { basename, resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import manifest from './package.json'
+import manifest from './package.json' with { type: 'json' }
 
 const entries = Object.fromEntries(Object.values(manifest.exports).map(({ import: runtime, types }) => [
   basename(runtime, '.js'),
