@@ -36,3 +36,14 @@ it('ignores pasted text without digits instead of clearing the code', async () =
   expect(text()).toBe('987654')
   await unmount(app)
 })
+
+it('moves focus to the next cell after a digit', async () => {
+  const { cells, app, text } = render({ value: '' })
+  cells[0]!.focus()
+  cells[0]!.value = '7'
+  cells[0]!.dispatchEvent(new Event('input', { bubbles: true }))
+  flushSync()
+  expect(text()).toBe('7')
+  expect(document.activeElement).toBe(cells[1])
+  await unmount(app)
+})
