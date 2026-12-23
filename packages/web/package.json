@@ -295,7 +295,7 @@
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "jsdom": "^31.3.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.4.2",
+    "vite": "^8.4.5",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
   }
