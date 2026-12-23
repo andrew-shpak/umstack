@@ -295,8 +295,8 @@
               {#if row.heading}
                 <div class="autocomplete-section-title" aria-hidden="true">{row.heading}</div>
               {:else if row.item}
-                {@const isSelected = snapshot.selectedKeys.includes(row.item.value)}
-                {@const isItemDisabled = autocomplete.isDisabled(row.item.value)}
+                {const isSelected = $derived(snapshot.selectedKeys.includes(row.item.value))}
+                {const isItemDisabled = $derived(autocomplete.isDisabled(row.item.value))}
                 <div
                   id={`${id}-option-${encodeURIComponent(row.item.value)}`}
                   class="autocomplete-item"

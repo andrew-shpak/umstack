@@ -61,7 +61,7 @@
     <button type="button" class={['pagination-item', classNames?.item, item.value === 'previous' ? classNames?.previous : item.value === 'next' ? classNames?.next : undefined]}
       data-control={item.value} aria-label={item.label} aria-current={item.selected ? 'page' : undefined}
       disabled={item.disabled} onclick={() => select(item.page)}>
-      {#if itemContent}{@render itemContent(item)}{:else}<span class:pagination-chevron={item.value === 'previous' || item.value === 'next'}>{item.text}</span>{/if}
+      {#if itemContent}{@render itemContent(item)}{:else}<span class={{ 'pagination-chevron': item.value === 'previous' || item.value === 'next' }}>{item.text}</span>{/if}
     </button>
   {/each}
 </nav>

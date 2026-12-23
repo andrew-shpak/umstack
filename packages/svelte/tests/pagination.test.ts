@@ -45,3 +45,13 @@ it('honors a consumer keyboard cancellation', async () => {
   await flush()
   expect(change).not.toHaveBeenCalled()
 })
+
+it('marks only the previous and next text as mirrored chevrons', async () => {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const app = mount(Harness, { target: container, props: { initial: { total: 5, page: 3, showControls: true } } })
+  cleanup.push(() => unmount(app))
+  await flush()
+  const marked = [...container.querySelectorAll('button:has(.pagination-chevron)')].map(button => button.getAttribute('data-control'))
+  expect(marked).toEqual(['previous', 'next'])
+})

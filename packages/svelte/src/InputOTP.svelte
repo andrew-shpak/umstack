@@ -27,8 +27,8 @@
     return Array.from({ length }, (_, i) => val[i] || '')
   }
 
-  function setRef(el: HTMLInputElement, i: number) {
-    inputRefs[i] = el
+  function setRef(i: number) {
+    return (el: HTMLInputElement) => { inputRefs[i] = el }
   }
 
   function onInput(index: number, event: Event) {
@@ -95,7 +95,7 @@
 >
   {#each cells() as cell, i}
     <input
-      use:setRef={i}
+      {@attach setRef(i)}
       class="input-otp-cell"
       type="text"
       inputmode="numeric"
