@@ -100,7 +100,7 @@ and historical AlertDialog dismissal defaults
 - **Svelte:** Flat `packages/svelte/src/*.svelte` (watch casing: `src/date-picker.svelte` vs
   PascalCase others) compiled by `svelte-package -i src -o dist`
   (`packages/svelte/package.json:295`) and checked with
-  `svelte-check --tsgo --fail-on-warnings`. Uses `$props()`, `$state`, `$derived`, `$effect`,
+  `svelte-check --fail-on-warnings`. Uses `$props()`, `$state`, `$derived`, `$effect`,
   `$bindable` (`Input.value`, `Checkbox.checked`, `Modal.open`), `untrack` for initial defaults,
   and `svelte/attachments` (`attachDialog` in `packages/svelte/src/dialog.svelte.ts:16-35`).
 

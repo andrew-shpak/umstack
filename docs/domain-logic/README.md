@@ -3,8 +3,8 @@
 > **Role:** Multi-framework UI component system (`@umstack/*`), light-DOM Web Components,
 > layered plain-CSS design tokens, Remix starter CLI (`library-cli`), read-only MCP catalog
 > server (`@umstack/mcp`), portable agent skills, and interactive playground.
-> **Stack:** `lib-ts` — TypeScript (`tsgo` + TS 6 compiler alias), plain layered CSS
-> (`@layer base` / `@layer components`), Vite 8, Vitest 5, pnpm `12.29.0` workspace
+> **Stack:** `lib-ts` — TypeScript (`tsc` + TS 6 compiler alias), plain layered CSS
+> (`@layer base` / `@layer components`), Vite 8, Vitest 5, pnpm `12.30.1` workspace
 > (`Node >=24.15.0`, CI matrix on Node `24` and `26`).
 > **Verified at HEAD:** `d2494ac` (`2026-12-22`, full read) — 11 workspace
 > packages (10 public at `0.1.0`, 1 private `playground`), 1053 manifest entry targets,
@@ -37,7 +37,7 @@
 | `@umstack/react` | `packages/react/` | `react ^19.3.1`, `react-dom ^19.3.1` | 66 exports (135 targets, 112 comps) | `vitest run` |
 | `@umstack/angular` | `packages/angular/` | `@angular/core ^22.3.3`, `@angular/common ^22.3.3` | 67 exports (137 targets, 112 comps) | `vitest run` (`dist/`) |
 | `library-cli` | `packages/cli/` | Node ESM (`bin: library`) | 0 subpath exports (1 bin target) | `node --test` |
-| `@umstack/mcp` | `packages/mcp/` | `@modelcontextprotocol/server@2.5.0`, `zod@4.6.7` | 1 export + `bin` + `dist/skills/` (3 targets) | `node --test` + `tsgo` |
+| `@umstack/mcp` | `packages/mcp/` | `@modelcontextprotocol/server@2.6.0`, `zod@4.6.7` | 1 export + `bin` + `dist/skills/` (3 targets) | `node --test` + `tsc` |
 | `playground` | `playground/` | Private Vite 8 demo site (port `3000`) | Private (not published) | `node --test` |
 
 ## System Logic Graph
@@ -144,10 +144,10 @@ flowchart TD
    outlines and `@media (forced-colors: active)` native fallbacks.
 10. **Strict peer baselines & dual TypeScript compiler split:** Adapter `peerDependencies`
     declare same-major caret ranges verified by `pnpm peers check`
-    ([framework-support.md](../framework-support.md)). Native checking uses `tsgo`, while
+    ([framework-support.md](../framework-support.md)). Native checking uses `tsc`, while
     `typescript` stays aliased to `npm:@typescript/typescript6@^6.0.2` because
-    `@angular/compiler-cli@22.3.3` and `@sveltejs/package@3.0.3` require TS 6
-    ([2026-12-13-dependency-refresh.md](../decisions/2026-12-13-dependency-refresh.md)).
+    `@angular/compiler-cli@22.3.4` and `@sveltejs/package@3.0.3` require TS 6
+    ([2026-12-23-dependency-refresh.md](../decisions/2026-12-23-dependency-refresh.md)).
 11. **Manifest-to-disk export parity & lockstep release gating:**
     `scripts/check-package-exports.mjs:6-24` verifies all 1053 entry targets (`exports`, `main`,
     `module`, `types`, `svelte`, `bin`) are files on disk after `pnpm build`.

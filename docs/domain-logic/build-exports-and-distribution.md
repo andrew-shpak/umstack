@@ -6,18 +6,18 @@
 
 ## Workspace Topology & Compiler Toolchain
 
-- **Package manager & runtime:** `pnpm@12.29.0`, `engines.node >= 24.15.0`
+- **Package manager & runtime:** `pnpm@12.30.1`, `engines.node >= 24.15.0`
   (`package.json:8,22-24`), workspace globs `packages/*` + `playground`
-  (`pnpm-workspace.yaml:1-6`), with `minimumReleaseAgeExclude` pinning 3 newly published
-  releases (`jsdom@31.3.0`, `svelte@5.61.0`, `whatwg-url@17.3.2`).
+  (`pnpm-workspace.yaml:1-3`). No `minimumReleaseAgeExclude` entries: every locked release
+  passed pnpm's default release-age check.
 - **Dual TypeScript toolchain
-  ([2026-12-13-dependency-refresh.md](../decisions/2026-12-13-dependency-refresh.md)):**
-  - `tsgo` (`@typescript/native-preview`) runs fast typechecking and declaration emit across
+  ([2026-12-23-dependency-refresh.md](../decisions/2026-12-23-dependency-refresh.md)):**
+  - `tsc` (TypeScript 7, installed as `@typescript/native`) runs fast typechecking and declaration emit across
     `core`, `web`, `remix`, `react`, `solid`, `angular`, `cli`, `mcp`, and `playground`.
   - `typescript` stays aliased to `npm:@typescript/typescript6@^6.0.2` because
-    `@angular/compiler-cli@22.3.3` (`>=6.0 <6.1`) and `@sveltejs/package@3.0.3` (`^6.0.0`)
+    `@angular/compiler-cli@22.3.4` (`>=6.0 <6.1`) and `@sveltejs/package@3.0.3` (`^6.0.0`)
     reject TS 7.
-  - Framework compilers stay intact: `vue-tsc` (Vue), `svelte-check --tsgo --fail-on-warnings` +
+  - Framework compilers stay intact: `vue-tsc` (Vue), `svelte-check --fail-on-warnings` +
     `svelte-package` (Svelte), `ngc -p tsconfig.build.json` partial mode + Vite (Angular).
 - **Build ordering & shared checkout constraint:**
   - `pnpm typecheck` (`package.json:14`) builds `@umstack/core` first so generated `dist/`
@@ -32,15 +32,15 @@
 
 | Package | Build Pipeline | Typecheck Command | Declaration Output |
 | --- | --- | --- | --- |
-| `@umstack/core` | `vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly && cp src/css/*.css dist/` (`packages/core/package.json:98`) | `tsgo --noEmit` | `tsgo` + `vite-plugin-dts` |
-| `@umstack/web`, `@umstack/remix` | `vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly` | `tsgo --noEmit` | `tsgo` |
-| `@umstack/react`, `@umstack/solid` | `tsgo --noEmit && vite build` | `tsgo --noEmit` (Solid also checks `tsconfig.test.json`) | `vite-plugin-dts` |
+| `@umstack/core` | `vite build && tsc -p tsconfig.build.json --emitDeclarationOnly && cp src/css/*.css dist/` (`packages/core/package.json:98`) | `tsc --noEmit` | `tsc` + `vite-plugin-dts` |
+| `@umstack/web`, `@umstack/remix` | `vite build && tsc -p tsconfig.build.json --emitDeclarationOnly` | `tsc --noEmit` | `tsc` |
+| `@umstack/react`, `@umstack/solid` | `tsc --noEmit && vite build` | `tsc --noEmit` (Solid also checks `tsconfig.test.json`) | `vite-plugin-dts` |
 | `@umstack/vue` | `vue-tsc --noEmit && vite build` | `vue-tsc --noEmit -p tsconfig.test.json` | `vite-plugin-dts` |
-| `@umstack/svelte` | `svelte-package -i src -o dist` (`packages/svelte/package.json:295`) | `svelte-check --tsgo --tsconfig ./tsconfig.test.json --fail-on-warnings` | `svelte-package` |
-| `@umstack/angular` | `ngc -p tsconfig.build.json && vite build && node scripts/copy-compiled-types.mjs` (`packages/angular/package.json:276`) | `tsgo --noEmit` | `ngc` partial `.d.ts` copied from `.angular-build/` |
-| `library-cli` | `vite build && tsgo --emitDeclarationOnly` (`packages/cli/package.json:14`) | `tsgo --noEmit` | `tsgo` |
-| `@umstack/mcp` | `vite build && tsgo --emitDeclarationOnly && node --experimental-strip-types scripts/generate-catalog.ts` (`packages/mcp/package.json:24`) | `tsgo -p tsconfig.check.json --noEmit` | `tsgo` + consumer `NodeNext` check in `test` |
-| `playground` | `pnpm typecheck && vite build` (`playground/package.json:7`) | `tsgo --noEmit && svelte-check --tsgo --tsconfig ./tsconfig.json --fail-on-warnings` | None (app bundle) |
+| `@umstack/svelte` | `svelte-package -i src -o dist` (`packages/svelte/package.json:295`) | `svelte-check --tsconfig ./tsconfig.test.json --fail-on-warnings` | `svelte-package` |
+| `@umstack/angular` | `ngc -p tsconfig.build.json && vite build && node scripts/copy-compiled-types.mjs` (`packages/angular/package.json:276`) | `tsc --noEmit` | `ngc` partial `.d.ts` copied from `.angular-build/` |
+| `library-cli` | `vite build && tsc --emitDeclarationOnly` (`packages/cli/package.json:14`) | `tsc --noEmit` | `tsc` |
+| `@umstack/mcp` | `vite build && tsc --emitDeclarationOnly && node --experimental-strip-types scripts/generate-catalog.ts` (`packages/mcp/package.json:24`) | `tsc -p tsconfig.check.json --noEmit` | `tsc` + consumer `NodeNext` check in `test` |
+| `playground` | `pnpm typecheck && vite build` (`playground/package.json:7`) | `tsc --noEmit && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings` | None (app bundle) |
 
 ## Export, Guide & Release Verification Gates
 
@@ -82,7 +82,7 @@ All workflows share `.github/actions/setup` (SHA-pinned `actions/setup-node` +
   `packages/core/src/types.ts` + `packages/core/src/css/theme.css` into `dist/catalog.json`, and
   copies root `skills/` (`umstack-components`, `umstack-remix`) into `dist/skills/`.
 - **Runtime contract (`packages/mcp/src/server.ts:16-159`):** Read-only stdio `McpServer`
-  (`@modelcontextprotocol/server@2.5.0`, `zod@4.6.7`). Routes SDK `debug`/`warn` logs to
+  (`@modelcontextprotocol/server@2.6.0`, `zod@4.6.7`). Routes SDK `debug`/`warn` logs to
   `stderrLogger` (`packages/mcp/src/server.ts:16-19,78`) so JSON-RPC `stdout` framing is never
   corrupted. Pre-builds normalized search records and `Map` indices once inside `createServer`.
 - **Tools & resources (`packages/mcp/src/server.ts:82-156`):** 5 read-only tools

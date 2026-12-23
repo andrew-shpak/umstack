@@ -1,6 +1,8 @@
 # Framework support
 
-The supported minimums are the current stable releases reviewed on 2026-12-13.
+The supported minimums are the stable releases reviewed on 2026-12-13. The
+2026-12-23 refresh moved the development versions and kept these minimums; see
+[its record](decisions/2026-12-23-dependency-refresh.md).
 These are support baselines, not the earliest versions on which individual
 components might run. Older releases and future framework majors are outside
 the supported range.
@@ -35,9 +37,9 @@ and component coverage are separate from these version ranges; see the
 
 Use the Node engine and exact pnpm version from the root `package.json`.
 Framework development dependencies and the lockfile select the versions used
-for local checks and CI. The native TypeScript checker remains on the latest
-published `@typescript/native-preview` release to provide `tsgo`. The maintained
-TypeScript 6 alias remains necessary for Angular's compiler and the existing
+for local checks and CI. TypeScript 7 is installed as `@typescript/native`
+(`npm:typescript@^7`) and provides `tsc`. The maintained TypeScript 6 alias
+remains necessary for Angular's compiler, `svelte-check` and the existing
 Vue/Svelte declaration tools; installing TypeScript 7 in its place would not
 satisfy Angular's TypeScript peer range.
 

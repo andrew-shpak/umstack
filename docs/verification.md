@@ -14,7 +14,7 @@ pnpm -r outdated --format json
 pnpm audit
 ```
 
-`pnpm build` verifies every exported runtime/declaration path after building all packages. The core CSS aggregate includes all component styles and preflight stays available separately. Angular uses `ngc` for strict template checking and publishes the result of partial compilation. Other TypeScript packages use `tsgo` for declarations where applicable. The Svelte packager and Vue declaration tooling handle their own framework files and use the `@typescript/typescript6` compiler API.
+`pnpm build` verifies every exported runtime/declaration path after building all packages. The core CSS aggregate includes all component styles and preflight stays available separately. Angular uses `ngc` for strict template checking and publishes the result of partial compilation. Other TypeScript packages use TypeScript 7 `tsc` for declarations where applicable. The Svelte packager and Vue declaration tooling handle their own framework files and use the `@typescript/typescript6` compiler API.
 
 `pnpm typecheck` builds core first so fresh checkouts do not depend on stale declarations, and includes the playground. Svelte runs its native TypeScript mode against `src`, with warnings treated as failures. Generated `.svelte-check`, `.svelte-kit`, and `dist` output are not source inputs.
 

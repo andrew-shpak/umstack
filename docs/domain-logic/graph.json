@@ -288,7 +288,7 @@
       "id": "INV-10",
       "domain": "build-exports-and-distribution",
       "category": "toolchain-and-peers",
-      "rule": "Maintain same-major caret peer ranges verified by pnpm peers check, use tsgo for native checking, and keep typescript aliased to TS 6 (^6.0.2) for @angular/compiler-cli and @sveltejs/package compatibility.",
+      "rule": "Maintain same-major caret peer ranges verified by pnpm peers check, use tsc for native checking, and keep typescript aliased to TS 6 (^6.0.2) for @angular/compiler-cli and @sveltejs/package compatibility.",
       "anchor": "docs/framework-support.md:8-17",
       "decision": "docs/decisions/2026-12-13-dependency-refresh.md"
     },
