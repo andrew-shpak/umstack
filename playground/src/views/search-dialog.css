@@ -95,7 +95,9 @@
 }
 
 .search-dialog__close {
+  padding-inline: 12px;
   border-color: var(--border-subtle);
+  font-size: 0.8rem;
 }
 
 :is(.search-dialog__clear, .search-dialog__close, .search-dialog__empty-clear, .search-dialog__suggestion):focus-visible {

@@ -59,7 +59,8 @@ export class ScrollMemory {
     }
   }
 
-  private persist() {
+  /** Writes positions to storage. Call on route changes and page exit, never per scroll event. */
+  persist(): void {
     if (!this.storage) return
     try {
       this.storage.setItem(this.storageKey, JSON.stringify([...this.positions.entries()]))
@@ -78,6 +79,7 @@ export class ScrollMemory {
 
     const key = existingKey || this.createKey()
     this.record(key, 0)
+    this.persist()
     return { key, restoredTop: 0, isRestored: false }
   }
 
@@ -91,7 +93,6 @@ export class ScrollMemory {
       if (oldestKey === undefined) break
       this.positions.delete(oldestKey)
     }
-    this.persist()
   }
 
   get(key: string): number | undefined {

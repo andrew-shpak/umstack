@@ -200,6 +200,8 @@ mainEl.addEventListener('scroll', () => {
     scrollMemory.record(activeScrollKey, mainEl.scrollTop)
   }
 }, { passive: true })
+// Covers reloads and tab closes; route changes persist through enter().
+window.addEventListener('pagehide', () => scrollMemory.persist())
 
 function announceRoute(label: string) {
   routeAnnouncer.textContent = ''

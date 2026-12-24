@@ -24,17 +24,6 @@ export interface SearchMatch<T extends SearchableComponent = SearchableComponent
   score: number
 }
 
-export const categoryNamesUk: Readonly<Record<string, string>> = {
-  Actions: 'Дії',
-  Forms: 'Форми',
-  Layout: 'Компонування',
-  'Data Display': 'Відображення даних',
-  Feedback: 'Зворотний зв’язок',
-  Navigation: 'Навігація',
-  Overlay: 'Накладки',
-  Hooks: 'Хуки',
-}
-
 function normalize(value: string): string {
   return value.normalize('NFKC').toLocaleLowerCase().trim()
 }
@@ -52,12 +41,13 @@ function splitWords(value: string): string[] {
 export function buildSearchIndex<T extends SearchableComponent>(
   entries: readonly T[],
   ukDescriptions: Readonly<Record<string, string>> = {},
+  ukCategories: Readonly<Record<string, string>> = {},
 ): SearchIndexItem<T>[] {
   return entries.map((entry) => {
     const nameLower = normalize(entry.name)
     const slugLower = normalize(entry.slug)
     const categoryEnLower = normalize(entry.category)
-    const categoryUkLower = normalize(categoryNamesUk[entry.category] ?? '')
+    const categoryUkLower = normalize(ukCategories[entry.category] ?? '')
     const descriptionEnLower = normalize(entry.description)
     const descriptionUkLower = normalize(ukDescriptions[entry.description] ?? '')
     const combinedText = [

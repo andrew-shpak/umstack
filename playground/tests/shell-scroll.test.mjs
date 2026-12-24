@@ -59,6 +59,7 @@ test('hydrates from storage, enforces capacity, and ignores storage failures', (
   assert.equal(firstSession.get(b.key), 0)
   assert.equal(firstSession.get(c.key), 900)
 
+  firstSession.persist()
   const reloaded = new ScrollMemory({ storage, maxEntries: 2 })
   assert.deepEqual(reloaded.enter(c.key), { key: c.key, restoredTop: 900, isRestored: true })
 
@@ -68,6 +69,21 @@ test('hydrates from storage, enforces capacity, and ignores storage failures', (
   }
   const resilient = new ScrollMemory({ storage: brokenStorage, createKey: () => 'only' })
   const entry = resilient.enter(null)
-  assert.doesNotThrow(() => resilient.record(entry.key, 250))
+  resilient.record(entry.key, 250)
+  assert.doesNotThrow(() => resilient.persist())
   assert.deepEqual(resilient.enter(entry.key), { key: 'only', restoredTop: 250, isRestored: true })
+})
+
+test('recording scroll positions never writes storage until they are persisted', () => {
+  let writes = 0
+  const storage = { getItem: () => null, setItem() { writes++ } }
+  const memory = new ScrollMemory({ storage, createKey: () => 'k' })
+  const { key } = memory.enter(null)
+  writes = 0
+
+  for (let top = 0; top < 200; top++) memory.record(key, top)
+  assert.equal(writes, 0)
+
+  memory.persist()
+  assert.equal(writes, 1)
 })

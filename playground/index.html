@@ -196,15 +196,6 @@
       }
       .skip-link:focus { transform: none; }
 
-      .topbar__kbd {
-        background: var(--bg-raised);
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        padding: 1px 6px;
-        font-size: 0.65rem;
-        color: var(--text-3);
-      }
-
       /* ── Sidebar ───────────────────────────────────── */
       .sidebar {
         min-height: 0;
@@ -867,7 +858,6 @@
       }
       @media (prefers-reduced-motion: reduce) {
         #main { scroll-behavior: auto; }
-        .home__card { animation: none; }
         :is(.home__card, .sidebar__item, .sidebar__category .chevron) { transition: none; }
       }
       @media (max-width: 1100px) {

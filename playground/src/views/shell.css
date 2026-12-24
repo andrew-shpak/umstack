@@ -10,10 +10,6 @@
   border: 0;
 }
 
-body::after {
-  display: none;
-}
-
 .topbar {
   position: relative;
   z-index: 30;

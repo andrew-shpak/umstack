@@ -1,5 +1,5 @@
 import { categories, registry, type ComponentEntry } from '../registry'
-import { catalogUk } from '../catalog-uk'
+import { catalogUk, categoryNamesUk } from '../catalog-uk'
 import { categoryLabel, t } from '../i18n'
 import { el, chevron, clear } from '../ui'
 import { buildSearchIndex, scoreSearchItem, type SearchIndexItem } from '../shell-search'
@@ -7,7 +7,7 @@ import { SidebarState } from '../shell-sidebar-state'
 import './sidebar.css'
 
 const searchIndexBySlug = new Map<string, SearchIndexItem<ComponentEntry>>(
-  buildSearchIndex(registry, catalogUk).map((item) => [item.entry.slug, item]),
+  buildSearchIndex(registry, catalogUk, categoryNamesUk).map((item) => [item.entry.slug, item]),
 )
 
 export interface SidebarHandle {
@@ -63,7 +63,7 @@ export function renderSidebar(
         className: 'sidebar__item',
         href: `#${entry.slug}`,
       }, statusDot, entry.name) as HTMLAnchorElement
-      const searchItem = searchIndexBySlug.get(entry.slug) ?? buildSearchIndex([entry], catalogUk)[0]!
+      const searchItem = searchIndexBySlug.get(entry.slug)!
       items.push({ entry, li, searchItem })
       itemsContainer.append(li)
     }

@@ -1,11 +1,11 @@
 import { registry } from '../registry'
-import { catalogUk } from '../catalog-uk'
+import { catalogUk, categoryNamesUk } from '../catalog-uk'
 import { categoryLabel, t, translateDescription } from '../i18n'
 import { clear, el, statusBadge } from '../ui'
 import { buildSearchIndex, suggestSimilarComponents } from '../shell-search'
 import './not-found.css'
 
-const searchIndex = buildSearchIndex(registry, catalogUk)
+const searchIndex = buildSearchIndex(registry, catalogUk, categoryNamesUk)
 
 export interface NotFoundOptions {
   slug: string

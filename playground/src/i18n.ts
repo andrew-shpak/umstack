@@ -1,4 +1,4 @@
-import { catalogUk } from './catalog-uk'
+import { catalogUk, categoryNamesUk } from './catalog-uk'
 
 export type Locale = 'en' | 'uk'
 
@@ -166,17 +166,6 @@ const uk: Record<MessageKey, string> = {
   'notFound.openSearch': 'Пошук компонентів',
 }
 
-const categoryNames: Record<string, string> = {
-  Actions: 'Дії',
-  Forms: 'Форми',
-  Layout: 'Компонування',
-  'Data Display': 'Відображення даних',
-  Feedback: 'Зворотний зв’язок',
-  Navigation: 'Навігація',
-  Overlay: 'Накладки',
-  Hooks: 'Хуки',
-}
-
 const storageKey = 'umstack-playground-locale'
 const listeners = new Set<() => void>()
 let locale = initialLocale()
@@ -228,7 +217,7 @@ export function componentCount(count: number): string {
 }
 
 export function categoryLabel(category: string): string {
-  return locale === 'uk' ? categoryNames[category] ?? category : category
+  return locale === 'uk' ? categoryNamesUk[category] ?? category : category
 }
 
 /** Catalog prose is localized; API identifiers and executable examples remain literal. */

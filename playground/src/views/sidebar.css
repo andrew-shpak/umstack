@@ -22,11 +22,11 @@
   transform: rotate(180deg);
 }
 
-.sidebar__category.collapsed[data-has-active="true"] {
+.sidebar__category.collapsed[data-has-active] {
   color: var(--text-1);
 }
 
-.sidebar__category.collapsed[data-has-active="true"] .sidebar__count {
+.sidebar__category.collapsed[data-has-active] .sidebar__count {
   color: var(--accent);
   font-weight: 600;
 }

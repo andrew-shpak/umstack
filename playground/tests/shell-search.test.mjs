@@ -10,13 +10,13 @@ function moduleUrl(file) {
 
 const search = await import(moduleUrl('../src/shell-search.ts'))
 const { categories, registry } = await import(moduleUrl('../src/registry.ts'))
-const { catalogUk } = await import(moduleUrl('../src/catalog-uk.ts'))
+const { catalogUk, categoryNamesUk } = await import(moduleUrl('../src/catalog-uk.ts'))
 
-const fullIndex = search.buildSearchIndex(registry, catalogUk)
+const fullIndex = search.buildSearchIndex(registry, catalogUk, categoryNamesUk)
 
 test('every registry category has a Ukrainian search mapping', () => {
   for (const category of categories) {
-    assert.ok(search.categoryNamesUk[category]?.trim(), `Missing Ukrainian search mapping for category: ${category}`)
+    assert.ok(categoryNamesUk[category]?.trim(), `Missing Ukrainian search mapping for category: ${category}`)
   }
 })
 

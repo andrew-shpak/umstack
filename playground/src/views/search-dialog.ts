@@ -1,5 +1,5 @@
 import { registry, type ComponentEntry } from '../registry'
-import { catalogUk } from '../catalog-uk'
+import { catalogUk, categoryNamesUk } from '../catalog-uk'
 import { categoryLabel, componentCount, t, translateDescription } from '../i18n'
 import { el } from '../ui'
 import { buildSearchIndex, searchComponents, type SearchMatch } from '../shell-search'
@@ -44,7 +44,7 @@ function searchIcon(): SVGSVGElement {
 }
 
 export function createSearchDialog(options: SearchDialogOptions): SearchDialogHandle {
-  const index = buildSearchIndex(registry, catalogUk)
+  const index = buildSearchIndex(registry, catalogUk, categoryNamesUk)
   const popularEntries = POPULAR_SLUGS
     .map((slug) => registry.find((entry) => entry.slug === slug))
     .filter((entry): entry is ComponentEntry => entry !== undefined)
@@ -85,7 +85,7 @@ export function createSearchDialog(options: SearchDialogOptions): SearchDialogHa
     onClick() {
       close()
     },
-  }, '×') as HTMLButtonElement
+  }, t('search.hintClose')) as HTMLButtonElement
 
   const countEl = el('p', {
     className: 'search-dialog__status',
@@ -351,7 +351,9 @@ export function createSearchDialog(options: SearchDialogOptions): SearchDialogHa
       inputEl.select()
       return
     }
-    previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    // Body means nothing useful was focused, so closing falls back to the search trigger.
+    const focused = document.activeElement
+    previousFocus = focused instanceof HTMLElement && focused !== document.body ? focused : null
     navigated = false
     if (initialQuery !== undefined) {
       inputEl.value = initialQuery
@@ -374,6 +376,7 @@ export function createSearchDialog(options: SearchDialogOptions): SearchDialogHa
     inputEl.placeholder = t('search.placeholder')
     clearBtn.setAttribute('aria-label', t('search.clear'))
     closeBtn.setAttribute('aria-label', t('search.close'))
+    closeBtn.textContent = t('search.hintClose')
     listboxEl.setAttribute('aria-label', t('search.resultsLabel'))
     renderFooter()
     if (dialogEl.open) {
