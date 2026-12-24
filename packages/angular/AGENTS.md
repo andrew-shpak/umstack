@@ -5,18 +5,17 @@ Applies to this package and all its components. Follow the [root guidance](../..
 ## Source map and boundaries
 
 - Standalone Angular components live in `src/<name>.component.ts`; related compound components can share a file. `src/index.ts` exports their public classes.
-- This package mixes native HTML implementations (`checkbox.component.ts`, `form.component.ts`, `accordion.component.ts`, `modal.component.ts`) with custom-element wrappers (`button.component.ts`, `input.component.ts`). Inspect the actual template rather than assuming every component has migrated.
+- All components in this package are native standalone Angular signal components (including `button.component.ts`, `input.component.ts`, and `user.component.ts`); none wrap `um-*` Web Components, use `CUSTOM_ELEMENTS_SCHEMA`, or require `@umstack/web` registration. `UmButton`, `UmButtonGroup`, and `UmInput` keep their existing selectors (`um-btn`, `um-btn-group`, `um-inp`).
 - Shared types and component styles come from `@umstack/core`; each component imports its `@umstack/core/css/<name>` stylesheet.
 - Native templates must preserve the shared class names, `data-*` attributes, and semantic HTML. Keep common behavior in core when it can serve multiple adapters.
-- Wrappers use `CUSTOM_ELEMENTS_SCHEMA`, distinct Angular selectors such as `um-btn`, and inner `um-*` elements. Rendering those tags does not itself register the Web Component runtime; check the consumer's registration separately.
 
 ## Component authoring
 
 - Use Angular standalone components and signal APIs (`input`, `model`, `output`, `viewChild`) consistent with the component being changed. Do not copy Remix handles or another framework's state model.
 - Keep selectors and projected content stable, including named `ng-content` selections. Native migrated components commonly use `ChangeDetectionStrategy.OnPush` and a `display: contents` host.
 - Preserve the distinction between input signals, writable model signals, and emitted events. Inspect existing public binding names and model-generated outputs before adding another output with the same name.
-- In wrapper templates, presence attributes use `condition ? '' : null`; a present string `"false"` still represents a present boolean attribute. Preserve explicit string-valued exceptions such as Input's `clearable` contract.
-- Bridge each custom event using its actual `CustomEvent.detail` shape (for example `detail.value` or `detail.open`). Keep model updates and public output payloads consistent.
+- Bind optional DOM attributes with `[attr.x]="value ?? null"` and presence `data-*` attributes with `condition ? '' : null` (or `'true'` where the stylesheet matches `="true"`).
+- Wire native DOM events directly in templates; keep controlled `input()` + `output()` pairs and writable `model()` signals consistent with their public output payloads.
 - Access rendered elements through Angular view queries and rendering lifecycle APIs. Any listeners or observers added for a component need teardown when it is destroyed.
 - For native controls, retain form names/values, validation, reset semantics, labels, ARIA state, keyboard interactions, and disabled/read-only behavior. TypeScript checking alone does not prove these runtime contracts.
 
