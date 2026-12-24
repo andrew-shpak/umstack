@@ -41,11 +41,8 @@ export function Example(handle: Handle) {
 
 [adapter instructions](../../../packages/react/AGENTS.md) · [Input source](../../../packages/react/src/input.tsx).
 
-Register the underlying Web Components in the browser entry when using server rendering.
-
 ```tsx
 import '@umstack/core/css'
-import '@umstack/web'
 import { Input } from '@umstack/react'
 
 export function Example() {

@@ -10,7 +10,7 @@ Build on the HTML element that supplies the behavior whenever the public contrac
 
 | Component families | Native foundation and review result |
 | --- | --- |
-| Button, ButtonGroup | `button` for actions, `a` for links; a grouping container is appropriate. React/Solid/Angular wrappers delegate to Web controls. |
+| Button, ButtonGroup | `button` for actions, `a` for links; a grouping container is appropriate. React renders native controls directly; Solid/Angular wrappers delegate to Web controls. |
 | Input, SearchInput, Textarea, NumberInput | `input` / `textarea`; preserve native names, labels, validity and disabled behavior. Number steppers use buttons. |
 | Checkbox, CheckboxGroup, Radio, RadioGroup, Switch | Native checkbox/radio inputs; `fieldset`/`legend` for CheckboxGroup. Radio/Switch containers provide grouping and styling. |
 | Slider | `input type="range"`; do not replace its native keyboard behavior with an ARIA slider. |
