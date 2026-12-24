@@ -273,11 +273,11 @@
     & > .btn:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
     & > .btn:last-child { border-start-start-radius: 0; border-end-start-radius: 0; }
 
-    & > um-button:not(:first-child):not(:last-child) > .btn { border-radius: 0; }
-    & > um-button:first-child:not(:last-child) > .btn { border-start-end-radius: 0; border-end-end-radius: 0; }
-    & > um-button:last-child:not(:first-child) > .btn { border-start-start-radius: 0; border-end-start-radius: 0; }
-    & > um-button:has(> .btn:is([data-variant="bordered"], [data-variant="ghost"]))
-      + um-button:has(> .btn:is([data-variant="bordered"], [data-variant="ghost"])) {
+    & > :is(um-button, um-btn):not(:first-child):not(:last-child) > .btn { border-radius: 0; }
+    & > :is(um-button, um-btn):first-child:not(:last-child) > .btn { border-start-end-radius: 0; border-end-end-radius: 0; }
+    & > :is(um-button, um-btn):last-child:not(:first-child) > .btn { border-start-start-radius: 0; border-end-start-radius: 0; }
+    & > :is(um-button, um-btn):has(> .btn:is([data-variant="bordered"], [data-variant="ghost"]))
+      + :is(um-button, um-btn):has(> .btn:is([data-variant="bordered"], [data-variant="ghost"])) {
       margin-inline-start: calc(var(--um-border-width-medium) * -1);
     }
 
