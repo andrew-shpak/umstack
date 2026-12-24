@@ -8,6 +8,7 @@ import type {
   LabelPlacement,
 } from '@umstack/core'
 import { useId, useRef, useCallback, type ReactNode, type Ref, type ChangeEvent } from 'react'
+import { setNativeValue } from './native-value.js'
 
 export interface TextareaProps {
   'aria-label'?: string
@@ -88,14 +89,7 @@ export function Textarea({
   const handleClear = useCallback(() => {
     const textarea = textareaRef.current
     if (!textarea || textarea.disabled || textarea.readOnly) return
-    // The native setter lets React's change tracking see the cleared value, so the
-    // dispatched input event reaches onChange/onValueChange exactly once.
-    const nativeSetter = Object.getOwnPropertyDescriptor(
-      HTMLTextAreaElement.prototype,
-      'value',
-    )?.set
-    nativeSetter?.call(textarea, '')
-    textarea.dispatchEvent(new Event('input', { bubbles: true }))
+    setNativeValue(textarea, '')
     textarea.focus()
     onClear?.()
   }, [onClear])

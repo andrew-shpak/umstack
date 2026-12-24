@@ -248,6 +248,7 @@ describe('Solid Button without @umstack/web', () => {
     expect(overridden!.dataset.variant).toBe('solid')
     expect(overridden!.dataset.color).toBe('danger')
     expect(overridden!.dataset.size).toBe('lg')
-    expect(overridden!.disabled).toBe(false)
+    // A child cannot opt out of a disabled group.
+    expect(overridden!.disabled).toBe(true)
   })
 })

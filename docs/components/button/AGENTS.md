@@ -40,11 +40,8 @@ export function Example(handle: Handle) {
 
 [adapter instructions](../../../packages/react/AGENTS.md) · [Button source](../../../packages/react/src/button.tsx).
 
-Register the underlying Web Components in the browser entry when using server rendering.
-
 ```tsx
 import '@umstack/core/css'
-import '@umstack/web'
 import { Button } from '@umstack/react'
 
 export function Example() {

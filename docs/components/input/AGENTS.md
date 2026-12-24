@@ -4,7 +4,7 @@
 
 Follow the [workspace instructions](../../../AGENTS.md), the linked adapter instructions, and the [accessibility contracts](../accessibility.md). Read the component source before changing its props, styling, or behavior.
 
-Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description. React Input wraps the registered Web Component.
+Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description.
 
 ## Web Components
 
@@ -41,11 +41,8 @@ export function Example(handle: Handle) {
 
 [adapter instructions](../../../packages/react/AGENTS.md) · [Input source](../../../packages/react/src/input.tsx).
 
-Register the underlying Web Components in the browser entry when using server rendering.
-
 ```tsx
 import '@umstack/core/css'
-import '@umstack/web'
 import { Input } from '@umstack/react'
 
 export function Example() {

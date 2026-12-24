@@ -20,7 +20,7 @@
 | --- | --- | --- | --- | --- |
 | **Tokens, CSS Layers & Theme** | `packages/core/src/css/theme.css:29-305`, `packages/core/src/css/index.css:1-67`, `packages/core/src/css/a11y.css:1-72`, `packages/core/src/css/animations.css:29-411`, `packages/core/src/css/preflight.css:12-275`, `packages/core/src/css/select.css:439-470`, `packages/core/src/css/accordion.css:165-188` | `@umstack/core/css` (67 aggregated files), `./css/preflight` (opt-in), `./css/a11y`, 64 component `./css/*` subpaths; `--um-*` full HSL colors; `data-theme`/`.light`/`.dark`; NextUI v2 + UMSystem recipes | [tokens-and-styling.md](tokens-and-styling.md) · [modern-css](../decisions/2026-11-13-modern-css.md), [mobile](../decisions/2026-11-13-mobile-components.md), [select-touch](../decisions/2026-11-27-select-touch-sizing.md), [solid2-nextui](../decisions/2026-11-21-solid2-nextui-visuals.md) | All 7 UI adapters, `playground`, `umsystem-ui` visual parity |
 | **Core Controllers, State & A11y** | `packages/core/src/dialog.ts:46-185`, `packages/core/src/collection.ts:25-315`, `packages/core/src/autocomplete.ts:56-278`, `packages/core/src/checkbox-group.ts:46-98`, `packages/core/src/native-select.ts:15-91`, `packages/core/src/date-field.ts:40-274`, `packages/core/src/calendar.ts:35-180`, `packages/core/src/search-input.ts:44-177`, `packages/core/src/copy-button.ts:13-95`, `packages/core/src/toast-timer.ts:2-54`, `packages/core/src/upload.ts:9-147`, `packages/core/src/a11y.ts:9-59`, `packages/core/src/media-query.ts:1-26` | Zero-framework state/controllers (`@internationalized/date` sole runtime dep); sync DOM & form state before callbacks; `AbortSignal`/cleanup teardown; `mergeAriaIds`, `syncAriaAttributes`, `describeTooltipTrigger`, `createMediaQuery`; hook primitives `Debouncer`, `bindHotkey`, `observeInteractOutside`, `observeElementSize`, `Announcer` | [core-controllers-and-a11y.md](core-controllers-and-a11y.md) · [native-html](../decisions/2026-11-13-native-html.md), [a11y](../decisions/2026-11-13-component-accessibility.md), [dialogs](../decisions/2026-11-21-cross-adapter-dialogs.md), [parity-fixes](../decisions/2026-12-02-adapter-parity-fixes.md), [media-query](../decisions/2026-11-22-media-query-hooks.md) | `@umstack/{web,remix,react,vue,svelte,solid,angular}` |
-| **Multi-Framework Adapter Matrix** | `packages/web/src/register.ts:60-187`, `packages/remix/src/dialog.ts:26-65`, `packages/react/src/button.tsx:61-89`, `packages/react/src/merge-refs.ts:11-27`, `packages/solid/src/button.tsx:94-125`, `packages/angular/src/input.component.ts:15-102`, `packages/vue/src/dialog-binding.ts:9-76`, `packages/svelte/src/dialog.svelte.ts:16-35` | 7 UI adapters: `web` (112 `um-*`), `svelte`/`angular` (112 each), `remix` (100, `@remix-run/component`), `vue`/`solid` (97 each), `react` (95); React/Solid/Angular wrap `<um-button>` & `<um-input>`; framework media-query hooks (`use*` / Angular `inject*`) | [framework-adapters.md](framework-adapters.md) · [framework-support](../decisions/2026-11-13-framework-support.md), [remix-1.2](../decisions/2026-11-13-remix-1.2.md), [app-adapters](../decisions/2026-11-13-shared-application-adapters.md), [react-ref](../decisions/2026-11-20-react-ref-cleanup.md), [angular-meta](../decisions/2026-11-27-angular-package-metadata.md) | Apps on Web, Remix 3, React 19, Vue 3.5, Svelte 5, Solid 2, Angular 22 |
+| **Multi-Framework Adapter Matrix** | `packages/web/src/register.ts:60-187`, `packages/remix/src/dialog.ts:26-65`, `packages/react/src/button.tsx`, `packages/react/src/merge-refs.ts:11-27`, `packages/solid/src/button.tsx`, `packages/angular/src/input.component.ts`, `packages/vue/src/dialog-binding.ts:9-76`, `packages/svelte/src/dialog.svelte.ts:16-35` | 7 UI adapters: `web` (112 `um-*`), `svelte`/`angular` (112 each), `remix` (100, `@remix-run/component`), `vue`/`solid` (97 each), `react` (95); every framework adapter renders native HTML; framework media-query hooks (`use*` / Angular `inject*`) | [framework-adapters.md](framework-adapters.md) · [framework-support](../decisions/2026-11-13-framework-support.md), [remix-1.2](../decisions/2026-11-13-remix-1.2.md), [app-adapters](../decisions/2026-11-13-shared-application-adapters.md), [react-ref](../decisions/2026-11-20-react-ref-cleanup.md), [angular-meta](../decisions/2026-11-27-angular-package-metadata.md) | Apps on Web, Remix 3, React 19, Vue 3.5, Svelte 5, Solid 2, Angular 22 |
 | **Build, Exports, CI & Distribution** | `scripts/check-package-exports.mjs:6-24`, `scripts/check-release.mjs:9-26`, `scripts/prepare-nightly.mjs:11-87`, `scripts/generate-component-guides.mjs:19-120`, `packages/mcp/src/server.ts:16-159`, `packages/mcp/scripts/generate-catalog.ts:19-112`, `packages/cli/src/index.ts:31-103`, `.github/actions/verify/action.yml:1-40` | 1053 entry-file checks; lockstep `v*` SemVer & daily `@nightly` publishing; `ngc` partial Angular builds; `svelte-package`; `vue-tsc`; read-only MCP stdio catalog (`stderrLogger`) + `skills/`; Remix-only `@umstack/cli` (`counter`, `toggle`) | [build-exports-and-distribution.md](build-exports-and-distribution.md) · [ci-release](../decisions/2026-11-13-shared-ci-and-release-validation.md), [nightly](../decisions/2026-11-13-nightly-builds.md), [mcp-skills](../decisions/2026-11-13-distributable-mcp-and-skills.md), [entry-files](../decisions/2026-12-02-verify-package-entry-files.md), [deps-refresh](../decisions/2026-12-13-dependency-refresh.md) | npm (`latest`/`next`/`nightly`), coding agents via `@umstack/mcp` + `skills/` |
 | **Chat-Mined Owner Rulings** | `packages/core/src/css/theme.css:1-305`, `packages/angular/tsconfig.build.json:8-11`, `packages/core/src/media-query.ts:1-26`, `scripts/check-release.mjs:9-26` | 13 durable rulings (`CHAT-01`..`CHAT-13`) from 1-year T3 + Claude/Codex + 24h delta chats: NextUI v2 styles vs v3 scope, native HTML first, shared app components priority, Solid 2 / Remix 3 baselines, Angular partial metadata, idiomatic hooks, distributable MCP, Rust/Leptos gap | [chat-logic.md](chat-logic.md) · [framework-support](../decisions/2026-11-13-framework-support.md), [solid2-nextui](../decisions/2026-11-21-solid2-nextui-visuals.md), [angular-meta](../decisions/2026-11-27-angular-package-metadata.md) | All maintainers & coding agents working across `library` and UMStack consumers |
 
@@ -49,7 +49,7 @@ flowchart TD
   web["@umstack/web (112 um-* Light-DOM Custom Elements)"]
   remix["@umstack/remix (112 Native Remix 3 Components)"]
   nativeAdapters["Native SFC/Runes Adapters (@umstack/vue, @umstack/svelte)"]
-  mixedAdapters["Mixed Native + um-* Adapters (@umstack/react, @umstack/solid, @umstack/angular)"]
+  moreNativeAdapters["Native Adapters (@umstack/react, @umstack/solid, @umstack/angular)"]
   playground["playground (Multi-Framework Vite Demos & Registry)"]
   cli["@umstack/cli (Remix counter/toggle Templates)"]
   exportsCheck["Export & Guide Gates (check-package-exports, generate-component-guides)"]
@@ -60,26 +60,25 @@ flowchart TD
   tokens --> web
   tokens --> remix
   tokens --> nativeAdapters
-  tokens --> mixedAdapters
+  tokens --> moreNativeAdapters
   controllers --> web
   controllers --> remix
   controllers --> nativeAdapters
-  controllers --> mixedAdapters
-  web -. "Runtime registration needed for Button/Input wrappers" .-> mixedAdapters
+  controllers --> moreNativeAdapters
   web --> playground
   remix --> playground
   nativeAdapters --> playground
-  mixedAdapters --> playground
+  moreNativeAdapters --> playground
   remix -. "Static source & barrel discovery" .-> mcp
   web -. "Static source & barrel discovery" .-> mcp
   nativeAdapters -. "Static source & barrel discovery" .-> mcp
-  mixedAdapters -. "Static source & barrel discovery" .-> mcp
+  moreNativeAdapters -. "Static source & barrel discovery" .-> mcp
   playground -. "Catalog metadata (registry.ts)" .-> mcp
   tokens --> exportsCheck
   web --> exportsCheck
   remix --> exportsCheck
   nativeAdapters --> exportsCheck
-  mixedAdapters --> exportsCheck
+  moreNativeAdapters --> exportsCheck
   cli --> exportsCheck
   mcp --> exportsCheck
   exportsCheck --> verifyGate
@@ -127,15 +126,9 @@ flowchart TD
    render closure reading `handle.props`, update local state with `handle.update()`, and bind
    `mix={[on(...)]}`/`ref(...)`. Never import `react`/`react-dom`. `tsconfig.base.json:6-7` sets
    `jsxImportSource: "@remix-run/component"`, so non-Remix packages must override it.
-8. **Legacy Custom Element wrappers require client registration & strict boolean
-   serialization:** Only `Button` and `Input` in React (`packages/react/src/button.tsx:61`,
-   `packages/react/src/input.tsx:111`), Solid (`packages/solid/src/button.tsx:98`,
-   `packages/solid/src/input.tsx:114`), and Angular
-   (`packages/angular/src/button.component.ts:8`, `packages/angular/src/input.component.ts:18`
-   via `CUSTOM_ELEMENTS_SCHEMA`) still wrap `um-*` tags. Those adapters never register `um-*`
-   elements; consumers must import `@umstack/web`. Omit false booleans (`val || undefined` in
-   JSX; `flag() ? '' : null` in Angular), preserving Input's `noClear() ? 'false' : null`
-   exception (`packages/angular/src/input.component.ts:37-40`).
+8. **Framework adapters are native:** no adapter wraps `um-*` tags or needs `@umstack/web` at
+   runtime (`docs/decisions/2026-12-24-react-native-button-and-input.md`). Where
+   `ButtonGroup` accepts `disabled`, it disables every button in it; a child cannot opt out.
 9. **Accessible naming, merged descriptions & high-contrast baseline:** `syncAriaAttributes`
    (`packages/core/src/a11y.ts:18-33`) forwards host `aria-*` onto semantic controls while
    merging built-in help/errors via `mergeAriaIds` (`packages/core/src/a11y.ts:9-12`);

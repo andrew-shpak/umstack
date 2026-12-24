@@ -272,9 +272,9 @@
       "id": "INV-08",
       "domain": "framework-adapters",
       "category": "wrapper-contract",
-      "rule": "React, Solid, and Angular Button/Input still wrap um-* Custom Elements without registering them; consumers must load @umstack/web, and wrappers must omit false booleans (val || undefined / flag() ? '' : null) except Angular Input's clearable='false'.",
-      "anchor": "packages/angular/src/input.component.ts:37-40",
-      "decision": "docs/decisions/2026-11-27-angular-package-metadata.md"
+      "rule": "No framework adapter wraps um-* Custom Elements or needs @umstack/web at runtime. Where ButtonGroup accepts disabled, it disables every button in it; a child cannot opt out.",
+      "anchor": "packages/react/src/button.tsx",
+      "decision": "docs/decisions/2026-12-24-react-native-button-and-input.md"
     },
     {
       "id": "INV-09",

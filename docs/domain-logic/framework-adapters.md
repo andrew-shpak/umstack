@@ -15,9 +15,9 @@ ranges verified by `pnpm peers check` ([docs/framework-support.md](../framework-
 | `@umstack/remix` | `@remix-run/component ^1.4.0` | **112** | 66 (135 targets) | 100% native HTML (`Handle<Props>`) | **0** | `packages/remix/src/dialog.ts:26-65` (`createDialogBinding`) | `useMediaQuery(handle, q)`, `useReducedMotion(handle)` (`packages/remix/src/media-query.ts:7-25`) |
 | `@umstack/vue` | `vue ^3.5.47` | **112** | 66 (135 targets) | 100% native HTML SFCs (`<script setup>`) | **0** | `packages/vue/src/dialog-binding.ts:9-76` | `useMediaQuery`, `useReducedMotion` (`packages/vue/src/media-query.ts:6-18`) |
 | `@umstack/svelte` | `svelte ^5.61.0` | **112** | 66 (160 targets, `svelte` cond.) | 100% native HTML Svelte 5 runes | **0** | `packages/svelte/src/dialog.svelte.ts:16-35` (`attachDialog`) | `useMediaQuery`, `useReducedMotion` (`Readable<boolean>`; `packages/svelte/src/media-query.ts:7-15`) |
-| `@umstack/solid` | `solid-js ^2.0.5`, `@solidjs/web ^2.0.5` | **112** | 66 (135 targets) | Native Solid 2 + 2 legacy wrappers | **2:** `button.tsx`, `input.tsx` | `packages/solid/src/dialog.tsx:24-76` (`bindDialog`) | `useMediaQuery`, `useReducedMotion` (`packages/solid/src/media-query.ts:5-13`) |
-| `@umstack/react` | `react ^19.3.1`, `react-dom ^19.3.1` | **112** | 66 (135 targets) | Native React 19 + 2 legacy wrappers | **2:** `button.tsx`, `input.tsx` | `packages/react/src/dialog.ts:26-80` (`useDialog`) | `useMediaQuery`, `useReducedMotion` (`useSyncExternalStore`; `packages/react/src/media-query.ts:5-12`) |
-| `@umstack/angular` | `@angular/core ^22.3.3`, `@angular/common ^22.3.3` | **112** | 67 (137 targets) | Standalone signal components + 2 legacy wrappers | **2:** `button.component.ts`, `input.component.ts` | `packages/angular/src/dialog-binding.ts:8-30` (`bindDialog`) | `injectMediaQuery`, `injectReducedMotion` (`Signal<boolean>`; `packages/angular/src/media-query.ts:6-17`) |
+| `@umstack/solid` | `solid-js ^2.0.5`, `@solidjs/web ^2.0.5` | **112** | 66 (135 targets) | Native Solid 2 | None | `packages/solid/src/dialog.tsx:24-76` (`bindDialog`) | `useMediaQuery`, `useReducedMotion` (`packages/solid/src/media-query.ts:5-13`) |
+| `@umstack/react` | `react ^19.3.1`, `react-dom ^19.3.1` | **112** | 66 (135 targets) | Native React 19 | None | `packages/react/src/dialog.ts:26-80` (`useDialog`) | `useMediaQuery`, `useReducedMotion` (`useSyncExternalStore`; `packages/react/src/media-query.ts:5-12`) |
+| `@umstack/angular` | `@angular/core ^22.3.3`, `@angular/common ^22.3.3` | **112** | 67 (137 targets) | Standalone signal components | None | `packages/angular/src/dialog-binding.ts:8-30` (`bindDialog`) | `injectMediaQuery`, `injectReducedMotion` (`Signal<boolean>`; `packages/angular/src/media-query.ts:6-17`) |
 
 ## Component Family & Subpath Asymmetry
 
@@ -82,10 +82,8 @@ and historical AlertDialog dismissal defaults
   cleanup function that clears the internal ref and runs any consumer callback ref's returned
   cleanup (or calls `ref(null)`), fixing dropped cleanups across 12 components
   ([2026-11-20-react-ref-cleanup.md](../decisions/2026-11-20-react-ref-cleanup.md)).
-- `Button`/`ButtonGroup` (`packages/react/src/button.tsx:61,112`) and `Input`
-  (`packages/react/src/input.tsx:111`) still render
-  `<um-button>`/`<um-button-group>`/`<um-input>` and pass `prop || undefined` for boolean
-  attributes; `@umstack/react` does not register those tags at runtime.
+- `Button`, `ButtonGroup` and `Input` render native HTML; `setNativeValue`
+  (`packages/react/src/native-value.ts`) updates a field so React reports the change once.
 - `useMediaQuery` uses `useSyncExternalStore` and reacts to dynamic `query` changes
   (`packages/react/src/media-query.ts:5-9`) — the only adapter whose `query` argument is
   reactive after mount.
@@ -112,8 +110,8 @@ and historical AlertDialog dismissal defaults
   [2026-12-13-dependency-refresh.md](../decisions/2026-12-13-dependency-refresh.md)), and
   `callHandler` (`packages/solid/src/events.ts:4-7`) to support Solid's `[handler, data]` event
   tuples.
-- `Button` (`packages/solid/src/button.tsx:98`) and `Input` (`packages/solid/src/input.tsx:114`)
-  still wrap `um-*` tags without registering them.
+- `Input` (`packages/solid/src/input.tsx`) reconciles a controlled value after the owner's update
+  is flushed, so an accepted edit keeps the caret.
 
 ### `@umstack/angular` (Angular 22)
 - All 112 components are standalone signal components (`input`, `model`, `output`, `viewChild`,
@@ -122,12 +120,9 @@ and historical AlertDialog dismissal defaults
   from `package.json` `exports` (`packages/angular/vite.config.ts:5-8`), with declarations
   copied from `.angular-build/`
   ([2026-11-27-angular-package-metadata.md](../decisions/2026-11-27-angular-package-metadata.md)).
-- Only `UmButton`/`UmButtonGroup` (`selectors: um-btn`, `um-btn-group`;
-  `packages/angular/src/button.component.ts:6-8`) and `UmInput` (`selector: um-inp`;
-  `packages/angular/src/input.component.ts:16-18`) use `CUSTOM_ELEMENTS_SCHEMA` to wrap `um-*`
-  elements. Presence booleans bind `flag() ? '' : null`; `UmInput` preserves
-  `[attr.clearable]="noClear() ? 'false' : null"`
-  (`packages/angular/src/input.component.ts:37-40`). `UmUser`
+- No component uses `CUSTOM_ELEMENTS_SCHEMA`; `um-btn`, `um-btn-group` and `um-inp` render native
+  controls inside `display: contents` hosts, which shared CSS such as `.btn-group` must allow for.
+  `UmUser`
   (`packages/angular/src/user.component.ts:14,21`) renders the native Angular `UmAvatar`, not a
   Web Component.
 - Angular tests (`packages/angular/package.json:278`) exercise the built `dist/` package —

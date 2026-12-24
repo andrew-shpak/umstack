@@ -37,7 +37,7 @@ For Remix 3, load the companion `umstack-remix` skill. Never introduce React imp
 
 Import `@umstack/core/css` once from the app's global style entry for a straightforward setup. For a selective stylesheet setup, use exported component CSS paths plus the theme and any required animation or supporting styles; inspect component imports to discover those dependencies. Avoid internal `dist` paths.
 
-Native-element adapters use shared classes and `data-*` attributes without registering Web Components. Some adapters still contain Custom Element wrappers, so inspect the selected component before deciding whether registration is needed. Keep `@umstack/web` registration in browser-only code when that package is selected.
+Framework adapters render native HTML with shared classes and `data-*` attributes; they do not need Web Component registration. Keep `@umstack/web` registration in browser-only code when that package is selected.
 
 Read [references/styling.md](references/styling.md) for themes, cascade layers, and selective styles. Read [references/web-components.md](references/web-components.md) before wiring `um-*` elements.
 

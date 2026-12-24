@@ -10,7 +10,7 @@ Build on the HTML element that supplies the behavior whenever the public contrac
 
 | Component families | Native foundation and review result |
 | --- | --- |
-| Button, ButtonGroup | `button` for actions, `a` for links; a grouping container is appropriate. React/Solid/Angular wrappers delegate to Web controls. |
+| Button, ButtonGroup | `button` for actions, `a` for links; a grouping container is appropriate. Every adapter renders these controls directly. |
 | Input, SearchInput, Textarea, NumberInput | `input` / `textarea`; preserve native names, labels, validity and disabled behavior. Number steppers use buttons. |
 | Checkbox, CheckboxGroup, Radio, RadioGroup, Switch | Native checkbox/radio inputs; `fieldset`/`legend` for CheckboxGroup. Radio/Switch containers provide grouping and styling. |
 | Slider | `input type="range"`; do not replace its native keyboard behavior with an ARIA slider. |
@@ -41,7 +41,7 @@ Build on the HTML element that supplies the behavior whenever the public contrac
 | Alert, Toast, ToastRegion | Status/alert semantics on containers, with native dismiss buttons; HTML has no matching notification control. |
 | Badge, Chip, EmptyState, ScrollShadow, Skeleton, Spacer, Spinner | Presentation/status containers; native dismiss buttons where applicable. There is no more specific HTML control to substitute. |
 
-Not every family is exported by every adapter. Wrapper adapters retain their existing Web Component registration requirements; this review does not claim they are independently registered at runtime.
+Not every family is exported by every adapter. Framework adapters do not need `@umstack/web` or custom-element registration.
 
 ## Changed contracts
 
