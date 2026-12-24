@@ -1,7 +1,15 @@
 import '@umstack/core/css/radio'
 import { cls } from '@umstack/core'
 import type { SemanticColor, Size, Orientation } from '@umstack/core'
-import { createContext, useContext, type ReactNode, type Ref, type ChangeEvent } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useId,
+  type ChangeEvent,
+  type ReactNode,
+  type Ref,
+} from 'react'
 
 interface RadioGroupContextValue {
   name?: string
@@ -31,6 +39,7 @@ export interface RadioGroupProps {
   className?: string
   ref?: Ref<HTMLDivElement>
   onChange?: (e: ChangeEvent<HTMLInputElement>) => void
+  onValueChange?: (value: string) => void
   children?: ReactNode
 }
 
@@ -49,16 +58,40 @@ export function RadioGroup({
   className,
   ref,
   onChange,
+  onValueChange,
   children,
 }: RadioGroupProps) {
+  const generatedName = useId()
+  const resolvedName = name ?? generatedName
+
+  const handleChange = useCallback(
+    (e: ChangeEvent<HTMLInputElement>) => {
+      onChange?.(e)
+      if (e.target.checked) onValueChange?.(e.target.value)
+    },
+    [onChange, onValueChange],
+  )
+
   return (
     <RadioGroupContext
-      value={{ name, value, defaultValue, color, size, disabled, required, onChange }}
+      value={{
+        name: resolvedName,
+        value,
+        defaultValue,
+        color,
+        size,
+        disabled,
+        required,
+        onChange: handleChange,
+      }}
     >
       <div
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
         aria-describedby={ariaDescribedby}
+        aria-orientation={orientation === 'horizontal' ? 'horizontal' : 'vertical'}
+        aria-disabled={disabled ? 'true' : undefined}
+        aria-required={required ? 'true' : undefined}
         ref={ref}
         className={cls('radio-group', className)}
         role="radiogroup"
@@ -86,9 +119,9 @@ export interface RadioProps {
 }
 
 export function Radio({
-    'aria-label': ariaLabel,
-    'aria-labelledby': ariaLabelledby,
-    'aria-describedby': ariaDescribedby,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
   value,
   color,
   size,

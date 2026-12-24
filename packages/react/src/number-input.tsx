@@ -7,7 +7,17 @@ import type {
   Radius,
   LabelPlacement,
 } from '@umstack/core'
-import { useId, useRef, useCallback, type ReactNode, type Ref, type ChangeEvent } from 'react'
+import {
+  useId,
+  useRef,
+  useCallback,
+  type ReactNode,
+  type Ref,
+  type ChangeEvent,
+  type KeyboardEvent,
+  type KeyboardEventHandler,
+} from 'react'
+import { setNativeValue } from './native-value.js'
 
 export interface NumberInputProps {
   'aria-label'?: string
@@ -38,6 +48,7 @@ export interface NumberInputProps {
   startContent?: ReactNode
   endContent?: ReactNode
   onValueChange?: (value: string) => void
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>
 }
 
 export function NumberInput({
@@ -69,6 +80,7 @@ export function NumberInput({
   startContent,
   endContent,
   onValueChange,
+  onKeyDown,
 }: NumberInputProps) {
   const fieldId = useId()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -88,18 +100,22 @@ export function NumberInput({
       if (!input || input.disabled || input.readOnly) return
 
       const nextValue = stepNumberValue(input.value, direction, { step, min, max })
-
-      // The native setter lets React's change tracking see the new value, so the
-      // dispatched input event reaches onChange, which reports it once.
-      const nativeSetter = Object.getOwnPropertyDescriptor(
-        HTMLInputElement.prototype,
-        'value',
-      )?.set
-      nativeSetter?.call(input, nextValue)
-      input.dispatchEvent(new Event('input', { bubbles: true }))
+      setNativeValue(input, nextValue)
       input.focus()
     },
     [step, min, max],
+  )
+
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLInputElement>) => {
+      onKeyDown?.(e)
+      if (e.defaultPrevented) return
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
+      if (disabled || readOnly) return
+      e.preventDefault()
+      handleStep(e.key === 'ArrowUp' ? 1 : -1)
+    },
+    [onKeyDown, disabled, readOnly, handleStep],
   )
 
   const wrapperDataAttrs: Record<string, string | undefined> = {
@@ -180,6 +196,7 @@ export function NumberInput({
             max={max}
             step={step}
             onChange={handleChange}
+            onKeyDown={handleKeyDown}
           />
           {endContent}
           {!hideStepper && !readOnly && (

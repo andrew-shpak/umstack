@@ -35,3 +35,42 @@ it('keeps the value decimals and steps from zero instead of jumping to min', () 
   expect(input.value).toBe('-1')
   expect(change.mock.calls).toEqual([['2.25'], ['-1']])
 })
+
+it('steps on ArrowUp and ArrowDown unless disabled, readOnly, or prevented by caller', () => {
+  const change = vi.fn()
+  const { input } = mount({ defaultValue: '5', min: 0, max: 10, step: 2, onValueChange: change })
+
+  const up = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true })
+  flushSync(() => input.dispatchEvent(up))
+  expect(up.defaultPrevented).toBe(true)
+  expect(input.value).toBe('7')
+
+  const down = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true })
+  flushSync(() => input.dispatchEvent(down))
+  expect(down.defaultPrevented).toBe(true)
+  expect(input.value).toBe('5')
+  expect(change.mock.calls).toEqual([['7'], ['5']])
+
+  for (const state of [{ disabled: true }, { readOnly: true }]) {
+    cleanup()
+    change.mockClear()
+    const locked = mount({ defaultValue: '5', onValueChange: change, ...state })
+    const event = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true })
+    flushSync(() => locked.input.dispatchEvent(event))
+    expect(locked.input.value).toBe('5')
+    expect(change).not.toHaveBeenCalled()
+  }
+
+  cleanup()
+  change.mockClear()
+  const prevented = mount({
+    defaultValue: '5',
+    onValueChange: change,
+    onKeyDown: (e) => e.preventDefault(),
+  })
+  const blocked = new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true })
+  flushSync(() => prevented.input.dispatchEvent(blocked))
+  expect(blocked.defaultPrevented).toBe(true)
+  expect(prevented.input.value).toBe('5')
+  expect(change).not.toHaveBeenCalled()
+})

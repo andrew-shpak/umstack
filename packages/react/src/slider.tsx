@@ -1,7 +1,17 @@
 import '@umstack/core/css/slider'
 import { cls, mergeAriaIds, progressPercent } from '@umstack/core'
 import type { SemanticColor, Size } from '@umstack/core'
-import { useId, useState, useCallback, type Ref, type ChangeEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type CSSProperties,
+  type Ref,
+} from 'react'
+import { observeFormReset } from './form-reset.js'
 
 export interface SliderProps {
   'aria-label'?: string
@@ -43,12 +53,34 @@ export function Slider({
   onChange,
 }: SliderProps) {
   const fieldId = useId()
-  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? min)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const initialDefaultRef = useRef(defaultValue ?? min)
+  const [uncontrolledValue, setUncontrolledValue] = useState(initialDefaultRef.current)
   const isControlled = controlledValue !== undefined
   const currentValue = isControlled ? controlledValue : uncontrolledValue
 
   const resolvedValue = Math.min(max, Math.max(min, currentValue))
   const pct = progressPercent(resolvedValue, min, max)
+
+  const latestRef = useRef({ isControlled, resolvedValue, min, max })
+  latestRef.current = { isControlled, resolvedValue, min, max }
+
+  useEffect(() => {
+    const form = inputRef.current?.form
+    if (!form) return
+    return observeFormReset(form, () => {
+      const latest = latestRef.current
+      if (latest.isControlled) {
+        if (inputRef.current) inputRef.current.value = String(latest.resolvedValue)
+        return
+      }
+      const resetValue = initialDefaultRef.current
+      setUncontrolledValue(resetValue)
+      if (inputRef.current) {
+        inputRef.current.value = String(Math.min(latest.max, Math.max(latest.min, resetValue)))
+      }
+    })
+  }, [])
 
   const handleChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
@@ -76,6 +108,7 @@ export function Slider({
         </div>
       )}
       <input
+        ref={inputRef}
         id={fieldId}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
@@ -88,7 +121,7 @@ export function Slider({
         max={max}
         step={step}
         disabled={disabled}
-        style={{ '--slider-percent': `${pct}%` } as React.CSSProperties}
+        style={{ '--slider-percent': `${pct}%` } as CSSProperties}
         onChange={handleChange}
       />
     </div>
