@@ -2,7 +2,7 @@
   "project": "library",
   "verifiedHead": "d2494ac",
   "verifiedDate": "2026-12-22",
-  "role": "Multi-framework UMStack UI component system (@umstack/*), light-DOM Web Components, layered CSS design tokens, Remix starter CLI (library-cli), read-only MCP catalog server (@umstack/mcp), portable consumer skills, and interactive playground.",
+  "role": "Multi-framework UMStack UI component system (@umstack/*), light-DOM Web Components, layered CSS design tokens, Remix starter CLI (@umstack/cli), read-only MCP catalog server (@umstack/mcp), portable consumer skills, and interactive playground.",
   "stack": "lib-ts",
   "domains": [
     {
@@ -166,7 +166,7 @@
       "name": "Build, Exports, CI & Distribution",
       "sheet": "docs/domain-logic/build-exports-and-distribution.md",
       "packages": [
-        "library-cli",
+        "@umstack/cli",
         "@umstack/mcp",
         "playground"
       ],
@@ -191,7 +191,7 @@
         ".github/workflows/nightly.yml:1-69"
       ],
       "exports": [
-        "library-cli (bin: library)",
+        "@umstack/cli (bin: library)",
         "@umstack/mcp (bin: umstack-mcp, dist/skills/*, createServer)",
         "1053 manifest entry targets across 10 public packages"
       ],

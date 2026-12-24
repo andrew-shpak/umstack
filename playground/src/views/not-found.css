@@ -1,0 +1,103 @@
+.not-found {
+  max-width: 54rem;
+  min-width: 0;
+}
+
+.not-found__header {
+  padding-block: 12px 28px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.not-found__eyebrow {
+  color: var(--accent);
+  font: 500 0.75rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-block-end: 10px;
+}
+
+.not-found__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+}
+
+.not-found__description {
+  margin-block-start: 10px;
+  color: var(--text-2);
+  font-size: 0.95rem;
+  max-width: 60ch;
+}
+
+.not-found__slug-wrap {
+  margin-block-start: 14px;
+}
+
+.not-found__slug {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-raised);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 22px;
+}
+
+.not-found__primary,
+.not-found__secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 10px;
+  padding-inline: 16px;
+  border-radius: 6px;
+  font: 600 0.84rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.not-found__primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg-surface);
+}
+
+.not-found__secondary {
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  color: var(--text-1);
+}
+
+.not-found__secondary:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+:is(.not-found__primary, .not-found__secondary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.not-found__suggestions {
+  margin-block-start: 28px;
+}
+
+.not-found__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}

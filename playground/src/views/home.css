@@ -1,0 +1,128 @@
+.home {
+  max-width: 72rem;
+  min-width: 0;
+}
+
+.home__stat {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.home__stat-label {
+  overflow-wrap: anywhere;
+}
+
+.home__actions button.home__action-search {
+  border-color: var(--border);
+  background: var(--bg-raised);
+  color: var(--text-1);
+}
+
+.home__actions button.home__action-search:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.home__catalog {
+  outline: none;
+}
+
+.home__catalog:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.home__category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 24px;
+}
+
+.home__category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-block: 6px;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text-2);
+  font: 500 0.8rem var(--font-body);
+  cursor: pointer;
+}
+
+.home__category-pill:hover {
+  border-color: var(--accent);
+  color: var(--text-1);
+  background: var(--bg-raised);
+}
+
+.home__category-pill.is-active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.home__category-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.home__category-pill-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
+.home__category-pill.is-active .home__category-pill-count {
+  color: var(--accent);
+}
+
+.home__category[hidden] {
+  display: none;
+}
+
+.home__card {
+  text-align: start;
+}
+
+.home__card:hover {
+  transform: none;
+}
+
+.home__card-availability {
+  margin-top: 0;
+  margin-block-start: 12px;
+  padding-top: 0;
+  padding-block-start: 9px;
+  border-top: 0;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+@media (pointer: coarse), (max-width: 768px) {
+  .home__category-pill {
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home__actions :is(a, button) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home__stat {
+    padding: 12px;
+  }
+
+  .home__stat-value {
+    font-size: 1.5rem;
+  }
+}

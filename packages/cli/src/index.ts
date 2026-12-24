@@ -122,7 +122,7 @@ Options:
   -h, --help          Show this help
 
 Examples:
-  npx library-cli add counter
-  npx library-cli add counter toggle -o src/components
-  npx library-cli list`)
+  npx @umstack/cli add counter
+  npx @umstack/cli add counter toggle -o src/components
+  npx @umstack/cli list`)
 }

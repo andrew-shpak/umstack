@@ -503,3 +503,15 @@ export const catalogUk: Readonly<Record<string, string>> = {
   "Multiple checkbox selection with shared labels, validation, and native form support.": "Множинний вибір прапорців зі спільними назвами, перевіркою та підтримкою нативних форм.",
   "Page navigation with keyboard controls, ellipsis jumps, and compact mode.": "Навігація сторінками з керуванням із клавіатури, переходами через трикрапку та компактним режимом."
 }
+
+/** Ukrainian category labels, shared by the interface and the bilingual search index. */
+export const categoryNamesUk: Readonly<Record<string, string>> = {
+  Actions: "Дії",
+  Forms: "Форми",
+  Layout: "Компонування",
+  "Data Display": "Відображення даних",
+  Feedback: "Зворотний зв’язок",
+  Navigation: "Навігація",
+  Overlay: "Накладки",
+  Hooks: "Хуки",
+}

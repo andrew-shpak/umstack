@@ -18,7 +18,7 @@ pnpm add @umstack/core@nightly @umstack/web@nightly
 
 Replace `@umstack/web` with `@umstack/remix`, `@umstack/react`, `@umstack/vue`,
 `@umstack/svelte`, `@umstack/solid`, or `@umstack/angular`, and install its declared
-framework peers. The CLI and MCP packages are available as `library-cli@nightly`
+framework peers. The CLI and MCP packages are available as `@umstack/cli@nightly`
 and `@umstack/mcp@nightly`.
 
 For reproducible installs, use the exact version from the workflow summary for

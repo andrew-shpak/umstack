@@ -4,7 +4,7 @@ const cityJson = '[{"value":"kyiv","label":"Kyiv"},{"value":"lviv","label":"Lviv
 export const examples = [
   {
     components: ['input'],
-    notes: 'Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description. React, Solid, and Angular Input wrap the registered Web Component.',
+    notes: 'Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description. React Input wraps the registered Web Component.',
     markup: '<Input type="email" autocomplete="email" label="Work email" name="email" required></Input>',
     variants: {
       remix: `<Input label="Work email" name="email" required

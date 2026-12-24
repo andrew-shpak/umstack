@@ -102,12 +102,9 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmUser source](../../../packages/angular/src/user.component.ts).
 
-Register the underlying Web Components in the browser entry when using server rendering.
-
 ```ts
 import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
 import { UmUser } from '@umstack/angular'
 
 @Component({

@@ -38,7 +38,7 @@ const en = {
   skillSource: 'Replace /absolute/path/to/umstack with the checkout path. Run one of these blocks from your application.',
   skillsPacked: 'If you installed @umstack/mcp from a matching tarball or published release, the same folders are under node_modules/@umstack/mcp/dist/skills/. Skills also work without MCP by inspecting your installed exports and declarations.',
   cli: '05 / Copy a starter with the CLI',
-  cliBody: 'The library-cli package exposes the library executable. Its current registry contains only counter and toggle Remix starters. It copies files, skips existing files, and prints peer dependencies for you to install.',
+  cliBody: 'The @umstack/cli package exposes the library executable. Its current registry contains only counter and toggle Remix starters. It copies files, skips existing files, and prints peer dependencies for you to install.',
   cliCommands: 'Build the CLI from the repository root. Run its executable from the application so the output path resolves there.',
   next: 'Next: open a component, compare its props with your adapter, then try the live demo. Preview width constrains the example container; resize the browser too when checking responsive behavior.',
 } as const
@@ -79,7 +79,7 @@ const uk: Record<keyof typeof en, string> = {
   skillSource: 'Замініть /absolute/path/to/umstack шляхом до репозиторію. Виконайте один із блоків у вашому застосунку.',
   skillsPacked: 'Якщо @umstack/mcp установлено з архіву відповідної версії чи опублікованого пакета, ті самі каталоги розташовані в node_modules/@umstack/mcp/dist/skills/. Навички працюють і без MCP, перевіряючи встановлені експорти та декларації.',
   cli: '05 / Скопіюйте початковий компонент через CLI',
-  cliBody: 'Пакет library-cli надає команду library. Зараз реєстр містить лише початкові компоненти counter і toggle для Remix. Команда копіює файли, пропускає наявні та виводить залежності для встановлення.',
+  cliBody: 'Пакет @umstack/cli надає команду library. Зараз реєстр містить лише початкові компоненти counter і toggle для Remix. Команда копіює файли, пропускає наявні та виводить залежності для встановлення.',
   cliCommands: 'Зберіть CLI в корені репозиторію. Запускайте виконуваний файл із застосунку, щоб шлях результату визначався відносно нього.',
   next: 'Далі відкрийте компонент, звірте його властивості з адаптером і спробуйте інтерактивне демо. Ширина демо обмежує контейнер прикладу; для перевірки адаптивності змінюйте також розмір браузера.',
 }
@@ -148,7 +148,7 @@ document.documentElement.dataset.theme = 'dark'
       details(t.skills, paragraph(t.skillsBody), paragraph(t.skillSource),
         el('h3', null, 'Codex'), code('mkdir -p .agents/skills\ncp -R /absolute/path/to/umstack/skills/umstack-components .agents/skills/\ncp -R /absolute/path/to/umstack/skills/umstack-remix .agents/skills/'),
         el('h3', null, 'Claude Code'), code('mkdir -p .claude/skills\ncp -R /absolute/path/to/umstack/skills/umstack-components .claude/skills/\ncp -R /absolute/path/to/umstack/skills/umstack-remix .claude/skills/'), paragraph(t.skillsPacked))),
-    section(t.cli, paragraph(t.cliBody), paragraph(t.cliCommands), code('pnpm --filter library-cli build'),
+    section(t.cli, paragraph(t.cliBody), paragraph(t.cliCommands), code('pnpm --filter @umstack/cli build'),
       code('node /absolute/path/to/umstack/packages/cli/dist/index.js list\nnode /absolute/path/to/umstack/packages/cli/dist/index.js add counter toggle -o src/components')),
     el('footer', null, paragraph(t.next), el('a', { href: '#', className: 'getting-started-link' }, t.back)),
   ))
