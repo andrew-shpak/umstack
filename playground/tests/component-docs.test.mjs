@@ -50,8 +50,13 @@ test('parseComponentGuide extracts all 7 frameworks and adapter notes from gener
   assert.equal(parsed.vue.language, 'vue')
   assert.equal(parsed.svelte.language, 'svelte')
   assert.equal(parsed.angular.language, 'ts')
-  assert.equal(parsed.react.registerWeb, true)
-  assert.equal(parsed.vue.registerWeb, false)
+  for (const id of FRAMEWORK_IDS) assert.equal(parsed[id].registerWeb, false, `${id} button must not need @umstack/web`)
+
+  // Angular's popover example deliberately uses the Web Component.
+  const popoverDoc = readFileSync(new URL('../../docs/components/popover/AGENTS.md', import.meta.url), 'utf8')
+  const popover = docs.parseComponentGuide(popoverDoc)
+  assert.equal(popover.angular.fallback, true)
+  assert.equal(popover.react.fallback, false)
 })
 
 test('every registry entry resolves to valid multi-framework docs and verified package exports', () => {
