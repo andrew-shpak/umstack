@@ -85,7 +85,12 @@ export function Input(props: InputProps) {
     }
   }
 
-  createEffect(currentValue, sync)
+  // Owners accept or reject an edit in the next flush. Restoring the field any earlier would
+  // write the stale value back first and move the caret to the end of an accepted edit.
+  const [syncRequest, setSyncRequest] = createSignal(0)
+  const requestSync = () => setSyncRequest((count) => count + 1)
+
+  createEffect(() => [currentValue(), syncRequest()] as const, ([accepted]) => sync(accepted))
 
   onSettled(() => {
     sync(currentValue())
@@ -106,7 +111,7 @@ export function Input(props: InputProps) {
     }
     if (props.value === undefined) setInternalValue(next)
     props.onValueChange?.(next)
-    sync(props.value ?? next)
+    requestSync()
   }
 
   const handleInput: JSX.EventHandler<HTMLInputElement, InputEvent> = (e) => {
@@ -146,7 +151,7 @@ export function Input(props: InputProps) {
     }
     props.onClear?.()
     props.onValueChange?.('')
-    sync(props.value ?? '')
+    requestSync()
   }
 
   return (

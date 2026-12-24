@@ -157,6 +157,30 @@ describe('Angular UmInput without @umstack/web', () => {
     expect(uncontrolledInput.value).toBe('Kyiv')
   })
 
+  it('keeps the caret in place when a controlled parent accepts an edit in the middle', async () => {
+    const text = signal('abcd')
+    class Host {
+      text = text
+    }
+    Component({
+      standalone: true,
+      imports: [UmInput],
+      template: `<um-inp label="Code" [(value)]="text" />`,
+    })(Host)
+
+    const { app, host } = await render(Host)
+    const input = host.querySelector<HTMLInputElement>('input.input')!
+    input.focus()
+    input.value = 'abXcd'
+    input.setSelectionRange(3, 3)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    app.tick()
+
+    expect(text()).toBe('abXcd')
+    expect(input.value).toBe('abXcd')
+    expect(input.selectionStart).toBe(3)
+  })
+
   it('hides clear button when empty, disabled, readonly, or noClear, and clears with focus and single callbacks', async () => {
     const submit = vi.fn((event: Event) => event.preventDefault())
     const valueChanges: string[] = []

@@ -82,6 +82,7 @@ describe('Solid Input without @umstack/web', () => {
     controlledInput.value = 'MUTATED'
     controlledInput.dispatchEvent(new Event('input', { bubbles: true }))
     expect(onControlledChange).toHaveBeenCalledExactlyOnceWith('MUTATED')
+    flush()
     expect(controlledInput.value).toBe('FIXED')
 
     // Accepted update
@@ -103,6 +104,23 @@ describe('Solid Input without @umstack/web', () => {
 
     uncontrolled.update({ description: 'Capital city' })
     expect(uncontrolledInput.value).toBe('Kyiv')
+  })
+
+  it('keeps the caret in place when a controlled parent accepts an edit in the middle', () => {
+    const container = document.createElement('div')
+    document.body.append(container)
+    const [value, setValue] = createSignal('abcd')
+    disposers.push(render(() => <Input label="Code" value={value()} onValueChange={(next) => { setValue(next) }} />, container))
+    const input = container.querySelector<HTMLInputElement>('input.input')!
+
+    input.focus()
+    input.value = 'abXcd'
+    input.setSelectionRange(3, 3)
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    flush()
+
+    expect(input.value).toBe('abXcd')
+    expect(input.selectionStart).toBe(3)
   })
 
   it('hides clear button when empty, disabled, readonly, or not clearable, and clears with focus and single callbacks', () => {
@@ -158,6 +176,7 @@ describe('Solid Input without @umstack/web', () => {
       onValueChange: controlledChange,
     })
     controlled.clearBtn()!.click()
+    flush()
     expect(controlledClear).toHaveBeenCalledOnce()
     expect(controlledChange).toHaveBeenCalledExactlyOnceWith('')
     expect(document.activeElement).toBe(controlled.input())
@@ -246,6 +265,7 @@ describe('Solid Input without @umstack/web', () => {
     input.value = 'a日'
     input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '日' }))
     expect(onValueChange).toHaveBeenCalledExactlyOnceWith('a日')
+    flush()
     // Parent rejected the committed change, so DOM restores after composition ends
     expect(input.value).toBe('a')
   })

@@ -136,6 +136,9 @@ export class UmInput {
   private readonly inputEl = viewChild.required<ElementRef<HTMLInputElement>>('inputEl')
   private readonly hasDraft = signal(false)
   private readonly internalValue = signal('')
+  // Owners accept or reject an edit during change detection. Restoring the field any earlier
+  // would write the stale value back first and move the caret to the end of an accepted edit.
+  private readonly syncRequest = signal(0)
   private initialValue = ''
   private composing = false
   private compositionDirty = false
@@ -159,6 +162,7 @@ export class UmInput {
 
     afterRenderEffect(() => {
       this.currentValue()
+      this.syncRequest()
       untracked(() => this.sync())
     })
 
@@ -196,6 +200,10 @@ export class UmInput {
     }
   }
 
+  private requestSync(): void {
+    this.syncRequest.update((count) => count + 1)
+  }
+
   private commit(next: string): void {
     if (this.disabled() || this.readonly()) {
       this.sync()
@@ -206,7 +214,7 @@ export class UmInput {
       this.internalValue.set(next)
     }
     this.valueChange.emit(next)
-    this.sync()
+    this.requestSync()
   }
 
   protected onInput(event: Event): void {
@@ -248,6 +256,6 @@ export class UmInput {
     el.focus()
     this.clear.emit()
     this.valueChange.emit('')
-    this.sync()
+    this.requestSync()
   }
 }
