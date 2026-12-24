@@ -1,98 +1,58 @@
 # umstack
 
-A multi-framework component library with a shared CSS core.
+Read [AGENTS.md](AGENTS.md) and the relevant package's `AGENTS.md` first. This file summarizes workspace structure and key gotchas for Claude Code and must stay in parity with [AGENTS.md](AGENTS.md).
 
 ## Project Structure
 
-pnpm workspace monorepo:
+pnpm workspace monorepo (see [docs/framework-support.md](docs/framework-support.md) for current peer baselines):
 
-- `packages/core/` — `@umstack/core`: shared types, `cls()` utility, CSS. Zero framework deps.
-- `packages/web/` — `@umstack/web`: Web Components (Custom Elements, light DOM). Depends on core.
-- `packages/react/` — `@umstack/react`: React 19 adapter (native HTML, ref as prop)
-- `packages/vue/` — `@umstack/vue`: Vue 3.5+ adapter (SFCs, defineModel, script setup)
-- `packages/angular/` — `@umstack/angular`: Angular 19 adapter (standalone, signal inputs)
-- `packages/solid/` — `@umstack/solid`: SolidJS 1.9+ adapter (splitProps, no destructuring)
-- `packages/remix/` — `@umstack/remix`: Remix 3 adapter (two-tier handle pattern)
-- `packages/svelte/` — `@umstack/svelte`: Svelte 5 adapter (runes, $bindable, $effect)
-- `packages/cli/` — CLI tool for adding components
-- `playground/` — docs site using `@umstack/web` with framework code selector
+- `packages/core/` — `@umstack/core`: shared types, CSS, theme tokens, and framework-independent state/controllers (`@internationalized/date` runtime dep; zero framework deps)
+- `packages/web/` — `@umstack/web`: light-DOM Web Components (`um-*` custom elements)
+- `packages/react/` — `@umstack/react`: React 19 adapter (mixed native HTML and `um-*` wrappers; check [packages/react/AGENTS.md](packages/react/AGENTS.md))
+- `packages/vue/` — `@umstack/vue`: Vue 3.5+ adapter (native HTML SFCs, `<script setup>`)
+- `packages/angular/` — `@umstack/angular`: Angular 22 adapter (standalone signal components; mixed native HTML and `um-*` wrappers; `@angular/core` + `@angular/common` peers)
+- `packages/solid/` — `@umstack/solid`: Solid 2 adapter (`solid-js` + `@solidjs/web`, `omit` rather than `splitProps`; mixed native HTML and `um-*` wrappers)
+- `packages/remix/` — `@umstack/remix`: Remix 3 adapter (`@remix-run/component` `Handle<Props>`, zero-arg render closure, `mix={[on(...)]}`, `ref(...)`; never import React)
+- `packages/svelte/` — `@umstack/svelte`: Svelte 5 adapter (native HTML, runes, `$bindable`, `$effect`)
+- `packages/cli/` — `library-cli`: copies the Remix `counter` and `toggle` starter templates
+- `packages/mcp/` — `@umstack/mcp`: read-only MCP server and bundled component catalog ([packages/mcp/README.md](packages/mcp/README.md))
+- `skills/` — distributable consumer skills (`umstack-components`, `umstack-remix`)
+- `playground/` — interactive catalog and multi-framework demos (`pnpm dev`, port 3000)
 
-## Architecture
+## Architecture & CSS Pattern
 
-- **Core** = types + CSS only (+ `cls()` utility). All CSS uses `@layer components` with `data-*` attribute selectors.
-- **Adapters render native HTML** (`<button class="btn" data-variant="solid">`) — NOT web components.
-- **Web package** is separate — Custom Elements for vanilla HTML/JS usage.
-- Adapters import `@umstack/core/css/button` etc. for CSS side-effects and types from `@umstack/core`.
+- **Core** owns shared types, CSS (`@layer components` with `data-*` selectors and `--um-*` tokens), and reusable behavior/controllers (dialogs, collections, autocomplete, dates, pagination, checkbox groups, upload, toast timer, stepper, etc.).
+- **Adapters** import `@umstack/core/css/<component>` and shared types/helpers from `@umstack/core`. Prefer native HTML controls ([docs/components/native-html.md](docs/components/native-html.md)), follow [docs/heroui-parity.md](docs/heroui-parity.md) for component scope, and match [docs/nextui-v2-styles.md](docs/nextui-v2-styles.md) for visual styles.
+- Do not assume every adapter is fully native: React, Angular, and Solid still use `um-*` custom-element wrappers for some components (such as Button and Input). Always inspect the target component and its package `AGENTS.md`.
 
-## CSS Pattern
+## Commands & Build Order
 
-Components styled via CSS classes + data-attributes:
-```css
-.btn[data-variant="solid"][data-color="primary"] { ... }
+```sh
+pnpm build                    # Build all packages + scripts/check-package-exports.mjs
+pnpm typecheck                # Build @umstack/core first, then typecheck all packages
+pnpm test                     # Run test scripts across all 11 workspace packages
+pnpm docs:components --check  # Verify generated docs/components/<slug>/AGENTS.md guides
+pnpm peers check              # Verify declared peer dependency ranges
+pnpm dev                      # Start playground dev server (port 3000)
 ```
 
-Theme via `--um-*` custom properties. Uses modern CSS: `@layer`, `color-mix()`, `@starting-style`, nesting, `:has()`.
-
-## Commands
-
-```bash
-pnpm build                    # Build core first, then all packages
-pnpm dev                      # Start playground dev server
-pnpm typecheck                # Type-check all packages
-pnpm test                     # Run unit tests (Vitest)
-pnpm test:e2e                 # Run E2E tests (Playwright)
-```
-
-## Build Order
-
-Core must build before adapters: `pnpm --filter @umstack/core build && pnpm -r ...`
-
-Core build copies individual CSS files to dist: `tsgo --emitDeclarationOnly && vite build && cp src/css/*.css dist/`
+- Build `@umstack/core` first before running targeted adapter typechecks or builds (`vite build && tsgo -p tsconfig.build.json --emitDeclarationOnly && cp src/css/*.css dist/`).
+- Build `@umstack/angular` before running `@umstack/angular` tests (they exercise `dist/`).
+- Avoid concurrent `pnpm build` / `@umstack/core` builds in a shared checkout (`packages/core/dist/` collisions). In a symlinked-`node_modules` worktree, do not run `pnpm`; call `node_modules/.bin/<tool>` directly.
+- Run `pnpm test:e2e` or browser automation **only when explicitly requested**.
 
 ## Key Gotchas
 
-- `tsconfig.base.json` has `jsxImportSource: @remix-run/component` — non-Remix packages must use their own tsconfig or override jsx settings
-- CSS is in `@layer components` which has LOWER cascade priority than unlayered styles — consuming apps must scope their button/input styles to avoid overriding library CSS
-- Web component tests need resolve aliases in vitest.config for `@umstack/core/css/*` paths
-- Remix 3's `on()` has limited `ElementEventMap` — events like click, input, keydown need `addEventListener` via `ref()` instead
-- Boolean HTML attributes: pass `value || undefined` in JSX to avoid rendering `="false"`
-- Angular 19 uses `@if`/`@for` control flow, NOT `*ngIf`/`*ngFor` (no `@angular/common` needed)
-- Vue SFCs must explicitly import `computed`, `ref`, `watch` from 'vue' in `<script setup>`
+- `tsconfig.base.json` sets `jsxImportSource: "@remix-run/component"` — non-Remix packages override JSX settings in their own `tsconfig.json` (`@solidjs/web` for Solid 2, React JSX for React).
+- Core CSS lives in `@layer components`, which has lower cascade priority than unlayered styles — consuming apps and playground resets must stay layered or scoped.
+- Remix components use `@remix-run/component` (`Handle<Props>`, reading changing props from `handle.props`, binding events via `mix={[on(...)]}` and DOM access via `ref(...)`). Never import `react`/`react-dom` or React hooks.
+- Boolean HTML attributes on custom-element wrappers: pass `value || undefined` in JSX or `condition ? '' : null` in Angular so absent booleans do not render `="false"`.
+- Vue SFCs must explicitly import `computed`, `ref`, `watch` from `vue` in `<script setup>`, and typecheck with `vue-tsc`. Svelte uses `svelte-check --tsgo --fail-on-warnings`.
+- Generated per-component guides live at `docs/components/<slug>/AGENTS.md`; edit examples in `scripts/component-examples/` and regenerate with `pnpm docs:components`.
 
-## Components (46 components + sub-components)
+## Testing, CI/CD & Workflow Rules
 
-### Form Controls
-Button, ButtonGroup, Input, Textarea, Select, Checkbox, RadioGroup+Radio, Switch, NumberInput, DatePicker, Upload, Autocomplete, InputOTP, Slider, ToggleButton+ToggleButtonGroup
-
-### Layout & Data Display
-Card+CardHeader/CardBody/CardFooter, Avatar+AvatarGroup, Badge, Chip, Table (7 sub-components), Divider, Spacer, Skeleton, Image, User, Code, Snippet, Kbd, ScrollShadow
-
-### Overlays & Navigation
-Modal+ModalHeader/ModalBody/ModalFooter, Drawer+DrawerHeader/DrawerBody/DrawerFooter, AlertDialog (6 sub-components), Popover, Tooltip, Dropdown+DropdownItem, Tabs+TabList/Tab/TabPanel, Accordion+AccordionItem, Breadcrumbs+BreadcrumbItem, Navbar (6 sub-components), Link
-
-### Feedback
-Alert, Spinner, Progress, ProgressCircle, Listbox+ListboxItem/ListboxSection, Menu+MenuItem/MenuSection/MenuDivider, Toast+ToastRegion
-
-## CI/CD
-
-- **CI** (`.github/workflows/ci.yml`): typecheck + build + test + e2e on push/PR
-- **CD** (`.github/workflows/publish.yml`): publishes all `@umstack/*` packages on `v*` tags
-
-## Dependencies
-
-- Core: zero deps
-- Adapters: `@umstack/core` as dep, framework as peer dep
-- Web: `@umstack/core` as dep
-
-## Publishing
-
-```bash
-git tag v0.1.0
-git push --tags
-```
-
-## Testing
-
-- **Web component tests** (Vitest + jsdom): `packages/web/src/__tests__/` — 416 tests across 43 files
-- **Playground** (Playwright): `e2e/` at repo root
-- Adapters: typecheck + build verification (framework-specific test utils can be added)
+- Every workspace package (plus `node --test scripts/tests/*.test.mjs`) has automated tests. Keep tests high-signal and deterministic (no duplicate/smoke-only checks or real timer sleeps; clean up DOM in `afterEach`).
+- Bug and regression fixes are **test-first** (failing test before the change, passing after) and open their report with a short **root-cause** paragraph (`file:line`, mechanism, and confirmation level).
+- **CI** (`.github/workflows/ci.yml` + `.github/actions/verify/action.yml`) runs on Node 24 and 26: frozen strict-peer install, `pnpm peers check`, `scripts/tests`, `pnpm docs:components --check`, `pnpm build`, `pnpm typecheck`, `pnpm test`, and Playwright E2E. **CD** (`.github/workflows/publish.yml`) publishes `@umstack/*` packages on `v*` tags.
+- Follow [AGENTS.md](AGENTS.md) for English replies, findings-before-dialog, Neon default agents, zsh quoting/arrays, secret and `~/.t3` boundaries, scoped dirty-tree commits, Conventional Commits (`type(scope): summary`), decision records in `docs/decisions/`, and omitting `Co-Authored-By` trailers.
