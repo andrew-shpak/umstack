@@ -4,7 +4,7 @@
 
 Follow the [workspace instructions](../../../AGENTS.md), the linked adapter instructions, and the [accessibility contracts](../accessibility.md). Read the component source before changing its props, styling, or behavior.
 
-Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description. React Input wraps the registered Web Component.
+Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description.
 
 ## Web Components
 

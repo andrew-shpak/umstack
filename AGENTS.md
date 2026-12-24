@@ -30,7 +30,7 @@ Read `docs/components/<slug>/AGENTS.md` before working on a public component. Th
 - **Remix is not React.** In `packages/remix/` and Remix examples/templates, never import `react`/`react-dom` or use React hooks. Use `@remix-run/component`, its handle lifecycle, and individual `@remix-run/*` packages rather than the `remix` meta-package. Other adapters use their own framework APIs.
 - Keep shared styling and reusable state/controller logic in `packages/core/`; preserve the CSS classes, `data-*` attributes, and `--um-*` theme properties consumed by adapters. Core must not depend on an adapter or framework runtime.
 - Prefer single-lookup `Map`/`Set` idioms (such as reading `const value = map.get(key)` once and checking `undefined`) over redundant `.has()`/`.get()` pairs or repeated linear scans.
-- Consult the target source and exports before choosing an implementation pattern. Some adapters still mix native elements with older Custom Element wrappers; do not copy a legacy pattern into a new component without checking the local guide.
+- Consult the target source and exports before choosing an implementation pattern. Framework adapters render native HTML and work without `@umstack/web`; do not wrap `um-*` elements in an adapter.
 - Keep native form behavior, controlled/uncontrolled ownership, keyboard interaction, accessible names, focus restoration, and cleanup intact when changing components.
 - Edit source, not `dist/`, `.svelte-check/`, `.svelte-kit/`, `.angular-build/`, or test/browser output. Do not reorganize flat component files merely to add guidance.
 
