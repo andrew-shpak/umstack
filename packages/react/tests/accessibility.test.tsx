@@ -5,6 +5,7 @@ import { NumberInput } from '../src/number-input.js'
 import { Textarea } from '../src/textarea.js'
 import { Slider } from '../src/slider.js'
 import { Select } from '../src/select.js'
+import { Input } from '../src/input.js'
 import { Button } from '../src/button.js'
 import { Toast } from '../src/toast.js'
 import { Autocomplete } from '../src/autocomplete.js'
@@ -16,13 +17,11 @@ import { Alert } from '../src/alert.js'
 import { Chip } from '../src/chip.js'
 import { Snippet } from '../src/snippet.js'
 import { Table, TableHeader, TableColumn } from '../src/table.js'
-import { UmButton } from '../../web/src/elements/um-button.js'
 
-customElements.define('um-button', UmButton)
 beforeEach(() => { (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true })
 afterEach(() => document.body.replaceChildren())
 
-it.each([NumberInput, Textarea, Slider, Select])('labels the native field and keeps author descriptions', async Component => {
+it.each([NumberInput, Textarea, Slider, Select, Input])('labels the native field and keeps author descriptions', async Component => {
   const container = document.createElement('div'); document.body.append(container)
   const root = createRoot(container)
   try {
@@ -34,7 +33,7 @@ it.each([NumberInput, Textarea, Slider, Select])('labels the native field and ke
   } finally { await act(() => root.unmount()) }
 })
 
-it('forwards an icon-only button name through the custom-element boundary', async () => {
+it('forwards an icon-only button name to the native button', async () => {
   const container = document.createElement('div'); document.body.append(container)
   const root = createRoot(container)
   try {
