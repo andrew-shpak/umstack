@@ -4,7 +4,7 @@
 
 Follow the [workspace instructions](../../../AGENTS.md), the linked adapter instructions, and the [accessibility contracts](../accessibility.md). Read the component source before changing its props, styling, or behavior.
 
-Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description. React, Solid, and Angular Input wrap the registered Web Component.
+Give the field a visible label and a form name. Put the expected format in the field type and keep supporting instructions in the description. React Input wraps the registered Web Component.
 
 ## Web Components
 
@@ -89,11 +89,8 @@ import { Input } from '@umstack/svelte'
 
 [adapter instructions](../../../packages/solid/AGENTS.md) · [Input source](../../../packages/solid/src/input.tsx).
 
-Register the underlying Web Components in the browser entry when using server rendering.
-
 ```tsx
 import '@umstack/core/css'
-import '@umstack/web'
 import { Input } from '@umstack/solid'
 
 export function Example() {
@@ -109,12 +106,9 @@ export function Example() {
 
 [adapter instructions](../../../packages/angular/AGENTS.md) · [UmInput source](../../../packages/angular/src/input.component.ts).
 
-Register the underlying Web Components in the browser entry when using server rendering.
-
 ```ts
 import { Component } from '@angular/core'
 import '@umstack/core/css'
-import '@umstack/web'
 import { UmInput } from '@umstack/angular'
 
 @Component({

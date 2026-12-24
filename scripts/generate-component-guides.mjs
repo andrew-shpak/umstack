@@ -38,7 +38,10 @@ async function componentEntry(id, slug, { exportName, file }) {
     exportName,
     file,
     tag,
-    registerWeb: id !== 'web' && /<um-[\w-]+\b/.test(source),
+    // Angular's own components also use `um-` selectors; only the schema opts into Custom Elements.
+    registerWeb: id === 'angular'
+      ? source.includes('CUSTOM_ELEMENTS_SCHEMA')
+      : id !== 'web' && /<um-[\w-]+\b/.test(source),
   }
 }
 
