@@ -9,6 +9,7 @@ function moduleUrl(file) {
 }
 
 const anchors = await import(moduleUrl('../src/section-anchors.ts'))
+const routing = await import(moduleUrl('../src/shell-routing.ts'))
 const nav = await import(moduleUrl('../src/component-navigation.ts'))
 const propsModel = await import(moduleUrl('../src/props-model.ts'))
 const clipboard = await import(moduleUrl('../src/clipboard.ts'))
@@ -22,21 +23,11 @@ test('section anchor slugger normalizes text and deduplicates repeated headings'
   assert.equal(next('!!!'), 'section')
 })
 
-test('deep links preserve component hash routing and isolate foreign section params', () => {
-  const href = anchors.buildSectionHref('button', 'section-props', '?foo=1')
-  assert.equal(href, '?foo=1&section=button%2Fsection-props#button')
-
-  const match = anchors.parseSectionTarget('?foo=1&section=button%2Fsection-props', 'button')
-  assert.deepEqual(match, { sectionId: 'section-props', stale: false })
-
-  const otherPage = anchors.parseSectionTarget('?section=button%2Fsection-props', 'input')
-  assert.deepEqual(otherPage, { sectionId: null, stale: true })
-
-  const malformed = anchors.parseSectionTarget('?section=no-slash', 'button')
-  assert.deepEqual(malformed, { sectionId: null, stale: true })
-
-  assert.equal(anchors.stripSectionParam('?foo=1&section=button%2Fsection-props'), '?foo=1')
-  assert.equal(anchors.stripSectionParam('?section=button%2Fsection-props'), '')
+test('section links round-trip through the shell router', () => {
+  const href = anchors.buildSectionHref('button', 'demo-адаптер')
+  assert.deepEqual(routing.parseRoute(href, slug => slug === 'button'), {
+    kind: 'component', slug: 'button', section: 'demo-адаптер',
+  })
 })
 
 test('component navigation follows sidebar category order and respects endpoints', () => {

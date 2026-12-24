@@ -223,6 +223,8 @@ function route(options: { announce?: boolean; preserveScroll?: boolean; scrollSi
     const entry = parsed.kind === 'component' ? getBySlug(parsed.slug) : undefined
 
     let targetScrollTop = preservedTop
+    // A section link applies to a new visit, not to Back/Forward, reloads or language changes.
+    let isNewVisit = false
     if (!preserveScroll) {
       const existingKey = readHistoryScrollKey()
       const scrollEntry = scrollMemory.enter(existingKey)
@@ -231,6 +233,7 @@ function route(options: { announce?: boolean; preserveScroll?: boolean; scrollSi
         writeHistoryScrollKey(scrollEntry.key)
       }
       targetScrollTop = scrollEntry.restoredTop
+      isNewVisit = !scrollEntry.isRestored
     }
 
     document.title = formatDocumentTitle(parsed, {
@@ -248,7 +251,7 @@ function route(options: { announce?: boolean; preserveScroll?: boolean; scrollSi
     } else if (parsed.kind === 'component' && entry) {
       announcedTitle = entry.name
       sidebar.setActive(entry.slug, { scroll: scrollSidebar })
-      renderComponentPage(mainEl, entry)
+      renderComponentPage(mainEl, entry, isNewVisit ? parsed.section : undefined)
     } else if (parsed.kind === 'not-found') {
       announcedTitle = `${t('notFound.title')} #${parsed.slug}`
       sidebar.setActive(null)

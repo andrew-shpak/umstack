@@ -296,7 +296,8 @@ export function buildImportSnippet(
   }
 
   if (slug === 'umsystem-workflow') {
-    return `import '@umstack/core/css'\nimport { Form, Input, Button, Tabs, Card } from '${packageName}'`
+    const names = ['Form', 'Input', 'Button', 'Tabs', 'Card'].map(name => framework === 'angular' ? `Um${name}` : name)
+    return `import '@umstack/core/css'\nimport { ${names.join(', ')} } from '${packageName}'`
   }
 
   return `import '@umstack/core/css'\nimport '${packageName}'`

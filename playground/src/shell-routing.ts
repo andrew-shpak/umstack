@@ -1,7 +1,7 @@
 export type ShellRoute =
   | { kind: 'home' }
   | { kind: 'getting-started' }
-  | { kind: 'component'; slug: string }
+  | { kind: 'component'; slug: string; section?: string }
   | { kind: 'not-found'; slug: string }
 
 export interface RouteTitleLabels {
@@ -27,11 +27,13 @@ export function parseRoute(hash: string, hasComponent: (slug: string) => boolean
   if (trimmed === 'getting-started' || trimmed.toLowerCase() === 'getting-started') {
     return { kind: 'getting-started' }
   }
-  if (hasComponent(trimmed)) return { kind: 'component', slug: trimmed }
 
-  const lower = trimmed.toLowerCase()
-  if (lower !== trimmed && hasComponent(lower)) {
-    return { kind: 'component', slug: lower }
+  // `#button/section-props` opens a section of the button page.
+  const [name = '', ...rest] = trimmed.split('/')
+  const slug = [name, name.toLowerCase()].find(hasComponent)
+  if (slug) {
+    const section = rest.join('/')
+    return section ? { kind: 'component', slug, section } : { kind: 'component', slug }
   }
 
   return { kind: 'not-found', slug: trimmed }

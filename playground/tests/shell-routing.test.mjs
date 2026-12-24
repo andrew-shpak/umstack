@@ -25,6 +25,18 @@ test('parses home, getting-started, component, and unknown hashes safely', () =>
   assert.deepEqual(routing.parseRoute('#%E0%A4%A', hasComponent), { kind: 'not-found', slug: '%E0%A4%A' })
 })
 
+test('parses a section link inside a component page', () => {
+  assert.deepEqual(routing.parseRoute('#button/section-props', hasComponent), {
+    kind: 'component', slug: 'button', section: 'section-props',
+  })
+  assert.deepEqual(routing.parseRoute(`#button/${encodeURIComponent('demo-адаптер')}`, hasComponent), {
+    kind: 'component', slug: 'button', section: 'demo-адаптер',
+  })
+  assert.deepEqual(routing.parseRoute('#missing/section-props', hasComponent), {
+    kind: 'not-found', slug: 'missing/section-props',
+  })
+})
+
 test('formats consistent document titles for every route kind', () => {
   const labels = {
     appTitle: 'umstack — Component playground',

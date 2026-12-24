@@ -19,48 +19,7 @@ export function createSectionSlugger(): (text: string, prefix?: string) => strin
   }
 }
 
-/**
- * Build a deep link that preserves `#<componentSlug>` for main.ts hash routing
- * while encoding the section target in `?section=<componentSlug>/<sectionId>`.
- */
-export function buildSectionHref(
-  componentSlug: string,
-  sectionId: string,
-  currentSearch = '',
-): string {
-  const params = new URLSearchParams(currentSearch)
-  params.set('section', `${componentSlug}/${sectionId}`)
-  const query = params.toString()
-  return `${query ? `?${query}` : ''}#${componentSlug}`
-}
-
-/**
- * Parse `?section=<slug>/<id>` for the currently active component page.
- * Flags `stale: true` when the query parameter belongs to a different component.
- */
-export function parseSectionTarget(
-  search: string,
-  componentSlug: string,
-): { sectionId: string | null; stale: boolean } {
-  const raw = new URLSearchParams(search).get('section')
-  if (!raw) return { sectionId: null, stale: false }
-
-  const slash = raw.indexOf('/')
-  if (slash === -1) return { sectionId: null, stale: true }
-
-  const targetSlug = raw.slice(0, slash)
-  const sectionId = raw.slice(slash + 1)
-  if (!sectionId || targetSlug !== componentSlug) {
-    return { sectionId: null, stale: true }
-  }
-  return { sectionId, stale: false }
-}
-
-/** Remove the `section` query parameter while keeping unrelated search parameters intact. */
-export function stripSectionParam(search: string): string {
-  const params = new URLSearchParams(search)
-  if (!params.has('section')) return search
-  params.delete('section')
-  const query = params.toString()
-  return query ? `?${query}` : ''
+/** Link to a section as `#<componentSlug>/<sectionId>`; `parseRoute` reads it back. */
+export function buildSectionHref(componentSlug: string, sectionId: string): string {
+  return `#${componentSlug}/${encodeURIComponent(sectionId)}`
 }

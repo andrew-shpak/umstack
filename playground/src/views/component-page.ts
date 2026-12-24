@@ -29,8 +29,6 @@ import {
 import {
   buildSectionHref,
   createSectionSlugger,
-  parseSectionTarget,
-  stripSectionParam,
 } from '../section-anchors'
 import './component-page.css'
 
@@ -108,7 +106,7 @@ function createSectionAnchorLink(options: {
   className?: string
 }): HTMLAnchorElement {
   let resetTimer: ReturnType<typeof setTimeout> | undefined
-  const href = buildSectionHref(options.componentSlug, options.sectionId, location.search)
+  const href = buildSectionHref(options.componentSlug, options.sectionId)
   const link = el(
     'a',
     {
@@ -120,15 +118,13 @@ function createSectionAnchorLink(options: {
           return
         }
         event.preventDefault()
-        const nextHref = buildSectionHref(options.componentSlug, options.sectionId, location.search)
-        link.href = nextHref
         try {
-          history.replaceState(null, '', nextHref)
+          history.replaceState(history.state, '', href)
         } catch {
           // Ignore history errors in restricted contexts.
         }
         options.onActivate?.()
-        const absoluteUrl = new URL(nextHref, location.href).href
+        const absoluteUrl = new URL(href, location.href).href
         const ok = await copyTextToClipboard(absoluteUrl)
         if (!link.isConnected) return
         if (resetTimer !== undefined) {
@@ -187,7 +183,7 @@ function renderPropRow(prop: PropEntry): HTMLElement {
   return el('tr', null, nameCell, typeCell, defaultCell, descCell)
 }
 
-export function renderComponentPage(container: HTMLElement, entry: ComponentEntry) {
+export function renderComponentPage(container: HTMLElement, entry: ComponentEntry, section?: string) {
   activePageCleanup?.()
   activePageCleanup = undefined
   clear(container)
@@ -290,7 +286,7 @@ export function renderComponentPage(container: HTMLElement, entry: ComponentEntr
     }
 
     const createTocLink = (item: TocItem, nested: boolean) => {
-      const href = buildSectionHref(entry.slug, item.id, location.search)
+      const href = buildSectionHref(entry.slug, item.id)
       const link = el(
         'a',
         {
@@ -301,9 +297,8 @@ export function renderComponentPage(container: HTMLElement, entry: ComponentEntr
               return
             }
             event.preventDefault()
-            const nextHref = buildSectionHref(entry.slug, item.id, location.search)
             try {
-              history.replaceState(null, '', nextHref)
+              history.replaceState(history.state, '', href)
             } catch {
               // Ignore history errors in restricted contexts.
             }
@@ -893,18 +888,10 @@ export function renderComponentPage(container: HTMLElement, entry: ComponentEntr
     updateToc()
   }
 
-  // Resolve section deep link (?section=<slug>/<id>#<slug>) without breaking main.ts hash routing
-  const deepLink = parseSectionTarget(location.search, entry.slug)
-  if (deepLink.stale) {
-    try {
-      history.replaceState(null, '', `${stripSectionParam(location.search)}${location.hash}`)
-    } catch {
-      // Ignore history errors in restricted contexts.
-    }
-  } else if (deepLink.sectionId) {
-    const targetId = deepLink.sectionId
+  if (section) {
+    // The shell focuses the page after rendering; move to the section once it has.
     queueMicrotask(() => {
-      if (!disposed) focusSection(targetId, true)
+      if (!disposed) focusSection(section, true)
     })
   }
 }
