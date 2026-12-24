@@ -122,7 +122,7 @@ export class UmButton {
   protected readonly resolvedColor = computed(() => this.color() ?? this.group?.color() ?? 'default')
   protected readonly resolvedSize = computed(() => this.size() ?? this.group?.size() ?? 'md')
   protected readonly resolvedRadius = computed(() => this.radius() ?? this.group?.radius() ?? null)
-  protected readonly resolvedDisabled = computed(() => this.disabled() ?? this.group?.disabled() ?? false)
+  protected readonly resolvedDisabled = computed(() => Boolean(this.disabled() || this.group?.disabled()))
   protected readonly inactive = computed(() => this.resolvedDisabled() || this.loading())
   protected readonly resolvedType = computed(() => this.type() ?? 'button')
   protected readonly resolvedSpinnerPlacement = computed(() => this.spinnerPlacement() ?? 'start')

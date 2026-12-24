@@ -86,7 +86,7 @@ export function Button(props: ButtonProps) {
   const color = () => props.color ?? group?.color() ?? 'default'
   const size = () => props.size ?? group?.size() ?? 'md'
   const radius = () => props.radius ?? group?.radius()
-  const isDisabled = () => props.disabled ?? group?.disabled() ?? false
+  const isDisabled = () => Boolean(props.disabled || group?.disabled())
   const inactive = () => Boolean(isDisabled() || props.loading)
   const placement = () => props.spinnerPlacement ?? 'start'
 
