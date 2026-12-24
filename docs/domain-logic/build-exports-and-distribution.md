@@ -38,7 +38,7 @@
 | `@umstack/vue` | `vue-tsc --noEmit && vite build` | `vue-tsc --noEmit -p tsconfig.test.json` | `vite-plugin-dts` |
 | `@umstack/svelte` | `svelte-package -i src -o dist` (`packages/svelte/package.json:295`) | `svelte-check --tsconfig ./tsconfig.test.json --fail-on-warnings` | `svelte-package` |
 | `@umstack/angular` | `ngc -p tsconfig.build.json && vite build && node scripts/copy-compiled-types.mjs` (`packages/angular/package.json:276`) | `tsc --noEmit` | `ngc` partial `.d.ts` copied from `.angular-build/` |
-| `library-cli` | `vite build && tsc --emitDeclarationOnly` (`packages/cli/package.json:14`) | `tsc --noEmit` | `tsc` |
+| `@umstack/cli` | `vite build && tsc --emitDeclarationOnly` (`packages/cli/package.json:14`) | `tsc --noEmit` | `tsc` |
 | `@umstack/mcp` | `vite build && tsc --emitDeclarationOnly && node --experimental-strip-types scripts/generate-catalog.ts` (`packages/mcp/package.json:24`) | `tsc -p tsconfig.check.json --noEmit` | `tsc` + consumer `NodeNext` check in `test` |
 | `playground` | `pnpm typecheck && vite build` (`playground/package.json:7`) | `tsc --noEmit && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings` | None (app bundle) |
 
@@ -72,7 +72,7 @@ All workflows share `.github/actions/setup` (SHA-pinned `actions/setup-node` +
   frozen lockfile, runs `prepare-nightly.mjs`, runs full `verify`, packs tarballs into 14-day
   artifact `umstack-nightly-<version>`, then publishes under `--tag nightly`.
 
-## Consumer Tooling: `@umstack/mcp`, `skills/`, `library-cli`, `playground`
+## Consumer Tooling: `@umstack/mcp`, `skills/`, `@umstack/cli`, `playground`
 
 ### `@umstack/mcp` + Distributable Agent Skills
 - **Static catalog build (`packages/mcp/scripts/generate-catalog.ts:19-112`):** Parses all 7
@@ -96,7 +96,7 @@ All workflows share `.github/actions/setup` (SHA-pinned `actions/setup-node` +
   must keep copied skills and the MCP snapshot aligned with their installed `@umstack/*`
   release.
 
-### `library-cli` (`packages/cli/`)
+### `@umstack/cli` (`packages/cli/`)
 - Exposes binary `library` (`packages/cli/package.json:7-8`), bundling a standalone Node ESM
   executable externalizing `node:` imports.
 - Scoped strictly to **2 Remix 3 starter templates** (`counter`, `toggle`;

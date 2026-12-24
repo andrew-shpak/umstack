@@ -14,7 +14,7 @@ pnpm workspace monorepo (see [docs/framework-support.md](docs/framework-support.
 - `packages/solid/` — `@umstack/solid`: Solid 2 adapter (`solid-js` + `@solidjs/web`, `omit` rather than `splitProps`; mixed native HTML and `um-*` wrappers)
 - `packages/remix/` — `@umstack/remix`: Remix 3 adapter (`@remix-run/component` `Handle<Props>`, zero-arg render closure, `mix={[on(...)]}`, `ref(...)`; never import React)
 - `packages/svelte/` — `@umstack/svelte`: Svelte 5 adapter (native HTML, runes, `$bindable`, `$effect`)
-- `packages/cli/` — `library-cli`: copies the Remix `counter` and `toggle` starter templates
+- `packages/cli/` — `@umstack/cli`: copies the Remix `counter` and `toggle` starter templates
 - `packages/mcp/` — `@umstack/mcp`: read-only MCP server and bundled component catalog ([packages/mcp/README.md](packages/mcp/README.md))
 - `skills/` — distributable consumer skills (`umstack-components`, `umstack-remix`)
 - `playground/` — interactive catalog and multi-framework demos (`pnpm dev`, port 3000)
