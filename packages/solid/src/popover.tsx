@@ -4,12 +4,6 @@ import type { ParentProps } from 'solid-js'
 import type { JSX } from '@solidjs/web'
 import type { PopoverPlacement } from '@umstack/core'
 
-declare module '@solidjs/web' {
-  namespace JSX {
-    interface IntrinsicElements {}
-  }
-}
-
 export interface PopoverProps extends ParentProps {
   'aria-label'?: string
   'aria-labelledby'?: string

@@ -87,7 +87,7 @@ test('help aliases print usage successfully', (t) => {
     const result = run(directory, flag)
     assert.equal(result.status, 0, result.stderr)
     assert.match(result.stdout, /add <component\.\.\.> \[-o dir\]/)
-    assert.match(result.stdout, /npx library-cli add counter/)
+    assert.match(result.stdout, /npx @umstack\/cli add counter/)
   }
   assert.deepEqual(readdirSync(directory), [])
 })

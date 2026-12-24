@@ -17,7 +17,7 @@ How the packages fit together:
    ├─ @umstack/remix, react, vue, svelte, solid, angular     one adapter per framework
    └─ playground        live catalog of all components
 @umstack/mcp       read-only component catalog for coding agents
-library-cli        copies two Remix starter templates
+@umstack/cli       copies two Remix starter templates
 ```
 
 The styles follow the look of `umsystem-ui`. Sibling web applications are possible users, but nothing

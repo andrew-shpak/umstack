@@ -1,5 +1,5 @@
 {
-  "name": "library-cli",
+  "name": "@umstack/cli",
   "version": "0.1.0",
   "description": "CLI to add library components into your Remix 3 app",
   "license": "MIT",

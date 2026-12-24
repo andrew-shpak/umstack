@@ -28,29 +28,6 @@ export interface ModalHeaderProps extends ParentProps {
 export type ModalBodyProps = ModalHeaderProps
 export type ModalFooterProps = ModalHeaderProps
 
-declare module '@solidjs/web' {
-  namespace JSX {
-    interface IntrinsicElements {
-      'um-modal': JSX.HTMLAttributes<HTMLElement> & {
-        open?: boolean | string
-        size?: string
-        radius?: string
-        placement?: string
-        shadow?: string
-        backdrop?: string
-        'scroll-behavior'?: string
-        'no-dismiss'?: boolean | string
-        'no-keyboard-dismiss'?: boolean | string
-        'hide-close-button'?: boolean | string
-        'disable-animation'?: boolean | string
-      }
-      'um-modal-header': JSX.HTMLAttributes<HTMLElement>
-      'um-modal-body': JSX.HTMLAttributes<HTMLElement>
-      'um-modal-footer': JSX.HTMLAttributes<HTMLElement>
-    }
-  }
-}
-
 export function Modal(props: ModalProps) {
   const rest = omit(props,
     ...dialogPropKeys, 'size', 'radius', 'placement', 'shadow', 'backdrop', 'scrollBehavior',

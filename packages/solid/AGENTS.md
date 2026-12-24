@@ -5,11 +5,10 @@ Applies to this package and all its components. Follow the [root guidance](../..
 ## Source map and boundaries
 
 - Component implementations and exported props live in `src/<name>.tsx`; `src/index.ts` is the public barrel.
-- This package contains both native Solid components (`checkbox.tsx`, `checkbox-group.tsx`, `modal.tsx`, `pagination.tsx`, `calendar.tsx`, `date-input.tsx`, `autocomplete.tsx`, `multi-autocomplete.tsx`, `layout.tsx`, `timeline.tsx`, `key-value.tsx`, `banner.tsx`, `floating-action.tsx`, `sidebar-nav.tsx`) and custom-element wrappers (`button.tsx`, `input.tsx`). Inspect the component before choosing an implementation pattern.
+- All components in this package are native Solid 2 implementations (including `button.tsx` and `input.tsx`); none wrap `um-*` Web Components or require `@umstack/web` registration.
 - `src/hooks.ts` exports shared interaction and media-query hooks (`useDisclosure`, `useCopy`, `useDebouncedValue`, `useHotkey`, `useInteractOutside`, `useElementSize`, `useAnnouncer`, `useMediaQuery`, `useReducedMotion`) from both the root barrel and the `./hooks` subpath.
 - `src/dialog.tsx` connects Modal, Drawer, and AlertDialog to the core native dialog controller. Keep controller setup and cleanup inside the Solid owner lifecycle.
 - Share framework-independent behavior, types, and styles through `@umstack/core`. Import the component stylesheet from `@umstack/core/css/<name>`; preserve its class names and `data-*` contract.
-- Custom-element wrappers do not establish runtime registration by rendering an `um-*` tag. Check the consuming application's Web Component registration when working on their runtime behavior.
 - `tests/` contains actual Solid rendering tests; `vitest.config.ts` resolves shared core imports to source and uses jsdom with the Solid compiler plugin.
 
 ## Component authoring
@@ -19,7 +18,7 @@ Applies to this package and all its components. Follow the [root guidance](../..
 - Use split effects to track inputs separately from DOM updates. Use `onSettled` for DOM setup and return cleanup from it. Create reactive primitives in the component scope.
 - Follow the component's controlled/default-value contract. For example, Pagination changes its internal signal only when `page` is absent; Checkbox does the same when `checked` is absent.
 - Preserve callback cancellation and update ordering. Use `src/events.ts`'s `callHandler` where a public event accepts Solid's function-or-tuple `JSX.EventHandlerUnion`.
-- For element wrappers, retain the JSX intrinsic-element declarations, attribute spelling, slots, and ref forwarding. Existing presence booleans use `value || undefined`; do not serialize absent booleans as the string `"false"`.
+- For presence `data-*` attributes, use `condition ? '' : undefined` (or `'true'` where the stylesheet matches `="true"`); do not serialize absent booleans as the string `"false"`.
 - Solid 2 batches signal writes. Flush test writes before synchronous assertions. Synchronize browser form state before callbacks that can submit it. Process native reset after dispatch so a later listener can cancel it.
 - Prefer native controls for native implementations. Preserve form submission/reset, labels, ARIA state, keyboard handling, disabled/read-only behavior, and focus after reactive updates.
 

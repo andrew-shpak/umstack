@@ -41,7 +41,7 @@ the playground; `pnpm dev` alone does not build them.
 | `@umstack/svelte` | Svelte adapter | [Svelte](packages/svelte/AGENTS.md) |
 | `@umstack/solid` | Solid adapter | [Solid](packages/solid/AGENTS.md) |
 | `@umstack/angular` | Angular adapter | [Angular](packages/angular/AGENTS.md) |
-| `library-cli` | Copies the Remix `counter` and `toggle` starter templates | [CLI](packages/cli/AGENTS.md) |
+| `@umstack/cli` | Copies the Remix `counter` and `toggle` starter templates | [CLI](packages/cli/AGENTS.md) |
 | `@umstack/mcp` | Read-only component discovery, source, and integration guidance for agents | [MCP](packages/mcp/README.md) |
 | `playground` | Interactive component catalog and usage guide | [Playground](playground/AGENTS.md) |
 
@@ -141,7 +141,7 @@ installer for the entire component catalog.
 
 ```sh
 # In this repository
-pnpm --filter library-cli build
+pnpm --filter @umstack/cli build
 node packages/cli/dist/index.js list
 node packages/cli/dist/index.js add counter toggle --output /tmp/umstack-example
 ```
