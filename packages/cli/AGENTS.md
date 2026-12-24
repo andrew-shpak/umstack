@@ -2,7 +2,7 @@
 
 ## Scope and source map
 
-This guide covers `packages/cli/`, published as `library-cli` with the `library` executable. Read the [root guide](../../AGENTS.md) first.
+This guide covers `packages/cli/`, published as `@umstack/cli` with the `library` executable. Read the [root guide](../../AGENTS.md) first.
 
 - [src/index.ts](src/index.ts) parses `add`, `list`, and `-o`/`--output`, copies files, and prints required peer dependencies.
 - [src/registry.ts](src/registry.ts) defines `RegistryEntry` and embeds the component source templates. The registry currently contains `counter` and `toggle`; it is not the full adapter catalog.
@@ -23,9 +23,9 @@ This guide covers `packages/cli/`, published as `library-cli` with the `library`
 From the repository root:
 
 ```sh
-pnpm --filter library-cli typecheck
-pnpm --filter library-cli build
-pnpm --filter library-cli test
+pnpm --filter @umstack/cli typecheck
+pnpm --filter @umstack/cli build
+pnpm --filter @umstack/cli test
 node packages/cli/dist/index.js list
 ```
 
